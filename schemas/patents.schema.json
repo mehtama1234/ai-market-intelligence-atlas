@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/patents.schema.json",
+  "title": "R3 Source-Backed Patent Intelligence Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "wave", "entries"],
+  "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "entries": {
+      "type": "array",
+      "minItems": 88,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entry_id",
+              "entity_id",
+              "entity_name",
+              "entity_kind",
+              "domain_id",
+              "status",
+              "patent_id",
+              "jurisdiction",
+              "title",
+              "assignee",
+              "filing_or_pub_date",
+              "source_url",
+              "claim_mechanism_plain",
+              "claim_mechanism_technical",
+              "moat_strength",
+              "moat_vs_workaround",
+              "white_space_gap"
+            ],
+            "properties": {
+              "entry_id": { "type": "string", "minLength": 1 },
+              "entity_id": { "type": "string", "minLength": 1 },
+              "entity_name": { "type": "string", "minLength": 1 },
+              "entity_kind": {
+                "type": "string",
+                "enum": ["startup", "cluster", "acquired_startup", "incumbent"]
+              },
+              "domain_id": { "$ref": "#/$defs/domainId" },
+              "status": { "type": "string", "const": "verified_filing" },
+              "patent_id": {
+                "type": "string",
+                "pattern": "^(US|EP|WO|CN|JP|KR|GB|DE)[A-Z0-9-]+$"
+              },
+              "jurisdiction": {
+                "type": "string",
+                "enum": ["USPTO", "EPO", "WIPO", "Google Patents"]
+              },
+              "title": { "type": "string", "minLength": 1 },
+              "assignee": { "type": "string", "minLength": 1 },
+              "filing_or_pub_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              "source_url": { "type": "string", "pattern": "^https://" },
+              "claim_mechanism_plain": { "type": "string", "minLength": 1 },
+              "claim_mechanism_technical": { "type": "string", "minLength": 1 },
+              "moat_strength": { "type": "string", "enum": ["strong", "moderate", "narrow"] },
+              "moat_vs_workaround": { "type": "string", "minLength": 1 },
+              "white_space_gap": { "type": "string", "minLength": 1 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entry_id",
+              "entity_id",
+              "entity_name",
+              "entity_kind",
+              "domain_id",
+              "status",
+              "patent_id",
+              "source_url",
+              "queries_run",
+              "sources_checked",
+              "checked_at",
+              "findings_count",
+              "notes",
+              "white_space_gap"
+            ],
+            "properties": {
+              "entry_id": { "type": "string", "minLength": 1 },
+              "entity_id": { "type": "string", "minLength": 1 },
+              "entity_name": { "type": "string", "minLength": 1 },
+              "entity_kind": {
+                "type": "string",
+                "enum": ["startup", "cluster", "acquired_startup", "incumbent"]
+              },
+              "domain_id": { "$ref": "#/$defs/domainId" },
+              "status": { "type": "string", "const": "negative_evidence" },
+              "patent_id": { "type": "null" },
+              "source_url": { "type": "null" },
+              "queries_run": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "sources_checked": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": ["USPTO", "EPO", "WIPO", "Google Patents"]
+                }
+              },
+              "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              "findings_count": { "type": "integer", "const": 0 },
+              "notes": { "type": "string", "minLength": 1 },
+              "white_space_gap": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

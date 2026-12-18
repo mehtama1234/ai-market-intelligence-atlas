@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/literature.schema.json",
+  "title": "R4 Conferences and Journals Literature Translation Layer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "wave", "papers"],
+  "$defs": {
+    "lensQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plain", "technical", "evidence_tag", "sources"],
+      "properties": {
+        "plain": { "type": "string", "minLength": 1 },
+        "technical": { "type": "string", "minLength": 1 },
+        "evidence_tag": {
+          "type": "string",
+          "enum": ["Public evidence", "Company report", "Our reading", "Our proposal", "Illustrative"]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "papers": {
+      "type": "array",
+      "minItems": 66,
+      "maxItems": 72,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "paper_id",
+          "domain_id",
+          "title",
+          "authors",
+          "year",
+          "venue",
+          "identifiers",
+          "source_url",
+          "lens_7q",
+          "commercialization_status",
+          "unsolved_bottlenecks",
+          "downstream_job_roles",
+          "downstream_patent_opportunities"
+        ],
+        "properties": {
+          "paper_id": { "type": "string", "pattern": "^lit-d(?:[1-9]|10|11)-[0-9]{2}$" },
+          "domain_id": {
+            "type": "string",
+            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "authors": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "year": { "type": "integer", "minimum": 2015, "maximum": 2030 },
+          "venue": { "type": "string", "minLength": 1 },
+          "identifiers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["openalex_id", "arxiv_id", "doi", "pmcid"],
+            "properties": {
+              "openalex_id": { "type": ["string", "null"] },
+              "arxiv_id": { "type": ["string", "null"] },
+              "doi": { "type": ["string", "null"] },
+              "pmcid": { "type": ["string", "null"] }
+            },
+            "anyOf": [
+              { "properties": { "openalex_id": { "type": "string", "minLength": 1 } } },
+              { "properties": { "arxiv_id": { "type": "string", "minLength": 1 } } },
+              { "properties": { "doi": { "type": "string", "minLength": 1 } } },
+              { "properties": { "pmcid": { "type": "string", "minLength": 1 } } }
+            ]
+          },
+          "source_url": { "type": "string", "pattern": "^https://" },
+          "lens_7q": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "q1_problem",
+              "q2_why_hard",
+              "q3_mechanism",
+              "q4_why_care",
+              "q5_commercialization_economics",
+              "q6_adoption_channel",
+              "q7_flagship_fit"
+            ],
+            "properties": {
+              "q1_problem": { "$ref": "#/$defs/lensQuestion" },
+              "q2_why_hard": { "$ref": "#/$defs/lensQuestion" },
+              "q3_mechanism": { "$ref": "#/$defs/lensQuestion" },
+              "q4_why_care": { "$ref": "#/$defs/lensQuestion" },
+              "q5_commercialization_economics": { "$ref": "#/$defs/lensQuestion" },
+              "q6_adoption_channel": { "$ref": "#/$defs/lensQuestion" },
+              "q7_flagship_fit": { "$ref": "#/$defs/lensQuestion" }
+            }
+          },
+          "commercialization_status": {
+            "type": "string",
+            "enum": [
+              "academic_only",
+              "open_source_library",
+              "startup_productized",
+              "incumbent_deployed"
+            ]
+          },
+          "unsolved_bottlenecks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "downstream_job_roles": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" }
+          },
+          "downstream_patent_opportunities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["patent_entry_id", "opportunity_summary"],
+              "properties": {
+                "patent_entry_id": { "type": "string", "minLength": 1 },
+                "opportunity_summary": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

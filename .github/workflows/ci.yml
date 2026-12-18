@@ -1,0 +1,141 @@
+name: AI Market Intelligence Atlas CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  pages: write
+  id-token: write
+
+jobs:
+  python-corpus-and-tests:
+    name: Python Corpus, Lint & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run ruff lint check
+        run: ruff check scripts tests
+
+      - name: Validate full corpus (offline CI mode)
+        run: python scripts/validate_corpus.py --stage full --offline-ci
+
+      - name: Run pytest suite
+        env:
+          CI: "true"
+        run: pytest -q
+
+  frontend-pages-and-visual-audit:
+    name: Frontend Build, Visual Atlas Audit & GitHub Pages Artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Resolve @mehtama1234/signal-desk-ui package source
+        id: pkg_resolve
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -d "../signal-desk-ui" ]; then
+            echo "Using sibling ../signal-desk-ui checkout."
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            cat <<'EOF' > .npmrc
+          @mehtama1234:registry=https://npm.pkg.github.com
+          //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+          EOF
+            npm pkg set 'dependencies.@mehtama1234/signal-desk-ui=^0.5.0'
+            if npm view "@mehtama1234/signal-desk-ui@^0.5.0" version >/dev/null 2>&1; then
+              echo "Resolved @mehtama1234/signal-desk-ui@^0.5.0 from GitHub Packages."
+              echo "available=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::@mehtama1234/signal-desk-ui is unavailable (unauthenticated fork or missing read:packages token). Skipping frontend build, Playwright visual audit, and Pages artifact upload."
+              echo "available=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Install Node dependencies
+        if: steps.pkg_resolve.outputs.available == 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || secrets.GITHUB_TOKEN }}
+        run: npm install
+
+      - name: Typecheck frontend
+        if: steps.pkg_resolve.outputs.available == 'true'
+        run: npm run typecheck
+
+      - name: Build static dist/ for GitHub Pages
+        if: steps.pkg_resolve.outputs.available == 'true'
+        env:
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || './' }}
+        run: |
+          npm run build
+          test -f dist/index.html
+          test -f dist/.nojekyll
+
+      - name: Install Python test & Playwright Chromium dependencies
+        if: steps.pkg_resolve.outputs.available == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+
+      - name: Run Playbook Visual Atlas UI verifier
+        if: steps.pkg_resolve.outputs.available == 'true'
+        run: python scripts/verify_atlas_ui.py
+
+      - name: Run Playwright visual atlas pytest suite
+        if: steps.pkg_resolve.outputs.available == 'true'
+        env:
+          CI: "true"
+        run: pytest -q tests/test_visual_atlas.py
+
+      - name: Upload GitHub Pages artifact
+        if: (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (steps.pkg_resolve.outputs.available == 'true' || hashFiles('dist/index.html') != '')
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-pages:
+    name: Deploy Visual Atlas to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [python-corpus-and-tests, frontend-pages-and-visual-audit]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

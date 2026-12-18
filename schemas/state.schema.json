@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/state.schema.json",
+  "title": "Persistent Multi-Wave Atlas State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "current_wave",
+    "wave_status",
+    "completed_domains",
+    "metrics",
+    "reference_integrity",
+    "wave_2_continuation_hooks"
+  ],
+  "$defs": {
+    "continuationHook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hook_id",
+        "domain_scope",
+        "target_themes",
+        "dependencies",
+        "parallel_safe",
+        "owner_role",
+        "acceptance_gate"
+      ],
+      "properties": {
+        "hook_id": { "type": "string", "minLength": 1 },
+        "domain_scope": { "type": "string", "minLength": 1 },
+        "target_themes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "parallel_safe": { "type": "boolean" },
+        "owner_role": { "type": "string", "minLength": 1 },
+        "acceptance_gate": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["completed", "queued"] }
+      }
+    }
+  },
+  "properties": {
+    "project": { "type": "string", "const": "ai-market-intelligence-atlas" },
+    "current_wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "wave_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wave-1", "wave-2", "wave-3"],
+      "properties": {
+        "wave-1": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "wave-2": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
+        "wave-3": { "type": "string", "enum": ["queued", "in_progress", "completed"] }
+      }
+    },
+    "completed_domains": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 11,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "postings_accounted",
+        "companies_accounted",
+        "dossiers_count",
+        "patent_entries_count",
+        "literature_papers_count",
+        "synthesis_opportunities_count"
+      ],
+      "properties": {
+        "postings_accounted": { "type": "integer", "const": 3341 },
+        "companies_accounted": { "type": "integer", "const": 389 },
+        "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 80 },
+        "patent_entries_count": { "type": "integer", "minimum": 48 },
+        "literature_papers_count": { "type": "integer", "minimum": 30, "maximum": 80 },
+        "synthesis_opportunities_count": { "type": "integer", "minimum": 11 }
+      }
+    },
+    "reference_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expansion_sqlite_sha256", "last_verified_utc"],
+      "properties": {
+        "expansion_sqlite_sha256": {
+          "type": "string",
+          "const": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
+        },
+        "last_verified_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "wave_2_continuation_hooks": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "$ref": "#/$defs/continuationHook" }
+    },
+    "wave_3_continuation_hooks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/continuationHook" }
+    }
+  }
+}

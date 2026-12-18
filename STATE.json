@@ -1,0 +1,138 @@
+{
+  "project": "ai-market-intelligence-atlas",
+  "current_wave": "wave-2",
+  "wave_status": {
+    "wave-1": "completed",
+    "wave-2": "completed",
+    "wave-3": "queued"
+  },
+  "completed_domains": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10",
+    "D11"
+  ],
+  "metrics": {
+    "postings_accounted": 3341,
+    "companies_accounted": 389,
+    "dossiers_count": 66,
+    "patent_entries_count": 88,
+    "literature_papers_count": 66,
+    "synthesis_opportunities_count": 22
+  },
+  "reference_integrity": {
+    "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
+    "last_verified_utc": "2026-12-18T17:20:00Z"
+  },
+  "wave_2_continuation_hooks": [
+    {
+      "hook_id": "w2-robotics-physical-ai",
+      "domain_scope": "Wave 2 Breakout: Robotics, Humanoids & Sim-to-Real Verification",
+      "target_themes": ["T07"],
+      "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Expand 393 T07 postings across 40 companies into standalone R1-R4 artifacts, verify expansion.sqlite SHA-256 unchanged, pass validate_corpus.py and Signal Desk v0.5.0 Playwright Playbook guards.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w2-ai-hardware-silicon",
+      "domain_scope": "Wave 2 Breakout: AI Hardware, Custom Silicon & Optical Cluster Fabrics",
+      "target_themes": ["T08"],
+      "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out 348 T08 postings across 35 companies from D3 into dedicated R2 dossiers, ISSCC/ISCA R4 literature, and USPTO/EPO/WIPO R3 patent ledger entries with zero fetch_error states.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w2-energy-climate-industrial",
+      "domain_scope": "Wave 2 Breakout: Energy, Grid Dispatch, Climate & Industrial Automation",
+      "target_themes": ["T13"],
+      "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out 152 T13 postings across 47 companies from D6 into standalone R1-R4 artifacts linked to grid-forecast-dispatch and industrial startups-landscape themes.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w2-voice-realtime-multimodal",
+      "domain_scope": "Wave 2 Breakout: Real-Time Voice, Streaming Audio & Multimodal Turn Control",
+      "target_themes": ["T12"],
+      "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out 72 T12 postings across 33 companies from D3 into standalone R1-R4 artifacts linked to voice-turn-latency and speech-voice startups-landscape dossiers.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w2-aerospace-defense-autonomy",
+      "domain_scope": "Wave 2 Breakout: Aerospace, Contested Autonomy & Mission Assurance",
+      "target_themes": ["T14"],
+      "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out 32 T14 postings across 10 companies from D6 into standalone R1-R4 artifacts with verified USASpending/DOJ/DoD public contract provenance and zero banned cliches.",
+      "status": "completed"
+    }
+  ],
+  "wave_3_continuation_hooks": [
+    {
+      "hook_id": "w3-finance-risk-underwriting",
+      "domain_scope": "Wave 3 Vertical Breakout: Financial Services, Risk Underwriting & Fraud Audit Trails",
+      "target_themes": ["T15", "T06"],
+      "dependencies": ["wave-2", "data/crosswalk.json", "data/synthesis.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out financial-risk sub-cohort from T15/T06 into dedicated dossiers, USPTO/EPO patent checks, and SEC/FINRA-grounded audit hooks with zero double-counting.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w3-legal-regulatory-compliance",
+      "domain_scope": "Wave 3 Vertical Breakout: Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+      "target_themes": ["T15", "T02"],
+      "dependencies": ["wave-2", "data/crosswalk.json", "data/synthesis.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Separate legal-tech and compliance companies from T15/T02 with sub-span citation verification hooks and zero banned cliches.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w3-education-interactive-media",
+      "domain_scope": "Wave 3 Vertical Breakout: Adaptive Education, Creative Tooling & Content Provenance",
+      "target_themes": ["T15", "T11"],
+      "dependencies": ["wave-2", "data/crosswalk.json", "data/synthesis.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Curate education and interactive media startups from startups-landscape and T15 postings with watermarking/consent patent checks and OpenAlex anchor papers.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w3-agriculture-water-earth-systems",
+      "domain_scope": "Wave 3 Vertical Breakout: Precision Agriculture, Water Infrastructure & Earth Observation",
+      "target_themes": ["T13", "T15"],
+      "dependencies": ["wave-2", "data/crosswalk.json", "data/synthesis.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Expand T13/T15 agricultural and water resilience startups with verifiable field telemetry and sensor-fault abort provenance.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w3-compute-supply-chain-longitudinal-deltas",
+      "domain_scope": "Wave 3 Longitudinal Refresh: Cross-Border Compute Supply Chains & Multi-Snapshot Atlas Deltas",
+      "target_themes": ["T08", "T04"],
+      "dependencies": ["wave-2", "data/synthesis.json", "STATE.json"],
+      "parallel_safe": false,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Compute time-series posting, patent-grant, and synthesis rank deltas across snapshots while preserving read-only expansion.sqlite SHA-256.",
+      "status": "queued"
+    }
+  ]
+}

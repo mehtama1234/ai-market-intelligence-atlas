@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/crosswalk.schema.json",
+  "title": "R1 Job-Role and Startup Hiring Crosswalk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "provenance",
+    "totals",
+    "theme_to_domain_map",
+    "domains",
+    "company_index"
+  ],
+  "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expansion_sqlite_path",
+        "expansion_sqlite_sha256",
+        "startups_landscape_counts"
+      ],
+      "properties": {
+        "expansion_sqlite_path": { "type": "string", "minLength": 1 },
+        "expansion_sqlite_sha256": {
+          "type": "string",
+          "const": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
+        },
+        "startups_landscape_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visions", "canvases", "problem_type_briefs", "subtheme_briefs"],
+          "properties": {
+            "visions": { "type": "integer", "const": 670 },
+            "canvases": { "type": "integer", "const": 670 },
+            "problem_type_briefs": { "type": "integer", "const": 18 },
+            "subtheme_briefs": { "type": "integer", "const": 145 }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unique_postings",
+        "unique_companies",
+        "controlled_themes",
+        "portfolio_tracks",
+        "portfolio_packages",
+        "company_exact_overlaps",
+        "wave1_domains",
+        "wave2_domains",
+        "total_domains"
+      ],
+      "properties": {
+        "unique_postings": { "type": "integer", "const": 3341 },
+        "unique_companies": { "type": "integer", "const": 389 },
+        "controlled_themes": { "type": "integer", "const": 15 },
+        "portfolio_tracks": { "type": "integer", "const": 10 },
+        "portfolio_packages": { "type": "integer", "const": 50 },
+        "company_exact_overlaps": { "type": "integer", "minimum": 65 },
+        "wave1_domains": { "type": "integer", "const": 6 },
+        "wave2_domains": { "type": "integer", "const": 5 },
+        "total_domains": { "type": "integer", "const": 11 }
+      }
+    },
+    "theme_to_domain_map": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "theme_id",
+          "slug",
+          "label",
+          "unique_postings",
+          "unique_companies",
+          "primary_domain_id",
+          "secondary_domain_ids",
+          "wave_scope",
+          "portfolio_track_ids",
+          "portfolio_packages"
+        ],
+        "properties": {
+          "theme_id": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" },
+          "slug": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "unique_postings": { "type": "integer", "minimum": 1 },
+          "unique_companies": { "type": "integer", "minimum": 1 },
+          "primary_domain_id": { "$ref": "#/$defs/domainId" },
+          "secondary_domain_ids": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/domainId" }
+          },
+          "wave_scope": {
+            "type": "string",
+            "enum": ["wave_1_core", "wave_2_core", "wave_2_overflow_mapped_to_wave_1"]
+          },
+          "portfolio_track_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^TR(0[1-9]|10)$" }
+          },
+          "portfolio_packages": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "wave",
+          "name",
+          "plain_name",
+          "flagship_products",
+          "primary_theme_ids",
+          "secondary_theme_ids",
+          "primary_postings_count",
+          "including_secondary_postings_count",
+          "unique_companies_count",
+          "startups_landscape_themes",
+          "problem_type_briefs",
+          "subtheme_ids",
+          "under_explored_role_clusters",
+          "skill_demand_gaps",
+          "startup_hiring_mappings"
+        ],
+        "properties": {
+          "domain_id": { "$ref": "#/$defs/domainId" },
+          "wave": { "type": "string", "enum": ["wave-1", "wave-2"] },
+          "name": { "type": "string", "minLength": 1 },
+          "plain_name": { "type": "string", "minLength": 1 },
+          "flagship_products": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "primary_theme_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+          },
+          "secondary_theme_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+          },
+          "primary_postings_count": { "type": "integer", "minimum": 1 },
+          "including_secondary_postings_count": { "type": "integer", "minimum": 1 },
+          "unique_companies_count": { "type": "integer", "minimum": 1 },
+          "startups_landscape_themes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "problem_type_briefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "subtheme_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "under_explored_role_clusters": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cluster_id",
+                "title_plain",
+                "title_technical",
+                "posting_count",
+                "company_count",
+                "sample_companies",
+                "sample_titles",
+                "why_under_explored",
+                "startup_gap_note",
+                "status_tag"
+              ],
+              "properties": {
+                "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" },
+                "title_plain": { "type": "string", "minLength": 1 },
+                "title_technical": { "type": "string", "minLength": 1 },
+                "posting_count": { "type": "integer", "minimum": 1 },
+                "company_count": { "type": "integer", "minimum": 1 },
+                "sample_companies": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "sample_titles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "why_under_explored": { "type": "string", "minLength": 1 },
+                "startup_gap_note": { "type": "string", "minLength": 1 },
+                "status_tag": {
+                  "type": "string",
+                  "enum": ["Public evidence", "Company report", "Our reading", "Our proposal", "Illustrative"]
+                }
+              }
+            }
+          },
+          "skill_demand_gaps": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "gap_id",
+                "skill_plain",
+                "skill_technical",
+                "demand_signals",
+                "supply_bottleneck",
+                "linked_packages",
+                "evidence_span_examples"
+              ],
+              "properties": {
+                "gap_id": { "type": "string", "pattern": "^gap-d(?:[1-9]|10|11)-[0-9]{2}$" },
+                "skill_plain": { "type": "string", "minLength": 1 },
+                "skill_technical": { "type": "string", "minLength": 1 },
+                "demand_signals": { "type": "string", "minLength": 1 },
+                "supply_bottleneck": { "type": "string", "minLength": 1 },
+                "linked_packages": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                },
+                "evidence_span_examples": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          },
+          "startup_hiring_mappings": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "entity_id",
+                "name",
+                "sl_slug",
+                "sl_theme",
+                "in_expansion_sqlite",
+                "sqlite_company_name",
+                "sqlite_posting_count",
+                "sqlite_themes",
+                "hired_role_clusters",
+                "hiring_signal_status"
+              ],
+              "properties": {
+                "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|10|11)-[a-z0-9-]+$" },
+                "name": { "type": "string", "minLength": 1 },
+                "sl_slug": { "type": ["string", "null"] },
+                "sl_theme": { "type": "string", "minLength": 1 },
+                "in_expansion_sqlite": { "type": "boolean" },
+                "sqlite_company_name": { "type": ["string", "null"] },
+                "sqlite_posting_count": { "type": "integer", "minimum": 0 },
+                "sqlite_themes": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+                },
+                "hired_role_clusters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" }
+                },
+                "hiring_signal_status": {
+                  "type": "string",
+                  "enum": [
+                    "direct_ats_match",
+                    "adjacent_cluster_proxy",
+                    "thin_ats_coverage",
+                    "unmatched_in_sqlite"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "company_index": {
+      "type": "array",
+      "minItems": 389,
+      "maxItems": 389,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company",
+          "primary_domain_id",
+          "posting_count",
+          "theme_ids",
+          "matched_sl_company_id"
+        ],
+        "properties": {
+          "company": { "type": "string", "minLength": 1 },
+          "primary_domain_id": { "$ref": "#/$defs/domainId" },
+          "posting_count": { "type": "integer", "minimum": 1 },
+          "theme_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+          },
+          "matched_sl_company_id": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

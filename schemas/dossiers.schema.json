@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/dossiers.schema.json",
+  "title": "R2 7-Question Layman Dossiers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "wave", "dossiers"],
+  "$defs": {
+    "evidenceTag": {
+      "type": "string",
+      "enum": ["Public evidence", "Company report", "Our reading", "Our proposal", "Illustrative"]
+    },
+    "questionAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plain", "technical", "evidence_tag", "sources"],
+      "properties": {
+        "plain": { "type": "string", "minLength": 1 },
+        "technical": { "type": "string", "minLength": 1 },
+        "evidence_tag": { "$ref": "#/$defs/evidenceTag" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "flagshipQuestionAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plain",
+        "technical",
+        "evidence_tag",
+        "sources",
+        "flagship_repo",
+        "integration_mode",
+        "concrete_hook"
+      ],
+      "properties": {
+        "plain": { "type": "string", "minLength": 1 },
+        "technical": { "type": "string", "minLength": 1 },
+        "evidence_tag": { "$ref": "#/$defs/evidenceTag" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "flagship_repo": {
+          "type": "string",
+          "enum": [
+            "trustplane-firewall",
+            "vericite-rag",
+            "inferlens-bench",
+            "dataforge-align",
+            "clinical-audit-workbench",
+            "atlas-mep",
+            "agentic-enterprise-platform",
+            "ai-platform-mesh",
+            "sim2real-envelope",
+            "gauntlet-sim2real",
+            "ai-hardware-analysis",
+            "grid-forecast-dispatch",
+            "gridcompute-os",
+            "voltdispatch",
+            "auralis-voice-os",
+            "voice-turn-latency",
+            "silentgrid-c2"
+          ]
+        },
+        "integration_mode": {
+          "type": "string",
+          "enum": ["complement", "compete", "upstream_gate", "downstream_audit"]
+        },
+        "concrete_hook": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "dossiers": {
+      "type": "array",
+      "minItems": 66,
+      "maxItems": 72,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "entity_kind",
+          "sl_company_id",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "evidence_status",
+          "sqlite_footprint",
+          "layman_summary_plain",
+          "technical_summary_code",
+          "questions",
+          "what_this_does_not_show"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|10|11)-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": {
+            "type": "string",
+            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+          },
+          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "sl_company_id": { "type": ["string", "null"] },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "evidence_status": { "$ref": "#/$defs/evidenceTag" },
+          "sqlite_footprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["in_db", "posting_count", "themes"],
+            "properties": {
+              "in_db": { "type": "boolean" },
+              "posting_count": { "type": "integer", "minimum": 0 },
+              "themes": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+              }
+            }
+          },
+          "layman_summary_plain": { "type": "string", "minLength": 1 },
+          "technical_summary_code": { "type": "string", "minLength": 1 },
+          "questions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "q1_problem",
+              "q2_why_hard",
+              "q3_uvp_mechanism",
+              "q4_why_care",
+              "q5_business_model",
+              "q6_distribution_wedges",
+              "q7_flagship_fit"
+            ],
+            "properties": {
+              "q1_problem": { "$ref": "#/$defs/questionAnswer" },
+              "q2_why_hard": { "$ref": "#/$defs/questionAnswer" },
+              "q3_uvp_mechanism": { "$ref": "#/$defs/questionAnswer" },
+              "q4_why_care": { "$ref": "#/$defs/questionAnswer" },
+              "q5_business_model": { "$ref": "#/$defs/questionAnswer" },
+              "q6_distribution_wedges": { "$ref": "#/$defs/questionAnswer" },
+              "q7_flagship_fit": { "$ref": "#/$defs/flagshipQuestionAnswer" }
+            }
+          },
+          "what_this_does_not_show": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

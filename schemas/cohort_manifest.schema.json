@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/cohort_manifest.schema.json",
+  "title": "Wave 1 & Wave 2 Cohort Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "wave",
+    "wave1_entities",
+    "wave2_entities",
+    "role_clusters",
+    "incumbents"
+  ],
+  "$defs": {
+    "flagshipRepo": {
+      "type": "string",
+      "enum": [
+        "trustplane-firewall",
+        "vericite-rag",
+        "inferlens-bench",
+        "dataforge-align",
+        "clinical-audit-workbench",
+        "atlas-mep",
+        "agentic-enterprise-platform",
+        "ai-platform-mesh",
+        "sim2real-envelope",
+        "gauntlet-sim2real",
+        "ai-hardware-analysis",
+        "grid-forecast-dispatch",
+        "gridcompute-os",
+        "voltdispatch",
+        "auralis-voice-os",
+        "voice-turn-latency",
+        "silentgrid-c2"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "wave1_entities": {
+      "type": "array",
+      "minItems": 36,
+      "maxItems": 36,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "entity_kind",
+          "sl_company_id",
+          "sl_slug",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "sqlite_company_name",
+          "flagship_repo",
+          "cluster_members"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^d[1-6]-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": { "type": "string", "enum": ["D1", "D2", "D3", "D4", "D5", "D6"] },
+          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "sl_company_id": { "type": ["string", "null"] },
+          "sl_slug": { "type": ["string", "null"] },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "sqlite_company_name": { "type": ["string", "null"] },
+          "flagship_repo": { "$ref": "#/$defs/flagshipRepo" },
+          "cluster_members": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "entity_kind": { "const": "cluster" } } },
+            "then": {
+              "properties": {
+                "sl_company_id": { "type": "null" },
+                "sl_slug": { "type": "null" },
+                "cluster_members": { "minItems": 2 }
+              }
+            },
+            "else": {
+              "properties": {
+                "sl_company_id": { "type": "string", "minLength": 1 },
+                "sl_slug": { "type": "string", "minLength": 1 },
+                "cluster_members": { "maxItems": 0 }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "wave2_entities": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "entity_kind",
+          "sl_company_id",
+          "sl_slug",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "sqlite_company_name",
+          "flagship_repo",
+          "cluster_members"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^d(?:[7-9]|10|11)-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": { "type": "string", "enum": ["D7", "D8", "D9", "D10", "D11"] },
+          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "sl_company_id": { "type": ["string", "null"] },
+          "sl_slug": { "type": ["string", "null"] },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "sqlite_company_name": { "type": ["string", "null"] },
+          "flagship_repo": { "$ref": "#/$defs/flagshipRepo" },
+          "cluster_members": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "entity_kind": { "const": "cluster" } } },
+            "then": {
+              "properties": {
+                "sl_company_id": { "type": "null" },
+                "sl_slug": { "type": "null" },
+                "cluster_members": { "minItems": 2 }
+              }
+            },
+            "else": {
+              "properties": {
+                "sl_company_id": { "type": "string", "minLength": 1 },
+                "sl_slug": { "type": "string", "minLength": 1 },
+                "cluster_members": { "maxItems": 0 }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "role_clusters": {
+      "type": "array",
+      "minItems": 33,
+      "maxItems": 33,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cluster_id",
+          "domain_id",
+          "title_plain",
+          "title_technical",
+          "why_under_explored",
+          "startup_gap_note",
+          "match_keywords"
+        ],
+        "properties": {
+          "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" },
+          "domain_id": {
+            "type": "string",
+            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+          },
+          "title_plain": { "type": "string", "minLength": 1 },
+          "title_technical": { "type": "string", "minLength": 1 },
+          "why_under_explored": { "type": "string", "minLength": 1 },
+          "startup_gap_note": { "type": "string", "minLength": 1 },
+          "match_keywords": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 2 }
+          }
+        }
+      }
+    },
+    "incumbents": {
+      "type": "array",
+      "minItems": 22,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "assignee_aliases",
+          "rationale"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^inc-d(?:[1-9]|10|11)-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": {
+            "type": "string",
+            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+          },
+          "assignee_aliases": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

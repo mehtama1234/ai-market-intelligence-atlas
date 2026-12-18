@@ -1,0 +1,426 @@
+import React from 'react';
+import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, dossiers, literature, patents } from '../data';
+import type { DomainId } from '../types';
+
+interface DomainsViewProps {
+  selectedDomain: DomainId;
+  onSelectDomain: (domainId: DomainId) => void;
+  onOpenDossiers: (domainId: DomainId) => void;
+  techMode: boolean;
+}
+
+const CHAMBER_LINES: Record<DomainId, { plain: [string, string]; tech: [string, string] }> = {
+  D1: { plain: ['Safety Door &', 'Guardrails'], tech: ['AI Security &', 'Firewalls'] },
+  D2: { plain: ['Source-Checked', 'Answers'], tech: ['Grounded RAG &', 'Knowledge'] },
+  D3: { plain: ['Speed &', 'Reliability'], tech: ['Inference &', 'Serving'] },
+  D4: { plain: ['Data Hygiene &', 'Model Tuning'], tech: ['Post-Training &', 'Alignment'] },
+  D5: { plain: ['Medical Safety &', 'Human Sign-Off'], tech: ['Clinical &', 'Regulated AI'] },
+  D6: { plain: ['Multi-Step Work', '& Control Plane'], tech: ['Multi-Agent', 'Systems'] },
+  D7: { plain: ['Physical Robots', '& Safety Limits'], tech: ['Robotics &', 'Sim-to-Real'] },
+  D8: { plain: ['Custom Chips &', 'Light Links'], tech: ['AI Hardware &', 'Optical Fabrics'] },
+  D9: { plain: ['Power Grids &', 'Factory Control'], tech: ['Energy, Grid &', 'Industrial AI'] },
+  D10: { plain: ['Live Voice &', 'Turn Timing'], tech: ['Real-Time Voice', '& Turn Control'] },
+  D11: { plain: ['Defense Autonomy', '& Flight Checks'], tech: ['Aerospace &', 'Mission Checks'] },
+};
+
+const WAVE1_DOMAINS: DomainId[] = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
+const WAVE2_DOMAINS: DomainId[] = ['D7', 'D8', 'D9', 'D10', 'D11'];
+
+export const DomainsView: React.FC<DomainsViewProps> = ({
+  selectedDomain,
+  onSelectDomain,
+  onOpenDossiers,
+  techMode,
+}) => {
+  const domainData =
+    crosswalk.domains.find((d) => d.domain_id === selectedDomain) ?? crosswalk.domains[0];
+  const spec = DOMAIN_SPECS[selectedDomain];
+  const domainDossiers = dossiers.dossiers.filter((d) => d.domain_id === selectedDomain);
+  const domainPatents = patents.entries.filter((p) => p.domain_id === selectedDomain);
+  const verifiedPatents = domainPatents.filter((p) => p.status === 'verified_filing').length;
+  const negativePatents = domainPatents.filter((p) => p.status === 'negative_evidence').length;
+  const domainPapers = literature.papers.filter((p) => p.domain_id === selectedDomain);
+
+  const renderChamberRow = (
+    rowDomains: DomainId[],
+    startX: number,
+    y: number,
+    slabY: number,
+    pinY: number
+  ) => {
+    const w = 174;
+    const h = 122;
+    const step = 194;
+
+    return rowDomains.map((domainId, idx) => {
+      const x = startX + idx * step;
+      const isSelected = domainId === selectedDomain;
+      const dom = crosswalk.domains.find((d) => d.domain_id === domainId);
+
+      return (
+        <g
+          key={domainId}
+          className="cutaway-svg__group"
+          onClick={() => onSelectDomain(domainId)}
+        >
+          {idx < rowDomains.length - 1 && (
+            <g>
+              <line
+                x1={x + w}
+                y1={y + h / 2}
+                x2={x + w + 18}
+                y2={y + h / 2}
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <polygon
+                points={`${x + w + 18},${y + h / 2} ${x + w + 11},${y + h / 2 - 4} ${x + w + 11},${y + h / 2 + 4}`}
+                fill="currentColor"
+              />
+            </g>
+          )}
+
+          <rect
+            x={x}
+            y={y}
+            width={w}
+            height={h}
+            rx="4"
+            fill={isSelected ? 'var(--sand)' : 'var(--paper)'}
+            stroke="currentColor"
+            strokeWidth={isSelected ? '3' : '1.5'}
+          />
+
+          {isSelected && (
+            <rect
+              x={x + 4}
+              y={y + 4}
+              width={w - 8}
+              height={h - 8}
+              rx="2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+          )}
+
+          <line
+            x1={x}
+            y1={y + 30}
+            x2={x + w}
+            y2={y + 30}
+            stroke="currentColor"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+          />
+
+          <text
+            x={x + 10}
+            y={y + 21}
+            fill="currentColor"
+            className="cutaway-svg__label"
+          >
+            {domainId} · {dom?.primary_theme_ids.slice(0, 2).join('+')}
+          </text>
+
+          <text
+            x={x + 10}
+            y={y + 49}
+            fill="currentColor"
+            className="cutaway-svg__title"
+          >
+            <tspan x={x + 10}>
+              {techMode ? CHAMBER_LINES[domainId].tech[0] : CHAMBER_LINES[domainId].plain[0]}
+            </tspan>
+            <tspan x={x + 10} dy="18">
+              {techMode ? CHAMBER_LINES[domainId].tech[1] : CHAMBER_LINES[domainId].plain[1]}
+            </tspan>
+          </text>
+
+          <text
+            x={x + 10}
+            y={y + 92}
+            fill="currentColor"
+            className="cutaway-svg__mono"
+          >
+            {dom?.primary_postings_count ?? 0} postings
+          </text>
+
+          <text
+            x={x + 10}
+            y={y + 111}
+            fill="currentColor"
+            className="cutaway-svg__mono"
+          >
+            {dom?.unique_companies_count ?? 0} companies
+          </text>
+
+          <line
+            x1={x + w / 2}
+            y1={y + h}
+            x2={x + w / 2}
+            y2={pinY}
+            stroke="currentColor"
+            strokeWidth={isSelected ? '2.2' : '1.2'}
+          />
+          <circle cx={x + w / 2} cy={pinY} r="3.5" fill="currentColor" />
+          <line
+            x1={x + w / 2 - 4}
+            y1={slabY}
+            x2={x + w / 2 + 4}
+            y2={slabY}
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </g>
+      );
+    });
+  };
+
+  return (
+    <section aria-labelledby="domains-heading">
+      <div className="plate__head">
+        <div>
+          <p className="hero-kicker">
+            {techMode
+              ? 'ARCHITECTURAL CUTAWAY · D1–D11 WAVE 1 & WAVE 2 FLAGSHIP PRODUCT MAP'
+              : 'EXPLORE ALL ELEVEN AI AREAS'}
+          </p>
+          <h1 id="domains-heading" className="hero-title">
+            {techMode ? (
+              <>
+                Eleven domain chambers across <em>Wave 1 software controls and Wave 2 physical systems</em>
+              </>
+            ) : (
+              <>
+                Click any station to inspect how <em>startups and tools fit together</em>
+              </>
+            )}
+          </h1>
+        </div>
+        <StatusTag kind="reading">
+          {techMode ? `${selectedDomain} SELECTED · 11 CHAMBERS` : `Viewing ${spec.plainTitle}`}
+        </StatusTag>
+      </div>
+
+      {/* Hand-crafted 2-row Architectural Mechanism Cutaway SVG + >=14px HTML leader pins */}
+      <div className="cutaway-wrap" aria-label="Eleven domains mechanism cutaway">
+        <svg
+          className="cutaway-svg"
+          viewBox="0 0 1200 375"
+          role="img"
+          aria-label="Two-row architectural cross-section of the eleven Wave 1 and Wave 2 AI domains"
+          data-testid="domains-cutaway"
+        >
+          <defs>
+            <pattern
+              id="atlasHatch"
+              width="8"
+              height="8"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="8"
+                stroke="currentColor"
+                strokeOpacity="0.2"
+                strokeWidth="1.4"
+              />
+            </pattern>
+          </defs>
+
+          {/* Row 1 Datum: Wave 1 D1-D6 */}
+          <line x1="20" y1="24" x2="1180" y2="24" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+          <line x1="20" y1="18" x2="20" y2="30" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <line x1="1180" y1="18" x2="1180" y2="30" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <text
+            x="600"
+            y="17"
+            textAnchor="middle"
+            fill="currentColor"
+            className="cutaway-svg__label"
+          >
+            {techMode
+              ? 'ROW 1 · WAVE 1 CHAMBERS (D1–D6: SAFETY, RAG, SERVING, TUNING, CLINICAL, AGENTS)'
+              : 'ROW 1 · CORE SOFTWARE STATIONS (D1–D6)'}
+          </text>
+
+          {/* Row 1 Architectural floor slab */}
+          <rect
+            x="20"
+            y="162"
+            width="1160"
+            height="12"
+            fill="url(#atlasHatch)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+
+          {renderChamberRow(WAVE1_DOMAINS, 24, 38, 162, 184)}
+
+          {/* Row 2 Datum: Wave 2 D7-D11 */}
+          <line x1="20" y1="208" x2="1180" y2="208" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+          <line x1="20" y1="202" x2="20" y2="214" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <line x1="1180" y1="202" x2="1180" y2="214" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <text
+            x="600"
+            y="201"
+            textAnchor="middle"
+            fill="currentColor"
+            className="cutaway-svg__label"
+          >
+            {techMode
+              ? 'ROW 2 · WAVE 2 CHAMBERS (D7–D11: ROBOTICS, SILICON, ENERGY, VOICE, AEROSPACE)'
+              : 'ROW 2 · PHYSICAL, HARDWARE, ENERGY, VOICE & DEFENSE STATIONS (D7–D11)'}
+          </text>
+
+          {/* Row 2 Architectural floor slab */}
+          <rect
+            x="20"
+            y="346"
+            width="1160"
+            height="12"
+            fill="url(#atlasHatch)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+
+          {renderChamberRow(WAVE2_DOMAINS, 125, 222, 346, 368)}
+        </svg>
+
+        {/* Clickable >= 14px, >= 44px HTML leader pins (wraps cleanly into 2 rows on desktop) */}
+        <div className="leader-pins">
+          {DOMAIN_ORDER.map((domainId) => {
+            const dom = crosswalk.domains.find((d) => d.domain_id === domainId);
+            const domSpec = DOMAIN_SPECS[domainId];
+            const isSelected = domainId === selectedDomain;
+
+            return (
+              <button
+                key={domainId}
+                type="button"
+                className={`leader-pin state-verified ${isSelected ? 'is-selected' : ''}`}
+                data-testid={`domain-pin-${domainId}`}
+                aria-pressed={isSelected}
+                onClick={() => onSelectDomain(domainId)}
+              >
+                <span className="leader-pin__num">
+                  {techMode ? domSpec.meshHopLabelTech : domSpec.meshHopLabelPlain}
+                </span>
+                <span className="leader-pin__title">
+                  {techMode ? domSpec.techTitle : domSpec.plainTitle}
+                </span>
+                <span className="leader-pin__status">
+                  {dom ? `${dom.primary_postings_count} jobs · ${dom.unique_companies_count} cos` : ''}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Selected Domain Detail & Flagship Product Fit Panel */}
+      <div className="split-grid wipe-section" data-testid="domain-detail-panel">
+        <div className="plate">
+          <div className="plate__head">
+            <div>
+              <p className="hero-kicker">
+                {techMode
+                  ? `${selectedDomain} · ${spec.wave.toUpperCase()} · FLAGSHIP SYSTEM SPECIFICATION`
+                  : `${selectedDomain} · WHAT OUR TOOL DOES`}
+              </p>
+              <h2 className="plate__title">
+                {techMode ? spec.techTitle : spec.plainTitle}
+              </h2>
+              <p className="plate__sub">
+                {domainData.flagship_products.join(' · ')}
+              </p>
+            </div>
+            <StatusTag kind="public">
+              {techMode ? 'VERIFIED BENCHMARK' : 'Checked tool'}
+            </StatusTag>
+          </div>
+
+          <p className="q-card__body">
+            {techMode ? spec.flagshipSummaryTech : spec.flagshipSummaryPlain}
+          </p>
+
+          <div className="mono-box">
+            {techMode ? spec.verifiedMetricTech : spec.verifiedMetricPlain}
+          </div>
+
+          <div className="hero-actions">
+            <button
+              type="button"
+              className="btn-rust"
+              data-testid="domains-open-dossiers-cta"
+              onClick={() => onOpenDossiers(selectedDomain)}
+            >
+              {techMode
+                ? `Inspect ${selectedDomain} 7-Q Dossiers (${domainDossiers.length}) →`
+                : `Read ${domainDossiers.length} Startup Profiles →`}
+            </button>
+          </div>
+        </div>
+
+        <div className="plate plate--sand">
+          <div className="plate__head">
+            <div>
+              <h2 className="plate__title">
+                {techMode ? 'Domain Telemetry & Corpus Counts' : 'What We Found in This Area'}
+              </h2>
+              <p className="plate__sub">
+                {techMode
+                  ? `Primary themes: ${domainData.primary_theme_ids.join(', ')} · Secondary: ${
+                      domainData.secondary_theme_ids.join(', ') || 'none'
+                    }`
+                  : 'Reconciled counts across job ads, startups, patents, and papers.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="card-stack">
+            <div className="ledger-card state-verified">
+              <div className="meta-row">
+                <strong>{techMode ? 'R1 Job Demand' : 'Hiring Demand'}</strong>
+                <span>
+                  {domainData.primary_postings_count} primary postings ·{' '}
+                  {domainData.unique_companies_count} companies
+                </span>
+              </div>
+              <p className="muted-note">
+                {techMode
+                  ? `Integration hook: ${spec.integrationHook}`
+                  : `Role clusters tracked: ${domainData.under_explored_role_clusters.length} groups`}
+              </p>
+            </div>
+
+            <div className="ledger-card state-verified">
+              <div className="meta-row">
+                <strong>{techMode ? 'R2–R4 Evidence Ledger' : 'Profiles, Patents, and Papers'}</strong>
+                <span>
+                  {domainDossiers.length} dossiers · {verifiedPatents} verified filings ·{' '}
+                  {negativePatents} negative evidence · {domainPapers.length} papers
+                </span>
+              </div>
+              <p className="muted-note">
+                {techMode
+                  ? `startups-landscape themes: ${domainData.startups_landscape_themes.join(', ')}`
+                  : `Startups covered: ${domainDossiers.map((d) => d.name).join(', ')}`}
+              </p>
+            </div>
+          </div>
+
+          <div className="boundary-box">
+            <h3 className="boundary-box__title">What this does not show</h3>
+            <p>{spec.humanBoundaryNote}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
