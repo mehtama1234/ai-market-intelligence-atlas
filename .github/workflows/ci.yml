@@ -26,7 +26,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install Python package and dev dependencies
         run: |
@@ -39,10 +38,10 @@ jobs:
       - name: Validate full corpus (offline CI mode)
         run: python scripts/validate_corpus.py --stage full --offline-ci
 
-      - name: Run pytest suite
+      - name: Run pytest suite (corpus & unit tests)
         env:
           CI: "true"
-        run: pytest -q
+        run: pytest -q --ignore=tests/test_visual_atlas.py
 
   frontend-pages-and-visual-audit:
     name: Frontend Build, Visual Atlas Audit & GitHub Pages Artifact
@@ -60,7 +59,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Resolve @mehtama1234/signal-desk-ui package source
         id: pkg_resolve
@@ -105,18 +103,15 @@ jobs:
           test -f dist/.nojekyll
 
       - name: Install Python test & Playwright Chromium dependencies
-        if: steps.pkg_resolve.outputs.available == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
           python -m playwright install --with-deps chromium
 
       - name: Run Playbook Visual Atlas UI verifier
-        if: steps.pkg_resolve.outputs.available == 'true'
         run: python scripts/verify_atlas_ui.py
 
       - name: Run Playwright visual atlas pytest suite
-        if: steps.pkg_resolve.outputs.available == 'true'
         env:
           CI: "true"
         run: pytest -q tests/test_visual_atlas.py
