@@ -28,7 +28,8 @@ EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C
 
 WAVE1_DOMAINS: tuple[str, ...] = ("D1", "D2", "D3", "D4", "D5", "D6")
 WAVE2_DOMAINS: tuple[str, ...] = ("D7", "D8", "D9", "D10", "D11")
-ALL_DOMAINS: tuple[str, ...] = WAVE1_DOMAINS + WAVE2_DOMAINS
+WAVE3_DOMAINS: tuple[str, ...] = ("D12", "D13", "D14", "D15")
+ALL_DOMAINS: tuple[str, ...] = WAVE1_DOMAINS + WAVE2_DOMAINS + WAVE3_DOMAINS
 
 EXPECTED_RUBRIC_WEIGHTS: dict[str, float] = {
     "hiring_demand_score": 0.30,
@@ -56,6 +57,11 @@ EXPECTED_FLAGSHIP_REPOS: frozenset[str] = frozenset(
         "auralis-voice-os",
         "voice-turn-latency",
         "silentgrid-c2",
+        "semantic-trust-plane",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "si-rmf-2-pac",
+        "fleetcarbon-dmrv",
     }
 )
 
@@ -95,6 +101,7 @@ ALL_SCHEMA_FILES = (
     "patents.schema.json",
     "literature.schema.json",
     "synthesis.schema.json",
+    "longitudinal.schema.json",
     "state.schema.json",
 )
 
@@ -107,6 +114,10 @@ PLAIN_TEXT_KEYS: frozenset[str] = frozenset(
         "claim_mechanism_plain",
         "notes",
         "gap_summary_plain",
+        "summary_plain",
+        "delta_note_plain",
+        "label_plain",
+        "supply_chain_summary_plain",
     }
 )
 
@@ -130,6 +141,13 @@ FLAGSHIP_PROPER_NOUNS: tuple[str, ...] = (
     "Auralis Voice OS",
     "Voice Turn Latency",
     "SilentGrid C2",
+    "Semantic Trust Plane",
+    "Agentic Commerce OS",
+    "GPU-SPV Credit",
+    "GpuspvCredit",
+    "Si-RMF-2 PAC",
+    "Aegis-2400",
+    "FleetCarbon dMRV",
 )
 PLAIN_ALLOWED_PROPER_PHRASES = FLAGSHIP_PROPER_NOUNS
 
@@ -291,7 +309,7 @@ def validate_m1(
 ) -> tuple[list[str], dict[str, Any], dict[str, Any], dict[str, int]]:
     errors: list[str] = []
 
-    # 1. Verify all 7 schemas are valid Draft 2020-12 schemas
+    # 1. Verify all 8 schemas are valid Draft 2020-12 schemas
     for schema_name in ALL_SCHEMA_FILES:
         spath = SCHEMAS_DIR / schema_name
         if not spath.exists():
@@ -338,10 +356,11 @@ def validate_m1(
             c["company"]: int(c["posting_count"]) for c in crosswalk.get("company_index", [])
         }
 
-    # 4. Validate cohort_manifest domain distributions & source references (Wave 1 + Wave 2 = 66 entities)
+    # 4. Validate cohort_manifest domain distributions & source references (Wave 1 + Wave 2 + Wave 3 = 90 entities)
     w1_entities = manifest.get("wave1_entities", [])
     w2_entities = manifest.get("wave2_entities", [])
-    all_entities = w1_entities + w2_entities
+    w3_entities = manifest.get("wave3_entities", [])
+    all_entities = w1_entities + w2_entities + w3_entities
 
     w1_dom_counts = Counter(e["domain_id"] for e in w1_entities)
     for dom in WAVE1_DOMAINS:
@@ -353,11 +372,16 @@ def validate_m1(
         if w2_dom_counts[dom] != 6:
             errors.append(f"cohort_manifest.wave2_entities[{dom}] expected 6, got {w2_dom_counts[dom]}")
 
+    w3_dom_counts = Counter(e["domain_id"] for e in w3_entities)
+    for dom in WAVE3_DOMAINS:
+        if w3_dom_counts[dom] != 6:
+            errors.append(f"cohort_manifest.wave3_entities[{dom}] expected 6, got {w3_dom_counts[dom]}")
+
     entity_ids = [e["entity_id"] for e in all_entities]
     if len(set(entity_ids)) != len(entity_ids):
         errors.append("cohort_manifest entities contain duplicate entity_id values")
-    if len(all_entities) != 66:
-        errors.append(f"cohort_manifest total entities expected 66, got {len(all_entities)}")
+    if len(all_entities) != 90:
+        errors.append(f"cohort_manifest total entities expected 90, got {len(all_entities)}")
 
     if not skip_external:
         sl_records = load_json(sl_root / "data" / "research-records.json")
@@ -427,6 +451,11 @@ def validate_m1(
         errors.append(f"crosswalk.domains expected {ALL_DOMAINS}, got {[d['domain_id'] for d in domains]}")
     if sum(d["primary_postings_count"] for d in domains) != 3341:
         errors.append("crosswalk domains primary_postings_count sum != 3341")
+    cw_totals = crosswalk.get("totals", {})
+    if cw_totals.get("wave3_domains") != 4:
+        errors.append(f"crosswalk.totals.wave3_domains expected 4, got {cw_totals.get('wave3_domains')}")
+    if cw_totals.get("total_domains") != 15:
+        errors.append(f"crosswalk.totals.total_domains expected 15, got {cw_totals.get('total_domains')}")
 
     manifest_rc_by_id = {rc["cluster_id"]: rc for rc in manifest.get("role_clusters", [])}
     manifest_ent_by_id = {e["entity_id"]: e for e in all_entities}
@@ -490,6 +519,8 @@ def validate_full_corpus(
     manifest: dict[str, Any],
     crosswalk: dict[str, Any],
     company_counts: dict[str, int],
+    db_path: Path = DEFAULT_DB_PATH,
+    skip_external: bool = False,
 ) -> list[str]:
     errors: list[str] = []
 
@@ -497,11 +528,21 @@ def validate_full_corpus(
     patents_path = DATA_DIR / "patents.json"
     literature_path = DATA_DIR / "literature.json"
     synthesis_path = DATA_DIR / "synthesis.json"
+    longitudinal_path = DATA_DIR / "longitudinal.json"
+    baseline_path = CACHE_DIR / "wave_snapshots_baseline.json"
     state_path = ROOT_DIR / "STATE.json"
 
-    for req_path in (dossiers_path, patents_path, literature_path, synthesis_path, state_path):
+    for req_path in (
+        dossiers_path,
+        patents_path,
+        literature_path,
+        synthesis_path,
+        longitudinal_path,
+        baseline_path,
+        state_path,
+    ):
         if not req_path.exists():
-            errors.append(f"Missing required Wave 2 file: {req_path}")
+            errors.append(f"Missing required Wave 3 file: {req_path}")
     if errors:
         return errors
 
@@ -509,23 +550,30 @@ def validate_full_corpus(
     patents = load_json(patents_path)
     literature = load_json(literature_path)
     synthesis = load_json(synthesis_path)
+    longitudinal = load_json(longitudinal_path)
+    baseline = load_json(baseline_path)
     state = load_json(state_path)
 
     errors.extend(validate_json_schema(dossiers, SCHEMAS_DIR / "dossiers.schema.json", "dossiers.json"))
     errors.extend(validate_json_schema(patents, SCHEMAS_DIR / "patents.schema.json", "patents.json"))
     errors.extend(validate_json_schema(literature, SCHEMAS_DIR / "literature.schema.json", "literature.json"))
     errors.extend(validate_json_schema(synthesis, SCHEMAS_DIR / "synthesis.schema.json", "synthesis.json"))
+    errors.extend(validate_json_schema(longitudinal, SCHEMAS_DIR / "longitudinal.schema.json", "longitudinal.json"))
     errors.extend(validate_json_schema(state, SCHEMAS_DIR / "state.schema.json", "STATE.json"))
 
-    all_entities = manifest["wave1_entities"] + manifest.get("wave2_entities", [])
+    all_entities = (
+        manifest["wave1_entities"]
+        + manifest.get("wave2_entities", [])
+        + manifest.get("wave3_entities", [])
+    )
     manifest_entities = {e["entity_id"]: e for e in all_entities}
     manifest_incumbents = {i["entity_id"]: i for i in manifest["incumbents"]}
     manifest_rcs = {r["cluster_id"]: r for r in manifest["role_clusters"]}
 
-    # Dossiers FK parity (66 dossiers across D1-D11)
+    # Dossiers FK parity (90 dossiers across D1-D15)
     dossier_items = dossiers.get("dossiers", [])
-    if len(dossier_items) != 66:
-        errors.append(f"dossiers.json expected 66 dossiers, got {len(dossier_items)}")
+    if len(dossier_items) != 90:
+        errors.append(f"dossiers.json expected 90 dossiers, got {len(dossier_items)}")
     dossier_ids = [d["entity_id"] for d in dossier_items]
     if set(dossier_ids) != set(manifest_entities.keys()):
         errors.append(
@@ -551,10 +599,10 @@ def validate_full_corpus(
             if repo not in EXPECTED_FLAGSHIP_REPOS:
                 errors.append(f"dossiers {d['entity_id']}: unexpected flagship_repo {repo!r}")
 
-    # Patents FK & cache parity (88 entries covering 66 entities + 22 incumbents)
+    # Patents FK & cache parity (120 entries covering 90 entities + 30 incumbents)
     patent_entries = patents.get("entries", [])
-    if len(patent_entries) < 88:
-        errors.append(f"patents.json expected >= 88 entries, got {len(patent_entries)}")
+    if len(patent_entries) < 120:
+        errors.append(f"patents.json expected >= 120 entries, got {len(patent_entries)}")
     patent_entry_ids = {p["entry_id"] for p in patent_entries}
     covered_patent_entities = {p["entity_id"] for p in patent_entries}
     expected_patent_entities = set(manifest_entities.keys()) | set(manifest_incumbents.keys())
@@ -586,15 +634,15 @@ def validate_full_corpus(
                     f"patents.json {p['entry_id']}: negative_evidence not backed in patent_search_snapshots.json"
                 )
 
-    # Literature FK & cache parity (66 papers across D1-D11)
+    # Literature FK & cache parity (90 papers across D1-D15)
     papers = literature.get("papers", [])
-    if len(papers) != 66:
-        errors.append(f"literature.json expected 66 papers, got {len(papers)}")
+    if len(papers) != 90:
+        errors.append(f"literature.json expected 90 papers, got {len(papers)}")
     paper_ids = {p["paper_id"] for p in papers}
     lit_dom_counts = Counter(p["domain_id"] for p in papers)
     for dom in ALL_DOMAINS:
-        if not (5 <= lit_dom_counts[dom] <= 8):
-            errors.append(f"literature.json papers[{dom}] expected 5..8, got {lit_dom_counts[dom]}")
+        if lit_dom_counts[dom] != 6:
+            errors.append(f"literature.json papers[{dom}] expected 6, got {lit_dom_counts[dom]}")
 
     openalex_cache_path = CACHE_DIR / "openalex_papers.json"
     extra_cache_path = CACHE_DIR / "literature_extra_records.json"
@@ -629,11 +677,11 @@ def validate_full_corpus(
 
     domain_scores = synthesis.get("domain_scores", [])
     if [ds["domain_id"] for ds in domain_scores] != list(ALL_DOMAINS):
-        errors.append("synthesis.json domain_scores must cover D1..D11 in order")
+        errors.append("synthesis.json domain_scores must cover D1..D15 in order")
 
     opps = synthesis.get("opportunities", [])
-    if len(opps) < 11:
-        errors.append(f"synthesis.json expected >= 11 opportunities, got {len(opps)}")
+    if len(opps) != 30:
+        errors.append(f"synthesis.json expected 30 opportunities, got {len(opps)}")
 
     opp_dom_counts = Counter(o["domain_id"] for o in opps)
     for ds in domain_scores:
@@ -690,15 +738,155 @@ def validate_full_corpus(
         if o["flagship_repo"] not in EXPECTED_FLAGSHIP_REPOS:
             errors.append(f"synthesis.json {oid}: unexpected flagship_repo {o['flagship_repo']!r}")
 
-    # STATE.json metrics & wave-2 completion parity
-    if state.get("current_wave") != "wave-2":
-        errors.append(f"STATE.json current_wave expected 'wave-2', got {state.get('current_wave')!r}")
-    if state.get("wave_status", {}).get("wave-2") != "completed":
-        errors.append("STATE.json wave_status.wave-2 must be 'completed'")
+    # Longitudinal deltas & T08/T04 supply-chain reconciliation
+    snaps = longitudinal.get("snapshot_summaries", [])
+    if [s["wave"] for s in snaps] != ["wave-1", "wave-2", "wave-3"]:
+        errors.append("longitudinal.json snapshot_summaries must cover wave-1, wave-2, wave-3 in order")
+    elif len(snaps) == 3:
+        w1_base = baseline.get("wave_1", {})
+        w2_base = baseline.get("wave_2", {})
+        for key in (
+            "domains_count",
+            "total_postings",
+            "total_companies",
+            "dossiers_count",
+            "patent_entries_count",
+            "verified_patents_count",
+            "negative_evidence_count",
+            "literature_papers_count",
+            "opportunities_count",
+        ):
+            if snaps[0].get(key) != w1_base.get(key):
+                errors.append(f"longitudinal.json wave-1 {key}={snaps[0].get(key)} != baseline {w1_base.get(key)}")
+            if snaps[1].get(key) != w2_base.get(key):
+                errors.append(f"longitudinal.json wave-2 {key}={snaps[1].get(key)} != baseline {w2_base.get(key)}")
+
+        w3_ver = sum(1 for p in patent_entries if p["status"] == "verified_filing")
+        w3_neg = sum(1 for p in patent_entries if p["status"] == "negative_evidence")
+        expected_w3_snap = {
+            "domains_count": len(crosswalk.get("domains", [])),
+            "total_postings": crosswalk.get("totals", {}).get("unique_postings"),
+            "total_companies": crosswalk.get("totals", {}).get("unique_companies"),
+            "dossiers_count": len(dossier_items),
+            "patent_entries_count": len(patent_entries),
+            "verified_patents_count": w3_ver,
+            "negative_evidence_count": w3_neg,
+            "literature_papers_count": len(papers),
+            "opportunities_count": len(opps),
+        }
+        for key, exp_val in expected_w3_snap.items():
+            if snaps[2].get(key) != exp_val:
+                errors.append(f"longitudinal.json wave-3 {key}={snaps[2].get(key)} != {exp_val}")
+
+    dom_deltas = longitudinal.get("domain_deltas", [])
+    if [d["domain_id"] for d in dom_deltas] != list(ALL_DOMAINS):
+        errors.append("longitudinal.json domain_deltas must cover D1..D15 in order")
+    else:
+        cw_dom_map = {d["domain_id"]: d for d in crosswalk.get("domains", [])}
+        syn_dom_map = {d["domain_id"]: d for d in domain_scores}
+        w1_posts_map = baseline.get("wave_1", {}).get("postings_by_domain", {})
+        w2_dom_map = baseline.get("wave_2", {}).get("domains", {})
+        if sum(d["postings_w1"] for d in dom_deltas) != 3341:
+            errors.append("longitudinal.json domain_deltas postings_w1 sum != 3341")
+        if sum(d["postings_w2"] for d in dom_deltas) != 3341:
+            errors.append("longitudinal.json domain_deltas postings_w2 sum != 3341")
+        if sum(d["postings_w3"] for d in dom_deltas) != 3341:
+            errors.append("longitudinal.json domain_deltas postings_w3 sum != 3341")
+        for dd in dom_deltas:
+            did = dd["domain_id"]
+            if dd["postings_w1"] != w1_posts_map.get(did, 0):
+                errors.append(f"longitudinal.json domain_deltas[{did}] postings_w1 mismatch")
+            exp_w2_posts = w2_dom_map.get(did, {}).get("postings_w2", 0)
+            if dd["postings_w2"] != exp_w2_posts:
+                errors.append(f"longitudinal.json domain_deltas[{did}] postings_w2 mismatch")
+            if dd["postings_w3"] != cw_dom_map[did]["primary_postings_count"]:
+                errors.append(f"longitudinal.json domain_deltas[{did}] postings_w3 mismatch crosswalk")
+            if dd["posting_delta_w1_w2"] != dd["postings_w2"] - dd["postings_w1"]:
+                errors.append(f"longitudinal.json domain_deltas[{did}] posting_delta_w1_w2 math mismatch")
+            if dd["posting_delta_w2_w3"] != dd["postings_w3"] - dd["postings_w2"]:
+                errors.append(f"longitudinal.json domain_deltas[{did}] posting_delta_w2_w3 math mismatch")
+            if dd["verified_patents_w3"] != syn_dom_map[did]["verified_patents_count"]:
+                errors.append(f"longitudinal.json domain_deltas[{did}] verified_patents_w3 mismatch synthesis")
+            if abs(dd["composite_score_w3"] - syn_dom_map[did]["composite_score"]) > 0.01:
+                errors.append(f"longitudinal.json domain_deltas[{did}] composite_score_w3 mismatch synthesis")
+
+    opp_deltas = longitudinal.get("opportunity_deltas", [])
+    syn_opp_map = {o["opportunity_id"]: o for o in opps}
+    w2_opp_map = {o["opportunity_id"]: o for o in baseline.get("wave_2", {}).get("opportunities", [])}
+    if {o["opportunity_id"] for o in opp_deltas} != set(syn_opp_map.keys()):
+        errors.append("longitudinal.json opportunity_deltas IDs mismatch synthesis.json opportunities")
+    for od in opp_deltas:
+        oid = od["opportunity_id"]
+        if oid in syn_opp_map:
+            if od["rank_w3"] != syn_opp_map[oid]["rank"]:
+                errors.append(f"longitudinal.json opportunity_deltas[{oid}] rank_w3 mismatch")
+            if abs(od["score_w3"] - syn_opp_map[oid]["composite_score"]) > 0.01:
+                errors.append(f"longitudinal.json opportunity_deltas[{oid}] score_w3 mismatch")
+        if oid in w2_opp_map:
+            w2o = w2_opp_map[oid]
+            if od["rank_w2"] != w2o["rank_w2"] or od["rank_delta_w2_w3"] != w2o["rank_w2"] - od["rank_w3"]:
+                errors.append(f"longitudinal.json opportunity_deltas[{oid}] rank_delta_w2_w3 mismatch")
+            if abs((od["score_delta_w2_w3"] or 0.0) - round(od["score_w3"] - w2o["score_w2"], 2)) > 0.02:
+                errors.append(f"longitudinal.json opportunity_deltas[{oid}] score_delta_w2_w3 mismatch")
+
+    sc_sig = longitudinal.get("supply_chain_signals", {})
+    jur_counts = Counter(p["jurisdiction"] for p in patent_entries if p["status"] == "verified_filing")
+    expected_jur_mix = {
+        "USPTO": int(jur_counts.get("USPTO", 0)),
+        "EPO": int(jur_counts.get("EPO", 0)),
+        "WIPO": int(jur_counts.get("WIPO", 0)),
+        "Google_Patents": int(jur_counts.get("Google Patents", 0)),
+    }
+    if sc_sig.get("patent_jurisdiction_mix") != expected_jur_mix:
+        errors.append(
+            f"longitudinal.json patent_jurisdiction_mix={sc_sig.get('patent_jurisdiction_mix')} != {expected_jur_mix}"
+        )
+
+    if not skip_external:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            sc_rows = conn.execute(
+                "SELECT canonical_theme_id, company, first_seen_date, last_seen_date, cycles_json "
+                "FROM postings WHERE canonical_theme_id IN ('T08', 'T04')"
+            ).fetchall()
+        finally:
+            conn.close()
+        t08_cnt = sum(1 for r in sc_rows if r[0] == "T08")
+        t04_cnt = sum(1 for r in sc_rows if r[0] == "T04")
+        t08_comps = len({r[1] for r in sc_rows if r[0] == "T08"})
+        t04_comps = len({r[1] for r in sc_rows if r[0] == "T04"})
+        first_min = min(r[2] for r in sc_rows if r[2])
+        last_max = max(r[3] for r in sc_rows if r[3])
+        multi_cyc = sum(1 for r in sc_rows if len(json.loads(r[4] or "[]")) > 1)
+        cw_win = sc_sig.get("capture_window", {})
+        if (
+            sc_sig.get("total_postings") != len(sc_rows)
+            or sc_sig.get("t08_postings") != t08_cnt
+            or sc_sig.get("t08_companies") != t08_comps
+            or sc_sig.get("t04_postings") != t04_cnt
+            or sc_sig.get("t04_companies") != t04_comps
+            or cw_win.get("first_seen_min") != first_min
+            or cw_win.get("last_seen_max") != last_max
+            or cw_win.get("multi_cycle_postings") != multi_cyc
+        ):
+            errors.append("longitudinal.json supply_chain_signals T08/T04 counts or capture_window mismatch SQLite")
+
+    # STATE.json metrics & wave-3 completion parity
+    if state.get("current_wave") != "wave-3":
+        errors.append(f"STATE.json current_wave expected 'wave-3', got {state.get('current_wave')!r}")
+    if state.get("wave_status", {}).get("wave-3") != "completed":
+        errors.append("STATE.json wave_status.wave-3 must be 'completed'")
     if set(state.get("completed_domains", [])) != set(ALL_DOMAINS):
-        errors.append("STATE.json completed_domains must cover D1..D11")
+        errors.append("STATE.json completed_domains must cover D1..D15")
+    w3_hooks = state.get("wave_3_continuation_hooks", [])
+    if len(w3_hooks) != 5 or any(h.get("status") != "completed" for h in w3_hooks):
+        errors.append("STATE.json wave_3_continuation_hooks must have 5 hooks all with status='completed'")
 
     metrics = state.get("metrics", {})
+    if metrics.get("postings_accounted") != 3341:
+        errors.append("STATE.json metrics.postings_accounted expected 3341")
+    if metrics.get("companies_accounted") != 389:
+        errors.append("STATE.json metrics.companies_accounted expected 389")
     if metrics.get("dossiers_count") != len(dossier_items):
         errors.append("STATE.json metrics.dossiers_count mismatch")
     if metrics.get("patent_entries_count") != len(patent_entries):
@@ -736,20 +924,39 @@ def validate_full_corpus(
         full_plain_texts.append((f"synthesis.opportunities[{oid}].gap_summary_plain", o["gap_summary_plain"]))
         full_plain_texts.append((f"synthesis.opportunities[{oid}].what_this_does_not_show", o["what_this_does_not_show"]))
 
+    for s in snaps:
+        full_plain_texts.append((f"longitudinal.snapshot_summaries[{s['wave']}].summary_plain", s["summary_plain"]))
+    for dd in dom_deltas:
+        did = dd["domain_id"]
+        full_plain_texts.append((f"longitudinal.domain_deltas[{did}].domain_plain_name", dd["domain_plain_name"]))
+        full_plain_texts.append((f"longitudinal.domain_deltas[{did}].delta_note_plain", dd["delta_note_plain"]))
+    for od in opp_deltas:
+        full_plain_texts.append((f"longitudinal.opportunity_deltas[{od['opportunity_id']}].title_plain", od["title_plain"]))
+    for cp in sc_sig.get("chokepoint_counts", []):
+        full_plain_texts.append((f"longitudinal.chokepoint[{cp['chokepoint_id']}].label_plain", cp["label_plain"]))
+    for rf in sc_sig.get("regional_footprints", []):
+        full_plain_texts.append((f"longitudinal.region[{rf['region_id']}].label_plain", rf["label_plain"]))
+    full_plain_texts.append(
+        ("longitudinal.supply_chain_signals.supply_chain_summary_plain", sc_sig.get("supply_chain_summary_plain", ""))
+    )
+    full_plain_texts.append(("longitudinal.what_this_does_not_show", longitudinal.get("what_this_does_not_show", "")))
+
     errors.extend(validate_plain_copy(full_plain_texts))
     for label, doc in (
         ("dossiers.json", dossiers),
         ("patents.json", patents),
         ("literature.json", literature),
         ("synthesis.json", synthesis),
+        ("longitudinal.json", longitudinal),
     ):
         errors.extend(scan_unexplained_acronyms(doc, label))
 
-    # Cliché scan on R2-R4, synthesis, STATE, GOAL, HANDOFF, README
+    # Cliché scan on R2-R4, synthesis, longitudinal, STATE, GOAL, HANDOFF, README
     errors.extend(scan_banned_cliches(dossiers, "dossiers.json"))
     errors.extend(scan_banned_cliches(patents, "patents.json"))
     errors.extend(scan_banned_cliches(literature, "literature.json"))
     errors.extend(scan_banned_cliches(synthesis, "synthesis.json"))
+    errors.extend(scan_banned_cliches(longitudinal, "longitudinal.json"))
     errors.extend(scan_banned_cliches(state, "STATE.json"))
     for doc_name in ("GOAL.md", "HANDOFF.md", "README.md"):
         doc_path = ROOT_DIR / doc_name
@@ -807,6 +1014,8 @@ def main() -> int:
                 manifest=manifest,
                 crosswalk=crosswalk,
                 company_counts=company_counts,
+                db_path=args.db_path,
+                skip_external=skip_external,
             )
         )
 
@@ -822,7 +1031,11 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    total_entities = len(manifest.get("wave1_entities", [])) + len(manifest.get("wave2_entities", []))
+    total_entities = (
+        len(manifest.get("wave1_entities", []))
+        + len(manifest.get("wave2_entities", []))
+        + len(manifest.get("wave3_entities", []))
+    )
     print(
         f"VALIDATION PASSED (stage={args.stage}, offline_ci={skip_external}) | sqlite_sha256={post_sha} "
         f"| entities={total_entities} "

@@ -65,7 +65,12 @@
             "voltdispatch",
             "auralis-voice-os",
             "voice-turn-latency",
-            "silentgrid-c2"
+            "silentgrid-c2",
+            "semantic-trust-plane",
+            "agentic-commerce-os",
+            "gpuspv-credit",
+            "si-rmf-2-pac",
+            "fleetcarbon-dmrv"
           ]
         },
         "integration_mode": {
@@ -83,7 +88,7 @@
     "dossiers": {
       "type": "array",
       "minItems": 66,
-      "maxItems": 72,
+      "maxItems": 96,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -104,11 +109,11 @@
           "what_this_does_not_show"
         ],
         "properties": {
-          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|10|11)-[a-z0-9-]+$" },
+          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|1[0-5])-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": {
             "type": "string",
-            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
           },
           "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
           "sl_company_id": { "type": ["string", "null"] },

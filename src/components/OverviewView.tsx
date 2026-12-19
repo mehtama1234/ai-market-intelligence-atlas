@@ -23,7 +23,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div>
           <p className="hero-kicker" data-testid="overview-kicker">
             {techMode
-              ? 'WAVE 1 & 2 CORPUS · R1–R5 · 3,341 POSTINGS / 389 COMPANIES / 11 DOMAINS'
+              ? 'WAVE 1–3 CORPUS · R1–R5 · 3,341 POSTINGS / 389 COMPANIES / 15 DOMAINS'
               : 'WHAT THIS ATLAS DOES, AND WHAT IS VERIFIED'}
           </p>
           <h1
@@ -33,7 +33,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           >
             {techMode ? (
               <>
-                Eleven-domain AI market intelligence across <em>jobs, dossiers, patents, and papers</em>
+                Fifteen-domain AI market intelligence across <em>jobs, dossiers, patents, and papers</em>
               </>
             ) : (
               <>
@@ -46,10 +46,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {techMode ? (
               <>
                 <p>
-                  Wave 1 and Wave 2 reconcile {crosswalk.totals.unique_postings.toLocaleString()} unique job
+                  Wave 1–3 reconcile {crosswalk.totals.unique_postings.toLocaleString()} unique job
                   postings across {crosswalk.totals.unique_companies} companies,{' '}
                   {crosswalk.totals.controlled_themes} controlled themes (T01–T15), and{' '}
-                  {crosswalk.totals.portfolio_packages} portfolio packages into domains D1–D11.
+                  {crosswalk.totals.portfolio_packages} portfolio packages into domains D1–D15.
                 </p>
                 <p>
                   Every domain binds {dossierCount} entity 7-Q dossiers, {patentCount} USPTO/EPO/WIPO
@@ -82,7 +82,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               data-testid="overview-primary-cta"
               onClick={() => onExploreDomains('D1')}
             >
-              {techMode ? 'Inspect D1–D11 Architecture →' : 'Explore 11 Domains →'}
+              {techMode ? 'Inspect D1–D15 Architecture →' : 'Explore 15 Domains →'}
             </button>
             <StatusTag kind="public">
               {techMode
@@ -92,15 +92,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="plate" aria-label="Eleven Wave 1 and Wave 2 domain readiness">
+        <div className="plate" aria-label="Fifteen Wave 1 to Wave 3 domain readiness">
           <div className="plate__head">
             <div>
               <h2 className="plate__title">
-                {techMode ? 'Wave 1 & 2 Domain Coverage (D1–D11)' : 'Eleven AI Areas Covered'}
+                {techMode ? 'Wave 1–3 Domain Coverage (D1–D15)' : 'Fifteen AI Areas Covered'}
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'All 11 domains (D1–D6 Wave 1, D7–D11 Wave 2) are disjointly reconciled.'
+                  ? 'All 15 domains (D1–D6 Wave 1, D7–D11 Wave 2, D12–D15 Wave 3) are disjointly reconciled.'
                   : 'Click any area to inspect its diagram, startups, and product fit.'}
               </p>
             </div>
@@ -158,7 +158,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </span>
           <span className="kpi-card__val">{dossierCount}</span>
           <span className="kpi-card__sub">
-            {techMode ? '6 entities × 11 domains' : 'Six profiles in each of 11 areas'}
+            {techMode ? '6 entities × 15 domains' : 'Six profiles in each of 15 areas'}
           </span>
         </div>
         <div className="kpi-card">
@@ -196,7 +196,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–2 atlas.'
+                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–3 atlas.'
                   : 'Drag the handle to compare guesswork reports with source-checked research.'}
               </p>
             </div>
@@ -205,13 +205,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <RevealPair
             title={
               techMode
-                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–2 Corpus'
+                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–3 Corpus'
                 : 'Pair 1 · Scattered market notes compared with a checked atlas'
             }
             pairName="corpus comparison"
             what={
               techMode
-                ? ['Unreconciled Silos', 'Wave 1–2 Corpus']
+                ? ['Unreconciled Silos', 'Wave 1–3 Corpus']
                 : ['Before: Scattered Notes', 'After: Checked Atlas']
             }
             beforeTag="illustrative"
@@ -254,7 +254,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <ul>
                   <li>
                     {techMode
-                      ? 'Exact 3,341 posting reconciliation across T01–T15 and D1–D11'
+                      ? 'Exact 3,341 posting reconciliation across T01–T15 and D1–D15'
                       : 'Every job post and company counted without drops'}
                   </li>
                   <li>
@@ -301,8 +301,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </li>
           <li>
             {techMode
-              ? 'Wave 3 vertical expansions (finance, legal, education, agriculture, longitudinal deltas) remain queued in STATE.json.'
-              : 'Additional industry verticals such as finance, legal, education, and farming remain queued for Wave 3.'}
+              ? 'Longitudinal snapshot deltas across Wave 1–3 reflect fixed-archive partition splits rather than monthly live hiring series.'
+              : 'Wave comparisons show how our fixed job archive was grouped across waves, not live monthly hiring growth.'}
           </li>
         </ul>
       </div>

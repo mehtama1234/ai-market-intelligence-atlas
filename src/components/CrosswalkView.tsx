@@ -132,7 +132,7 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
           data-testid="crosswalk-filter-ALL"
           onClick={() => onSelectDomain('ALL')}
         >
-          {techMode ? 'All Domains (D1–D11)' : 'All 11 Areas'}
+          {techMode ? 'All Domains (D1–D15)' : 'All 15 Areas'}
         </button>
         {DOMAIN_ORDER.map((domainId) => {
           const spec = DOMAIN_SPECS[domainId];
@@ -155,8 +155,8 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
         <BarChart
           title={
             techMode
-              ? 'Primary Postings by Domain (D1–D11, Reconciled Sum = 3,341)'
-              : 'Captured Job Postings Across All Eleven Areas'
+              ? 'Primary Postings by Domain (D1–D15, Reconciled Sum = 3,341)'
+              : 'Captured Job Postings Across All Fifteen Areas'
           }
           subtitle={
             techMode
@@ -292,7 +292,7 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
           <div className="plate__head">
             <div>
               <h2 className="plate__title">
-                {techMode ? 'Wave 1 & 2 Startup Hiring Mappings' : 'How Tracked Startups Show Up in Job Ads'}
+                {techMode ? 'Wave 1–3 Startup Hiring Mappings' : 'How Tracked Startups Show Up in Job Ads'}
               </h2>
               <p className="plate__sub">
                 {techMode

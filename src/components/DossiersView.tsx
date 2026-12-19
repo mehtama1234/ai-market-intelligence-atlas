@@ -116,7 +116,7 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
             {techMode ? `Entities (${filteredDossiers.length})` : `Pick a Profile (${filteredDossiers.length})`}
           </h2>
           <p className="plate__sub">
-            {techMode ? 'Click any Wave 1 or Wave 2 startup or cluster.' : 'Select a company or group.'}
+            {techMode ? 'Click any Wave 1–3 startup or cluster.' : 'Select a company or group.'}
           </p>
           <div className="entity-list wipe-section">
             {filteredDossiers.map((item) => {

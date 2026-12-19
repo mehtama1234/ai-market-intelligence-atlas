@@ -556,6 +556,196 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
             },
         ],
     },
+    {
+        "domain_id": "D12",
+        "wave": "wave-3",
+        "name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
+        "plain_name": "Finance Risk & Fraud Audits",
+        "flagship_products": ["Semantic Trust Plane", "Agentic Commerce OS", "GPU-SPV Credit", "TrustPlane Firewall"],
+        "primary_theme_ids": ["T15", "T06"],
+        "secondary_theme_ids": ["T02"],
+        "startups_landscape_themes": [
+            "privacy-preserving-computation",
+            "climate-adaptation-resilience",
+            "grid-power-systems",
+        ],
+        "problem_type_briefs": [
+            "provable-compliance-outcomes",
+            "data-that-cannot-move",
+            "grid-capacity-flexibility",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d12-01",
+                "skill_plain": "Checking credit and insurance models with clear rules",
+                "skill_technical": "Explainable underwriting lineage, adverse-action auditability, and model-risk benchmark grading",
+                "demand_signals": "Fintech and cyber-insurance listings emphasize underwriting scanning engines, model risk governance, and benchmark graders.",
+                "supply_bottleneck": "Credit risk teams and ML evaluation engineers rarely share reproducible adverse-action and stress-test suites.",
+                "linked_packages": ["policy-as-tests", "regulated-audit-pack"],
+                "span_keywords": ["underwriting", "model risk", "benchmark", "credit", "finance"],
+            },
+            {
+                "gap_id": "gap-d12-02",
+                "skill_plain": "Stopping payment fraud while letting valid agents buy",
+                "skill_technical": "Ed25519 agent mandate ledgers, transaction fraud guardrails, and bounded action permissions",
+                "demand_signals": "Payment networks and agentic commerce teams hire for fraud guardrails, least-privilege scoping, and approval gates.",
+                "supply_bottleneck": "Fraud decision rules and signed agentic commerce mandates remain fragmented across payment processors.",
+                "linked_packages": ["agent-policy-box", "idempotent-runner"],
+                "span_keywords": ["fraud", "guardrails", "transaction", "mandate", "approval"],
+            },
+            {
+                "gap_id": "gap-d12-03",
+                "skill_plain": "Protecting private financial data and keeping audit trails",
+                "skill_technical": "In-app PII tokenization, synthetic financial test sets, and SEC/FINRA-ready compliance audit logs",
+                "demand_signals": "Regulated fintech postings ask for compliance scenario coverage, trust boundaries, and secure AI data access.",
+                "supply_bottleneck": "Compliance strategists and privacy-preserving infrastructure engineers lack unified automated audit packaging.",
+                "linked_packages": ["pii-redaction-gate", "model-card-auditor"],
+                "span_keywords": ["compliance", "security", "trust boundaries", "audit", "evaluation"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D13",
+        "wave": "wave-3",
+        "name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+        "plain_name": "Legal Contracts & Rule Proof",
+        "flagship_products": ["VeriCite RAG", "Semantic Trust Plane", "Si-RMF-2 PAC"],
+        "primary_theme_ids": ["T15", "T02"],
+        "secondary_theme_ids": ["T06"],
+        "startups_landscape_themes": [
+            "privacy-preserving-computation",
+            "construction-built-environment",
+            "ai-agents-developer-infrastructure",
+        ],
+        "problem_type_briefs": [
+            "provable-compliance-outcomes",
+            "data-that-cannot-move",
+            "expert-time-and-throughput",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d13-01",
+                "skill_plain": "Pulling exact rules and risks out of long contracts",
+                "skill_technical": "Clause-level contract risk extraction, heading-aware chunking, and legal workflow orchestration",
+                "demand_signals": "Legal AI postings ask for engineers who translate messy contract and litigation work into structured pipelines.",
+                "supply_bottleneck": "Few engineering teams combine legal document structure parsing with deterministic extraction contracts.",
+                "linked_packages": ["chunk-provenance", "citation-verifier"],
+                "span_keywords": ["legal", "workflow", "documents", "discovery", "contract"],
+            },
+            {
+                "gap_id": "gap-d13-02",
+                "skill_plain": "Checking every legal answer against its source quote",
+                "skill_technical": "Sub-span legal citation verification, proprietary grading harnesses, and abstention gates",
+                "demand_signals": "Legal AI labs recruit architects to build evaluation frameworks, answer graders, and context-window controls.",
+                "supply_bottleneck": "Open legal retrieval benchmarks lag behind firm-specific accuracy and citation-offset requirements.",
+                "linked_packages": ["hybrid-rag-eval", "eval-gate"],
+                "span_keywords": ["evaluation", "eval", "grading", "benchmarks", "context"],
+            },
+            {
+                "gap_id": "gap-d13-03",
+                "skill_plain": "Keeping client data private and proving rule compliance",
+                "skill_technical": "Confidential-compute cross-org queries, encrypted compliance evidence, and policy-based serving gateways",
+                "demand_signals": "Legal and compliance platforms emphasize trust engineering, secure design, and policy-based infrastructure.",
+                "supply_bottleneck": "Encrypted query processing and regulatory control-plane evidence remain isolated from legal search stacks.",
+                "linked_packages": ["consent-lineage-kit", "lineage-guard"],
+                "span_keywords": ["policy", "secure", "trust", "observability", "compliance"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D14",
+        "wave": "wave-3",
+        "name": "Adaptive Education, Creative Tooling & Content Provenance",
+        "plain_name": "Learning Tools & Media Proof",
+        "flagship_products": ["Auralis Voice OS", "Voice Turn Latency", "VeriCite RAG", "DataForge Align"],
+        "primary_theme_ids": ["T15", "T11"],
+        "secondary_theme_ids": ["T12"],
+        "startups_landscape_themes": [
+            "speech-voice",
+            "ai-agents-developer-infrastructure",
+        ],
+        "problem_type_briefs": [
+            "expert-time-and-throughput",
+            "software-and-ai-security",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d14-01",
+                "skill_plain": "Checking tutoring tools against real learning results",
+                "skill_technical": "Psychometric item calibration, retrieval evaluation harnesses, and learner outcome regression tests",
+                "demand_signals": "Education AI teams recruit researchers and applied engineers to own retrieval evals and learner ROI.",
+                "supply_bottleneck": "Adaptive assessment teams lack shared automated harnesses linking retrieval grounding to student mastery.",
+                "linked_packages": ["eval-gate", "llm-judge-calib"],
+                "span_keywords": ["retrieval", "evaluation", "learners", "experimentation", "metrics"],
+            },
+            {
+                "gap_id": "gap-d14-02",
+                "skill_plain": "Keeping voice, video and learning tools fast and clear",
+                "skill_technical": "Multilingual ASR/TTS post-training, creative media fine-tuning, and low-latency workflow hardening",
+                "demand_signals": "Creative and multilingual learning firms hire engineers for custom ASR/TTS optimization and model fine-tuning.",
+                "supply_bottleneck": "Multimodal post-training and production creative editing workflows require rare audio-video systems skill.",
+                "linked_packages": ["voice-turn-latency", "workflow-roi-calc"],
+                "span_keywords": ["asr", "tts", "fine-tune", "post-train", "multilingual", "workflow"],
+            },
+            {
+                "gap_id": "gap-d14-03",
+                "skill_plain": "Checking voice consent, media labels and student safety",
+                "skill_technical": "C2PA watermarking, synthetic voice consent registries, and WCAG accessibility compliance gates",
+                "demand_signals": "EdTech and accessibility startups stress responsible AI standards across testing, security, and data handling.",
+                "supply_bottleneck": "Voice consent verification, watermarking, and accessibility checks remain bolted on after product release.",
+                "linked_packages": ["consent-lineage-kit", "policy-as-tests"],
+                "span_keywords": ["accessibility", "responsible ai", "security", "standards", "data handling"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D15",
+        "wave": "wave-3",
+        "name": "Precision Agriculture, Water Infrastructure & Earth Observation",
+        "plain_name": "Farms, Water & Earth Sensors",
+        "flagship_products": ["FleetCarbon dMRV", "Sim2Real Envelope", "Gauntlet Sim2Real", "Grid Forecast Dispatch"],
+        "primary_theme_ids": ["T13", "T15"],
+        "secondary_theme_ids": ["T07"],
+        "startups_landscape_themes": [
+            "water-agtech-foodtech",
+            "climate-adaptation-resilience",
+        ],
+        "problem_type_briefs": [
+            "seeing-physical-assets",
+            "physical-labour-shortage",
+            "grower-economics",
+            "provable-compliance-outcomes",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d15-01",
+                "skill_plain": "Keeping farm robots safe across rough outdoor fields",
+                "skill_technical": "Stereo-depth and GNSS crop localization, field-robot perception, and sensor-fault abort telemetry",
+                "demand_signals": "Agricultural robotics postings ask for stereo/GNSS sensor fusion, edge vision models, and field validation.",
+                "supply_bottleneck": "Outdoor dust, uneven terrain, and variable canopies break indoor perception models without custom safety envelopes.",
+                "linked_packages": ["sim2real-envelope", "sensor-fault-abort"],
+                "span_keywords": ["perception", "localization", "robotics", "camera", "gnss", "vision"],
+            },
+            {
+                "gap_id": "gap-d15-02",
+                "skill_plain": "Turning satellite and weather feeds into clear field forecasts",
+                "skill_technical": "Xarray/Polars geospatial pipelines, physics-informed weather simulation, and hazard risk translation",
+                "demand_signals": "Earth-observation and weather startups hire for Xarray/Polars geospatial computing and climate hazard modeling.",
+                "supply_bottleneck": "Numerical earth modeling and commercial risk translation sit in separate academic and finance silos.",
+                "linked_packages": ["grid-forecast-dispatch", "fleet-telemetry-pack"],
+                "span_keywords": ["geospatial", "weather", "earth", "climate", "xarray", "data pipelines"],
+            },
+            {
+                "gap_id": "gap-d15-03",
+                "skill_plain": "Checking water savings and field sensor logs for errors",
+                "skill_technical": "dMRV water/carbon anti-double-counting ledgers, firmware validation, and repeatable field test harnesses",
+                "demand_signals": "Satellite and field-telemetry firms stress repeatable testing, firmware validation, and measurable operational SLAs.",
+                "supply_bottleneck": "Auditable field telemetry and firmware regression checks lack standardized cross-fleet verification packs.",
+                "linked_packages": ["regulated-audit-pack", "drift-sentinel"],
+                "span_keywords": ["firmware", "validated", "testing", "data", "optimization", "slas"],
+            },
+        ],
+    },
 ]
 
 # Exact 15 themes mapped to primary/secondary domains, wave scope, tracks, and all 50 packages
@@ -575,7 +765,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T02": {
         "primary_domain_id": "D2",
-        "secondary_domain_ids": ["D4"],
+        "secondary_domain_ids": ["D4", "D13"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR02"],
         "portfolio_packages": [
@@ -627,7 +817,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T06": {
         "primary_domain_id": "D1",
-        "secondary_domain_ids": ["D5", "D6"],
+        "secondary_domain_ids": ["D5", "D6", "D12"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR06"],
         "portfolio_packages": [
@@ -683,7 +873,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T11": {
         "primary_domain_id": "D6",
-        "secondary_domain_ids": [],
+        "secondary_domain_ids": ["D14"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR07"],
         "portfolio_packages": [
@@ -705,7 +895,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T13": {
         "primary_domain_id": "D9",
-        "secondary_domain_ids": ["D6", "D3"],
+        "secondary_domain_ids": ["D6", "D3", "D15"],
         "wave_scope": "wave_2_core",
         "portfolio_track_ids": ["TR10"],
         "portfolio_packages": [
@@ -725,7 +915,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T15": {
         "primary_domain_id": "D6",
-        "secondary_domain_ids": ["D2"],
+        "secondary_domain_ids": ["D2", "D12", "D13", "D14", "D15"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR10"],
         "portfolio_packages": [
@@ -734,6 +924,97 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
         ],
     },
 }
+
+D12_COMPANIES: frozenset[str] = frozenset(
+    {
+        "Coalition",
+        "Upstart",
+        "Affirm",
+        "Ramp",
+        "Brex",
+        "Robinhood",
+        "Plaid",
+        "Alloy",
+        "Sardine",
+        "Stripe",
+        "Airwallex",
+        "Pace",
+    }
+)
+D13_COMPANIES: frozenset[str] = frozenset(
+    {
+        "Harvey",
+        "Everlaw",
+        "Legora",
+        "Litify",
+        "Orbital",
+        "SpotDraft",
+        "Vanta",
+        "Level Access",
+    }
+)
+D14_COMPANIES: frozenset[str] = frozenset(
+    {
+        "Duolingo",
+        "Coursera",
+        "Kira Learning",
+        "Meraki Labs",
+        "Khan Academy",
+        "Playlab",
+        "Ello",
+        "Instructure",
+        "PrairieLearn",
+        "Synthesia",
+        "Mirage",
+        "Pika",
+        "World Labs",
+        "AudioEye",
+        "accessiBe",
+    }
+)
+D15_COMPANIES: frozenset[str] = frozenset(
+    {
+        "Orchard Robotics",
+        "Jua.ai",
+        "Planet",
+        "Burro",
+        "Agtonomy",
+        "Jupiter Intelligence",
+    }
+)
+
+
+def assign_posting_primary_domain(posting: dict[str, Any]) -> str:
+    tid = posting["canonical_theme_id"]
+    company = posting["company"]
+    title = posting["title"]
+    if tid in {"T15", "T06"} and (
+        company in D12_COMPANIES
+        or (
+            tid == "T15"
+            and bool(re.search(r"\b(financial|finance|underwriting|transaction risk)\b", title, re.I))
+        )
+    ):
+        return "D12"
+    if tid in {"T15", "T02"} and (
+        company in D13_COMPANIES
+        or (
+            tid == "T15"
+            and bool(re.search(r"\b(legal|counsel|paralegal|litigation)\b", title, re.I))
+        )
+    ):
+        return "D13"
+    if tid in {"T15", "T11"} and (
+        company in D14_COMPANIES
+        or (
+            tid == "T15"
+            and bool(re.search(r"\b(education|chatgpt education)\b", title, re.I))
+        )
+    ):
+        return "D14"
+    if tid in {"T13", "T15"} and company in D15_COMPANIES:
+        return "D15"
+    return str(THEME_MAPPING[tid]["primary_domain_id"])
 
 
 def compute_sha256(path: Path) -> str:
@@ -843,6 +1124,7 @@ def build_crosswalk(
             "secondary_theme_ids": sec_ids,
             "evidence_spans": spans,
         }
+        item["assigned_domain_id"] = assign_posting_primary_domain(item)
         all_postings.append(item)
         theme_postings[r["canonical_theme_id"]].append(item)
         company_postings[r["company"]].append(item)
@@ -884,11 +1166,9 @@ def build_crosswalk(
     company_index: list[dict[str, Any]] = []
     exact_overlaps = 0
     for comp_name, c_posts in company_postings.items():
-        dom_counts = Counter(
-            THEME_MAPPING[p["canonical_theme_id"]]["primary_domain_id"] for p in c_posts
-        )
-        # Tie-break deterministically by domain_id
-        primary_dom = sorted(dom_counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        dom_counts = Counter(p["assigned_domain_id"] for p in c_posts)
+        # Tie-break deterministically by integer domain ordering (D1..D15)
+        primary_dom = sorted(dom_counts.items(), key=lambda kv: (-kv[1], int(kv[0][1:])))[0][0]
         theme_ids = sorted({p["canonical_theme_id"] for p in c_posts})
         sl_match = sl_by_norm.get(strict_norm(comp_name))
         matched_sl_id = sl_match["id"] if sl_match else None
@@ -911,24 +1191,31 @@ def build_crosswalk(
         clusters_by_domain[rc["domain_id"]].append(rc)
 
     entities_by_domain: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for ent in manifest["wave1_entities"] + manifest.get("wave2_entities", []):
+    for ent in (
+        manifest["wave1_entities"]
+        + manifest.get("wave2_entities", [])
+        + manifest.get("wave3_entities", [])
+    ):
         entities_by_domain[ent["domain_id"]].append(ent)
 
-    # Build domains array (D1-D11)
+    # Build domains array (D1-D15)
     domains_out: list[dict[str, Any]] = []
     for dcfg in DOMAIN_CONFIG:
         dom_id = dcfg["domain_id"]
         pri_tids = set(dcfg["primary_theme_ids"])
         sec_tids = set(dcfg["secondary_theme_ids"])
-        all_tids = pri_tids | sec_tids
 
-        primary_posts = [p for p in all_postings if p["canonical_theme_id"] in pri_tids]
-        sec_inclusive_posts = [
-            p
-            for p in all_postings
-            if p["canonical_theme_id"] in all_tids
-            or any(st in pri_tids for st in p["secondary_theme_ids"])
-        ]
+        primary_posts = [p for p in all_postings if p["assigned_domain_id"] == dom_id]
+        if dom_id in {"D12", "D13", "D14", "D15"}:
+            sec_inclusive_posts = primary_posts
+        else:
+            sec_inclusive_posts = [
+                p
+                for p in all_postings
+                if p["assigned_domain_id"] == dom_id
+                or p["canonical_theme_id"] in sec_tids
+                or any(st in pri_tids for st in p["secondary_theme_ids"])
+            ]
         unique_dom_companies = {p["company"] for p in primary_posts}
 
         # Collect subtheme_ids from startups-landscape themes for this domain
@@ -1106,6 +1393,7 @@ def build_crosswalk(
             "company_exact_overlaps": exact_overlaps,
             "wave1_domains": sum(1 for d in domains_out if d["wave"] == "wave-1"),
             "wave2_domains": sum(1 for d in domains_out if d["wave"] == "wave-2"),
+            "wave3_domains": sum(1 for d in domains_out if d["wave"] == "wave-3"),
             "total_domains": len(domains_out),
         },
         "theme_to_domain_map": theme_to_domain_map,

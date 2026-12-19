@@ -229,8 +229,8 @@ svg tspan,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 18px;
+  gap: 6px;
+  padding: 0 14px;
 }
 
 .topbar__brand {
@@ -271,8 +271,8 @@ svg tspan,
   font-family: var(--font-label);
   font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.015em;
-  padding: 0 8px;
+  letter-spacing: 0.01em;
+  padding: 0 6px;
   height: 44px;
   min-height: 44px;
   min-width: 44px;
@@ -295,7 +295,7 @@ svg tspan,
 .topbar__tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -308,8 +308,8 @@ svg tspan,
   font-family: var(--font-label);
   font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.02em;
-  padding: 0 12px;
+  letter-spacing: 0.015em;
+  padding: 0 10px;
   height: 44px;
   min-height: 44px;
   min-width: 44px;
@@ -332,7 +332,7 @@ svg tspan,
   border-color: var(--ink);
 }
 
-/* Whisper-quiet View N of 7 context strip */
+/* Whisper-quiet View N of 8 context strip */
 .context-strip {
   max-width: 1340px;
   margin: 0 auto;
@@ -510,7 +510,8 @@ svg tspan,
   background: var(--sand);
 }
 
-.btn-ink.is-selected {
+.btn-ink.is-selected,
+.btn-ink.is-selected:hover:not(:disabled) {
   background: var(--ink);
   color: var(--paper);
 }
@@ -687,7 +688,7 @@ svg tspan,
   color: var(--muted);
 }
 
-/* Cutaway mechanism SVG & HTML leader pins (View 2: 11 Domains) */
+/* Cutaway mechanism SVG & HTML leader pins (View 2: 15 Domains) */
 .cutaway-wrap {
   margin-top: 14px;
   background: var(--paper);
@@ -725,7 +726,7 @@ svg tspan,
 
 .leader-pins {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
@@ -1218,7 +1219,34 @@ svg tspan,
   gap: 8px;
 }
 
-/* Mobile sticky bottom 7-view bar (2 rows) */
+/* Longitudinal & Compute Supply Chain (View 8) */
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.supply-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.delta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.jurisdiction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Mobile sticky bottom 8-view bar (2 rows) */
 .mobile-nav {
   display: none;
 }
@@ -1237,10 +1265,13 @@ svg tspan,
   .split-grid,
   .dossier-shell,
   .q-grid,
-  .radar-fk-grid {
+  .radar-fk-grid,
+  .snapshot-grid,
+  .delta-grid {
     grid-template-columns: 1fr;
   }
-  .subscore-grid {
+  .subscore-grid,
+  .jurisdiction-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .shell {
@@ -1296,7 +1327,8 @@ svg tspan,
   .readiness-grid,
   .leader-pins,
   .kpi-strip,
-  .subscore-grid {
+  .subscore-grid,
+  .jurisdiction-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -665,6 +665,239 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Does not represent operational defense readiness or classified orbital conjunction telemetry."
         ),
     ),
+    # D12 — Financial Services, Risk Underwriting & Fraud Audit Trails
+    PocketSpec(
+        opportunity_id="ws-d12-01",
+        domain_id="D12",
+        title_plain="Credit Risk Proof and Audited Model Decisions",
+        title_technical="Explainable Credit Risk Underwriting & SEC/FINRA Covenant Audit Trails",
+        cluster_ids=("rc-d12-01", "rc-d12-03"),
+        gap_ids=("gap-d12-01", "gap-d12-03"),
+        entity_ids=(
+            "d12-climate-x",
+            "d12-modo-energy",
+            "d12-cluster-fintech-underwriting",
+            "d12-hazy",
+        ),
+        patent_entry_ids=(
+            "pat-d12-climate-x",
+            "pat-d12-modo-energy",
+            "pat-d12-hazy",
+            "pat-d12-cluster-fintech-underwriting",
+            "pat-inc-d12-fico",
+        ),
+        paper_ids=("lit-d12-01", "lit-d12-02", "lit-d12-03", "lit-d12-05"),
+        flagship_repo="gpuspv-credit",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Finance teams hire model risk builders while startups hold few patents here. "
+            "Lenders still need clear credit rejection reasons and clean audit logs."
+        ),
+        gap_summary_technical=(
+            "73 combined cluster postings seek underwriting explainability and SEC/FINRA governance while Climate X and Modo Energy "
+            "show negative patent evidence and FICO filings omit GPU-SPV covenant checks and hash-chained credit packs."
+        ),
+        what_this_does_not_show=(
+            "Does not reveal private bank underwriting loss curves or confidential credit bureau weights."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d12-02",
+        domain_id="D12",
+        title_plain="Signed Payment Limits and Live Fraud Checks",
+        title_technical="Ed25519 Agent Mandate Ledgers & Inline Financial Fraud Guardrails",
+        cluster_ids=("rc-d12-02",),
+        gap_ids=("gap-d12-02",),
+        entity_ids=("d12-evervault", "d12-floodflash"),
+        patent_entry_ids=("pat-d12-evervault", "pat-d12-floodflash", "pat-inc-d12-visa"),
+        paper_ids=("lit-d12-04", "lit-d12-06"),
+        flagship_repo="agentic-commerce-os",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Payment teams need signed spending rules and tamper-proof dispute records. "
+            "Existing card network patents leave signed software agent payment checks wide open."
+        ),
+        gap_summary_technical=(
+            "Evervault shows negative patent evidence and FloodFlash holds a narrow UK parametric trigger patent, "
+            "leaving Ed25519 payment mandate ledgers and cross-border dispute evidence bundles unencumbered."
+        ),
+        what_this_does_not_show=(
+            "Does not measure private processor chargeback rates or confidential card-network fraud thresholds."
+        ),
+    ),
+    # D13 — Legal Workflows, E-Discovery & Regulatory Citation Provenance
+    PocketSpec(
+        opportunity_id="ws-d13-01",
+        domain_id="D13",
+        title_plain="Exact Contract Quote Proof and Safe Stops",
+        title_technical="Sub-Span Legal Citation Verification & E-Discovery Abstention Gates",
+        cluster_ids=("rc-d13-01", "rc-d13-02"),
+        gap_ids=("gap-d13-01", "gap-d13-02"),
+        entity_ids=("d13-document-crunch", "d13-cluster-legal-ediscovery"),
+        patent_entry_ids=(
+            "pat-d13-document-crunch",
+            "pat-d13-cluster-legal-ediscovery",
+            "pat-inc-d13-thomson-reuters",
+        ),
+        paper_ids=("lit-d13-01", "lit-d13-02", "lit-d13-03", "lit-d13-04"),
+        flagship_repo="vericite-rag",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Legal tools still invent fake case citations when evidence is thin. "
+            "Teams need exact character quote proof and clear pause rules."
+        ),
+        gap_summary_technical=(
+            "48 combined cluster postings seek contract extraction and e-discovery grounding while open benchmarks show high legal "
+            "hallucination rates and Document Crunch, Everlaw, and Thomson Reuters filings omit sub-span offset abstention."
+        ),
+        what_this_does_not_show=(
+            "Does not replace licensed attorney review or reflect privileged law-firm evaluation sets."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d13-02",
+        domain_id="D13",
+        title_plain="Private Cross-Firm Queries and Rule Checklists",
+        title_technical="Confidential Cross-Org Compliance Proofs & Automated Control Attestation",
+        cluster_ids=("rc-d13-03",),
+        gap_ids=("gap-d13-03",),
+        entity_ids=("d13-blindata", "d13-duality-technologies", "d13-enveil", "d13-privado-id"),
+        patent_entry_ids=(
+            "pat-d13-blindata",
+            "pat-d13-privado-id",
+            "pat-d13-duality-technologies",
+            "pat-d13-enveil",
+            "pat-inc-d13-relx",
+        ),
+        paper_ids=("lit-d13-05", "lit-d13-06"),
+        flagship_repo="si-rmf-2-pac",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Compliance teams must prove rules were followed without moving private client files. "
+            "Encryption patents leave portable rule checklists and signed audit packets open."
+        ),
+        gap_summary_technical=(
+            "Blindata and Privado ID carry negative patent evidence while Duality and Enveil protect homomorphic math, "
+            "leaving Si-RMF-2 PAC 52/20 control gates and OKF-Exchange proof packets open."
+        ),
+        what_this_does_not_show=(
+            "Does not certify legal compliance under regional privacy rules or audit confidential regulator filings."
+        ),
+    ),
+    # D14 — Adaptive Education, Creative Tooling & Content Provenance
+    PocketSpec(
+        opportunity_id="ws-d14-01",
+        domain_id="D14",
+        title_plain="Textbook Grounded Tutoring and Fair Quiz Scoring",
+        title_technical="Psychometric Item Calibration & Sub-Span Textbook Grounding Gates",
+        cluster_ids=("rc-d14-01",),
+        gap_ids=("gap-d14-01",),
+        entity_ids=("d14-yoodli", "d14-cluster-adaptive-edtech"),
+        patent_entry_ids=("pat-d14-yoodli", "pat-d14-cluster-adaptive-edtech", "pat-inc-d14-pearson"),
+        paper_ids=("lit-d14-01", "lit-d14-02"),
+        flagship_repo="vericite-rag",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Learning apps hire measurement engineers to keep tutors accurate and fair. "
+            "Existing patents miss exact textbook quote checks and grader bias audits."
+        ),
+        gap_summary_technical=(
+            "29 learning-science cluster postings pair with incumbent-deployed tutor systems that lack deterministic sub-span "
+            "curriculum citation verification and calibrated preference-pair bias audits."
+        ),
+        what_this_does_not_show=(
+            "Does not measure private student test score gains or closed school-district safety audits."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d14-02",
+        domain_id="D14",
+        title_plain="Signed Voice Rights and Media Origin Tags",
+        title_technical="C2PA Content Provenance, Synthetic Voice Consent & Localization Latency",
+        cluster_ids=("rc-d14-02", "rc-d14-03"),
+        gap_ids=("gap-d14-02", "gap-d14-03"),
+        entity_ids=("d14-audioshake", "d14-respeecher", "d14-wellsaid-labs", "d14-papercup"),
+        patent_entry_ids=(
+            "pat-d14-respeecher",
+            "pat-d14-audioshake",
+            "pat-d14-wellsaid-labs",
+            "pat-d14-papercup",
+            "pat-inc-d14-adobe",
+        ),
+        paper_ids=("lit-d14-03", "lit-d14-04", "lit-d14-05", "lit-d14-06"),
+        flagship_repo="auralis-voice-os",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Studios and schools need clear proof of speaker permission and media origin. "
+            "Current audio tools leave signed voice consent ledgers and watermark checks unbundled."
+        ),
+        gap_summary_technical=(
+            "Respeecher shows negative patent evidence while AudioShake, WellSaid, and Papercup patents focus on synthesis "
+            "or stem separation rather than C2PA watermark gates and cryptographic voice-consent relays."
+        ),
+        what_this_does_not_show=(
+            "Does not include private music-label licensing deals or unreleased watermarking robustness benchmarks."
+        ),
+    ),
+    # D15 — Precision Agriculture, Water Infrastructure & Earth Observation
+    PocketSpec(
+        opportunity_id="ws-d15-01",
+        domain_id="D15",
+        title_plain="Verified Farm Water Ledgers and Sensor Health Checks",
+        title_technical="Anti-Double-Counting Agricultural dMRV Ledgers & Earth Risk Telemetry",
+        cluster_ids=("rc-d15-02", "rc-d15-03"),
+        gap_ids=("gap-d15-02", "gap-d15-03"),
+        entity_ids=("d15-kilimo", "d15-waterplan", "d15-jupiter-intelligence"),
+        patent_entry_ids=(
+            "pat-d15-kilimo",
+            "pat-d15-waterplan",
+            "pat-d15-jupiter-intelligence",
+            "pat-inc-d15-trimble",
+        ),
+        paper_ids=("lit-d15-02", "lit-d15-03", "lit-d15-04", "lit-d15-05"),
+        flagship_repo="fleetcarbon-dmrv",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Water and climate startups hold zero patents blocking verified field telemetry ledgers. "
+            "Buyers need strict checks against duplicate claims and broken farm meters."
+        ),
+        gap_summary_technical=(
+            "Kilimo, Waterplan, and Jupiter Intelligence all carry negative patent evidence while hydrology and satellite "
+            "papers still struggle with ground-meter calibration and anti-double-counting dMRV audit trails."
+        ),
+        what_this_does_not_show=(
+            "Does not reflect private utility water contracts or proprietary farm yield measurements."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d15-02",
+        domain_id="D15",
+        title_plain="Farm Robot Safety Limits and Muddy Sensor Stops",
+        title_technical="Field-Robot Sim-to-Real Envelopes & Multisensor Fault-Abort Gates",
+        cluster_ids=("rc-d15-01",),
+        gap_ids=("gap-d15-01",),
+        entity_ids=("d15-carbon-robotics", "d15-onesoil", "d15-cluster-ag-earth-telemetry"),
+        patent_entry_ids=(
+            "pat-d15-onesoil",
+            "pat-d15-carbon-robotics",
+            "pat-d15-cluster-ag-earth-telemetry",
+            "pat-inc-d15-john-deere",
+        ),
+        paper_ids=("lit-d15-01", "lit-d15-06"),
+        flagship_repo="sim2real-envelope",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Outdoor farm robots face dust, mud, and shifting light that break lab models. "
+            "Equipment patents protect physical tractors rather than cross-fleet sensor fault stops."
+        ),
+        gap_summary_technical=(
+            "OneSoil shows negative patent evidence while Carbon Robotics and Deere filings focus on physical implements, "
+            "leaving Mahalanobis sim-to-real shift bounds and GNSS/stereo fault-abort telemetry open."
+        ),
+        what_this_does_not_show=(
+            "Does not cover seasonal crop-damage liability or private field-trial uptime logs."
+        ),
+    ),
 )
 
 
@@ -740,7 +973,11 @@ def build_synthesis() -> dict[str, Any]:
     patents_by_id = {p["entry_id"]: p for p in patents_doc["entries"]}
     papers_by_id = {p["paper_id"]: p for p in literature_doc["papers"]}
 
-    all_entities = manifest["wave1_entities"] + manifest.get("wave2_entities", [])
+    all_entities = (
+        manifest["wave1_entities"]
+        + manifest.get("wave2_entities", [])
+        + manifest.get("wave3_entities", [])
+    )
     entities_by_id = {e["entity_id"]: e for e in all_entities}
 
     # Verify pocket specs trace cleanly to corpus
@@ -901,7 +1138,7 @@ def build_synthesis() -> dict[str, Any]:
     return {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "wave": "wave-2",
+        "wave": "wave-3",
         "rubric": {
             "weights": WEIGHTS,
             "methodology_plain": (

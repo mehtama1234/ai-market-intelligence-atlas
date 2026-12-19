@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T17:21:33Z",
-  "wave": "wave-2",
+  "generated_at": "2026-12-18T21:07:47Z",
+  "wave": "wave-3",
   "rubric": {
     "weights": {
       "hiring_demand_score": 0.3,
@@ -18,8 +18,8 @@
       "wave": "wave-1",
       "domain_name": "AI Security & Firewalls",
       "domain_plain_name": "Safety Door & Guardrails",
-      "primary_postings_count": 477,
-      "unique_companies_count": 106,
+      "primary_postings_count": 419,
+      "unique_companies_count": 94,
       "verified_patents_count": 5,
       "negative_evidence_count": 3,
       "narrow_moat_count": 0,
@@ -29,12 +29,12 @@
         "trustplane-firewall"
       ],
       "sub_scores": {
-        "hiring_demand_score": 89.26,
+        "hiring_demand_score": 89.0,
         "patent_white_space_score": 54.37,
         "literature_bottleneck_score": 51.5,
         "flagship_readiness_score": 90.0
       },
-      "composite_score": 69.46,
+      "composite_score": 69.39,
       "opportunity_count": 2
     },
     {
@@ -42,8 +42,8 @@
       "wave": "wave-1",
       "domain_name": "Grounded RAG & Knowledge",
       "domain_plain_name": "Source-Checked Answers",
-      "primary_postings_count": 102,
-      "unique_companies_count": 42,
+      "primary_postings_count": 100,
+      "unique_companies_count": 40,
       "verified_patents_count": 3,
       "negative_evidence_count": 5,
       "narrow_moat_count": 0,
@@ -53,12 +53,12 @@
         "vericite-rag"
       ],
       "sub_scores": {
-        "hiring_demand_score": 68.76,
+        "hiring_demand_score": 69.62,
         "patent_white_space_score": 71.88,
         "literature_bottleneck_score": 53.83,
         "flagship_readiness_score": 93.33
       },
-      "composite_score": 69.65,
+      "composite_score": 69.91,
       "opportunity_count": 2
     },
     {
@@ -77,12 +77,12 @@
         "inferlens-bench"
       ],
       "sub_scores": {
-        "hiring_demand_score": 83.37,
+        "hiring_demand_score": 85.04,
         "patent_white_space_score": 22.5,
         "literature_bottleneck_score": 42.75,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 57.45,
+      "composite_score": 57.95,
       "opportunity_count": 2
     },
     {
@@ -101,12 +101,12 @@
         "dataforge-align"
       ],
       "sub_scores": {
-        "hiring_demand_score": 78.79,
+        "hiring_demand_score": 80.37,
         "patent_white_space_score": 58.13,
         "literature_bottleneck_score": 46.83,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 67.78,
+      "composite_score": 68.26,
       "opportunity_count": 2
     },
     {
@@ -125,12 +125,12 @@
         "clinical-audit-workbench"
       ],
       "sub_scores": {
-        "hiring_demand_score": 72.3,
+        "hiring_demand_score": 73.75,
         "patent_white_space_score": 30.0,
         "literature_bottleneck_score": 47.42,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 57.55,
+      "composite_score": 57.98,
       "opportunity_count": 2
     },
     {
@@ -138,8 +138,8 @@
       "wave": "wave-1",
       "domain_name": "Multi-Agent Systems",
       "domain_plain_name": "Multi-Step Work & Control Plane",
-      "primary_postings_count": 1060,
-      "unique_companies_count": 173,
+      "primary_postings_count": 934,
+      "unique_companies_count": 154,
       "verified_patents_count": 8,
       "negative_evidence_count": 0,
       "narrow_moat_count": 0,
@@ -177,12 +177,12 @@
         "atlas-mep"
       ],
       "sub_scores": {
-        "hiring_demand_score": 80.95,
+        "hiring_demand_score": 82.56,
         "patent_white_space_score": 43.75,
         "literature_bottleneck_score": 58.5,
         "flagship_readiness_score": 80.0
       },
-      "composite_score": 64.03,
+      "composite_score": 64.52,
       "opportunity_count": 2
     },
     {
@@ -201,12 +201,12 @@
         "ai-hardware-analysis"
       ],
       "sub_scores": {
-        "hiring_demand_score": 78.94,
+        "hiring_demand_score": 80.5,
         "patent_white_space_score": 22.5,
         "literature_bottleneck_score": 42.17,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 55.97,
+      "composite_score": 56.44,
       "opportunity_count": 2
     },
     {
@@ -214,8 +214,8 @@
       "wave": "wave-2",
       "domain_name": "Energy, Grid Dispatch & Industrial Automation",
       "domain_plain_name": "Power Grids & Factory Control",
-      "primary_postings_count": 152,
-      "unique_companies_count": 47,
+      "primary_postings_count": 129,
+      "unique_companies_count": 41,
       "verified_patents_count": 6,
       "negative_evidence_count": 2,
       "narrow_moat_count": 0,
@@ -227,12 +227,12 @@
         "voltdispatch"
       ],
       "sub_scores": {
-        "hiring_demand_score": 73.2,
+        "hiring_demand_score": 72.19,
         "patent_white_space_score": 43.75,
         "literature_bottleneck_score": 54.42,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 63.69,
+      "composite_score": 63.39,
       "opportunity_count": 2
     },
     {
@@ -252,12 +252,12 @@
         "voice-turn-latency"
       ],
       "sub_scores": {
-        "hiring_demand_score": 63.95,
+        "hiring_demand_score": 65.24,
         "patent_white_space_score": 61.25,
         "literature_bottleneck_score": 60.83,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 67.77,
+      "composite_score": 68.15,
       "opportunity_count": 2
     },
     {
@@ -278,12 +278,120 @@
         "ai-platform-mesh"
       ],
       "sub_scores": {
-        "hiring_demand_score": 48.89,
+        "hiring_demand_score": 49.87,
         "patent_white_space_score": 40.0,
         "literature_bottleneck_score": 72.5,
         "flagship_readiness_score": 100.0
       },
-      "composite_score": 59.79,
+      "composite_score": 60.09,
+      "opportunity_count": 2
+    },
+    {
+      "domain_id": "D12",
+      "wave": "wave-3",
+      "domain_name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
+      "domain_plain_name": "Finance Risk & Fraud Audits",
+      "primary_postings_count": 93,
+      "unique_companies_count": 18,
+      "verified_patents_count": 5,
+      "negative_evidence_count": 3,
+      "narrow_moat_count": 2,
+      "papers_count": 6,
+      "open_bottlenecks_count": 12,
+      "flagship_repos": [
+        "trustplane-firewall",
+        "dataforge-align",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "semantic-trust-plane"
+      ],
+      "sub_scores": {
+        "hiring_demand_score": 63.6,
+        "patent_white_space_score": 68.13,
+        "literature_bottleneck_score": 42.17,
+        "flagship_readiness_score": 100.0
+      },
+      "composite_score": 65.06,
+      "opportunity_count": 2
+    },
+    {
+      "domain_id": "D13",
+      "wave": "wave-3",
+      "domain_name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+      "domain_plain_name": "Legal Contracts & Rule Proof",
+      "primary_postings_count": 44,
+      "unique_companies_count": 14,
+      "verified_patents_count": 6,
+      "negative_evidence_count": 2,
+      "narrow_moat_count": 0,
+      "papers_count": 6,
+      "open_bottlenecks_count": 12,
+      "flagship_repos": [
+        "vericite-rag",
+        "semantic-trust-plane",
+        "si-rmf-2-pac"
+      ],
+      "sub_scores": {
+        "hiring_demand_score": 54.96,
+        "patent_white_space_score": 43.75,
+        "literature_bottleneck_score": 53.83,
+        "flagship_readiness_score": 100.0
+      },
+      "composite_score": 58.07,
+      "opportunity_count": 2
+    },
+    {
+      "domain_id": "D14",
+      "wave": "wave-3",
+      "domain_name": "Adaptive Education, Creative Tooling & Content Provenance",
+      "domain_plain_name": "Learning Tools & Media Proof",
+      "primary_postings_count": 49,
+      "unique_companies_count": 17,
+      "verified_patents_count": 7,
+      "negative_evidence_count": 1,
+      "narrow_moat_count": 0,
+      "papers_count": 6,
+      "open_bottlenecks_count": 12,
+      "flagship_repos": [
+        "auralis-voice-os",
+        "voice-turn-latency",
+        "dataforge-align",
+        "vericite-rag"
+      ],
+      "sub_scores": {
+        "hiring_demand_score": 57.23,
+        "patent_white_space_score": 44.38,
+        "literature_bottleneck_score": 44.5,
+        "flagship_readiness_score": 100.0
+      },
+      "composite_score": 56.61,
+      "opportunity_count": 2
+    },
+    {
+      "domain_id": "D15",
+      "wave": "wave-3",
+      "domain_name": "Precision Agriculture, Water Infrastructure & Earth Observation",
+      "domain_plain_name": "Farms, Water & Earth Sensors",
+      "primary_postings_count": 23,
+      "unique_companies_count": 6,
+      "verified_patents_count": 4,
+      "negative_evidence_count": 4,
+      "narrow_moat_count": 0,
+      "papers_count": 6,
+      "open_bottlenecks_count": 12,
+      "flagship_repos": [
+        "gauntlet-sim2real",
+        "fleetcarbon-dmrv",
+        "sim2real-envelope",
+        "grid-forecast-dispatch"
+      ],
+      "sub_scores": {
+        "hiring_demand_score": 43.7,
+        "patent_white_space_score": 61.25,
+        "literature_bottleneck_score": 42.17,
+        "flagship_readiness_score": 100.0
+      },
+      "composite_score": 57.03,
       "opportunity_count": 2
     }
   ],
@@ -295,9 +403,9 @@
       "wave": "wave-1",
       "title_plain": "Live Trace Drift Checks and Judge Grading Calibration",
       "title_technical": "Production Trace-to-Preference Replay & Calibrated Grader Drift Monitoring",
-      "composite_score": 79.11,
+      "composite_score": 79.13,
       "sub_scores": {
-        "hiring_demand_score": 93.27,
+        "hiring_demand_score": 93.36,
         "patent_white_space_score": 71.67,
         "literature_bottleneck_score": 58.5,
         "flagship_readiness_score": 100.0
@@ -333,9 +441,9 @@
       "wave": "wave-1",
       "title_plain": "Exact Quote Proof and Safe Abstention Rules",
       "title_technical": "Sub-Span Citation Verification & Threshold Abstention in Hybrid RAG",
-      "composite_score": 75.76,
+      "composite_score": 75.78,
       "sub_scores": {
-        "hiring_demand_score": 87.62,
+        "hiring_demand_score": 87.7,
         "patent_white_space_score": 72.0,
         "literature_bottleneck_score": 51.5,
         "flagship_readiness_score": 100.0
@@ -377,9 +485,9 @@
       "wave": "wave-2",
       "title_plain": "Natural Voice Interruptions and Speaker Consent Proof",
       "title_technical": "Sub-300ms Full-Duplex Turn Control & Consent-Signed Acoustic Provenance",
-      "composite_score": 70.05,
+      "composite_score": 70.07,
       "sub_scores": {
-        "hiring_demand_score": 69.61,
+        "hiring_demand_score": 69.67,
         "patent_white_space_score": 61.25,
         "literature_bottleneck_score": 63.17,
         "flagship_readiness_score": 100.0
@@ -418,9 +526,9 @@
       "wave": "wave-1",
       "title_plain": "Multi-Tenant Agent Spending Caps and Two-Person Approval",
       "title_technical": "BYOK Zero-Leak Agent Meshes, FinOps Caps & Maker-Checker Policy Studios",
-      "composite_score": 69.2,
+      "composite_score": 69.16,
       "sub_scores": {
-        "hiring_demand_score": 98.6,
+        "hiring_demand_score": 98.44,
         "patent_white_space_score": 45.0,
         "literature_bottleneck_score": 44.5,
         "flagship_readiness_score": 100.0
@@ -459,9 +567,9 @@
       "wave": "wave-1",
       "title_plain": "Pre-Build Clash Checks and Physical Site Agent Rules",
       "title_technical": "Deterministic Multi-Agent MEPF Clash Compilers & Sealed Physical Sign-Off",
-      "composite_score": 67.3,
+      "composite_score": 67.28,
       "sub_scores": {
-        "hiring_demand_score": 98.92,
+        "hiring_demand_score": 98.86,
         "patent_white_space_score": 15.0,
         "literature_bottleneck_score": 72.5,
         "flagship_readiness_score": 100.0
@@ -499,9 +607,9 @@
       "wave": "wave-1",
       "title_plain": "Runtime Prompt Checks and Tool Permission Gates",
       "title_technical": "Inline Prompt Normalization & Signed MCP Capability Firewalls",
-      "composite_score": 66.24,
+      "composite_score": 65.95,
       "sub_scores": {
-        "hiring_demand_score": 74.81,
+        "hiring_demand_score": 73.85,
         "patent_white_space_score": 65.0,
         "literature_bottleneck_score": 49.17,
         "flagship_readiness_score": 80.0
@@ -540,9 +648,9 @@
       "wave": "wave-2",
       "title_plain": "Safe Autonomy Under Radio Blackouts and Human Sign-Off",
       "title_technical": "DDIL Tactical Energy/Signature Budgets & Watch-Officer Mission Sign-Off",
-      "composite_score": 65.04,
+      "composite_score": 65.06,
       "sub_scores": {
-        "hiring_demand_score": 64.67,
+        "hiring_demand_score": 64.73,
         "patent_white_space_score": 49.0,
         "literature_bottleneck_score": 63.75,
         "flagship_readiness_score": 100.0
@@ -578,41 +686,48 @@
       "what_this_does_not_show": "Does not reflect classified defense test ranges, export-controlled hardware specs, or private subcontracts."
     },
     {
-      "opportunity_id": "ws-d2-02",
+      "opportunity_id": "ws-d12-01",
       "rank": 8,
-      "domain_id": "D2",
-      "wave": "wave-1",
-      "title_plain": "Fresh Document Permissions and Source Change Tracking",
-      "title_technical": "Document-Level ACL Sync & Incremental Ingestion Lineage Guards",
-      "composite_score": 64.64,
+      "domain_id": "D12",
+      "wave": "wave-3",
+      "title_plain": "Credit Risk Proof and Audited Model Decisions",
+      "title_technical": "Explainable Credit Risk Underwriting & SEC/FINRA Covenant Audit Trails",
+      "composite_score": 64.99,
       "sub_scores": {
-        "hiring_demand_score": 58.37,
-        "patent_white_space_score": 71.67,
-        "literature_bottleneck_score": 58.5,
-        "flagship_readiness_score": 73.33
+        "hiring_demand_score": 60.55,
+        "patent_white_space_score": 69.0,
+        "literature_bottleneck_score": 44.5,
+        "flagship_readiness_score": 100.0
       },
-      "evidence_tag": "Our reading",
+      "evidence_tag": "Public evidence",
       "cluster_ids": [
-        "rc-d2-03"
+        "rc-d12-01",
+        "rc-d12-03"
       ],
       "entity_ids": [
-        "d2-motherduck",
-        "d2-atlan"
+        "d12-climate-x",
+        "d12-modo-energy",
+        "d12-cluster-fintech-underwriting",
+        "d12-hazy"
       ],
       "patent_entry_ids": [
-        "pat-d2-motherduck",
-        "pat-d2-atlan",
-        "pat-inc-d2-databricks"
+        "pat-d12-climate-x",
+        "pat-d12-modo-energy",
+        "pat-d12-hazy",
+        "pat-d12-cluster-fintech-underwriting",
+        "pat-inc-d12-fico"
       ],
       "paper_ids": [
-        "lit-d2-05",
-        "lit-d2-06"
+        "lit-d12-01",
+        "lit-d12-02",
+        "lit-d12-03",
+        "lit-d12-05"
       ],
-      "flagship_repo": "vericite-rag",
-      "concrete_hook": "index.py HybridIndex (SQLite FTS5 BM25 + 256-dim SVD + RRF k=60) for unstructured context",
-      "gap_summary_plain": "Stale documents and loose access rights break company search tools quietly. Data catalog vendors have not patented strict ingestion checks or stale-answer stops.",
-      "gap_summary_technical": "MotherDuck shows negative patent evidence and Databricks claims focus on lakehouse lineage rather than heading-aware SHA-256 chunk provenance and deterministic permission-aware CI regression gates.",
-      "what_this_does_not_show": "Does not measure internal enterprise identity connector latency across commercial SaaS platforms."
+      "flagship_repo": "gpuspv-credit",
+      "concrete_hook": "gpuspv_credit/app.py evaluate_spv() DSCR/haircut covenant hold & Credit Committee signoff ledger (physical_execution_authorized=False)",
+      "gap_summary_plain": "Finance teams hire model risk builders while startups hold few patents here. Lenders still need clear credit rejection reasons and clean audit logs.",
+      "gap_summary_technical": "73 combined cluster postings seek underwriting explainability and SEC/FINRA governance while Climate X and Modo Energy show negative patent evidence and FICO filings omit GPU-SPV covenant checks and hash-chained credit packs.",
+      "what_this_does_not_show": "Does not reveal private bank underwriting loss curves or confidential credit bureau weights."
     },
     {
       "opportunity_id": "ws-d10-02",
@@ -621,9 +736,9 @@
       "wave": "wave-2",
       "title_plain": "Live Audio Jitter Budgets and Deepfake Latency Checks",
       "title_technical": "End-of-Speech to First-Audio-Byte Jitter Attribution & Inline Deepfake Budgeting",
-      "composite_score": 64.57,
+      "composite_score": 64.58,
       "sub_scores": {
-        "hiring_demand_score": 55.23,
+        "hiring_demand_score": 55.28,
         "patent_white_space_score": 61.25,
         "literature_bottleneck_score": 58.5,
         "flagship_readiness_score": 100.0
@@ -655,15 +770,52 @@
       "what_this_does_not_show": "Does not measure proprietary cellular carrier packet loss across live regional networks."
     },
     {
-      "opportunity_id": "ws-d9-01",
+      "opportunity_id": "ws-d2-02",
       "rank": 10,
+      "domain_id": "D2",
+      "wave": "wave-1",
+      "title_plain": "Fresh Document Permissions and Source Change Tracking",
+      "title_technical": "Document-Level ACL Sync & Incremental Ingestion Lineage Guards",
+      "composite_score": 64.54,
+      "sub_scores": {
+        "hiring_demand_score": 58.04,
+        "patent_white_space_score": 71.67,
+        "literature_bottleneck_score": 58.5,
+        "flagship_readiness_score": 73.33
+      },
+      "evidence_tag": "Our reading",
+      "cluster_ids": [
+        "rc-d2-03"
+      ],
+      "entity_ids": [
+        "d2-motherduck",
+        "d2-atlan"
+      ],
+      "patent_entry_ids": [
+        "pat-d2-motherduck",
+        "pat-d2-atlan",
+        "pat-inc-d2-databricks"
+      ],
+      "paper_ids": [
+        "lit-d2-05",
+        "lit-d2-06"
+      ],
+      "flagship_repo": "vericite-rag",
+      "concrete_hook": "index.py HybridIndex (SQLite FTS5 BM25 + 256-dim SVD + RRF k=60) for unstructured context",
+      "gap_summary_plain": "Stale documents and loose access rights break company search tools quietly. Data catalog vendors have not patented strict ingestion checks or stale-answer stops.",
+      "gap_summary_technical": "MotherDuck shows negative patent evidence and Databricks claims focus on lakehouse lineage rather than heading-aware SHA-256 chunk provenance and deterministic permission-aware CI regression gates.",
+      "what_this_does_not_show": "Does not measure internal enterprise identity connector latency across commercial SaaS platforms."
+    },
+    {
+      "opportunity_id": "ws-d9-01",
+      "rank": 11,
       "domain_id": "D9",
       "wave": "wave-2",
       "title_plain": "Weather-Aware Battery Dispatch and Carbon Ledgers",
       "title_technical": "Probabilistic Load-Forecast BESS Scheduling & Primary Scope-3 Dispatch Audit",
-      "composite_score": 63.54,
+      "composite_score": 63.36,
       "sub_scores": {
-        "hiring_demand_score": 51.07,
+        "hiring_demand_score": 50.46,
         "patent_white_space_score": 65.0,
         "literature_bottleneck_score": 62.88,
         "flagship_readiness_score": 86.67
@@ -697,14 +849,14 @@
     },
     {
       "opportunity_id": "ws-d1-02",
-      "rank": 11,
+      "rank": 12,
       "domain_id": "D1",
       "wave": "wave-1",
       "title_plain": "Reversible Data Vaults and Tamper-Proof Audit Logs",
       "title_technical": "Reversible PII Tokenization & Hash-Chained Model Supply-Chain Ledgers",
-      "composite_score": 62.34,
+      "composite_score": 62.06,
       "sub_scores": {
-        "hiring_demand_score": 75.85,
+        "hiring_demand_score": 74.91,
         "patent_white_space_score": 43.75,
         "literature_bottleneck_score": 53.83,
         "flagship_readiness_score": 86.67
@@ -736,15 +888,57 @@
       "what_this_does_not_show": "Does not measure internal compliance budgets or private bank encryption benchmarks."
     },
     {
+      "opportunity_id": "ws-d15-01",
+      "rank": 13,
+      "domain_id": "D15",
+      "wave": "wave-3",
+      "title_plain": "Verified Farm Water Ledgers and Sensor Health Checks",
+      "title_technical": "Anti-Double-Counting Agricultural dMRV Ledgers & Earth Risk Telemetry",
+      "composite_score": 61.9,
+      "sub_scores": {
+        "hiring_demand_score": 43.42,
+        "patent_white_space_score": 78.75,
+        "literature_bottleneck_score": 41.0,
+        "flagship_readiness_score": 100.0
+      },
+      "evidence_tag": "Public evidence",
+      "cluster_ids": [
+        "rc-d15-02",
+        "rc-d15-03"
+      ],
+      "entity_ids": [
+        "d15-kilimo",
+        "d15-waterplan",
+        "d15-jupiter-intelligence"
+      ],
+      "patent_entry_ids": [
+        "pat-d15-kilimo",
+        "pat-d15-waterplan",
+        "pat-d15-jupiter-intelligence",
+        "pat-inc-d15-trimble"
+      ],
+      "paper_ids": [
+        "lit-d15-02",
+        "lit-d15-03",
+        "lit-d15-04",
+        "lit-d15-05"
+      ],
+      "flagship_repo": "fleetcarbon-dmrv",
+      "concrete_hook": "fleetcarbon/dmrv.py compute_session_fingerprint() SHA-256 anti-double-counting ledger + /attest/<claim_id> verifier pages",
+      "gap_summary_plain": "Water and climate startups hold zero patents blocking verified field telemetry ledgers. Buyers need strict checks against duplicate claims and broken farm meters.",
+      "gap_summary_technical": "Kilimo, Waterplan, and Jupiter Intelligence all carry negative patent evidence while hydrology and satellite papers still struggle with ground-meter calibration and anti-double-counting dMRV audit trails.",
+      "what_this_does_not_show": "Does not reflect private utility water contracts or proprietary farm yield measurements."
+    },
+    {
       "opportunity_id": "ws-d5-01",
-      "rank": 12,
+      "rank": 14,
       "domain_id": "D5",
       "wave": "wave-1",
       "title_plain": "Uncertain Case Holds and Signed Doctor Approvals",
       "title_technical": "Calibrated Clinical Abstention Gates & 21 CFR Part 11 HITL Sign-Off Queues",
-      "composite_score": 61.08,
+      "composite_score": 61.1,
       "sub_scores": {
-        "hiring_demand_score": 75.37,
+        "hiring_demand_score": 75.44,
         "patent_white_space_score": 37.5,
         "literature_bottleneck_score": 48.87,
         "flagship_readiness_score": 100.0
@@ -778,14 +972,14 @@
     },
     {
       "opportunity_id": "ws-d4-01",
-      "rank": 13,
+      "rank": 15,
       "domain_id": "D4",
       "wave": "wave-1",
       "title_plain": "Training Set Leak Checks and Preference Bias Audits",
       "title_technical": "Holdout N-Gram Contamination Quarantine & DPO Preference-Pair Bias Auditing",
-      "composite_score": 60.33,
+      "composite_score": 60.34,
       "sub_scores": {
-        "hiring_demand_score": 66.92,
+        "hiring_demand_score": 66.98,
         "patent_white_space_score": 50.0,
         "literature_bottleneck_score": 41.0,
         "flagship_readiness_score": 100.0
@@ -821,14 +1015,14 @@
     },
     {
       "opportunity_id": "ws-d7-02",
-      "rank": 14,
+      "rank": 16,
       "domain_id": "D7",
       "wave": "wave-2",
       "title_plain": "Force Limits, Sensor Fault Stops and Fleet Audits",
       "title_technical": "ISO 10218 Torque-Zone Gauntlets & Deterministic Sensor-Fault Abort Ledgers",
-      "composite_score": 58.18,
+      "composite_score": 58.2,
       "sub_scores": {
-        "hiring_demand_score": 58.52,
+        "hiring_demand_score": 58.58,
         "patent_white_space_score": 25.0,
         "literature_bottleneck_score": 72.5,
         "flagship_readiness_score": 100.0
@@ -859,14 +1053,14 @@
     },
     {
       "opportunity_id": "ws-d7-01",
-      "rank": 15,
+      "rank": 17,
       "domain_id": "D7",
       "wave": "wave-2",
       "title_plain": "Simulator Stress Maps Before Real Factory Floors",
       "title_technical": "Domain-Randomization Coverage & Mahalanobis Sim-to-Real Shift Envelopes",
-      "composite_score": 58.01,
+      "composite_score": 58.02,
       "sub_scores": {
-        "hiring_demand_score": 58.77,
+        "hiring_demand_score": 58.82,
         "patent_white_space_score": 55.0,
         "literature_bottleneck_score": 51.5,
         "flagship_readiness_score": 73.33
@@ -902,14 +1096,14 @@
     },
     {
       "opportunity_id": "ws-d3-01",
-      "rank": 16,
+      "rank": 18,
       "domain_id": "D3",
       "wave": "wave-1",
       "title_plain": "Multi-Provider Speed Routing and Outage Failover",
       "title_technical": "Vendor-Neutral EWMA Circuit Breaking & Multi-Upstream Inference Routing",
-      "composite_score": 56.98,
+      "composite_score": 57.0,
       "sub_scores": {
-        "hiring_demand_score": 89.61,
+        "hiring_demand_score": 89.7,
         "patent_white_space_score": 21.0,
         "literature_bottleneck_score": 35.17,
         "flagship_readiness_score": 100.0
@@ -945,14 +1139,14 @@
     },
     {
       "opportunity_id": "ws-d11-02",
-      "rank": 17,
+      "rank": 19,
       "domain_id": "D11",
       "wave": "wave-2",
       "title_plain": "Multi-Vehicle Mission Replay and Instant Kill Switches",
       "title_technical": "Cross-Domain Tactical Autonomy Kill Switches & Circular Sign-Off Policy Rollback",
-      "composite_score": 56.78,
+      "composite_score": 56.8,
       "sub_scores": {
-        "hiring_demand_score": 45.94,
+        "hiring_demand_score": 45.99,
         "patent_white_space_score": 25.0,
         "literature_bottleneck_score": 90.0,
         "flagship_readiness_score": 86.67
@@ -982,14 +1176,14 @@
     },
     {
       "opportunity_id": "ws-d3-02",
-      "rank": 18,
+      "rank": 20,
       "domain_id": "D3",
       "wave": "wave-1",
       "title_plain": "Chip Memory Planning and Compression Trade-Off Checks",
       "title_technical": "Cross-Accelerator KV-Cache Roofline Modeling & Quantization SLO Sizing",
-      "composite_score": 56.61,
+      "composite_score": 56.63,
       "sub_scores": {
-        "hiring_demand_score": 71.77,
+        "hiring_demand_score": 71.84,
         "patent_white_space_score": 25.0,
         "literature_bottleneck_score": 50.33,
         "flagship_readiness_score": 100.0
@@ -1019,15 +1213,55 @@
       "what_this_does_not_show": "Does not reflect unannounced pre-tapeout compiler benchmarks from private silicon teams."
     },
     {
+      "opportunity_id": "ws-d13-01",
+      "rank": 21,
+      "domain_id": "D13",
+      "wave": "wave-3",
+      "title_plain": "Exact Contract Quote Proof and Safe Stops",
+      "title_technical": "Sub-Span Legal Citation Verification & E-Discovery Abstention Gates",
+      "composite_score": 56.29,
+      "sub_scores": {
+        "hiring_demand_score": 53.87,
+        "patent_white_space_score": 35.0,
+        "literature_bottleneck_score": 58.5,
+        "flagship_readiness_score": 100.0
+      },
+      "evidence_tag": "Public evidence",
+      "cluster_ids": [
+        "rc-d13-01",
+        "rc-d13-02"
+      ],
+      "entity_ids": [
+        "d13-document-crunch",
+        "d13-cluster-legal-ediscovery"
+      ],
+      "patent_entry_ids": [
+        "pat-d13-document-crunch",
+        "pat-d13-cluster-legal-ediscovery",
+        "pat-inc-d13-thomson-reuters"
+      ],
+      "paper_ids": [
+        "lit-d13-01",
+        "lit-d13-02",
+        "lit-d13-03",
+        "lit-d13-04"
+      ],
+      "flagship_repo": "vericite-rag",
+      "concrete_hook": "vericite-rag verifier.py CitationVerifier exact character-offset sub-span contract citation verification & abstention gate",
+      "gap_summary_plain": "Legal tools still invent fake case citations when evidence is thin. Teams need exact character quote proof and clear pause rules.",
+      "gap_summary_technical": "48 combined cluster postings seek contract extraction and e-discovery grounding while open benchmarks show high legal hallucination rates and Document Crunch, Everlaw, and Thomson Reuters filings omit sub-span offset abstention.",
+      "what_this_does_not_show": "Does not replace licensed attorney review or reflect privileged law-firm evaluation sets."
+    },
+    {
       "opportunity_id": "ws-d8-01",
-      "rank": 19,
+      "rank": 22,
       "domain_id": "D8",
       "wave": "wave-2",
       "title_plain": "Independent Speed Checks Across Custom AI Chips",
       "title_technical": "Cross-Accelerator Roofline Sizing & Pre-Tapeout Readiness Verification",
-      "composite_score": 55.91,
+      "composite_score": 55.94,
       "sub_scores": {
-        "hiring_demand_score": 72.3,
+        "hiring_demand_score": 72.37,
         "patent_white_space_score": 27.0,
         "literature_bottleneck_score": 44.5,
         "flagship_readiness_score": 100.0
@@ -1063,55 +1297,52 @@
       "what_this_does_not_show": "Does not reflect confidential foundry yield curves or unreleased customer silicon samples."
     },
     {
-      "opportunity_id": "ws-d9-02",
-      "rank": 20,
-      "domain_id": "D9",
-      "wave": "wave-2",
-      "title_plain": "Flexible Factory Power Shifts and Yard Safety Rules",
-      "title_technical": "Merit-Order Industrial Compute/EV Curtailment & Yard Workcell Safety Ledgers",
-      "composite_score": 54.4,
+      "opportunity_id": "ws-d12-02",
+      "rank": 23,
+      "domain_id": "D12",
+      "wave": "wave-3",
+      "title_plain": "Signed Payment Limits and Live Fraud Checks",
+      "title_technical": "Ed25519 Agent Mandate Ledgers & Inline Financial Fraud Guardrails",
+      "composite_score": 55.87,
       "sub_scores": {
-        "hiring_demand_score": 77.57,
-        "patent_white_space_score": 22.5,
+        "hiring_demand_score": 44.99,
+        "patent_white_space_score": 66.67,
         "literature_bottleneck_score": 37.5,
-        "flagship_readiness_score": 100.0
+        "flagship_readiness_score": 86.67
       },
       "evidence_tag": "Our reading",
       "cluster_ids": [
-        "rc-d9-02",
-        "rc-d9-03"
+        "rc-d12-02"
       ],
       "entity_ids": [
-        "d9-path-robotics",
-        "d9-phaidra",
-        "d9-outrider"
+        "d12-evervault",
+        "d12-floodflash"
       ],
       "patent_entry_ids": [
-        "pat-d9-path-robotics",
-        "pat-d9-phaidra",
-        "pat-d9-outrider",
-        "pat-inc-d9-schneider-electric"
+        "pat-d12-evervault",
+        "pat-d12-floodflash",
+        "pat-inc-d12-visa"
       ],
       "paper_ids": [
-        "lit-d9-04",
-        "lit-d9-06"
+        "lit-d12-04",
+        "lit-d12-06"
       ],
-      "flagship_repo": "gridcompute-os",
-      "concrete_hook": "gridcompute-os POST /api/v1/flex & /api/v1/events/{id}/signoff orchestrating industrial cell power peaks with hash-chained audit ledger",
-      "gap_summary_plain": "Over three hundred factory roles seek engineers who link automation with safe power shifting. Equipment patents protect physical hardware rather than hash-chained load sign-off ledgers.",
-      "gap_summary_technical": "335 combined cluster postings target industrial automation and cooling, while Path Robotics, Phaidra, Outrider, and Schneider Electric filings omit 60s SLA flexible-load orchestration and signed curtailment audits.",
-      "what_this_does_not_show": "Does not cover private factory throughput benchmarks or site-specific electrical safety permits."
+      "flagship_repo": "agentic-commerce-os",
+      "concrete_hook": "agentic-commerce-os PersistentLedger Ed25519 hash-chained payout mandate + /ap2/mandates/:id/dispute-bundle audit export",
+      "gap_summary_plain": "Payment teams need signed spending rules and tamper-proof dispute records. Existing card network patents leave signed software agent payment checks wide open.",
+      "gap_summary_technical": "Evervault shows negative patent evidence and FloodFlash holds a narrow UK parametric trigger patent, leaving Ed25519 payment mandate ledgers and cross-border dispute evidence bundles unencumbered.",
+      "what_this_does_not_show": "Does not measure private processor chargeback rates or confidential card-network fraud thresholds."
     },
     {
       "opportunity_id": "ws-d5-02",
-      "rank": 21,
+      "rank": 24,
       "domain_id": "D5",
       "wave": "wave-1",
       "title_plain": "Locked Lab Assay Records and Medical Image Audits",
       "title_technical": "Closed-Loop Wet-Lab Assay Provenance & Cross-Modal Pathology Audit Bundles",
-      "composite_score": 54.19,
+      "composite_score": 54.22,
       "sub_scores": {
-        "hiring_demand_score": 84.4,
+        "hiring_demand_score": 84.48,
         "patent_white_space_score": 22.5,
         "literature_bottleneck_score": 44.5,
         "flagship_readiness_score": 73.33
@@ -1143,15 +1374,140 @@
       "what_this_does_not_show": "Does not include proprietary pharmaceutical trial outcomes or internal wet-lab error rates."
     },
     {
+      "opportunity_id": "ws-d9-02",
+      "rank": 25,
+      "domain_id": "D9",
+      "wave": "wave-2",
+      "title_plain": "Flexible Factory Power Shifts and Yard Safety Rules",
+      "title_technical": "Merit-Order Industrial Compute/EV Curtailment & Yard Workcell Safety Ledgers",
+      "composite_score": 54.17,
+      "sub_scores": {
+        "hiring_demand_score": 76.81,
+        "patent_white_space_score": 22.5,
+        "literature_bottleneck_score": 37.5,
+        "flagship_readiness_score": 100.0
+      },
+      "evidence_tag": "Our reading",
+      "cluster_ids": [
+        "rc-d9-02",
+        "rc-d9-03"
+      ],
+      "entity_ids": [
+        "d9-path-robotics",
+        "d9-phaidra",
+        "d9-outrider"
+      ],
+      "patent_entry_ids": [
+        "pat-d9-path-robotics",
+        "pat-d9-phaidra",
+        "pat-d9-outrider",
+        "pat-inc-d9-schneider-electric"
+      ],
+      "paper_ids": [
+        "lit-d9-04",
+        "lit-d9-06"
+      ],
+      "flagship_repo": "gridcompute-os",
+      "concrete_hook": "gridcompute-os POST /api/v1/flex & /api/v1/events/{id}/signoff orchestrating industrial cell power peaks with hash-chained audit ledger",
+      "gap_summary_plain": "Over three hundred factory roles seek engineers who link automation with safe power shifting. Equipment patents protect physical hardware rather than hash-chained load sign-off ledgers.",
+      "gap_summary_technical": "335 combined cluster postings target industrial automation and cooling, while Path Robotics, Phaidra, Outrider, and Schneider Electric filings omit 60s SLA flexible-load orchestration and signed curtailment audits.",
+      "what_this_does_not_show": "Does not cover private factory throughput benchmarks or site-specific electrical safety permits."
+    },
+    {
+      "opportunity_id": "ws-d14-02",
+      "rank": 26,
+      "domain_id": "D14",
+      "wave": "wave-3",
+      "title_plain": "Signed Voice Rights and Media Origin Tags",
+      "title_technical": "C2PA Content Provenance, Synthetic Voice Consent & Localization Latency",
+      "composite_score": 52.39,
+      "sub_scores": {
+        "hiring_demand_score": 34.65,
+        "patent_white_space_score": 50.0,
+        "literature_bottleneck_score": 48.0,
+        "flagship_readiness_score": 100.0
+      },
+      "evidence_tag": "Our reading",
+      "cluster_ids": [
+        "rc-d14-02",
+        "rc-d14-03"
+      ],
+      "entity_ids": [
+        "d14-audioshake",
+        "d14-respeecher",
+        "d14-wellsaid-labs",
+        "d14-papercup"
+      ],
+      "patent_entry_ids": [
+        "pat-d14-respeecher",
+        "pat-d14-audioshake",
+        "pat-d14-wellsaid-labs",
+        "pat-d14-papercup",
+        "pat-inc-d14-adobe"
+      ],
+      "paper_ids": [
+        "lit-d14-03",
+        "lit-d14-04",
+        "lit-d14-05",
+        "lit-d14-06"
+      ],
+      "flagship_repo": "auralis-voice-os",
+      "concrete_hook": "auralis-voice-os ApprovalPolicyEngine rights-consent gate + FullDuplexLiveRelay downstream localization audio pipeline",
+      "gap_summary_plain": "Studios and schools need clear proof of speaker permission and media origin. Current audio tools leave signed voice consent ledgers and watermark checks unbundled.",
+      "gap_summary_technical": "Respeecher shows negative patent evidence while AudioShake, WellSaid, and Papercup patents focus on synthesis or stem separation rather than C2PA watermark gates and cryptographic voice-consent relays.",
+      "what_this_does_not_show": "Does not include private music-label licensing deals or unreleased watermarking robustness benchmarks."
+    },
+    {
+      "opportunity_id": "ws-d13-02",
+      "rank": 27,
+      "domain_id": "D13",
+      "wave": "wave-3",
+      "title_plain": "Private Cross-Firm Queries and Rule Checklists",
+      "title_technical": "Confidential Cross-Org Compliance Proofs & Automated Control Attestation",
+      "composite_score": 49.7,
+      "sub_scores": {
+        "hiring_demand_score": 36.26,
+        "patent_white_space_score": 49.0,
+        "literature_bottleneck_score": 44.5,
+        "flagship_readiness_score": 86.67
+      },
+      "evidence_tag": "Our reading",
+      "cluster_ids": [
+        "rc-d13-03"
+      ],
+      "entity_ids": [
+        "d13-blindata",
+        "d13-duality-technologies",
+        "d13-enveil",
+        "d13-privado-id"
+      ],
+      "patent_entry_ids": [
+        "pat-d13-blindata",
+        "pat-d13-privado-id",
+        "pat-d13-duality-technologies",
+        "pat-d13-enveil",
+        "pat-inc-d13-relx"
+      ],
+      "paper_ids": [
+        "lit-d13-05",
+        "lit-d13-06"
+      ],
+      "flagship_repo": "si-rmf-2-pac",
+      "concrete_hook": "si-rmf-2-pac POST /v1/evaluate & audit_pack_exporter.py build_audit_pack_zip() NIST SP 2400-101 compliance archive",
+      "gap_summary_plain": "Compliance teams must prove rules were followed without moving private client files. Encryption patents leave portable rule checklists and signed audit packets open.",
+      "gap_summary_technical": "Blindata and Privado ID carry negative patent evidence while Duality and Enveil protect homomorphic math, leaving Si-RMF-2 PAC 52/20 control gates and OKF-Exchange proof packets open.",
+      "what_this_does_not_show": "Does not certify legal compliance under regional privacy rules or audit confidential regulator filings."
+    },
+    {
       "opportunity_id": "ws-d8-02",
-      "rank": 22,
+      "rank": 28,
       "domain_id": "D8",
       "wave": "wave-2",
       "title_plain": "Light Link Scaling and Chip Heat Budget Modeling",
       "title_technical": "Multi-Chiplet Optical Scale-Out & Analog PVT Thermal-Throttling Budgets",
-      "composite_score": 47.19,
+      "composite_score": 47.21,
       "sub_scores": {
-        "hiring_demand_score": 67.73,
+        "hiring_demand_score": 67.79,
         "patent_white_space_score": 15.0,
         "literature_bottleneck_score": 37.5,
         "flagship_readiness_score": 86.67
@@ -1178,6 +1534,82 @@
       "gap_summary_plain": "Optical links and dense AI racks push heat and power limits hard. Physical link patents miss cluster-level thermal budgets and quantization error modeling.",
       "gap_summary_technical": "116 cluster postings across 39 firms target power and link reliability, while Ayar Labs, Mythic, and Broadcom patents leave software-level 4-to-256 chiplet collective modeling and DVFS thermal budgets open.",
       "what_this_does_not_show": "Does not replace physical thermal chamber qualification or optical transceiver yield testing."
+    },
+    {
+      "opportunity_id": "ws-d15-02",
+      "rank": 29,
+      "domain_id": "D15",
+      "wave": "wave-3",
+      "title_plain": "Farm Robot Safety Limits and Muddy Sensor Stops",
+      "title_technical": "Field-Robot Sim-to-Real Envelopes & Multisensor Fault-Abort Gates",
+      "composite_score": 47.02,
+      "sub_scores": {
+        "hiring_demand_score": 32.57,
+        "patent_white_space_score": 43.75,
+        "literature_bottleneck_score": 44.5,
+        "flagship_readiness_score": 86.67
+      },
+      "evidence_tag": "Our reading",
+      "cluster_ids": [
+        "rc-d15-01"
+      ],
+      "entity_ids": [
+        "d15-carbon-robotics",
+        "d15-onesoil",
+        "d15-cluster-ag-earth-telemetry"
+      ],
+      "patent_entry_ids": [
+        "pat-d15-onesoil",
+        "pat-d15-carbon-robotics",
+        "pat-d15-cluster-ag-earth-telemetry",
+        "pat-inc-d15-john-deere"
+      ],
+      "paper_ids": [
+        "lit-d15-01",
+        "lit-d15-06"
+      ],
+      "flagship_repo": "sim2real-envelope",
+      "concrete_hook": "sim2real-envelope core.py fit_mahalanobis_detector & build_failure_boundary_grid gating noisy satellite telemetry before VRA export",
+      "gap_summary_plain": "Outdoor farm robots face dust, mud, and shifting light that break lab models. Equipment patents protect physical tractors rather than cross-fleet sensor fault stops.",
+      "gap_summary_technical": "OneSoil shows negative patent evidence while Carbon Robotics and Deere filings focus on physical implements, leaving Mahalanobis sim-to-real shift bounds and GNSS/stereo fault-abort telemetry open.",
+      "what_this_does_not_show": "Does not cover seasonal crop-damage liability or private field-trial uptime logs."
+    },
+    {
+      "opportunity_id": "ws-d14-01",
+      "rank": 30,
+      "domain_id": "D14",
+      "wave": "wave-3",
+      "title_plain": "Textbook Grounded Tutoring and Fair Quiz Scoring",
+      "title_technical": "Psychometric Item Calibration & Sub-Span Textbook Grounding Gates",
+      "composite_score": 46.95,
+      "sub_scores": {
+        "hiring_demand_score": 46.92,
+        "patent_white_space_score": 35.0,
+        "literature_bottleneck_score": 37.5,
+        "flagship_readiness_score": 86.67
+      },
+      "evidence_tag": "Public evidence",
+      "cluster_ids": [
+        "rc-d14-01"
+      ],
+      "entity_ids": [
+        "d14-yoodli",
+        "d14-cluster-adaptive-edtech"
+      ],
+      "patent_entry_ids": [
+        "pat-d14-yoodli",
+        "pat-d14-cluster-adaptive-edtech",
+        "pat-inc-d14-pearson"
+      ],
+      "paper_ids": [
+        "lit-d14-01",
+        "lit-d14-02"
+      ],
+      "flagship_repo": "vericite-rag",
+      "concrete_hook": "vericite-rag verifier.py CitationVerifier sub-span textbook grounding & threshold abstention for adaptive tutors",
+      "gap_summary_plain": "Learning apps hire measurement engineers to keep tutors accurate and fair. Existing patents miss exact textbook quote checks and grader bias audits.",
+      "gap_summary_technical": "29 learning-science cluster postings pair with incumbent-deployed tutor systems that lack deterministic sub-span curriculum citation verification and calibrated preference-pair bias audits.",
+      "what_this_does_not_show": "Does not measure private student test score gains or closed school-district safety audits."
     }
   ],
   "what_this_does_not_show": "Rankings reflect public job postings, cached patent searches, and selected research papers only. Scores do not show private revenue, confidential patent filings, or internal startup execution speed."

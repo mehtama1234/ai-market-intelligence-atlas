@@ -129,8 +129,10 @@ def build_patents_from_cache(
     cache = json.loads(cache_path.read_text(encoding="utf-8"))
 
     expected_entities: dict[str, dict[str, str]] = {}
-    all_entities = list(manifest.get("wave1_entities", [])) + list(
-        manifest.get("wave2_entities", [])
+    all_entities = (
+        list(manifest.get("wave1_entities", []))
+        + list(manifest.get("wave2_entities", []))
+        + list(manifest.get("wave3_entities", []))
     )
     for ent in all_entities:
         expected_entities[ent["entity_id"]] = {
@@ -206,7 +208,12 @@ def build_patents_from_cache(
             raise ValueError(f"Invalid snapshot status {status!r} for {eid}")
         entries.append(entry)
 
-    wave = "wave-2" if manifest.get("wave2_entities") else manifest.get("wave", "wave-1")
+    if manifest.get("wave3_entities"):
+        wave = "wave-3"
+    elif manifest.get("wave2_entities"):
+        wave = "wave-2"
+    else:
+        wave = manifest.get("wave", "wave-1")
 
     return {
         "schema_version": "1.0.0",

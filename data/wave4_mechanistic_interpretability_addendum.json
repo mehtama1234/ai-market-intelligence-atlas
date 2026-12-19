@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T22:45:00Z",
+  "wave": "wave-4-addendum",
+  "domain_extension": {
+    "domain_id": "D4-MI",
+    "parent_domains": ["D1", "D4"],
+    "name": "Mechanistic Interpretability & Glass-Box Model Control",
+    "flagship_repo": "mech-trust-os"
+  },
+  "dossiers": [
+    {
+      "entity_id": "d4mi-goodfire",
+      "name": "Goodfire",
+      "domain_id": "D4",
+      "entity_kind": "startup",
+      "evidence_status": "Public evidence",
+      "layman_summary_plain": "Goodfire opens up AI models to see which internal concepts fire while the model thinks, then steers or edits those concepts directly to cut hallucinations and stop unsafe shortcuts.",
+      "technical_summary_code": "Ember mechanistic interpretability platform: scaled SAEs, linear probes, activation steering, and mechanistic feature-reward shaping for enterprise LLMs and DNA foundation models (Evo 2).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Teams currently test and fix AI models only from the outside by tweaking prompts or grading outputs, without knowing whether the model relied on real reasoning or a hidden shortcut.",
+          "technical": "Black-box RLHF and prompt wrappers cannot observe internal concept activations, leaving models vulnerable to reward hacking, memorized PII recall, and obfuscated jailbreaks.",
+          "evidence_tag": "Public evidence",
+          "sources": ["goodfire.com/mechanistic-alignment", "menlovc.com/goodfire-series-a"]
+        },
+        "q2_why_hard": {
+          "plain": "Individual neurons inside large models juggle many unrelated ideas at once, and mapping millions of internal signals without slowing down live traffic takes heavy math and custom tooling.",
+          "technical": "Polysemanticity in dense residual streams requires scaled Sparse Autoencoders (SAEs) and Cross-Layer Transcoders (CLTs) that stay calibrated under quantization and distribution shift.",
+          "evidence_tag": "Our reading",
+          "sources": ["transformer-circuits.pub", "gemma-scope-2"]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Goodfire turns internal model features into readable dials so engineers can inspect what triggered an answer, turn down hallucination signals, and train models for the right reasons.",
+          "technical": "Combines high-coverage SAE dictionaries (~90% legibility on 32B models), real-time activation steering/monitors (Ember), and feature-reward shaping (~58% hallucination drop vs. LLM-as-a-judge).",
+          "evidence_tag": "Company report",
+          "sources": ["goodfire.com", "latent.space/goodfire"]
+        },
+        "q4_why_care": {
+          "plain": "Regulated industries and scientific labs cannot trust black-box agents that silently invent facts or break out of sandboxes; they need direct visibility into why a model acted.",
+          "technical": "Autonomous agent security incidents, EU AI Act / HIPAA auditability, and scientific discovery (Arc Institute / Mayo Clinic Evo 2) require mechanistic legibility rather than surface evals.",
+          "evidence_tag": "Public evidence",
+          "sources": ["ai.engineer/goodfire", "goodfire.com"]
+        },
+        "q5_business_model": {
+          "plain": "Goodfire sells enterprise software access to its model-design and monitoring platform alongside deep research partnerships with large enterprises and bio labs.",
+          "technical": "Enterprise platform licensing (Ember) and co-development partnerships (Rakuten, Arc Institute, Mayo Clinic); backed by $50M Series A (2025) and $150M Series B at $1.25B valuation (Feb 2026).",
+          "evidence_tag": "Public evidence",
+          "sources": ["menlovc.com", "dealroom.co/goodfire"]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Goodfire lands with frontier AI builders, enterprise agent teams needing tighter guardrails, and biology labs trying to extract real science from DNA models.",
+          "technical": "Multi-model independent positioning (declining exclusive lab acquisition), Anthropic Series A backing, and high-signal wedges in enterprise agent monitoring and computational biology.",
+          "evidence_tag": "Public evidence",
+          "sources": ["aiweekly.co/goodfire", "latent.space/goodfire"]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS pairs internal feature monitoring and steering with tamper-evident compliance receipts and automated training gates so glass-box controls work inside an enterprise control plane.",
+          "technical": "Complements Goodfire's Ember research/steering layer by adding Ed25519/HMAC Merkle MechanisticReceipts, Hop 7 SSE circuit breakers in ai-platform-mesh, and PolicyPassport gates in continual-rl-os.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "mech-trust-os/NORTH_STAR_VISION.md",
+            "mech-trust-os/src/mech_trust_os/kernel/mechanistic_receipt.py",
+            "ai-platform-mesh/src/platform_mesh/glassbox_hop.py"
+          ],
+          "flagship_repo": "mech-trust-os",
+          "integration_mode": "complement"
+        }
+      }
+    }
+  ]
+}

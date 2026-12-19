@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T15:45:00Z",
+  "generated_at": "2026-12-18T20:40:00Z",
   "provenance": {
     "expansion_sqlite_path": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ai-engineering-portfolio\\data\\canonical\\expansion.sqlite",
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
@@ -20,7 +20,8 @@
     "company_exact_overlaps": 70,
     "wave1_domains": 6,
     "wave2_domains": 5,
-    "total_domains": 11
+    "wave3_domains": 4,
+    "total_domains": 15
   },
   "theme_to_domain_map": [
     {
@@ -54,7 +55,8 @@
       "unique_companies": 42,
       "primary_domain_id": "D2",
       "secondary_domain_ids": [
-        "D4"
+        "D4",
+        "D13"
       ],
       "wave_scope": "wave_1_core",
       "portfolio_track_ids": [
@@ -141,7 +143,8 @@
       "primary_domain_id": "D1",
       "secondary_domain_ids": [
         "D5",
-        "D6"
+        "D6",
+        "D12"
       ],
       "wave_scope": "wave_1_core",
       "portfolio_track_ids": [
@@ -239,7 +242,9 @@
       "unique_postings": 345,
       "unique_companies": 120,
       "primary_domain_id": "D6",
-      "secondary_domain_ids": [],
+      "secondary_domain_ids": [
+        "D14"
+      ],
       "wave_scope": "wave_1_core",
       "portfolio_track_ids": [
         "TR07"
@@ -280,7 +285,8 @@
       "primary_domain_id": "D9",
       "secondary_domain_ids": [
         "D6",
-        "D3"
+        "D3",
+        "D15"
       ],
       "wave_scope": "wave_2_core",
       "portfolio_track_ids": [
@@ -321,7 +327,11 @@
       "unique_companies": 71,
       "primary_domain_id": "D6",
       "secondary_domain_ids": [
-        "D2"
+        "D2",
+        "D12",
+        "D13",
+        "D14",
+        "D15"
       ],
       "wave_scope": "wave_1_core",
       "portfolio_track_ids": [
@@ -349,9 +359,9 @@
         "T03",
         "T14"
       ],
-      "primary_postings_count": 477,
-      "including_secondary_postings_count": 942,
-      "unique_companies_count": 106,
+      "primary_postings_count": 419,
+      "including_secondary_postings_count": 884,
+      "unique_companies_count": 94,
       "startups_landscape_themes": [
         "cybersecurity-safety",
         "privacy-preserving-computation"
@@ -379,8 +389,8 @@
           "cluster_id": "rc-d1-01",
           "title_plain": "Prompt and Model Attack Testers",
           "title_technical": "Adversarial Red-Team & Safeguard Evaluation Engineers",
-          "posting_count": 52,
-          "company_count": 22,
+          "posting_count": 50,
+          "company_count": 21,
           "sample_companies": [
             "Anthropic",
             "OpenAI",
@@ -402,8 +412,8 @@
           "cluster_id": "rc-d1-02",
           "title_plain": "Agent Permission and Runtime Guard Builders",
           "title_technical": "Runtime AI Governance, IAM & Agent Security Architects",
-          "posting_count": 125,
-          "company_count": 43,
+          "posting_count": 119,
+          "company_count": 38,
           "sample_companies": [
             "Suno",
             "Writer",
@@ -413,9 +423,9 @@
           ],
           "sample_titles": [
             "Principal Product Security Engineer",
-            "AI Security Engineer",
             "Director, Business Development, Publishing Partnerships",
-            "Machine Learning Engineer, Assistance Engineering"
+            "Machine Learning Engineer, Assistance Engineering",
+            "Autonomous Systems Security Engineer"
           ],
           "why_under_explored": "Tool-calling agents require per-argument capability tokens and runtime intent gates rather than static perimeter firewalls.",
           "startup_gap_note": "Several runtime guardrail startups were acquired before scaling independent ATS boards, leaving thin direct startup hiring visibility.",
@@ -425,8 +435,8 @@
           "cluster_id": "rc-d1-03",
           "title_plain": "Privacy, Lineage and Supply-Chain Auditors",
           "title_technical": "Privacy Engineering, Compliance & ML Artifact Provenance Specialists",
-          "posting_count": 185,
-          "company_count": 72,
+          "posting_count": 174,
+          "company_count": 67,
           "sample_companies": [
             "Drata",
             "OneTrust",
@@ -612,9 +622,9 @@
         "T15",
         "T01"
       ],
-      "primary_postings_count": 102,
-      "including_secondary_postings_count": 1050,
-      "unique_companies_count": 42,
+      "primary_postings_count": 100,
+      "including_secondary_postings_count": 1048,
+      "unique_companies_count": 40,
       "startups_landscape_themes": [
         "data-knowledge-infrastructure"
       ],
@@ -681,8 +691,8 @@
           "cluster_id": "rc-d2-03",
           "title_plain": "Data Freshness, Crawling and Lineage Engineers",
           "title_technical": "Web Crawling, Content Provenance & Polyglot Database Engineers",
-          "posting_count": 50,
-          "company_count": 30,
+          "posting_count": 49,
+          "company_count": 29,
           "sample_companies": [
             "Exa",
             "OpenAI",
@@ -1712,9 +1722,9 @@
         "T13",
         "T14"
       ],
-      "primary_postings_count": 1060,
-      "including_secondary_postings_count": 2683,
-      "unique_companies_count": 173,
+      "primary_postings_count": 934,
+      "including_secondary_postings_count": 2622,
+      "unique_companies_count": 154,
       "startups_landscape_themes": [
         "ai-agents-developer-infrastructure",
         "robotics-autonomy",
@@ -1774,14 +1784,14 @@
           "cluster_id": "rc-d6-01",
           "title_plain": "Customer-Site Agent Integrators",
           "title_technical": "Forward-Deployed Agentic Systems & Enterprise Workflow Engineers",
-          "posting_count": 987,
-          "company_count": 226,
+          "posting_count": 966,
+          "company_count": 224,
           "sample_companies": [
             "Motive",
             "Cohere",
             "Sierra",
             "OpenAI",
-            "Harvey"
+            "LILT"
           ],
           "sample_titles": [
             "Forward Deployed Engineer",
@@ -1797,7 +1807,7 @@
           "cluster_id": "rc-d6-02",
           "title_plain": "Physical Robot Control and Sim Safety Engineers",
           "title_technical": "Whole-Body Robot Control, Sim-to-Real & Functional Safety Engineers",
-          "posting_count": 502,
+          "posting_count": 499,
           "company_count": 125,
           "sample_companies": [
             "Figure AI",
@@ -1820,8 +1830,8 @@
           "cluster_id": "rc-d6-03",
           "title_plain": "Grid, Defense and Built-World Autonomy Engineers",
           "title_technical": "Industrial Energy Storage, Contested Autonomy & Built-World Commissioning Engineers",
-          "posting_count": 561,
-          "company_count": 88,
+          "posting_count": 553,
+          "company_count": 86,
           "sample_companies": [
             "Motive",
             "Apptronik",
@@ -2592,9 +2602,9 @@
       "secondary_theme_ids": [
         "T07"
       ],
-      "primary_postings_count": 152,
-      "including_secondary_postings_count": 809,
-      "unique_companies_count": 47,
+      "primary_postings_count": 129,
+      "including_secondary_postings_count": 786,
+      "unique_companies_count": 41,
       "startups_landscape_themes": [
         "energy-physical-ai",
         "industrial-automation",
@@ -2638,8 +2648,8 @@
           "cluster_id": "rc-d9-01",
           "title_plain": "Power Grid Dispatch and Battery Controls Engineers",
           "title_technical": "Energy Storage Modeling, Grid Dispatch & Market Forecasting Engineers",
-          "posting_count": 34,
-          "company_count": 16,
+          "posting_count": 33,
+          "company_count": 15,
           "sample_companies": [
             "Redwood Materials",
             "Voltus",
@@ -2661,8 +2671,8 @@
           "cluster_id": "rc-d9-02",
           "title_plain": "Factory Automation and Industrial Robotics Integrators",
           "title_technical": "Industrial Workcell Automation, Robotic Welding & Embedded Controls Engineers",
-          "posting_count": 328,
-          "company_count": 35,
+          "posting_count": 326,
+          "company_count": 33,
           "sample_companies": [
             "Motive",
             "Apptronik",
@@ -2684,19 +2694,16 @@
           "cluster_id": "rc-d9-03",
           "title_plain": "Data Center Cooling and Climate Risk Modelers",
           "title_technical": "Liquid Cooling Control, Carbon Accounting & Quantitative Climate Risk Engineers",
-          "posting_count": 7,
-          "company_count": 4,
+          "posting_count": 3,
+          "company_count": 2,
           "sample_companies": [
-            "Jua.ai",
             "CoreWeave",
-            "d-Matrix",
-            "Jupiter Intelligence"
+            "d-Matrix"
           ],
           "sample_titles": [
-            "Sales Development Representative",
-            "Customer Success Manager",
             "Sr. Staff Thermal Design Engineer",
-            "Key Account Manager"
+            "Senior Data Center Electrical Engineer",
+            "Hardware Engineer - Liquid Cooling"
           ],
           "why_under_explored": "Thermal control for dense compute plants and auditable emissions modeling span mechanical engineering, finance, and ML.",
           "startup_gap_note": "Cooling control and climate-accounting startups build custom physics models with limited shared validation tooling.",
@@ -2717,7 +2724,7 @@
           "evidence_span_examples": [
             "Redwood Materials (Power Electronics Controls Engineer, Energy Storage): Power Electronics Controls Engineer, Energy Storage",
             "Redwood Materials (Staff Battery Safety and Certification Engineer): Staff Battery Safety and Certification Engineer",
-            "Jua.ai (Sales Development Representative): Prospect into target accounts in energy trading, utilities and renewables across Europe and the UK by phone, email and LinkedIn and any other creative tools that help achieve the goal"
+            "Redwood Materials (Software Validation Engineer, Energy Storage): Software Validation Engineer, Energy Storage"
           ]
         },
         {
@@ -3382,6 +3389,1050 @@
           "hiring_signal_status": "adjacent_cluster_proxy"
         }
       ]
+    },
+    {
+      "domain_id": "D12",
+      "wave": "wave-3",
+      "name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
+      "plain_name": "Finance Risk & Fraud Audits",
+      "flagship_products": [
+        "Semantic Trust Plane",
+        "Agentic Commerce OS",
+        "GPU-SPV Credit",
+        "TrustPlane Firewall"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T06"
+      ],
+      "secondary_theme_ids": [
+        "T02"
+      ],
+      "primary_postings_count": 93,
+      "including_secondary_postings_count": 93,
+      "unique_companies_count": 18,
+      "startups_landscape_themes": [
+        "privacy-preserving-computation",
+        "climate-adaptation-resilience",
+        "grid-power-systems"
+      ],
+      "problem_type_briefs": [
+        "provable-compliance-outcomes",
+        "data-that-cannot-move",
+        "grid-capacity-flexibility"
+      ],
+      "subtheme_ids": [
+        "confidential-workloads-ai",
+        "cross-org-collaboration",
+        "in-app-data-protection",
+        "identity-access",
+        "decentralised-confidential",
+        "financial-ops-software",
+        "utility-network-asset-risk",
+        "wildfire-detection-and-planning",
+        "physical-risk-analytics",
+        "parametric-disaster-cover",
+        "emissions-accounting",
+        "carbon-credit-and-restoration-trust",
+        "theme-mismatch-cyber",
+        "vpp-and-demand-flexibility",
+        "capacity-from-existing-wires",
+        "storage-and-solar-asset-operations",
+        "market-prices-forecasts-and-trading",
+        "utility-rates-and-meter-data",
+        "building-and-home-energy-delivery"
+      ],
+      "under_explored_role_clusters": [
+        {
+          "cluster_id": "rc-d12-01",
+          "title_plain": "Loan and Insurance Risk Modelers",
+          "title_technical": "Credit & Risk Underwriting ML Engineers",
+          "posting_count": 38,
+          "company_count": 13,
+          "sample_companies": [
+            "Coalition",
+            "Ramp",
+            "Brex",
+            "Robinhood",
+            "Affirm"
+          ],
+          "sample_titles": [
+            "Fraud Strategy Associate",
+            "Staff Machine Learning Engineer, AI Platform & Agentic Apps",
+            "Finance Systems Senior Analyst",
+            "Senior Software Engineer, Scanning Engine"
+          ],
+          "why_under_explored": "Credit, cyber insurance, and parametric risk underwriting demand deterministic feature lineage and adverse-action explanations rather than opaque scores.",
+          "startup_gap_note": "Fintech and insurance platforms hire underwriting modelers while standardized benchmark graders for automated credit and cyber scanning remain thin.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d12-02",
+          "title_plain": "Live Fraud and Payment Checkers",
+          "title_technical": "Fraud & Transaction Risk Decision Engineers",
+          "posting_count": 22,
+          "company_count": 11,
+          "sample_companies": [
+            "Stripe",
+            "Brex",
+            "Ramp",
+            "Sardine",
+            "Plaid"
+          ],
+          "sample_titles": [
+            "Fraud Strategy Associate",
+            "Staff Machine Learning Engineer, AI Platform & Agentic Apps",
+            "Senior Product Manager, AI Risk & Onboarding",
+            "Fraud Strategist"
+          ],
+          "why_under_explored": "Agentic commerce and real-time payment rails require signed mandate logs, device-signal scoring, and low false-positive fraud guardrails.",
+          "startup_gap_note": "Payment and fintech startups staff specialized fraud decision engineers yet lack shared cross-merchant agent mandate evidence bundles.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d12-03",
+          "title_plain": "Finance Rule and Audit Specialists",
+          "title_technical": "Financial Model Governance & SEC/FINRA Audit Leads",
+          "posting_count": 35,
+          "company_count": 11,
+          "sample_companies": [
+            "Coalition",
+            "Robinhood",
+            "Ramp",
+            "Plaid",
+            "Brex"
+          ],
+          "sample_titles": [
+            "Finance Systems Senior Analyst",
+            "Senior Software Engineer, Scanning Engine",
+            "Compliance Innovation Senior Strategist",
+            "Director of Product, Risk & Response"
+          ],
+          "why_under_explored": "Model risk management, SEC/FINRA auditability, and encrypted financial data processing bridge compliance officers and ML infrastructure teams.",
+          "startup_gap_note": "Fintech leaders build internal compliance benchmark suites while privacy-preserving underwriting startups run lean security engineering teams.",
+          "status_tag": "Public evidence"
+        }
+      ],
+      "skill_demand_gaps": [
+        {
+          "gap_id": "gap-d12-01",
+          "skill_plain": "Checking credit and insurance models with clear rules",
+          "skill_technical": "Explainable underwriting lineage, adverse-action auditability, and model-risk benchmark grading",
+          "demand_signals": "Fintech and cyber-insurance listings emphasize underwriting scanning engines, model risk governance, and benchmark graders.",
+          "supply_bottleneck": "Credit risk teams and ML evaluation engineers rarely share reproducible adverse-action and stress-test suites.",
+          "linked_packages": [
+            "policy-as-tests",
+            "regulated-audit-pack"
+          ],
+          "evidence_span_examples": [
+            "Cohere (Finance Systems Senior Analyst): Title: Finance Systems Senior Analyst; Description excerpt: Cohere is the leading security-first enterprise AI company.",
+            "Ramp (Research Engineer, Benchmarks & Evaluation): turn real finance work ... into benchmarks and RL environments, build the graders ... run benchmark suites across models and agent versions",
+            "Ramp (Research Engineer, Benchmarks & Evaluation): Build benchmarks from real workflows: turn agent traces, customer edge cases and expert labels into versioned benchmark suites"
+          ]
+        },
+        {
+          "gap_id": "gap-d12-02",
+          "skill_plain": "Stopping payment fraud while letting valid agents buy",
+          "skill_technical": "Ed25519 agent mandate ledgers, transaction fraud guardrails, and bounded action permissions",
+          "demand_signals": "Payment networks and agentic commerce teams hire for fraud guardrails, least-privilege scoping, and approval gates.",
+          "supply_bottleneck": "Fraud decision rules and signed agentic commerce mandates remain fragmented across payment processors.",
+          "linked_packages": [
+            "agent-policy-box",
+            "idempotent-runner"
+          ],
+          "evidence_span_examples": [
+            "Robinhood (Staff Machine Learning Engineer, AI Platform & Agentic Apps): Architect action guardrails as platform primitives",
+            "Plaid (Fraud Strategist): transaction patterns, device signals, and behavioral data are an underleveraged tool in fraud prevention",
+            "Sardine (Lead, Agentic Commerce (Product & GTM)): Define success around conversion for legitimate agent traffic, with false positives and fraud loss as the guardrails."
+          ]
+        },
+        {
+          "gap_id": "gap-d12-03",
+          "skill_plain": "Protecting private financial data and keeping audit trails",
+          "skill_technical": "In-app PII tokenization, synthetic financial test sets, and SEC/FINRA-ready compliance audit logs",
+          "demand_signals": "Regulated fintech postings ask for compliance scenario coverage, trust boundaries, and secure AI data access.",
+          "supply_bottleneck": "Compliance strategists and privacy-preserving infrastructure engineers lack unified automated audit packaging.",
+          "linked_packages": [
+            "pii-redaction-gate",
+            "model-card-auditor"
+          ],
+          "evidence_span_examples": [
+            "Cohere (Finance Systems Senior Analyst): Title: Finance Systems Senior Analyst; Description excerpt: Cohere is the leading security-first enterprise AI company.",
+            "Ramp (Compliance Innovation Senior Strategist): Define and maintain test sets, scenario coverage, and evaluation frameworks for compliance AI/agent tools in partnership with the engineers building them.",
+            "Robinhood (Senior Software Engineer, AI Infra): build and operate the infrastructure that powers AI applications ... model serving, evaluation, observability, and secure access to data"
+          ]
+        }
+      ],
+      "startup_hiring_mappings": [
+        {
+          "entity_id": "d12-evervault",
+          "name": "Evervault",
+          "sl_slug": "evervault",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d12-hazy",
+          "name": "Hazy",
+          "sl_slug": "hazy",
+          "sl_theme": "data-knowledge-infrastructure",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d12-floodflash",
+          "name": "FloodFlash",
+          "sl_slug": "floodflash",
+          "sl_theme": "climate-adaptation-resilience",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d12-climate-x",
+          "name": "Climate X",
+          "sl_slug": "climate-x",
+          "sl_theme": "climate-adaptation-resilience",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d12-modo-energy",
+          "name": "Modo Energy",
+          "sl_slug": "modo-energy",
+          "sl_theme": "grid-power-systems",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d12-cluster-fintech-underwriting",
+          "name": "Fintech Underwriting & Fraud Audit Cluster",
+          "sl_slug": null,
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Ramp",
+          "sqlite_posting_count": 15,
+          "sqlite_themes": [
+            "T06",
+            "T11",
+            "T15"
+          ],
+          "hired_role_clusters": [
+            "rc-d12-01",
+            "rc-d12-02",
+            "rc-d12-03"
+          ],
+          "hiring_signal_status": "direct_ats_match"
+        }
+      ]
+    },
+    {
+      "domain_id": "D13",
+      "wave": "wave-3",
+      "name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+      "plain_name": "Legal Contracts & Rule Proof",
+      "flagship_products": [
+        "VeriCite RAG",
+        "Semantic Trust Plane",
+        "Si-RMF-2 PAC"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T02"
+      ],
+      "secondary_theme_ids": [
+        "T06"
+      ],
+      "primary_postings_count": 44,
+      "including_secondary_postings_count": 44,
+      "unique_companies_count": 14,
+      "startups_landscape_themes": [
+        "privacy-preserving-computation",
+        "construction-built-environment",
+        "ai-agents-developer-infrastructure"
+      ],
+      "problem_type_briefs": [
+        "provable-compliance-outcomes",
+        "data-that-cannot-move",
+        "expert-time-and-throughput"
+      ],
+      "subtheme_ids": [
+        "confidential-workloads-ai",
+        "cross-org-collaboration",
+        "in-app-data-protection",
+        "identity-access",
+        "decentralised-confidential",
+        "financial-ops-software",
+        "progress-quality-verification",
+        "existing-conditions-capture",
+        "schedule-contract-risk",
+        "field-task-robotics",
+        "building-production-housing",
+        "coding-capacity-agents",
+        "large-codebase-context",
+        "private-coding-ai",
+        "agent-builder-infrastructure",
+        "customer-service-resolution",
+        "company-knowledge-and-research",
+        "legal-finance-document-work",
+        "work-without-engineers"
+      ],
+      "under_explored_role_clusters": [
+        {
+          "cluster_id": "rc-d13-01",
+          "title_plain": "Contract Reading and Legal Tool Builders",
+          "title_technical": "Legal AI Workflow & Contract Extraction Engineers",
+          "posting_count": 32,
+          "company_count": 10,
+          "sample_companies": [
+            "Harvey",
+            "Motive",
+            "Instacart",
+            "Flexport",
+            "Samsara"
+          ],
+          "sample_titles": [
+            "Legal Product Architect",
+            "Commercial Counsel, Sales",
+            "Staff Software Engineer, Site Reliability Engineer",
+            "Legislative Counsel"
+          ],
+          "why_under_explored": "Clause risk extraction across construction, corporate, and procurement contracts requires domain-tuned schemas beyond generic document summarization.",
+          "startup_gap_note": "Legal workflow startups hire product architects to translate messy legal review into deterministic pipelines with thin cross-firm standards.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d13-02",
+          "title_plain": "Exact Legal Quote Verifiers",
+          "title_technical": "E-Discovery Citation & Sub-Span Grounding Architects",
+          "posting_count": 16,
+          "company_count": 5,
+          "sample_companies": [
+            "Harvey",
+            "Orbital",
+            "Reflection AI",
+            "Level Access",
+            "Everlaw"
+          ],
+          "sample_titles": [
+            "Legal Product Architect",
+            "Senior Software Engineer, AI Platform",
+            "Legal Engineer (In-House)",
+            "Innovation Product Manager"
+          ],
+          "why_under_explored": "Courtroom e-discovery and regulatory filings cannot tolerate ungrounded claims or missing character offsets across multi-thousand-page records.",
+          "startup_gap_note": "Legal AI platforms build proprietary grading harnesses internally while open sub-span legal citation verification benchmarks remain scarce.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d13-03",
+          "title_plain": "Privacy Law and Audit Trail Engineers",
+          "title_technical": "Regulatory Compliance & Privacy Provenance Engineers",
+          "posting_count": 12,
+          "company_count": 6,
+          "sample_companies": [
+            "Harvey",
+            "Instacart",
+            "Vanta",
+            "SpotDraft",
+            "Motive"
+          ],
+          "sample_titles": [
+            "Staff Software Engineer, Site Reliability Engineer",
+            "Engineering Manager, Model Infrastructure",
+            "Legislative Counsel",
+            "Senior Product Security Engineer"
+          ],
+          "why_under_explored": "Confidential computing, zero-knowledge identity verification, and automated compliance evidence collection require cryptographic provenance.",
+          "startup_gap_note": "Compliance and encrypted-query vendors bridge legal rules and cryptography with specialized trust and security engineers.",
+          "status_tag": "Public evidence"
+        }
+      ],
+      "skill_demand_gaps": [
+        {
+          "gap_id": "gap-d13-01",
+          "skill_plain": "Pulling exact rules and risks out of long contracts",
+          "skill_technical": "Clause-level contract risk extraction, heading-aware chunking, and legal workflow orchestration",
+          "demand_signals": "Legal AI postings ask for engineers who translate messy contract and litigation work into structured pipelines.",
+          "supply_bottleneck": "Few engineering teams combine legal document structure parsing with deterministic extraction contracts.",
+          "linked_packages": [
+            "chunk-provenance",
+            "citation-verifier"
+          ],
+          "evidence_span_examples": [
+            "Harvey (Legal Product Architect): grading hundreds of answers, breaking down thousands of documents",
+            "Harvey (Legal Product Architect): Build proprietary benchmarks and datasets to evaluate models and model systems ... translate complex business and legal requirements into technical solutions",
+            "Harvey (Legal Engineer (In-House)): Legal Engineers lead discovery, demos, trainings, and onboarding alongside our AEs and CSMs."
+          ]
+        },
+        {
+          "gap_id": "gap-d13-02",
+          "skill_plain": "Checking every legal answer against its source quote",
+          "skill_technical": "Sub-span legal citation verification, proprietary grading harnesses, and abstention gates",
+          "demand_signals": "Legal AI labs recruit architects to build evaluation frameworks, answer graders, and context-window controls.",
+          "supply_bottleneck": "Open legal retrieval benchmarks lag behind firm-specific accuracy and citation-offset requirements.",
+          "linked_packages": [
+            "hybrid-rag-eval",
+            "eval-gate"
+          ],
+          "evidence_span_examples": [
+            "Harvey (Legal Product Architect): grading hundreds of answers, breaking down thousands of documents",
+            "Harvey (Legal Product Architect): Build proprietary benchmarks and datasets to evaluate models and model systems ... translate complex business and legal requirements into technical solutions",
+            "Harvey (Senior Software Engineer, AI Platform): Build evaluation frameworks and tooling that let every team across Harvey iterate on AI quality effectively."
+          ]
+        },
+        {
+          "gap_id": "gap-d13-03",
+          "skill_plain": "Keeping client data private and proving rule compliance",
+          "skill_technical": "Confidential-compute cross-org queries, encrypted compliance evidence, and policy-based serving gateways",
+          "demand_signals": "Legal and compliance platforms emphasize trust engineering, secure design, and policy-based infrastructure.",
+          "supply_bottleneck": "Encrypted query processing and regulatory control-plane evidence remain isolated from legal search stacks.",
+          "linked_packages": [
+            "consent-lineage-kit",
+            "lineage-guard"
+          ],
+          "evidence_span_examples": [
+            "Harvey (Engineering Manager, Model Infrastructure): inference platforms, model gateways, traffic routing systems, or policy-based serving infrastructure ... large-scale observability platforms",
+            "Harvey (Senior Product Security Engineer): Incorporate secure design principles at every stage of development",
+            "Harvey (Trust Engineer): map compliance and control requirements to technical implementations ... AI-powered workflows or agents using LLMs"
+          ]
+        }
+      ],
+      "startup_hiring_mappings": [
+        {
+          "entity_id": "d13-document-crunch",
+          "name": "Document Crunch",
+          "sl_slug": "document-crunch",
+          "sl_theme": "construction-built-environment",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d13-blindata",
+          "name": "Blindata",
+          "sl_slug": "blindata",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d13-duality-technologies",
+          "name": "Duality Technologies",
+          "sl_slug": "duality-technologies",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d13-enveil",
+          "name": "Enveil",
+          "sl_slug": "enveil",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d13-privado-id",
+          "name": "Privado ID",
+          "sl_slug": "privado-id",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d13-cluster-legal-ediscovery",
+          "name": "Legal Review, E-Discovery & Compliance Cluster",
+          "sl_slug": null,
+          "sl_theme": "ai-agents-developer-infrastructure",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Everlaw",
+          "sqlite_posting_count": 3,
+          "sqlite_themes": [
+            "T01",
+            "T03",
+            "T15"
+          ],
+          "hired_role_clusters": [
+            "rc-d13-01",
+            "rc-d13-02"
+          ],
+          "hiring_signal_status": "thin_ats_coverage"
+        }
+      ]
+    },
+    {
+      "domain_id": "D14",
+      "wave": "wave-3",
+      "name": "Adaptive Education, Creative Tooling & Content Provenance",
+      "plain_name": "Learning Tools & Media Proof",
+      "flagship_products": [
+        "Auralis Voice OS",
+        "Voice Turn Latency",
+        "VeriCite RAG",
+        "DataForge Align"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T11"
+      ],
+      "secondary_theme_ids": [
+        "T12"
+      ],
+      "primary_postings_count": 49,
+      "including_secondary_postings_count": 49,
+      "unique_companies_count": 17,
+      "startups_landscape_themes": [
+        "speech-voice",
+        "ai-agents-developer-infrastructure"
+      ],
+      "problem_type_briefs": [
+        "expert-time-and-throughput",
+        "software-and-ai-security"
+      ],
+      "subtheme_ids": [
+        "speech-recognition-apis",
+        "phone-voice-agents",
+        "voiceover-production",
+        "media-localisation-performance",
+        "consumer-voice",
+        "measuring-people-in-conversation",
+        "synthetic-voice-fraud",
+        "coding-capacity-agents",
+        "large-codebase-context",
+        "private-coding-ai",
+        "agent-builder-infrastructure",
+        "customer-service-resolution",
+        "company-knowledge-and-research",
+        "legal-finance-document-work",
+        "work-without-engineers"
+      ],
+      "under_explored_role_clusters": [
+        {
+          "cluster_id": "rc-d14-01",
+          "title_plain": "Adaptive Learning and Test Measurers",
+          "title_technical": "Learning Science, Psychometrics & Assessment AI Engineers",
+          "posting_count": 29,
+          "company_count": 10,
+          "sample_companies": [
+            "Duolingo",
+            "Coursera",
+            "Meraki Labs",
+            "Kira Learning",
+            "OpenAI"
+          ],
+          "sample_titles": [
+            "Proctor Quality and Learning Manager, Scaling Operations",
+            "AI Research Engineer, New PhD Graduate",
+            "Founding AI Engineer - Proofline",
+            "ML Engineer - NuPlay (Nurix AI)"
+          ],
+          "why_under_explored": "Effective tutoring and adaptive assessments require psychometric item calibration and pedagogy guardrails rather than open-ended chat.",
+          "startup_gap_note": "Education platforms recruit applied AI and learning research engineers while verifiable retrieval-to-curriculum evaluation remains fragmented.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d14-02",
+          "title_plain": "Audio, Video and 3D Tool Builders",
+          "title_technical": "Multimodal Creative Tooling & Creator Workflow Engineers",
+          "posting_count": 4,
+          "company_count": 3,
+          "sample_companies": [
+            "Meraki Labs",
+            "Pika",
+            "Duolingo"
+          ],
+          "sample_titles": [
+            "ML Engineer - NuPlay (Nurix AI)",
+            "Forward Deployed Engineer, Applied AI",
+            "Staff AI Research Engineer, Speech Recognition",
+            "Principal Physicist & Curriculum Developer"
+          ],
+          "why_under_explored": "Stem separation, multilingual dubbing, and 3D world generation demand frame-accurate temporal control and creator-in-the-loop editing.",
+          "startup_gap_note": "Creative AI startups hire post-training and multimodal systems engineers while cross-modal latency and editability tools stay proprietary.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d14-03",
+          "title_plain": "Media Consent and Student Safety Leads",
+          "title_technical": "Content Provenance, Watermarking & EdTech Safety Leads",
+          "posting_count": 5,
+          "company_count": 4,
+          "sample_companies": [
+            "Coursera",
+            "AudioEye",
+            "Duolingo",
+            "Playlab"
+          ],
+          "sample_titles": [
+            "Staff Software Engineer",
+            "Proctor Quality and Learning Manager, Scaling Operations",
+            "Senior Software Engineer, Applied AI & Customer Solutions",
+            "Staff Platform Engineer"
+          ],
+          "why_under_explored": "Voice-actor consent verification, C2PA media provenance, and WCAG accessibility compliance rarely appear in generic consumer AI postings.",
+          "startup_gap_note": "Accessibility and voice-licensing firms enforce strict consent and code-review standards ahead of generalized industry watermarking norms.",
+          "status_tag": "Public evidence"
+        }
+      ],
+      "skill_demand_gaps": [
+        {
+          "gap_id": "gap-d14-01",
+          "skill_plain": "Checking tutoring tools against real learning results",
+          "skill_technical": "Psychometric item calibration, retrieval evaluation harnesses, and learner outcome regression tests",
+          "demand_signals": "Education AI teams recruit researchers and applied engineers to own retrieval evals and learner ROI.",
+          "supply_bottleneck": "Adaptive assessment teams lack shared automated harnesses linking retrieval grounding to student mastery.",
+          "linked_packages": [
+            "eval-gate",
+            "llm-judge-calib"
+          ],
+          "evidence_span_examples": [
+            "Duolingo (AI Research Engineer, New PhD Graduate): Identify problems, prototype solutions, evaluate their return on investment, and then implement the best solution at scale to improve the lives of our millions of learners each day",
+            "Meraki Labs (Founding AI Engineer - Proofline): Own retrieval evaluation: build the harness, set the metrics, prove improvement release over release.",
+            "Meraki Labs (Founding AI Engineer - Proofline): Own retrieval evaluation: build the harness, set the metrics, prove improvement release over release"
+          ]
+        },
+        {
+          "gap_id": "gap-d14-02",
+          "skill_plain": "Keeping voice, video and learning tools fast and clear",
+          "skill_technical": "Multilingual ASR/TTS post-training, creative media fine-tuning, and low-latency workflow hardening",
+          "demand_signals": "Creative and multilingual learning firms hire engineers for custom ASR/TTS optimization and model fine-tuning.",
+          "supply_bottleneck": "Multimodal post-training and production creative editing workflows require rare audio-video systems skill.",
+          "linked_packages": [
+            "voice-turn-latency",
+            "workflow-roi-calc"
+          ],
+          "evidence_span_examples": [
+            "Meraki Labs (ML Engineer - NuPlay (Nurix AI)): self-learning agents capable of continuous improvement by observing human workflows and feedback",
+            "Meraki Labs (ML Engineer - NuPlay (Nurix AI)): autonomous, multilingual agents capable of complex reasoning, contextual understanding, and end-to-end workflow ownership",
+            "Meraki Labs (ML Engineer - NuPlay (Nurix AI)): Design, train, and optimize custom ASR/TTS models to overcome limitations of Sarvam ASR and improve accuracy across Indian multilingual settings"
+          ]
+        },
+        {
+          "gap_id": "gap-d14-03",
+          "skill_plain": "Checking voice consent, media labels and student safety",
+          "skill_technical": "C2PA watermarking, synthetic voice consent registries, and WCAG accessibility compliance gates",
+          "demand_signals": "EdTech and accessibility startups stress responsible AI standards across testing, security, and data handling.",
+          "supply_bottleneck": "Voice consent verification, watermarking, and accessibility checks remain bolted on after product release.",
+          "linked_packages": [
+            "consent-lineage-kit",
+            "policy-as-tests"
+          ],
+          "evidence_span_examples": [
+            "AudioEye (Staff Software Engineer): accessibility software engineering",
+            "AudioEye (Staff Software Engineer): Title: Staff Software Engineer; Description excerpt: Help define team standards for responsible AI use across code review, testing, security, and data handling.",
+            "Duolingo (Proctor Quality and Learning Manager, Scaling Operations): human and AI-assisted workflows meet rigorous accuracy standards before and after deployment"
+          ]
+        }
+      ],
+      "startup_hiring_mappings": [
+        {
+          "entity_id": "d14-audioshake",
+          "name": "AudioShake",
+          "sl_slug": "audioshake",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d14-respeecher",
+          "name": "Respeecher",
+          "sl_slug": "respeecher",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d14-wellsaid-labs",
+          "name": "WellSaid Labs",
+          "sl_slug": "wellsaid-labs",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d14-papercup",
+          "name": "Papercup",
+          "sl_slug": "papercup",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d14-yoodli",
+          "name": "Yoodli",
+          "sl_slug": "yoodli",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d14-cluster-adaptive-edtech",
+          "name": "Adaptive Education & Psychometrics Cluster",
+          "sl_slug": null,
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Duolingo",
+          "sqlite_posting_count": 12,
+          "sqlite_themes": [
+            "T11",
+            "T15"
+          ],
+          "hired_role_clusters": [
+            "rc-d14-01",
+            "rc-d14-02",
+            "rc-d14-03"
+          ],
+          "hiring_signal_status": "direct_ats_match"
+        }
+      ]
+    },
+    {
+      "domain_id": "D15",
+      "wave": "wave-3",
+      "name": "Precision Agriculture, Water Infrastructure & Earth Observation",
+      "plain_name": "Farms, Water & Earth Sensors",
+      "flagship_products": [
+        "FleetCarbon dMRV",
+        "Sim2Real Envelope",
+        "Gauntlet Sim2Real",
+        "Grid Forecast Dispatch"
+      ],
+      "primary_theme_ids": [
+        "T13",
+        "T15"
+      ],
+      "secondary_theme_ids": [
+        "T07"
+      ],
+      "primary_postings_count": 23,
+      "including_secondary_postings_count": 23,
+      "unique_companies_count": 6,
+      "startups_landscape_themes": [
+        "water-agtech-foodtech",
+        "climate-adaptation-resilience"
+      ],
+      "problem_type_briefs": [
+        "seeing-physical-assets",
+        "physical-labour-shortage",
+        "grower-economics",
+        "provable-compliance-outcomes"
+      ],
+      "subtheme_ids": [
+        "local-indoor-produce",
+        "field-robots",
+        "crop-inputs-and-soil",
+        "corporate-water-carbon",
+        "grower-operations",
+        "plant-health-ingredients",
+        "utility-network-asset-risk",
+        "wildfire-detection-and-planning",
+        "physical-risk-analytics",
+        "parametric-disaster-cover",
+        "emissions-accounting",
+        "carbon-credit-and-restoration-trust",
+        "theme-mismatch-cyber"
+      ],
+      "under_explored_role_clusters": [
+        {
+          "cluster_id": "rc-d15-01",
+          "title_plain": "Farm Robot and Vision Builders",
+          "title_technical": "Rugged Field & Crop Perception Robotics Engineers",
+          "posting_count": 10,
+          "company_count": 4,
+          "sample_companies": [
+            "Orchard Robotics",
+            "Burro",
+            "Jua.ai",
+            "Agtonomy"
+          ],
+          "sample_titles": [
+            "Field Operations Technician (Santa Rosa, CA)",
+            "Sales Development Representative",
+            "Senior Robotics Software Engineer (Perception & Localization)",
+            "Robotics Software Engineer (Perception & Localization)"
+          ],
+          "why_under_explored": "Orchard canopies, soil weeds, and outdoor dust break indoor warehouse vision models and demand rugged stereo/GNSS localization.",
+          "startup_gap_note": "Field robotics startups hire perception, testing, and field operations engineers with limited shared open agricultural fault datasets.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d15-02",
+          "title_plain": "Satellite, Weather and Earth Modelers",
+          "title_technical": "Earth Observation, Weather & Geospatial Modeling Engineers",
+          "posting_count": 7,
+          "company_count": 3,
+          "sample_companies": [
+            "Jua.ai",
+            "Jupiter Intelligence",
+            "Planet"
+          ],
+          "sample_titles": [
+            "Sales Development Representative",
+            "Customer Success Manager",
+            "Key Account Manager",
+            "Quantitative Economic Modeler - Contractor"
+          ],
+          "why_under_explored": "High-resolution weather physics, orbital imagery, and Xarray/Polars geospatial pipelines require scientific computing alongside ML inference.",
+          "startup_gap_note": "Earth-observation and climate-hazard firms recruit specialized geospatial engineers while cross-sensor calibration pipelines remain siloed.",
+          "status_tag": "Public evidence"
+        },
+        {
+          "cluster_id": "rc-d15-03",
+          "title_plain": "Field Sensor and Water Data Checkers",
+          "title_technical": "Agricultural Telemetry Validation & Water Resilience Leads",
+          "posting_count": 14,
+          "company_count": 6,
+          "sample_companies": [
+            "Jua.ai",
+            "Planet",
+            "Orchard Robotics",
+            "Burro",
+            "Jupiter Intelligence"
+          ],
+          "sample_titles": [
+            "Sales Development Representative",
+            "Chief of Staff",
+            "Senior Software Development Engineer In Test",
+            "Key Account Manager"
+          ],
+          "why_under_explored": "Verifying irrigation savings, soil telemetry, and satellite firmware updates before rollout demands rigorous system validation and anti-double-counting ledgers.",
+          "startup_gap_note": "Satellite and farm-telemetry teams maintain custom validation suites while auditable water and carbon verification schemas remain nascent.",
+          "status_tag": "Public evidence"
+        }
+      ],
+      "skill_demand_gaps": [
+        {
+          "gap_id": "gap-d15-01",
+          "skill_plain": "Keeping farm robots safe across rough outdoor fields",
+          "skill_technical": "Stereo-depth and GNSS crop localization, field-robot perception, and sensor-fault abort telemetry",
+          "demand_signals": "Agricultural robotics postings ask for stereo/GNSS sensor fusion, edge vision models, and field validation.",
+          "supply_bottleneck": "Outdoor dust, uneven terrain, and variable canopies break indoor perception models without custom safety envelopes.",
+          "linked_packages": [
+            "sim2real-envelope",
+            "sensor-fault-abort"
+          ],
+          "evidence_span_examples": [
+            "Orchard Robotics (Field Operations Technician (Santa Rosa, CA)): Provide hands-on support, troubleshooting, and training for our FruitScope vision systems.",
+            "Orchard Robotics (Field Operations Technician (Santa Rosa, CA)): scan their fields with our AI-powered camera systems",
+            "Orchard Robotics (Robotics Software Engineer (Perception & Localization)): We are looking for a Robotics Software Engineer to invent creative, practical, and robust solutions to real-world computer vision problems relating to perception and localization."
+          ]
+        },
+        {
+          "gap_id": "gap-d15-02",
+          "skill_plain": "Turning satellite and weather feeds into clear field forecasts",
+          "skill_technical": "Xarray/Polars geospatial pipelines, physics-informed weather simulation, and hazard risk translation",
+          "demand_signals": "Earth-observation and weather startups hire for Xarray/Polars geospatial computing and climate hazard modeling.",
+          "supply_bottleneck": "Numerical earth modeling and commercial risk translation sit in separate academic and finance silos.",
+          "linked_packages": [
+            "grid-forecast-dispatch",
+            "fleet-telemetry-pack"
+          ],
+          "evidence_span_examples": [
+            "Jua.ai (Customer Success Manager): supporting customers through ... Jua’s AI-powered weather intelligence platform",
+            "Jua.ai (Customer Success Manager): Analyze and communicate weather and market data insights that influence trading strategies and decision-making",
+            "Jua.ai (Key Account Manager): Lead onboarding and technical integrations, helping customers connect to Jua’s APIs, data pipelines, and analytics tools."
+          ]
+        },
+        {
+          "gap_id": "gap-d15-03",
+          "skill_plain": "Checking water savings and field sensor logs for errors",
+          "skill_technical": "dMRV water/carbon anti-double-counting ledgers, firmware validation, and repeatable field test harnesses",
+          "demand_signals": "Satellite and field-telemetry firms stress repeatable testing, firmware validation, and measurable operational SLAs.",
+          "supply_bottleneck": "Auditable field telemetry and firmware regression checks lack standardized cross-fleet verification packs.",
+          "linked_packages": [
+            "regulated-audit-pack",
+            "drift-sentinel"
+          ],
+          "evidence_span_examples": [
+            "Jua.ai (Customer Success Manager): Analyze and communicate weather and market data insights that influence trading strategies and decision-making",
+            "Jua.ai (Chief of Staff): Build lightweight dashboards and operating rhythms that help the team learn from data that's still evolving",
+            "Orchard Robotics (Robotics Software Engineer (Perception & Localization)): Title: Robotics Software Engineer (Perception & Localization); Description excerpt: Fuse sensor data (stereo depth, GNSS, etc) to localize our camera system in a farm.."
+          ]
+        }
+      ],
+      "startup_hiring_mappings": [
+        {
+          "entity_id": "d15-carbon-robotics",
+          "name": "Carbon Robotics",
+          "sl_slug": "carbon-robotics",
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d15-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d15-kilimo",
+          "name": "Kilimo",
+          "sl_slug": "kilimo",
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d15-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d15-waterplan",
+          "name": "Waterplan",
+          "sl_slug": "waterplan",
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d15-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d15-onesoil",
+          "name": "OneSoil",
+          "sl_slug": "onesoil",
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d15-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d15-jupiter-intelligence",
+          "name": "Jupiter Intelligence",
+          "sl_slug": "jupiter-intelligence",
+          "sl_theme": "climate-adaptation-resilience",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Jupiter Intelligence",
+          "sqlite_posting_count": 1,
+          "sqlite_themes": [
+            "T13"
+          ],
+          "hired_role_clusters": [
+            "rc-d15-02",
+            "rc-d15-03"
+          ],
+          "hiring_signal_status": "thin_ats_coverage"
+        },
+        {
+          "entity_id": "d15-cluster-ag-earth-telemetry",
+          "name": "Field Robotics & Earth Telemetry Cluster",
+          "sl_slug": null,
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Orchard Robotics",
+          "sqlite_posting_count": 8,
+          "sqlite_themes": [
+            "T11",
+            "T13"
+          ],
+          "hired_role_clusters": [
+            "rc-d15-01",
+            "rc-d15-03"
+          ],
+          "hiring_signal_status": "direct_ats_match"
+        }
+      ]
     }
   ],
   "company_index": [
@@ -3532,7 +4583,7 @@
     },
     {
       "company": "Harvey",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D13",
       "posting_count": 51,
       "theme_ids": [
         "T01",
@@ -4014,7 +5065,7 @@
     },
     {
       "company": "Ramp",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 15,
       "theme_ids": [
         "T06",
@@ -4142,7 +5193,7 @@
     },
     {
       "company": "Duolingo",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 12,
       "theme_ids": [
         "T11",
@@ -4184,7 +5235,7 @@
     },
     {
       "company": "Brex",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 11,
       "theme_ids": [
         "T06",
@@ -4194,7 +5245,7 @@
     },
     {
       "company": "Coalition",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D12",
       "posting_count": 11,
       "theme_ids": [
         "T06",
@@ -4335,7 +5386,7 @@
     },
     {
       "company": "Alloy",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D6",
       "posting_count": 9,
       "theme_ids": [
         "T02",
@@ -4381,7 +5432,7 @@
     },
     {
       "company": "Robinhood",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 9,
       "theme_ids": [
         "T01",
@@ -4391,7 +5442,7 @@
     },
     {
       "company": "Upstart",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D12",
       "posting_count": 9,
       "theme_ids": [
         "T06",
@@ -4412,7 +5463,7 @@
     },
     {
       "company": "Affirm",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 8,
       "theme_ids": [
         "T06",
@@ -4422,7 +5473,7 @@
     },
     {
       "company": "Coursera",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 8,
       "theme_ids": [
         "T11",
@@ -4441,7 +5492,7 @@
     },
     {
       "company": "Kira Learning",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 8,
       "theme_ids": [
         "T01",
@@ -4462,7 +5513,7 @@
     },
     {
       "company": "Orchard Robotics",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 8,
       "theme_ids": [
         "T11",
@@ -4576,7 +5627,7 @@
     },
     {
       "company": "Jua.ai",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 7,
       "theme_ids": [
         "T13"
@@ -4626,7 +5677,7 @@
     },
     {
       "company": "Sardine",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 7,
       "theme_ids": [
         "T01",
@@ -4789,7 +5840,7 @@
     },
     {
       "company": "Meraki Labs",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 5,
       "theme_ids": [
         "T15"
@@ -4839,7 +5890,7 @@
     },
     {
       "company": "Plaid",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 5,
       "theme_ids": [
         "T06"
@@ -4848,7 +5899,7 @@
     },
     {
       "company": "Playlab",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D1",
       "posting_count": 5,
       "theme_ids": [
         "T03",
@@ -5031,7 +6082,7 @@
     },
     {
       "company": "NODA AI",
-      "primary_domain_id": "D11",
+      "primary_domain_id": "D6",
       "posting_count": 4,
       "theme_ids": [
         "T03",
@@ -5098,7 +6149,7 @@
     },
     {
       "company": "Planet",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 4,
       "theme_ids": [
         "T13"
@@ -5255,7 +6306,7 @@
     },
     {
       "company": "Agtonomy",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 3,
       "theme_ids": [
         "T07",
@@ -5372,7 +6423,7 @@
     },
     {
       "company": "Everlaw",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D4",
       "posting_count": 3,
       "theme_ids": [
         "T01",
@@ -5508,7 +6559,7 @@
     },
     {
       "company": "Pace",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D12",
       "posting_count": 3,
       "theme_ids": [
         "T06",
@@ -5669,7 +6720,7 @@
     },
     {
       "company": "Burro",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 2,
       "theme_ids": [
         "T13"
@@ -5855,7 +6906,7 @@
     },
     {
       "company": "Khan Academy",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 2,
       "theme_ids": [
         "T15"
@@ -5864,7 +6915,7 @@
     },
     {
       "company": "Level Access",
-      "primary_domain_id": "D2",
+      "primary_domain_id": "D6",
       "posting_count": 2,
       "theme_ids": [
         "T02",
@@ -5921,7 +6972,7 @@
     },
     {
       "company": "Midjourney",
-      "primary_domain_id": "D10",
+      "primary_domain_id": "D3",
       "posting_count": 2,
       "theme_ids": [
         "T04",
@@ -5976,7 +7027,7 @@
     },
     {
       "company": "Parloa",
-      "primary_domain_id": "D10",
+      "primary_domain_id": "D6",
       "posting_count": 2,
       "theme_ids": [
         "T11",
@@ -6051,7 +7102,7 @@
     },
     {
       "company": "Swarm Aero",
-      "primary_domain_id": "D11",
+      "primary_domain_id": "D6",
       "posting_count": 2,
       "theme_ids": [
         "T11",
@@ -6189,7 +7240,7 @@
     },
     {
       "company": "Airwallex",
-      "primary_domain_id": "D1",
+      "primary_domain_id": "D12",
       "posting_count": 1,
       "theme_ids": [
         "T06"
@@ -6243,7 +7294,7 @@
     },
     {
       "company": "AudioEye",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -6486,7 +7537,7 @@
     },
     {
       "company": "Ello",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -6675,7 +7726,7 @@
     },
     {
       "company": "Instructure",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -6684,7 +7735,7 @@
     },
     {
       "company": "Jupiter Intelligence",
-      "primary_domain_id": "D9",
+      "primary_domain_id": "D15",
       "posting_count": 1,
       "theme_ids": [
         "T13"
@@ -6738,7 +7789,7 @@
     },
     {
       "company": "Litify",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D13",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -6855,7 +7906,7 @@
     },
     {
       "company": "Orbital",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D13",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -6918,7 +7969,7 @@
     },
     {
       "company": "PrairieLearn",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 1,
       "theme_ids": [
         "T15"
@@ -7233,7 +8284,7 @@
     },
     {
       "company": "accessiBe",
-      "primary_domain_id": "D6",
+      "primary_domain_id": "D14",
       "posting_count": 1,
       "theme_ids": [
         "T15"

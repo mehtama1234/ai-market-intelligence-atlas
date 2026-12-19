@@ -8,7 +8,7 @@
   "$defs": {
     "domainId": {
       "type": "string",
-      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
     }
   },
   "properties": {
@@ -17,7 +17,7 @@
     "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
     "entries": {
       "type": "array",
-      "minItems": 88,
+      "minItems": 120,
       "items": {
         "oneOf": [
           {

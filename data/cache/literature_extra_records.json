@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "captured_at": "2026-12-18",
-  "generated_at_utc": "2026-12-18T16:45:00Z",
+  "generated_at_utc": "2026-12-18T21:00:00Z",
   "records": [
     {
       "paper_id": "lit-d1-01",
@@ -5565,6 +5565,2092 @@
           "sources": [
             "https://doi.org/10.2514/6.2026-1091",
             "repo://silentgrid-c2"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-01",
+      "domain_id": "D12",
+      "venue": "Computational Economics 2021",
+      "doi": "10.1007/s10614-020-10042-0",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1007/s10614-020-10042-0",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Post-hoc Shapley feature attributions shift when correlated borrower features are perturbed across loan cohorts.",
+        "Lenders still need deterministic adverse-action code mapping and signed audit packets for model risk committees."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-01",
+        "rc-d12-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d12-fico",
+          "opportunity_summary": "Pair Shapley risk explanations with cryptographic audit packets outside Fair Isaac training-proximity claims."
+        },
+        {
+          "patent_entry_id": "pat-d12-cluster-fintech-underwriting",
+          "opportunity_summary": "Enforce plain-language underwriting data checks before computing credit risk scores and borrower denial reasons."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Banks reject black-box loan models because regulators require clear reasons whenever credit is denied.",
+          "technical": "Complex gradient-boosted and neural credit default models lack transparent feature-level explanations required under banking model risk rules.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Simple linear scorecards miss non-linear risk patterns, while complex models hide how variables interact.",
+          "technical": "Nonlinear default surfaces across small-business balance sheets defy linear logistic regression, yet naive local surrogates disagree globally.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Computes Shapley game-theory scores for every borrower input so underwriters can group risky applicants and explain each decision.",
+          "technical": "Combines XGBoost default prediction with Shapley value attribution and correlation-network clustering across 15,000 SME lending records.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Showed lenders can keep high default prediction accuracy while generating consistent borrower-level risk explanations.",
+          "technical": "Demonstrated Shapley-clustered credit models match black-box AUC while surfacing interpretable financial ratio drivers for supervisors.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Explainable underwriting wins faster bank compliance approval, cutting months of manual model review fees.",
+          "technical": "Shortens SR 11-7 and ECOA adverse-action validation cycles, unlocking nonlinear ML adoption in regulated commercial credit.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Risk teams attach explanation generators to loan scoring services and store signed reports for bank examiners.",
+          "technical": "Deployed inside credit underwriting APIs and model-risk-management dashboards feeding compliance review queues.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "GPU-SPV Credit pairs borrower coverage math with strict hold rules and signed underwriting audit packs.",
+          "technical": "gpuspv-credit evaluate_spv() enforces DSCR/utilization/haircut thresholds alongside advisory reserve gates and Semantic Trust Plane OKF proof packets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1007/s10614-020-10042-0",
+            "repo://gpuspv-credit",
+            "repo://semantic-trust-plane"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-02",
+      "domain_id": "D12",
+      "venue": "European Journal of Operational Research 2022",
+      "doi": "10.1016/j.ejor.2021.06.023",
+      "arxiv_id": "2103.01907",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1016/j.ejor.2021.06.023",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Fairness adjustments applied only during training degrade when macroeconomic default rates shift.",
+        "Lenders lack automated multi-jurisdiction audit trails linking profit-fairness thresholds to regulatory sign-offs."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-01",
+        "rc-d12-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d12-fico",
+          "opportunity_summary": "Add post-processing fairness threshold auditing alongside Fair Isaac training-proximity confidence scores."
+        },
+        {
+          "patent_entry_id": "pat-d12-cluster-fintech-underwriting",
+          "opportunity_summary": "Pair fair lending cutoff gates with plain-text underwriting data quality checks."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Automated credit models can unfairly penalize protected groups even when gender or race columns are removed.",
+          "technical": "Credit scoring algorithms inherit proxy biases across correlated borrower features, violating fair-lending mandates unless explicitly constrained.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023",
+            "https://arxiv.org/abs/2103.01907"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Different fairness definitions conflict mathematically, and strict group quotas can sharply reduce bank loan profits.",
+          "technical": "Demographic parity, equalized odds, and separation cannot be simultaneously satisfied, creating non-trivial profit-fairness Pareto frontiers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Compares bias fixes before, during, and after training across real loan portfolios to measure exact profit impacts.",
+          "technical": "Benchmarks pre-processing, in-processing, and group-specific threshold post-processing across seven real-world consumer credit datasets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved simple cutoff adjustments after scoring cut group bias sharply with very little lost lending profit.",
+          "technical": "Demonstrated post-processing separation thresholds reduce algorithmic discrimination at minimal expected-profit cost versus retraining.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Post-scoring fairness tuning avoids costly model rebuilds and shields fintech lenders from fair-lending fines.",
+          "technical": "Enables rapid fair-lending calibration on existing underwriting scores, lowering compliance audit friction and regulatory penalty exposure.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Credit risk and compliance teams test group thresholds before release and monitor drift after launch.",
+          "technical": "Integrated into pre-release underwriting validation suites and continuous fair-lending monitoring pipelines.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane certifies fairness and policy checks with signed proof packets before models approve loans.",
+          "technical": "semantic-trust-plane compliance_engine.py and OKF-Exchange v1 proof packets create tamper-evident fair-lending audit trails.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.ejor.2021.06.023",
+            "repo://semantic-trust-plane"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-03",
+      "domain_id": "D12",
+      "venue": "NeurIPS 2019",
+      "doi": "10.48550/arXiv.1907.00503",
+      "arxiv_id": "1907.00503",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/1907.00503",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Synthetic tabular generators can still memorize rare high-net-worth outliers without differential privacy bounds.",
+        "Relational multi-table bank ledgers lose foreign-key integrity under single-table generative modeling."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-01",
+        "rc-d12-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d12-hazy",
+          "opportunity_summary": "Combine conditional tabular synthesis with differential privacy guarantees beyond Hazy cluster-sampling patents."
+        },
+        {
+          "patent_entry_id": "pat-d12-evervault",
+          "opportunity_summary": "Pair tokenized payment vaults with synthetic test data streams so engineers never debug on live card records."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Banks cannot hand real customer transaction tables to external engineers or model testers without breaking privacy laws.",
+          "technical": "Enterprise financial tabular datasets contain sensitive PII and skewed mixed-type distributions that restrict cross-team ML development.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Financial spreadsheets mix exact categories with multi-peaked dollar amounts that standard generators distort badly.",
+          "technical": "Non-Gaussian continuous columns and highly imbalanced discrete categories cause mode collapse in standard tabular GANs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Rescales continuous columns into smooth bell curves and samples rare categories evenly during conditional training.",
+          "technical": "CTGAN applies variational Gaussian mixture mode-specific normalization and training-by-sampling conditioning on discrete columns.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became the core open baseline for creating realistic, privacy-safe synthetic banking and credit tables.",
+          "technical": "Outperformed Bayesian networks and early GANs across mixed-type tabular benchmarks, anchoring commercial synthetic data products.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Synthetic test tables let banks build underwriting tools months faster without waiting on legal data reviews.",
+          "technical": "Unlocks safe sandbox training and vendor evaluation, avoiding multi-quarter compliance holds on live customer tables.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Data platform and privacy teams generate synthetic mirrors of payment tables alongside tokenized live vaults.",
+          "technical": "Adopted via synthetic data platforms (SDV/Hazy) paired with inline PII tokenization gateways.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "DataForge Align filters synthetic training rows while TrustPlane Firewall keeps real card numbers inside protected vaults.",
+          "technical": "dataforge-align quality/dedup/privacy gates paired with trustplane-firewall Luhn/PII token vaults prevent raw financial leakage.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1907.00503",
+            "repo://dataforge-align",
+            "repo://trustplane-firewall"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-04",
+      "domain_id": "D12",
+      "venue": "ACM Web Conference (WWW) 2021",
+      "doi": "10.1145/3442381.3449989",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1145/3442381.3449989",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Graph neighborhood sampling adds millisecond tail latency during live card and agentic mandate authorization.",
+        "Cross-merchant fraud rings evade single-issuer graphs unless disputes carry signed mandate provenance."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d12-visa",
+          "opportunity_summary": "Combine cryptographic payment tokenization with real-time imbalanced graph fraud scoring."
+        },
+        {
+          "patent_entry_id": "pat-d12-evervault",
+          "opportunity_summary": "Run graph fraud feature extraction inside encrypted card-token enclaves without exposing raw PANs."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Payment fraudsters hide among millions of normal buyers by sharing devices, cards, and accounts in subtle rings.",
+          "technical": "Extreme class imbalance and camouflaged multi-relation connections degrade standard graph neural networks in transaction fraud detection.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Averaging neighbors across a payment graph washes out rare fraud signals when honest buyers outnumber fraudsters.",
+          "technical": "Standard GNN message passing over-smooths minority fraud node embeddings under heavy benign-majority neighborhood dilution.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Picks balanced training hubs and drops misleading links so the graph detector spots true fraud rings clearly.",
+          "technical": "PC-GNN uses label-balanced subgraph sampling and a distance-weighted neighbor selector across multi-relation fraud graphs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Lifted fraud recall sharply on real financial review and transaction networks without flooding teams with false alarms.",
+          "technical": "Improved F1 and AUC significantly over CARE-GNN and GraphSAGE on YelpChi and Amazon fraud benchmarks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Catching linked fraud rings while keeping false declines low saves card networks millions in chargebacks.",
+          "technical": "Reduces false-positive checkout friction and chargeback losses across high-velocity fintech and agentic payment rails.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Fraud decision teams combine graph ring scores with signed payment tokens and dispute logs.",
+          "technical": "Embedded into real-time payment risk engines alongside device intelligence and cryptographic mandate ledgers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Commerce OS ties payment risk checks to signed digital mandates and dispute proof bundles.",
+          "technical": "agentic-commerce-os Plane 2 Ed25519 AP2 mandate ledger (src/ledger.mjs) and dispute evidence bundles anchor fraud audit trails.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3442381.3449989",
+            "repo://agentic-commerce-os"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-05",
+      "domain_id": "D12",
+      "venue": "Annual Review of Financial Economics 2021",
+      "doi": "10.1146/annurev-financial-102620-103311",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1146/annurev-financial-102620-103311",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Long-horizon property and energy asset prices still lack standardized asset-level physical hazard calibration.",
+        "Parametric payout triggers require tamper-evident physical sensor telemetry to prevent basis-risk disputes."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-01",
+        "rc-d12-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d12-floodflash",
+          "opportunity_summary": "Link sensor-triggered parametric flood payouts to verifiable climate-risk pricing ledgers."
+        },
+        {
+          "patent_entry_id": "pat-d12-climate-x",
+          "opportunity_summary": "Build auditable property-level physical risk pricing engines without relying on opaque legacy catastrophe scores."
+        },
+        {
+          "patent_entry_id": "pat-d12-modo-energy",
+          "opportunity_summary": "Price grid transition and battery revenue volatility inside institutional credit underwriting workflows."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Banks and insurers struggle to price extreme floods, heat, and energy shifts into loans and property values.",
+          "technical": "Physical climate hazards and energy-transition policy shocks introduce fat-tailed, long-horizon valuation uncertainty across asset classes.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Historical weather records fail to capture future extremes, while sparse disclosures hide asset vulnerabilities.",
+          "technical": "Non-stationary physical hazard distributions and incomplete firm-level location disclosures break backward-looking actuarial pricing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Unifies asset pricing theory, real estate flood exposure studies, and transition risk hedging into one financial framework.",
+          "technical": "Synthesizes physical and transition climate risk pricing across equities, municipal bonds, mortgages, and parametric hedging instruments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Established how physical storm exposure and grid transition risk move real asset prices and insurance demand.",
+          "technical": "Provided empirical foundations showing flood and transition risks are priced into real estate and long-dated credit.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Accurate hazard pricing lets insurers offer fast sensor-triggered policies and helps lenders price asset risk.",
+          "technical": "Drives institutional spend on asset-level climate analytics, battery revenue forecasting, and parametric trigger coverage.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Underwriters and infrastructure lenders feed hazard scores and power forecasts directly into deal memos.",
+          "technical": "Adopted via commercial risk APIs integrated into mortgage underwriting, catastrophe insurance, and energy project finance.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "GPU-SPV Credit models infrastructure asset cashflows and safety reserves, while Agentic Commerce OS logs payout triggers.",
+          "technical": "gpuspv-credit DSCR/haircut covenant modeling and agentic-commerce-os signed settlement bundles support auditable asset and parametric underwriting.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1146/annurev-financial-102620-103311",
+            "repo://gpuspv-credit",
+            "repo://agentic-commerce-os"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d12-06",
+      "domain_id": "D12",
+      "venue": "EMNLP 2021",
+      "doi": "10.18653/v1/2021.emnlp-main.300",
+      "arxiv_id": "2109.00122",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Free-form financial language models frequently hallucinate multi-step arithmetic unless forced into symbolic program traces.",
+        "Regulatory model auditors still require deterministic lineage back to exact filing tables and cell coordinates."
+      ],
+      "downstream_job_roles": [
+        "rc-d12-02",
+        "rc-d12-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d12-cluster-fintech-underwriting",
+          "opportunity_summary": "Combine symbolic financial calculation programs with plain-text data-quality validation rules."
+        },
+        {
+          "patent_entry_id": "pat-inc-d12-fico",
+          "opportunity_summary": "Pair verifiable filing math traces with out-of-distribution confidence alerts for financial model governance."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Automated financial analysts must extract numbers from messy earnings reports and run multi-step math without rounding mistakes.",
+          "technical": "Hybrid text-and-table SEC 10-K/S&P 500 filings require multi-hop numerical reasoning that general QA models fail.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+            "https://arxiv.org/abs/2109.00122"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Skipping one footnote or mixing up units ruins financial ratios and breaks audit trust immediately.",
+          "technical": "Models must jointly retrieve relevant table rows and text sentences, then synthesize exact executable arithmetic programs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Requires models to output step-by-step math programs alongside retrieved report lines rather than guessing final numbers.",
+          "technical": "FinQA introduces 8,281 expert-annotated S&P 500 financial QA pairs paired with executable domain-specific arithmetic programs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved verifiable step-by-step math programs beat free-text guessing and give finance auditors exact calculation trails.",
+          "technical": "Established the standard benchmark for auditable financial numerical reasoning, showing strong accuracy gaps versus human analysts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Auditable math traces cut analyst spreadsheet checking time while satisfying strict securities compliance record rules.",
+          "technical": "Enables deterministic calculation replay under SEC/FINRA supervisory reviews, lowering operational error liability.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Financial engineering teams wire filing extractors into deterministic calculators with full source links.",
+          "technical": "Adopted in institutional credit memo automation, equity research assistants, and model-governance test harnesses.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane verifies financial rules and attaches signed evidence packets to every automated output.",
+          "technical": "semantic-trust-plane compliance_engine.py and OKF-Exchange v1 proof packets bind retrieved financial evidence to deterministic policy checks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+            "repo://semantic-trust-plane"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-01",
+      "domain_id": "D13",
+      "venue": "Journal of Legal Analysis 2024",
+      "doi": "10.1093/jla/laae003",
+      "arxiv_id": "2401.01301",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1093/jla/laae003",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Even search-connected legal tools misstate case holdings or cite overruled precedent when span verification is omitted.",
+        "Law firms still lack standardized sub-span citation abstention benchmarks across federal and state reporters."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-02",
+        "rc-d13-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d13-thomson-reuters",
+          "opportunity_summary": "Pair sub-span citation grounding with automatic overruling checks outside Westlaw section-splitting claims."
+        },
+        {
+          "patent_entry_id": "pat-inc-d13-relx",
+          "opportunity_summary": "Verify exact quote-to-holding entailment independently of LexisNexis court-opinion mining patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Lawyers risk court sanctions when AI tools invent fake case names or misquote real judicial opinions.",
+          "technical": "General-purpose LLMs exhibit high legal hallucination rates when answering case-law queries from parametric memory.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003",
+            "https://arxiv.org/abs/2401.01301"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Legal errors can be subtle, such as citing a real case for the opposite rule or missing later appeals.",
+          "technical": "Legal truthfulness requires verifying both citation existence and substantive holding entailment across jurisdictional hierarchies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Tests major language models on thousands of real court questions and measures how often answers invent facts or misstate holdings.",
+          "technical": "Audits GPT-4, GPT-3.5, PaLM 2, and Llama 2 across 200,000+ US federal court queries probing existence, posture, and holding accuracy.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved unverified models hallucinate legal facts 58 to 82 percent of the time, forcing strict citation checks.",
+          "technical": "Documented 58%-82% hallucination rates on open legal queries, catalyzing mandatory grounded RAG and sub-span citation verification.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Verified citation engines command high legal software fees because one fake brief triggers malpractice and court sanctions.",
+          "technical": "Shifts legal AI purchasing toward verifiable retrieval and strict abstention gates over raw generative fluency.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Litigation and compliance teams require clickable exact-page quotes and automatic refusal when proof is missing.",
+          "technical": "Adopted inside legal research copilots and e-discovery brief-checkers enforcing sub-span citation verification.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG links every claim to exact character offsets and refuses to answer when case proof is weak.",
+          "technical": "VeriCite RAG CitationVerifier checks sentence-level support with character-span offsets and deterministic abstention (Abstention Accuracy=1.0000).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/jla/laae003",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-02",
+      "domain_id": "D13",
+      "venue": "NeurIPS 2021 Datasets and Benchmarks",
+      "doi": "10.48550/arXiv.2103.06268",
+      "arxiv_id": "2103.06268",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2103.06268",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Extracting subtle negative covenants and cross-referenced definitions across 100-page construction or M&A contracts remains brittle.",
+        "Standard clause highlighters rarely output deterministic risk checklists tied to company playbooks."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d13-document-crunch",
+          "opportunity_summary": "Pair domain-specific construction liability rules with exact sub-span contract extraction outside Document Crunch contextual parsing claims."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Lawyers spend huge billable hours reading long commercial contracts just to locate hidden liability, renewal, and termination clauses.",
+          "technical": "Manual contract review across 50-100 page agreements bottlenecks M&A diligence, procurement, and construction risk workflows.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Risky clauses appear in tiny fractions of a long contract and use varied legal phrasing across industries.",
+          "technical": "Long-document needle-in-a-haystack extraction across 41 distinct legal clause categories exhibits severe class imbalance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Experienced attorneys labeled over thirteen thousand exact contract spans across five hundred commercial agreements to train extractors.",
+          "technical": "CUAD provides 13,000+ expert span annotations across 510 commercial contracts covering 41 standardized legal review categories.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave legal tech builders an expert-labeled yardstick showing where automated contract reviewers still miss rare risk terms.",
+          "technical": "Exposed large precision-recall gaps in transformer models on rare contract clauses, anchoring commercial CLM benchmarks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Automated clause triage cuts routine contract review costs by half while keeping final lawyer sign-off in place.",
+          "technical": "Compresses first-pass contract diligence labor while preserving attorney-in-the-loop redlining and playbook validation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "In-house legal and project teams run clause extractors inside contract review tools before signing vendor deals.",
+          "technical": "Integrated into contract lifecycle management (CLM) pipelines and construction/procurement risk review portals.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG pulls exact contract spans with heading context and blocks ungrounded summaries before lawyer review.",
+          "technical": "VeriCite RAG heading-aware chunking + FTS5/dense RRF retrieval grounds clause extractions to exact character offsets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2103.06268",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-03",
+      "domain_id": "D13",
+      "venue": "NeurIPS 2023",
+      "doi": "10.52202/075280-1915",
+      "arxiv_id": "2308.11462",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2308.11462",
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "High scores on single-turn legal questions do not predict reliability on multi-document litigation discovery workflows.",
+        "Law firms still need private firm-specific grading harnesses to test prompt or model updates."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-01",
+        "rc-d13-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d13-cluster-legal-ediscovery",
+          "opportunity_summary": "Pair structured legal reasoning evaluations with cluster-filtered e-discovery retrieval pipelines."
+        },
+        {
+          "patent_entry_id": "pat-inc-d13-thomson-reuters",
+          "opportunity_summary": "Benchmark cross-jurisdiction legal issue spotting outside Thomson Reuters authority-linking patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "General chat benchmarks cannot tell law firms whether an AI tool actually understands rules, statutes, or contracts.",
+          "technical": "Standard NLP leaderboards omit fine-grained legal reasoning skills such as issue-spotting, rule-recall, and statutory interpretation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Legal reasoning spans dozens of specialized practice areas that require real attorneys to write accurate test questions.",
+          "technical": "Constructing valid legal evaluations demands interdisciplinary collaboration across appellate, transactional, and statutory subfields.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Forty legal scholars and engineers built one hundred sixty-two targeted legal reasoning tests grouped by real practice skills.",
+          "technical": "LegalBench organizes 162 tasks authored by 40 legal experts around the IRAC framework (Issue, Rule, Application, Conclusion).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became the shared industry yardstick for testing whether legal AI models follow legal rules rather than guessing.",
+          "technical": "Adopted across frontier model labs and legal AI vendors as the primary open evaluation suite for legal reasoning.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Standardized legal tests help buyers compare vendors objectively instead of trusting flashy sales demos.",
+          "technical": "Lowers enterprise legal procurement friction by benchmarking retrieval and reasoning accuracy across competing foundation models.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Legal engineering teams run these checks in automated software testing whenever prompts or base models change.",
+          "technical": "Embedded in legal AI CI/CD regression pipelines and vendor model-selection scorecards.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG includes built-in citation accuracy and refusal tests so legal updates cannot silently ship regressions.",
+          "technical": "VeriCite RAG automated evaluation harness tracks Recall@5 (0.9722), Citation Precision (0.9537), and Abstention Accuracy (1.0000).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2308.11462",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-04",
+      "domain_id": "D13",
+      "venue": "ACL 2022",
+      "doi": "10.18653/v1/2022.acl-long.297",
+      "arxiv_id": "2110.00976",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.18653/v1/2022.acl-long.297",
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Generic legal text encoders degrade on multi-label statutory violations across long discovery productions.",
+        "E-discovery teams still struggle to audit recall completeness across million-document litigation archives."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-01",
+        "rc-d13-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d13-cluster-legal-ediscovery",
+          "opportunity_summary": "Combine hierarchical legal domain encoders with pre-clustered e-discovery narrowing pipelines."
+        },
+        {
+          "patent_entry_id": "pat-inc-d13-relx",
+          "opportunity_summary": "Automate cross-jurisdiction statutory tagging outside LexisNexis court-opinion landmark extraction claims."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Discovery and court teams must sort huge piles of legal filings across different laws without missing key violations.",
+          "technical": "Legal document classification and case triage span diverse jurisdictions, long context windows, and multi-label statutory taxonomies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297",
+            "https://arxiv.org/abs/2110.00976"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "General language models miss specialized legal terms and fail when relevant facts sit deep inside long briefs.",
+          "technical": "Standard 512-token transformers truncate lengthy legal opinions and lack domain-specific statutory and case-law pretraining.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Bundles seven public court, contract, and EU law test sets to evaluate specialized legal encoders consistently.",
+          "technical": "LexGLUE unifies seven English legal NLU datasets (ECtHR, SCOTUS, EUR-LEX, LEDGAR, UNFAIR-ToS, CaseHOLD) with hierarchical transformer baselines.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved domain-trained legal encoders outperform generic models on court triage, contract tagging, and regulatory sorting.",
+          "technical": "Demonstrated Legal-BERT and CaseLaw-BERT gains over general encoders while exposing hierarchical long-document gaps.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Smaller legal-tuned encoders cut discovery sorting costs sharply compared to running huge general chat models on every page.",
+          "technical": "Enables high-throughput first-pass e-discovery filtering at a fraction of frontier LLM per-document inference cost.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Litigation support teams run fast legal classifiers first, then send only flagged records to deep answer verification.",
+          "technical": "Deployed as stage-one e-discovery classifiers feeding downstream RAG and sub-span citation verifiers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG combines fast keyword and compact meaning search so huge legal archives narrow down cleanly.",
+          "technical": "VeriCite RAG hybrid FTS5+SVD retrieval narrows large corpora before sentence-level CitationVerifier checks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/2022.acl-long.297",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-05",
+      "domain_id": "D13",
+      "venue": "ACM WAHC 2022",
+      "doi": "10.1145/3560827.3563379",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1145/3560827.3563379",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Encrypted model inference remains orders of magnitude slower than plaintext execution without scheme switching and hardware acceleration.",
+        "Cross-organization encrypted queries still require verifiable compliance policies around key custody and permitted query templates."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d13-duality-technologies",
+          "opportunity_summary": "Pair OpenFHE cross-org encrypted analytics with automated regulatory control attestation logs."
+        },
+        {
+          "patent_entry_id": "pat-d13-enveil",
+          "opportunity_summary": "Integrate homomorphic encrypted query execution with policy-gated compliance audit trails."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Law firms, banks, and regulators often cannot share sensitive case or client files because data must stay encrypted.",
+          "technical": "Cross-organizational analytics and compliance screening stall when privacy rules forbid decrypting external datasets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Computing directly on scrambled data adds mathematical noise that quickly corrupts answers unless carefully reset.",
+          "technical": "Implementing CKKS, BGV, BFV, and bootstrapping safely requires deep lattice-cryptography expertise and parameter tuning.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Provides one unified open-source library supporting exact math, approximate scoring, and encrypted noise resets.",
+          "technical": "OpenFHE unifies BFV, BGV, CKKS, DM/CGGI bootstrapping, and threshold multiparty FHE under a hardware-abstraction C++ API.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave privacy startups and regulated institutions a shared, audited engine for querying encrypted records safely.",
+          "technical": "Became the standard open-source FHE stack co-developed by Duality Technologies and academic cryptography leaders.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Encrypted search opens joint anti-fraud and legal checks between rival firms without risking privacy breaches.",
+          "technical": "Enables multi-party compliance collaboration across siloed entities, shifting value toward policy-audited confidential workloads.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Security and compliance architects embed encrypted query engines behind strict access rules and audit logs.",
+          "technical": "Adopted by privacy-enhancing computation vendors and financial/legal intelligence enclaves.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Si-RMF-2 PAC and Semantic Trust Plane wrap encrypted queries with automated compliance checks and tamper-proof audit logs.",
+          "technical": "si-rmf-2-pac (Aegis-2400) NIST SP 2400-101 control plane and semantic-trust-plane OKF packets certify encrypted-query compliance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3560827.3563379",
+            "repo://si-rmf-2-pac",
+            "repo://semantic-trust-plane"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d13-06",
+      "domain_id": "D13",
+      "venue": "IEEE Transactions on Software Engineering 2023",
+      "doi": "10.1109/tse.2023.3288901",
+      "arxiv_id": "2209.09722",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1109/tse.2023.3288901",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Automated privacy agreement checkers struggle when obligations depend on dynamic sub-processor data flows.",
+        "Compliance teams still need cryptographic proof linking legal agreement rules to live runtime identity and access logs."
+      ],
+      "downstream_job_roles": [
+        "rc-d13-01",
+        "rc-d13-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d13-blindata",
+          "opportunity_summary": "Link automated privacy agreement rule checks directly to live enterprise data-lineage and consent catalogs."
+        },
+        {
+          "patent_entry_id": "pat-d13-privado-id",
+          "opportunity_summary": "Enforce verified privacy-policy predicates using zero-knowledge credential proofs at data-sharing boundaries."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Companies sign hundreds of vendor data agreements that privacy lawyers struggle to check against strict EU rules.",
+          "technical": "Manual compliance auditing of Data Processing Agreements (DPAs) against GDPR Article 28 obligations is slow and error-prone.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901",
+            "https://arxiv.org/abs/2209.09722"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Agreements state privacy duties in varied prose, making simple keyword checks miss missing clauses or weak wording.",
+          "technical": "Checking semantic completeness requires mapping unstructured contractual sentences onto formal GDPR obligation taxonomies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Splits agreements into sentences and matches each clause against forty-five formal privacy checklist rules automatically.",
+          "technical": "Decomposes GDPR into 45 semantic criteria and trains sentence-embedding classifiers with rule-based completeness verifiers on real DPAs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Showed automated language checkers can spot missing privacy safeguards across real vendor contracts in seconds.",
+          "technical": "Achieved high recall on GDPR DPA obligation verification, demonstrating practical automated legal compliance auditing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Automated privacy contract checks save legal teams hours per vendor review and cut regulatory fine exposure.",
+          "technical": "Reduces outside-counsel DPA review spend while creating repeatable compliance evidence for privacy audits.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Privacy and trust teams connect contract checkers to vendor intake systems and continuous compliance dashboards.",
+          "technical": "Integrated into GRC trust platforms and automated legal procurement workflows.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane and Si-RMF-2 PAC turn written privacy rules into automated checks and signed audit bundles.",
+          "technical": "semantic-trust-plane compliance_engine.py and si-rmf-2-pac OSCAL control audits turn policy clauses into tamper-evident runtime checks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tse.2023.3288901",
+            "repo://semantic-trust-plane",
+            "repo://si-rmf-2-pac"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-01",
+      "domain_id": "D14",
+      "venue": "Learning and Individual Differences 2023",
+      "doi": "10.1016/j.lindif.2023.102274",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1016/j.lindif.2023.102274",
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "General chat tutors give away answers directly instead of scaffolding Socratic hints aligned to grade-level curricula.",
+        "Schools still lack deterministic curriculum grounding and student-safety audit gates around adaptive tutoring sessions."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-01",
+        "rc-d14-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d14-cluster-adaptive-edtech",
+          "opportunity_summary": "Pair curriculum-grounded tutoring retrieval with calibrated skill-rating progression gates."
+        },
+        {
+          "patent_entry_id": "pat-inc-d14-pearson",
+          "opportunity_summary": "Add verifiable textbook citation grounding outside Pearson test-security fraud scoring claims."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Schools want personalized AI tutors for every student, yet raw chatbots make up facts and shortcut real learning.",
+          "technical": "Deploying generative LLMs in K-12 and higher education risks hallucinated explanations, cheating, equity gaps, and privacy violations.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Good teaching requires adapting to each student's level without giving away homework answers or breaking child privacy.",
+          "technical": "Balancing Socratic pedagogical scaffolding, factual curriculum grounding, and FERPA/COPPA safety constraints remains unsolved in raw chat models.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Maps classroom benefits and failure risks across student tutoring, teacher lesson prep, and grading fairness.",
+          "technical": "Presents a structured interdisciplinary analysis of personalized tutoring, assessment integrity, bias mitigation, and pedagogical guardrails.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became a widely cited guide shaping how schools and learning platforms design safe, guided tutoring tools.",
+          "technical": "Established foundational requirements for curriculum alignment, teacher oversight, and transparent error handling in EdTech AI.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Districts buy learning tools only when vendors prove safety filters, accurate textbook grounding, and measurable student gains.",
+          "technical": "Shifts school district procurement toward grounded curriculum assistants with strict safety and privacy controls.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Learning platforms connect lesson libraries to guided tutors and check outputs against approved course materials.",
+          "technical": "Adopted inside LMS ecosystems and adaptive tutoring copilots backed by retrieval-grounded guardrails.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG ties tutor answers strictly to approved lesson pages and refuses to guess beyond course material.",
+          "technical": "VeriCite RAG enforces curriculum-source provenance and CitationVerifier abstention when retrieved lesson evidence is insufficient.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1016/j.lindif.2023.102274",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-02",
+      "domain_id": "D14",
+      "venue": "ACL 2016",
+      "doi": "10.18653/v1/p16-1174",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.18653/v1/p16-1174",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Forgetting curves vary across open-ended speaking and writing tasks where binary recall scores do not apply.",
+        "Adaptive spacing models need tighter links to grounded lesson explanations when students miss concepts."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d14-cluster-adaptive-edtech",
+          "opportunity_summary": "Combine trainable memory-decay spacing with Elo skill-rating homework matchmakers."
+        },
+        {
+          "patent_entry_id": "pat-inc-d14-pearson",
+          "opportunity_summary": "Link learner retention telemetry to adaptive assessment delivery outside Pearson test-security patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Language and skill apps lose learners when practice exercises repeat easy words too often or bring back forgotten ones too late.",
+          "technical": "Fixed spaced-repetition schedules ignore individual item difficulty and learner interaction history at million-student scale.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Every word or skill decays in memory at a different pace depending on spelling, complexity, and past mistakes.",
+          "technical": "Predicting recall probability over arbitrary elapsed lag requires jointly modeling linguistic item features and personalized forgetting half-lives.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Predicts each learner's memory half-life for every word using practice history and schedules reviews right before forgetting.",
+          "technical": "Half-Life Regression (HLR) estimates word-specific exponential decay half-lives from Duolingo interaction logs via regularized regression.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Lifted daily student engagement by twelve percent in live testing and showed how real psychometric data tunes learning apps.",
+          "technical": "Cut recall error by 45%+ over Leitner/SM-2 baselines and drove a +12% engagement lift across 13M Duolingo learning logs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Higher daily lesson completion directly grows consumer subscriptions and cuts churn for adaptive learning platforms.",
+          "technical": "Directly increases learner retention and subscription LTV while keeping inference compute negligible per session.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Product and learning-science teams run memory-decay models inside lesson schedulers and homework apps.",
+          "technical": "Deployed in adaptive practice engines alongside Elo/IRT skill calibration and generative exercise selection.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG pairs personalized practice scheduling with verified lesson explanations grounded in real course text.",
+          "technical": "VeriCite RAG grounds adaptive remediation hints in verified curriculum spans when HLR flags high forgetting risk.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.18653/v1/p16-1174",
+            "repo://vericite-rag"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-03",
+      "domain_id": "D14",
+      "venue": "IEEE ICASSP 2023",
+      "doi": "10.1109/icassp49357.2023.10096956",
+      "arxiv_id": "2211.08553",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1109/icassp49357.2023.10096956",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Isolating overlapping backing vocals, dialogue, and sound effects in live film dubbing without phase artifacts remains hard.",
+        "Commercial audio stem workflows still lack embedded rights-clearance and stem-provenance watermarks."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d14-audioshake",
+          "opportunity_summary": "Combine hybrid time-frequency transformers with creator rights-provenance ledgers outside AudioShake spectrogram stem patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Studios and creators often need clean voice, drum, or instrument tracks pulled out of already-mixed songs and videos.",
+          "technical": "Audio remixing, film localization, and lyric alignment require separating mixed waveforms into isolated instrument and vocal stems.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956",
+            "https://arxiv.org/abs/2211.08553"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Instruments overlap across the same frequencies and timing, so stripping one sound easily leaves watery echoes in others.",
+          "technical": "Pure time-domain models miss fine harmonic structure, while spectrogram-only models discard critical phase timing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Runs dual sound-wave and frequency-picture encoders bridged by cross-attention transformers to cleanly unmix tracks.",
+          "technical": "HTDemucs pairs dual U-Net temporal and spectral branches linked by a cross-domain Transformer encoder for 4-stem separation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Lifted stem clarity to studio quality and proved dual-domain transformers unlock commercial music and dialogue separation.",
+          "technical": "Reached 9.00 dB SDR on MUSDB18-HQ with extra training data, setting the open benchmark for creative stem separation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Clean automated stem splitting unlocks back-catalog licensing, foreign dubbing, and karaoke revenue without studio stem masters.",
+          "technical": "Monetizes legacy stereo media libraries for localization, sync licensing, and interactive creator stems at low per-track cost.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Media studios and music labels plug separation engines into dubbing pipelines and creator editing tools.",
+          "technical": "Adopted in post-production localization pipelines, DAW plugins, and rights-cleared stem APIs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Auralis Voice OS runs audio cleanup and wraps separated voice tracks with speaker consent and provenance records.",
+          "technical": "auralis-voice-os AcousticDspEngine and ConsentGrantCreate link dialogue/stem processing with tamper-evident artist consent ledgers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/icassp49357.2023.10096956",
+            "repo://auralis-voice-os"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-04",
+      "domain_id": "D14",
+      "venue": "ICML 2021",
+      "doi": "10.48550/arXiv.2106.06103",
+      "arxiv_id": "2106.06103",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2106.06103",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Cross-lingual dubbing still struggles to preserve exact lip-sync timing and emotional emphasis across long video scenes.",
+        "Commercial voice generators require explicit speaker licensing records and room-acoustic matching."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d14-wellsaid-labs",
+          "opportunity_summary": "Add fine-grained director prosody editing and consent tracking beyond WellSaid frequency-domain GAN training claims."
+        },
+        {
+          "patent_entry_id": "pat-d14-papercup",
+          "opportunity_summary": "Optimize streaming dubbing latency budgets outside Papercup vocal-style translation patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Two-stage speech generators sound robotic because intermediate sound charts lose natural pitch and rhythm.",
+          "technical": "Cascaded acoustic-model plus neural-vocoder TTS pipelines suffer error propagation and limited expressive pitch variation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "The same written sentence can be spoken fast, slow, happy, or serious, making one-to-many speech mapping tricky.",
+          "technical": "Learning end-to-end text-to-waveform synthesis requires handling variable phoneme durations and multimodal prosody.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Joins a probabilistic variational encoder with normalizing flows and adversarial sound checks to output natural speech directly.",
+          "technical": "VITS couples a conditional VAE with normalizing flows, monotonic alignment search, and HiFi-GAN waveform discrimination.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Delivered near-human speech quality in one fast pass, powering modern studio voiceover and dubbing products.",
+          "technical": "Matched ground-truth human MOS in single-stage end-to-end synthesis, spawning widespread commercial TTS and dubbing stacks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Single-pass synthesis slashes voiceover and foreign-language video dubbing costs while expanding global media reach.",
+          "technical": "Cuts voice production turnaround from studio weeks to minutes, while raising voice-actor consent and royalty requirements.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Media localization and training teams call synthesis services from script editors and video timeline tools.",
+          "technical": "Integrated into enterprise voiceover studios, dubbing workflows, and localized video platforms.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Auralis Voice OS manages local speech synthesis and actor consent while Voice Turn Latency tracks dubbing speed.",
+          "technical": "auralis-voice-os local speech synthesis + ConsentGrantCreate and voice-turn-latency budget real-time expressive dubbing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2106.06103",
+            "repo://auralis-voice-os",
+            "repo://voice-turn-latency"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-05",
+      "domain_id": "D14",
+      "venue": "ICML 2024",
+      "doi": "10.48550/arXiv.2401.17264",
+      "arxiv_id": "2401.17264",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2401.17264",
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Heavy social-platform re-encoding and room-microphone replay still weaken fragile audio watermarks.",
+        "Studios need unified manifests binding invisible acoustic watermarks to Content Credentials and voice-actor consent."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d14-adobe",
+          "opportunity_summary": "Pair sample-level localized speech watermarking with signed actor consent grants outside Adobe neural audio watermark claims."
+        },
+        {
+          "patent_entry_id": "pat-d14-respeecher",
+          "opportunity_summary": "Embed real-time consent provenance tags into commercial voice conversion workflows."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Cloned speech clips can be spliced into real recordings, making it hard to tell which words were AI-generated.",
+          "technical": "Passive deepfake detectors fail under vocoder shifts, while coarse clip-level watermarks cannot localize partial audio splices.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Hidden markers must stay completely inaudible to listeners yet survive compression, noise, and short edits.",
+          "technical": "Embedding imperceptible watermarks that remain detectable at 1/16,000th-second resolution after MP3/AAC compression is challenging.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Embeds an inaudible watermark signal and runs a fast sample-by-sample detector that pinpoints exact synthetic speech moments.",
+          "technical": "AudioSeal trains a generator and sample-level detector jointly with perceptual auditory masking losses for localized 16kHz detection.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved invisible speech watermarks can survive edits and pinpoint forged clips faster than passive deepfake scanners.",
+          "technical": "Achieved sub-second localized detection across spliced speech edits, anchoring open-source proactive audio provenance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Built-in watermarks lower fraud and compliance risk for voice studios licensing synthetic talent safely.",
+          "technical": "Meets emerging media provenance standards (C2PA/EU AI Act transparency) with negligible inference overhead.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Voice studios and media platforms embed watermark generators inside audio export tools and fraud screens.",
+          "technical": "Adopted in creative audio SDKs, Content Credentials pipelines, and synthetic-voice trust verification layers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Auralis Voice OS ties voice synthesis directly to signed speaker consent logs and provenance checks.",
+          "technical": "auralis-voice-os ConsentGrantCreate and provenance ledger complement localized audio watermarking for verifiable voice licensing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2401.17264",
+            "repo://auralis-voice-os"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d14-06",
+      "domain_id": "D14",
+      "venue": "ICML 2023",
+      "doi": "10.48550/arXiv.2212.04356",
+      "arxiv_id": "2212.04356",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2212.04356",
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Non-verbatim filler-word smoothing in weakly supervised transcription hides hesitations needed for speech coaching.",
+        "Long-form multilingual captioning still drops punctuation or speaker turns without acoustic alignment."
+      ],
+      "downstream_job_roles": [
+        "rc-d14-01",
+        "rc-d14-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d14-yoodli",
+          "opportunity_summary": "Preserve verbatim disfluencies and pacing cues on top of robust multilingual transcription for private coaching."
+        },
+        {
+          "patent_entry_id": "pat-d14-papercup",
+          "opportunity_summary": "Pair cross-lingual speech transcription timestamps with style-preserving video dubbing alignment."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Speech recognition tools break badly when speakers have accents, background noise, or switch languages mid-sentence.",
+          "technical": "Supervised ASR models trained on clean curated datasets fail to generalize zero-shot across noisy real-world audio domains.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Hand-labeling hundreds of thousands of hours of diverse global speech is far too slow and costly.",
+          "technical": "Scaling multilingual speech recognition requires filtering noisy web transcripts without losing timestamp and punctuation fidelity.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains one sequence transformer on six hundred eighty thousand hours of multilingual web audio to transcribe and translate together.",
+          "technical": "Whisper trains an encoder-decoder Transformer across 680,000 hours of weakly supervised multilingual and multitask web audio.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cut transcription errors in half across real-world meetings, classrooms, and videos without domain fine-tuning.",
+          "technical": "Matched human-level English robustness zero-shot, enabling reliable multilingual captions, dubbing alignment, and speech coaching.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Reliable open transcription lowered the entry cost for speech coaching, captioning, and video localization startups.",
+          "technical": "Commoditized baseline multilingual ASR, shifting differentiation toward verbatim coaching analytics, dubbing timing, and low latency.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Coaching, accessibility, and localization apps run optimized transcription models locally or on cloud video pipelines.",
+          "technical": "Deployed via quantized edge/server ASR runtimes feeding coaching feedback, WCAG captions, and dubbing aligners.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "DataForge Align scores transcript quality while Voice Turn Latency tracks streaming caption and dubbing lag.",
+          "technical": "dataforge-align scoring/filtering pipelines and voice-turn-latency streaming SLA analyzers benchmark transcription and dubbing responsiveness.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2212.04356",
+            "repo://dataforge-align",
+            "repo://voice-turn-latency"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-01",
+      "domain_id": "D15",
+      "venue": "IEEE TPAMI 2024",
+      "doi": "10.1109/tpami.2024.3419548",
+      "arxiv_id": "2306.04557",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1109/tpami.2024.3419548",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Outdoor sunlight glare, dust plumes, and soil-clod occlusion still degrade leaf-level crop vs weed segmentation.",
+        "Field weeders require real-time sim-to-real validation against actuator timing drift on bumpy terrain."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-carbon-robotics",
+          "opportunity_summary": "Pair leaf-level crop/weed stem segmentation with millimeter laser-targeting safety envelopes."
+        },
+        {
+          "patent_entry_id": "pat-inc-d15-john-deere",
+          "opportunity_summary": "Improve sub-leaf instance parsing under dynamic outdoor glare-filtering cameras."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Farm weeding robots must tell crops apart from tiny weeds at leaf-stem precision while rolling across rough dirt fields.",
+          "technical": "Autonomous mechanical and laser weeding requires pixel-accurate plant instance, leaf instance, and weed segmentation under field clutter.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548",
+            "https://arxiv.org/abs/2306.04557"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Overlapping leaves, mud, and harsh sunlight look completely different from tidy indoor lab photos.",
+          "technical": "Dense overlapping foliage and fine leaf-stem boundaries defeat coarse bounding-box detectors and generic semantic segmentation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Provides high-resolution drone and ground farm images with every single crop plant, weed, and leaf outlined by experts.",
+          "technical": "PhenoBench delivers hierarchical UAV RGB images annotated for semantic crop/weed masks, plant instances, and individual leaf instances.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Set a tough outdoor benchmark proving hierarchical plant-and-leaf vision cuts chemical herbicide reliance.",
+          "technical": "Established standard multi-task evaluation metrics for agricultural semantic, panoptic, and leaf-level perception models.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Precision weed targeting saves growers huge herbicide bills and turns autonomous field rigs into high-margin equipment.",
+          "technical": "Replaces broadcast chemical spraying with selective laser or spot-spray actuation, driving rapid grower payback.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Ag-robotics teams train perception models on annotated field images and test targeting safety in simulation before harvest.",
+          "technical": "Adopted by autonomous implement builders integrating camera perception with real-time laser or nozzle controllers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Gauntlet Sim2Real stress-tests vision-guided robot actions across bumpy dirt and sensor noise before field deployment.",
+          "technical": "gauntlet-sim2real perturbation tiers and contact/safety grading validate closed-loop agricultural perception-to-actuation controllers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/tpami.2024.3419548",
+            "repo://gauntlet-sim2real"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-02",
+      "domain_id": "D15",
+      "venue": "Hydrology and Earth System Sciences 2018",
+      "doi": "10.5194/hess-22-6005-2018",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.5194/hess-22-6005-2018",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Ungauged agricultural watersheds still lack continuous soil-moisture and groundwater extraction telemetry.",
+        "Corporate water-stewardship claims need anti-double-counting verification tying basin runoff models to metered savings."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-02",
+        "rc-d15-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-waterplan",
+          "opportunity_summary": "Couple multi-basin neural runoff forecasts with auditable corporate watershed risk and replenishment ledgers."
+        },
+        {
+          "patent_entry_id": "pat-d15-kilimo",
+          "opportunity_summary": "Anchor catchment water-stress models to field-level irrigation savings certificates."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Water managers struggle to forecast river flow and drought stress across hundreds of different mountain and farm basins.",
+          "technical": "Calibrating physics-based hydrological rainfall-runoff models per catchment is labor-intensive and transfers poorly across diverse basins.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Snowmelt, soil wetness, and underground storage delay rain into river flow weeks or months later.",
+          "technical": "Capturing multi-month catchment memory across snowpack, soil moisture, and subsurface storage challenges standard regression models.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains one sequence memory network across hundreds of river basins together using daily weather and stream gauge records.",
+          "technical": "Applies Long Short-Term Memory (LSTM) networks across 241 CAMELS catchments, learning interpretable internal snowpack and soil states.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved one shared neural hydrology model can beat hand-tuned basin physics models even on unseen rivers.",
+          "technical": "Matched or outperformed benchmark SAC-SMA hydrological models while generalizing across regional multi-basin regimes.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Scalable basin forecasts let water-risk software cover global factory and farm sites without custom local calibration.",
+          "technical": "Drives down per-watershed modeling cost for corporate water-stress dashboards and flood-warning platforms.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Water resilience teams pair basin flow models with meter telemetry to verify corporate water replenishment credits.",
+          "technical": "Integrated into corporate water-risk platforms and verified volumetric water-benefit accounting ledgers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "FleetCarbon dMRV ties physical resource savings to signed audit trails and fingerprints that block double-counting.",
+          "technical": "fleetcarbon-dmrv compute_session_fingerprint() and hash-chained SQLite WAL audit ledger prevent double-counting across environmental claims.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.5194/hess-22-6005-2018",
+            "repo://fleetcarbon-dmrv"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-03",
+      "domain_id": "D15",
+      "venue": "Science 2023",
+      "doi": "10.1126/science.adi2336",
+      "arxiv_id": "2212.12794",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1126/science.adi2336",
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Quarter-degree global grids still require high-resolution local downscaling for parcel-level flood, hail, and grid risk.",
+        "Ensemble uncertainty calibration for extreme tail events needs continuous verification against physical weather stations."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-jupiter-intelligence",
+          "opportunity_summary": "Pair fast ML weather rollouts with parcel-scale climate-hazard downscaling and auditable risk bands."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Traditional global weather supercomputers take hours to run ten-day forecasts and still miss sharp storm tracks.",
+          "technical": "Numerical weather prediction (NWP) solves coupled fluid PDEs on supercomputers, creating high latency and compute bottlenecks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336",
+            "https://arxiv.org/abs/2212.12794"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Earth's atmosphere wraps around a sphere across multiple altitudes, so forecasts drift fast without multi-scale modeling.",
+          "technical": "Autoregressive global rollouts across 37 vertical pressure levels amplify small errors unless spherical multi-mesh physics are captured.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Uses a multi-scale graph network wrapped around the globe to predict ten days of weather in under a minute.",
+          "technical": "GraphCast encodes ERA5 reanalysis states onto a multi-resolution icosahedral mesh and steps 6-hour forecasts autoregressively on a single TPU.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Beat the world's top physics weather center on ninety percent of forecast tests while running thousands of times faster.",
+          "technical": "Outperformed ECMWF HRES on 90% of 1,380 verification targets and improved severe cyclone and atmospheric river tracking.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Sub-minute weather runs let energy traders, insurers, and farm apps run thousands of storm scenarios affordably.",
+          "technical": "Cuts ensemble weather simulation cost by orders of magnitude, enabling commercial sub-kilometer hazard and grid-load forecasting.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Climate-risk and energy startups feed machine-learning global weather outputs into local storm and power models.",
+          "technical": "Adopted by climate-hazard analytics firms and power-grid forecasters running downscaled local ensembles.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Grid Forecast Dispatch turns fast weather and solar predictions into safe power-plant and storage schedules.",
+          "technical": "grid-forecast-dispatch couples short-horizon weather/renewable load forecasts with deterministic dispatch constraint checking.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.adi2336",
+            "repo://grid-forecast-dispatch"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-04",
+      "domain_id": "D15",
+      "venue": "NeurIPS 2022",
+      "doi": "10.52202/068431-0015",
+      "arxiv_id": "2207.08051",
+      "pmcid": null,
+      "source_url": "https://arxiv.org/abs/2207.08051",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Persistent cloud cover and cross-sensor radiometric drift still require SAR fusion and ground-truth calibration.",
+        "Satellite crop maps rarely ship with standardized confidence envelopes for automated tractor or carbon-credit decisions."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-onesoil",
+          "opportunity_summary": "Combine temporal multi-spectral foundation encoders with automated farm field-boundary and fertilizer prescription maps."
+        },
+        {
+          "patent_entry_id": "pat-d15-cluster-ag-earth-telemetry",
+          "opportunity_summary": "Pair orbital crop-health embeddings with calibrated ground-robot telemetry validation."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Satellite Earth imagery arrives across many light bands and seasons, making standard photo models miss crop growth patterns.",
+          "technical": "RGB-pretrained vision models ignore multi-spectral infrared bands and multi-date temporal dynamics critical to satellite monitoring.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Hand-labeling crop types and land changes across global satellite archives is expensive and varies by region.",
+          "technical": "Masked autoencoders must encode heterogeneous spectral channel groups and irregular revisit timestamps simultaneously.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Masks patches across time and color bands so a transformer learns Earth surface patterns without manual labels.",
+          "technical": "SatMAE extends masked autoencoders with temporal positional encodings and independent spectral-group patch masking on Sentinel-2/fMoW.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved self-supervised Earth models boost crop mapping, land-use tracking, and yield estimation with far fewer labels.",
+          "technical": "Improved downstream multi-spectral classification and segmentation accuracy by up to 7-14% over supervised ImageNet pretraining.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Reusable satellite encoders cut mapping labor, letting ag-tech firms cover millions of farm acres cheaply.",
+          "technical": "Lowers label acquisition cost per region, scaling precision field-boundary and crop-stress analytics globally.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Geospatial teams fine-tune Earth foundation encoders inside cloud satellite pipelines for farm advisors and insurers.",
+          "technical": "Adopted in Xarray/geospatial ML pipelines serving precision-ag variable-rate maps and satellite monitoring APIs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Sim2Real Envelope sets strict sensor and uncertainty limits before satellite prescriptions drive field machines.",
+          "technical": "sim2real-envelope uncertainty bounds and telemetry verification gates guard automated field prescriptions derived from orbital imagery.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2207.08051",
+            "repo://sim2real-envelope"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-05",
+      "domain_id": "D15",
+      "venue": "JAWRA Journal of the American Water Resources Association 2022",
+      "doi": "10.1111/1752-1688.12956",
+      "arxiv_id": null,
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1111/1752-1688.12956",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Ensemble satellite evapotranspiration models diverge over sparse orchards and deficit-irrigated vineyards without local flux calibration.",
+        "Volumetric water-savings certificates still require cryptographic anti-double-counting across corporate buyers."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-02",
+        "rc-d15-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-kilimo",
+          "opportunity_summary": "Pair ensemble satellite crop water-use estimates with verified irrigation savings ledgers."
+        },
+        {
+          "patent_entry_id": "pat-d15-waterplan",
+          "opportunity_summary": "Link field-scale satellite water consumption feeds directly to corporate basin-level water risk alerts."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Farmers and water districts lack reliable field-by-field measurements of how much irrigation water crops actually consume.",
+          "technical": "In-situ eddy-covariance water flux towers are sparse and costly, leaving most agricultural basins without field-scale evapotranspiration data.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Different satellite water models disagree across crops and climates, making single-model estimates risky for water rights.",
+          "technical": "Thermal surface-energy-balance models exhibit divergent biases across canopy types, wind conditions, and cloud gaps.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Blends six proven satellite water-use models across public Landsat imagery to map daily field water consumption accurately.",
+          "technical": "OpenET runs an operational six-model satellite evapotranspiration ensemble at 30-meter field resolution validated against 150+ flux towers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave growers, water boards, and corporate buyers an open, trusted yardstick for measuring real irrigation water savings.",
+          "technical": "Achieved sub-20% error on annual agricultural water consumption across major US basins, enabling transparent water-credit accounting.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Verified satellite water tracking lets farmers sell documented water savings to corporations seeking watershed balance.",
+          "technical": "Eliminates expensive per-field meter hardware for regional water-stewardship verification, unlocking scalable dMRV programs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Ag-water platforms pull satellite consumption maps and pair them with farm pump logs for third-party audits.",
+          "technical": "Integrated via OpenET data APIs into irrigation-scheduling software and corporate water-benefit audit workflows.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "FleetCarbon dMRV adds signed audit trails and unique session fingerprints so water and carbon savings cannot be claimed twice.",
+          "technical": "fleetcarbon-dmrv dmrv.py fingerprinting, public verifier attestations (/attest/<claim_id>), and human compliance sign-off guardrails prevent double-counting.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1111/1752-1688.12956",
+            "repo://fleetcarbon-dmrv"
+          ]
+        }
+      }
+    },
+    {
+      "paper_id": "lit-d15-06",
+      "domain_id": "D15",
+      "venue": "International Journal of Robotics Research 2019",
+      "doi": "10.1177/0278364919841437",
+      "arxiv_id": "1809.06413",
+      "pmcid": null,
+      "source_url": "https://doi.org/10.1177/0278364919841437",
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Repetitive crop rows, mud vibration, and canopy-blocked satellite signals still cause localization jumps in autonomous tractors.",
+        "Field robot fleets need automated sensor-fault detection and telemetry checks before operating near workers."
+      ],
+      "downstream_job_roles": [
+        "rc-d15-01",
+        "rc-d15-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d15-cluster-ag-earth-telemetry",
+          "opportunity_summary": "Combine multi-sensor agricultural odometry fault monitors with lens air-curtain clearing hardware."
+        },
+        {
+          "patent_entry_id": "pat-inc-d15-trimble",
+          "opportunity_summary": "Validate degraded satellite-plus-camera positioning transitions outside Trimble blade-grade slope control patents."
+        }
+      ],
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Farm robots lose track of position when tall crop canopies block satellite signals and bumpy dirt shakes cameras.",
+          "technical": "Autonomous agricultural vehicles experience repetitive crop-row visual aliasing, wheel slip, and GNSS multipath under dense foliage.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437",
+            "https://arxiv.org/abs/1809.06413"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Every corn or soybean row looks identical to a camera while soil shocks throw off motion sensors.",
+          "technical": "Visual-inertial SLAM benchmarks from urban streets fail to reproduce mud slip, high-frequency engine vibration, and featureless soil.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Records synchronized stereo cameras, motion sensors, wheel ticks, and precision satellite fixes across real soybean fields.",
+          "technical": "The Rosario dataset captures six field runs with calibrated stereo RGB, IMU, wheel odometry, and RTK-GPS ground truth.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Exposed where indoor and street robot navigation software breaks on real farms, guiding rugged multi-sensor design.",
+          "technical": "Served as the canonical agricultural SLAM benchmark revealing visual-inertial drift under repetitive row crops and GNSS dropouts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Catching sensor drift early prevents damaged high-value crops and lowers costly human supervision per farm robot.",
+          "technical": "Reduces remote-operator interventions per tractor fleet and gates safe autonomous operation under degraded satellite fixes.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Field robotics engineers replay multi-sensor farm logs through safety validators before pushing software updates to tractors.",
+          "technical": "Adopted in hardware-in-the-loop agricultural navigation test benches and fleet telemetry release gates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Sim2Real Envelope validates stereo, wheel, and satellite sensor margins so farm robots stop safely on bad readings.",
+          "technical": "sim2real-envelope sensor-fault detection and telemetry validation envelopes prevent unsafe actuation when agricultural VIO/GNSS drifts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1177/0278364919841437",
+            "repo://sim2real-envelope"
           ]
         }
       }

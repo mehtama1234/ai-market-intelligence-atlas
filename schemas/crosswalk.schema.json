@@ -16,7 +16,7 @@
   "$defs": {
     "domainId": {
       "type": "string",
-      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
     }
   },
   "properties": {
@@ -61,6 +61,7 @@
         "company_exact_overlaps",
         "wave1_domains",
         "wave2_domains",
+        "wave3_domains",
         "total_domains"
       ],
       "properties": {
@@ -72,7 +73,8 @@
         "company_exact_overlaps": { "type": "integer", "minimum": 65 },
         "wave1_domains": { "type": "integer", "const": 6 },
         "wave2_domains": { "type": "integer", "const": 5 },
-        "total_domains": { "type": "integer", "const": 11 }
+        "wave3_domains": { "type": "integer", "const": 4 },
+        "total_domains": { "type": "integer", "const": 15 }
       }
     },
     "theme_to_domain_map": {
@@ -124,8 +126,8 @@
     },
     "domains": {
       "type": "array",
-      "minItems": 11,
-      "maxItems": 11,
+      "minItems": 15,
+      "maxItems": 15,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -149,7 +151,7 @@
         ],
         "properties": {
           "domain_id": { "$ref": "#/$defs/domainId" },
-          "wave": { "type": "string", "enum": ["wave-1", "wave-2"] },
+          "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
           "name": { "type": "string", "minLength": 1 },
           "plain_name": { "type": "string", "minLength": 1 },
           "flagship_products": {
@@ -203,7 +205,7 @@
                 "status_tag"
               ],
               "properties": {
-                "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" },
+                "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|1[0-5])-[0-9]{2}$" },
                 "title_plain": { "type": "string", "minLength": 1 },
                 "title_technical": { "type": "string", "minLength": 1 },
                 "posting_count": { "type": "integer", "minimum": 1 },
@@ -243,7 +245,7 @@
                 "evidence_span_examples"
               ],
               "properties": {
-                "gap_id": { "type": "string", "pattern": "^gap-d(?:[1-9]|10|11)-[0-9]{2}$" },
+                "gap_id": { "type": "string", "pattern": "^gap-d(?:[1-9]|1[0-5])-[0-9]{2}$" },
                 "skill_plain": { "type": "string", "minLength": 1 },
                 "skill_technical": { "type": "string", "minLength": 1 },
                 "demand_signals": { "type": "string", "minLength": 1 },
@@ -281,7 +283,7 @@
                 "hiring_signal_status"
               ],
               "properties": {
-                "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|10|11)-[a-z0-9-]+$" },
+                "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|1[0-5])-[a-z0-9-]+$" },
                 "name": { "type": "string", "minLength": 1 },
                 "sl_slug": { "type": ["string", "null"] },
                 "sl_theme": { "type": "string", "minLength": 1 },
@@ -295,7 +297,7 @@
                 "hired_role_clusters": {
                   "type": "array",
                   "minItems": 1,
-                  "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" }
+                  "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|1[0-5])-[0-9]{2}$" }
                 },
                 "hiring_signal_status": {
                   "type": "string",

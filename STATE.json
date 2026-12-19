@@ -1,10 +1,10 @@
 {
   "project": "ai-market-intelligence-atlas",
-  "current_wave": "wave-2",
+  "current_wave": "wave-3",
   "wave_status": {
     "wave-1": "completed",
     "wave-2": "completed",
-    "wave-3": "queued"
+    "wave-3": "completed"
   },
   "completed_domains": [
     "D1",
@@ -17,19 +17,23 @@
     "D8",
     "D9",
     "D10",
-    "D11"
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15"
   ],
   "metrics": {
     "postings_accounted": 3341,
     "companies_accounted": 389,
-    "dossiers_count": 66,
-    "patent_entries_count": 88,
-    "literature_papers_count": 66,
-    "synthesis_opportunities_count": 22
+    "dossiers_count": 90,
+    "patent_entries_count": 120,
+    "literature_papers_count": 90,
+    "synthesis_opportunities_count": 30
   },
   "reference_integrity": {
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
-    "last_verified_utc": "2026-12-18T17:20:00Z"
+    "last_verified_utc": "2026-12-18T21:10:00Z"
   },
   "wave_2_continuation_hooks": [
     {
@@ -92,7 +96,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Break out financial-risk sub-cohort from T15/T06 into dedicated dossiers, USPTO/EPO patent checks, and SEC/FINRA-grounded audit hooks with zero double-counting.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w3-legal-regulatory-compliance",
@@ -102,7 +106,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Separate legal-tech and compliance companies from T15/T02 with sub-span citation verification hooks and zero banned cliches.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w3-education-interactive-media",
@@ -112,7 +116,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Curate education and interactive media startups from startups-landscape and T15 postings with watermarking/consent patent checks and OpenAlex anchor papers.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w3-agriculture-water-earth-systems",
@@ -122,7 +126,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Expand T13/T15 agricultural and water resilience startups with verifiable field telemetry and sensor-fault abort provenance.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w3-compute-supply-chain-longitudinal-deltas",
@@ -132,7 +136,7 @@
       "parallel_safe": false,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Compute time-series posting, patent-grant, and synthesis rank deltas across snapshots while preserving read-only expansion.sqlite SHA-256.",
-      "status": "queued"
+      "status": "completed"
     }
   ]
 }

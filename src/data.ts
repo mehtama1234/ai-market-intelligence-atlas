@@ -3,6 +3,7 @@ import dossiersRaw from '../data/dossiers.json';
 import patentsRaw from '../data/patents.json';
 import literatureRaw from '../data/literature.json';
 import synthesisRaw from '../data/synthesis.json';
+import longitudinalRaw from '../data/longitudinal.json';
 import stateRaw from '../STATE.json';
 import type {
   CrosswalkData,
@@ -11,6 +12,7 @@ import type {
   DossiersData,
   EvidenceTag,
   LiteratureData,
+  LongitudinalData,
   PatentsData,
   SignalDeskStatusKind,
   StateData,
@@ -22,6 +24,7 @@ export const dossiers = dossiersRaw as unknown as DossiersData;
 export const patents = patentsRaw as unknown as PatentsData;
 export const literature = literatureRaw as unknown as LiteratureData;
 export const synthesis = synthesisRaw as unknown as SynthesisData;
+export const longitudinal = longitudinalRaw as unknown as LongitudinalData;
 export const atlasState = stateRaw as unknown as StateData;
 
 export const DOMAIN_ORDER: DomainId[] = [
@@ -36,6 +39,10 @@ export const DOMAIN_ORDER: DomainId[] = [
   'D9',
   'D10',
   'D11',
+  'D12',
+  'D13',
+  'D14',
+  'D15',
 ];
 
 export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
@@ -235,6 +242,78 @@ export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
     integrationHook: 'evaluate_silentgrid() DDIL budget + AutonomyController kill switch',
     humanBoundaryNote:
       'Software policy and budget checks assist human watch officers; they never replace operational command authority or flight certification.',
+  },
+  D12: {
+    domainId: 'D12',
+    wave: 'wave-3',
+    plainTitle: 'Finance Risk & Fraud Audits',
+    techTitle: 'Financial Services, Risk Underwriting & Fraud Audit Trails',
+    meshHopLabelPlain: 'Station 12 · Finance & Fraud Audits',
+    meshHopLabelTech: 'W3-D12 · semantic-trust-plane + gpuspv-credit + agentic-commerce-os',
+    flagshipSummaryPlain:
+      'Semantic Trust Plane, Agentic Commerce OS, and GPU-SPV Credit check loan rules, sign spending limits, and record every payment check.',
+    flagshipSummaryTech:
+      'Semantic Trust Plane (OKF-Exchange v1 proof packets) + Agentic Commerce OS (Ed25519 AP2 mandate ledger + FX/HS-code compliance) + GPU-SPV Credit (covenant underwriting with physical_execution_authorized=false).',
+    verifiedMetricPlain: 'Signed spending limits · Tamper-proof loan and fraud logs',
+    verifiedMetricTech:
+      'Ed25519 AP2 mandate ledger · SEC/FINRA covenant audit trails · physical_execution_authorized=false',
+    integrationHook: 'Ed25519 AP2 mandate ledger + OKF-Exchange v1 proof packets',
+    humanBoundaryNote:
+      'Audit logs and underwriting checks support human finance officers; credit approvals and regulatory filings stay with licensed institutions.',
+  },
+  D13: {
+    domainId: 'D13',
+    wave: 'wave-3',
+    plainTitle: 'Legal Contracts & Rule Proof',
+    techTitle: 'Legal Workflows, E-Discovery & Regulatory Citation Provenance',
+    meshHopLabelPlain: 'Station 13 · Legal Quote Checks',
+    meshHopLabelTech: 'W3-D13 · vericite-rag + semantic-trust-plane + si-rmf-2-pac',
+    flagshipSummaryPlain:
+      'VeriCite RAG, Semantic Trust Plane, and Si-RMF-2 PAC verify exact contract quotes, track rule checks, and seal audit bundles.',
+    flagshipSummaryTech:
+      'VeriCite RAG (sub-span CitationVerifier + abstention gates) + Semantic Trust Plane (compliance_engine.py certification) + Si-RMF-2 PAC (Aegis-2400 NIST SP 2400-101 52 auto / 20 human controls + SQLite ZIP).',
+    verifiedMetricPlain: 'Exact contract quote checks · 72 security and rule controls tracked',
+    verifiedMetricTech:
+      'Sub-span citation offsets + NIST SP 2400-101 (52 auto / 20 human controls) + tamper-evident SQLite ZIP',
+    integrationHook: 'CitationVerifier sub-span grounding + Aegis-2400 SQLite audit bundle',
+    humanBoundaryNote:
+      'Software checks verify quoted clauses and control logs; they do not offer legal advice or replace licensed attorneys.',
+  },
+  D14: {
+    domainId: 'D14',
+    wave: 'wave-3',
+    plainTitle: 'Learning Tools & Media Proof',
+    techTitle: 'Adaptive Education, Creative Tooling & Content Provenance',
+    meshHopLabelPlain: 'Station 14 · Learning & Media Proof',
+    meshHopLabelTech: 'W3-D14 · auralis-voice-os + voice-turn-latency + vericite-rag',
+    flagshipSummaryPlain:
+      'Auralis Voice OS, Voice Turn Latency, and VeriCite RAG record voice consent, ground tutoring answers in textbooks, and audit test scoring.',
+    flagshipSummaryTech:
+      'Auralis Voice OS (ConsentGrantCreate synthetic voice provenance) + Voice Turn Latency (EoS-to-FAB jitter bounds) + VeriCite RAG (textbook sub-span grounding) + DataForge Align (psychometric fairness audit).',
+    verifiedMetricPlain: 'Signed speaker consent · Textbook-grounded tutoring checks',
+    verifiedMetricTech:
+      'ConsentGrantCreate voice provenance · C2PA content tags · textbook sub-span grounding + fairness audit',
+    integrationHook: 'ConsentGrantCreate provenance + textbook CitationVerifier + fairness ledger',
+    humanBoundaryNote:
+      'Consent logs and textbook checks support teachers and creators; grading decisions and copyright ownership require human review.',
+  },
+  D15: {
+    domainId: 'D15',
+    wave: 'wave-3',
+    plainTitle: 'Farms, Water & Earth Sensors',
+    techTitle: 'Precision Agriculture, Water Infrastructure & Earth Observation',
+    meshHopLabelPlain: 'Station 15 · Farm & Water Telemetry',
+    meshHopLabelTech: 'W3-D15 · fleetcarbon-dmrv + gauntlet-sim2real + sim2real-envelope',
+    flagshipSummaryPlain:
+      'FleetCarbon dMRV, Gauntlet Sim2Real, and Grid Forecast Dispatch track field water and carbon logs and stop farm robots when sensors fail.',
+    flagshipSummaryTech:
+      'FleetCarbon dMRV (CARB LCFS / anti-double-counting field telemetry ledger) + Gauntlet Sim2Real & Sim2Real Envelope (sensor-fault abort provenance) + Grid Forecast Dispatch (weather-driven water/energy schedules).',
+    verifiedMetricPlain: 'Anti-double-counting field logs · Safe stops on muddy sensors',
+    verifiedMetricTech:
+      'CARB LCFS dMRV anti-double-counting ledger + field-robot T4 fault-abort envelope',
+    integrationHook: 'FleetCarbon dMRV telemetry ledger + gauntlet_sim2real sensor-fault abort',
+    humanBoundaryNote:
+      'Field telemetry and simulation checks assist agronomists and operators; water rights and physical field safety remain on-site duties.',
   },
 };
 

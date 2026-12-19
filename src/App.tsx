@@ -8,6 +8,7 @@ import { DossiersView } from './components/DossiersView';
 import { PatentsView } from './components/PatentsView';
 import { LiteratureView } from './components/LiteratureView';
 import { WhiteSpaceRadarView } from './components/WhiteSpaceRadarView';
+import { LongitudinalView } from './components/LongitudinalView';
 
 interface ViewMeta {
   id: ViewId;
@@ -28,7 +29,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '1. Overview',
     mobileLabel: '1. Overview',
     questionPlain: 'What is covered, and what is checked?',
-    questionTech: 'Wave 1 & 2 Corpus Reconciliation (3,341 / 389 / D1–D11)',
+    questionTech: 'Wave 1–3 Corpus Reconciliation (3,341 / 389 / D1–D15)',
     testId: 'nav-overview',
   },
   {
@@ -37,8 +38,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '2. Domains',
     labelTech: '2. Domains',
     mobileLabel: '2. Domains',
-    questionPlain: 'How do all eleven AI areas and our tools connect?',
-    questionTech: 'D1–D11 Cutaway & Flagship Architecture Hooks',
+    questionPlain: 'How do all fifteen AI areas and our tools connect?',
+    questionTech: 'D1–D15 Cutaway & Flagship Architecture Hooks',
     testId: 'nav-domains',
   },
   {
@@ -58,7 +59,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '4. Dossiers',
     mobileLabel: '4. Dossiers',
     questionPlain: 'What problem does each startup solve, and how do we fit?',
-    questionTech: 'R2 7-Question Structured Entity Dossiers (66)',
+    questionTech: 'R2 7-Question Structured Entity Dossiers (90)',
     testId: 'nav-dossiers',
   },
   {
@@ -68,7 +69,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '5. Patents',
     mobileLabel: '5. Patents',
     questionPlain: 'What is patented, and where did searches find zero filings?',
-    questionTech: 'R3 USPTO / EPO / WIPO Patent & Negative-Evidence Ledger (88)',
+    questionTech: 'R3 USPTO / EPO / WIPO Patent & Negative-Evidence Ledger (120)',
     testId: 'nav-patents',
   },
   {
@@ -78,7 +79,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '6. Papers',
     mobileLabel: '6. Papers',
     questionPlain: 'Which research papers back this up, and what remains unsolved?',
-    questionTech: 'R4 OpenAlex / arXiv / EPMC Anchor Papers (66)',
+    questionTech: 'R4 OpenAlex / arXiv / EPMC Anchor Papers (90)',
     testId: 'nav-literature',
   },
   {
@@ -88,8 +89,18 @@ const VIEWS: ViewMeta[] = [
     labelTech: '7. Radar',
     mobileLabel: '7. Radar',
     questionPlain: 'Where do job demand, open patent space, and research gaps overlap?',
-    questionTech: 'R5 Cross-Wave White-Space Synthesis (D1–D11 · 22 Pockets)',
+    questionTech: 'R5 Cross-Wave White-Space Synthesis (D1–D15 · 30 Pockets)',
     testId: 'nav-synthesis',
+  },
+  {
+    id: 'longitudinal',
+    stepNum: 8,
+    labelPlain: '8. Deltas',
+    labelTech: '8. Supply',
+    mobileLabel: '8. Deltas',
+    questionPlain: 'How did coverage change across waves, and where are chip bottlenecks?',
+    questionTech: 'Wave 1–3 Snapshot Deltas & T08/T04 Compute Supply Chain',
+    testId: 'nav-longitudinal',
   },
 ];
 
@@ -119,6 +130,7 @@ export const App: React.FC = () => {
       else if (e.key === '5') setView('patents');
       else if (e.key === '6') setView('literature');
       else if (e.key === '7') setView('synthesis');
+      else if (e.key === '8') setView('longitudinal');
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -159,13 +171,21 @@ export const App: React.FC = () => {
     setView('literature');
   };
 
+  const handleOpenSynthesis = (domainId?: DomainId) => {
+    if (domainId) {
+      setSelectedDomain(domainId);
+      setDomainFilter(domainId);
+    }
+    setView('synthesis');
+  };
+
   return (
     <div>
       {/* Slim single-line top bar (<= 48px on desktop, zero wrapped links) */}
       <header className="topbar" data-testid="topbar">
         <div className="topbar__brand">
           <span className="topbar__mark" aria-hidden="true" />
-          <span>{techMode ? 'AI Atlas · Wave 1–2' : 'AI Market Atlas'}</span>
+          <span>{techMode ? 'AI Atlas · Wave 1–3' : 'AI Market Atlas'}</span>
         </div>
 
         <nav className="topbar__nav" aria-label="Atlas sections">
@@ -207,7 +227,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Whisper-quiet View N of 7 context strip */}
+      {/* Whisper-quiet View N of 8 context strip */}
       <div className="context-strip">
         <div className="context-strip__left">
           <span data-testid="view-counter">
@@ -234,7 +254,7 @@ export const App: React.FC = () => {
             }}
           >
             <option value="ALL">
-              {techMode ? 'All Wave 1–2 (D1–D11)' : 'All 11 Areas'}
+              {techMode ? 'All Wave 1–3 (D1–D15)' : 'All 15 Areas'}
             </option>
             {DOMAIN_ORDER.map((id) => (
               <option key={id} value={id}>
@@ -243,7 +263,7 @@ export const App: React.FC = () => {
             ))}
           </select>
           <span className="code-pill">
-            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1 & 2'}
+            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1–3'}
           </span>
         </div>
       </div>
@@ -318,9 +338,17 @@ export const App: React.FC = () => {
             techMode={techMode}
           />
         )}
+        {view === 'longitudinal' && (
+          <LongitudinalView
+            onInspectDomain={handleExploreDomains}
+            onOpenSynthesis={handleOpenSynthesis}
+            onOpenDossiers={(domainId) => handleOpenDossiers(domainId)}
+            techMode={techMode}
+          />
+        )}
       </main>
 
-      {/* Sticky mobile bottom 7-view bar */}
+      {/* Sticky mobile bottom 8-view bar */}
       <nav className="mobile-nav" aria-label="Mobile sections">
         {VIEWS.map((v) => (
           <button

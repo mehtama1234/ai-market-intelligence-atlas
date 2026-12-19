@@ -22,10 +22,15 @@ const CHAMBER_LINES: Record<DomainId, { plain: [string, string]; tech: [string, 
   D9: { plain: ['Power Grids &', 'Factory Control'], tech: ['Energy, Grid &', 'Industrial AI'] },
   D10: { plain: ['Live Voice &', 'Turn Timing'], tech: ['Real-Time Voice', '& Turn Control'] },
   D11: { plain: ['Defense Autonomy', '& Flight Checks'], tech: ['Aerospace &', 'Mission Checks'] },
+  D12: { plain: ['Finance Risk &', 'Fraud Audits'], tech: ['Financial Risk &', 'Audit Trails'] },
+  D13: { plain: ['Legal Contracts', '& Rule Proof'], tech: ['Legal Workflows', '& Citation Proof'] },
+  D14: { plain: ['Learning Tools', '& Media Proof'], tech: ['Education &', 'Media Provenance'] },
+  D15: { plain: ['Farms, Water &', 'Earth Sensors'], tech: ['AgTech, Water &', 'Earth Telemetry'] },
 };
 
 const WAVE1_DOMAINS: DomainId[] = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
 const WAVE2_DOMAINS: DomainId[] = ['D7', 'D8', 'D9', 'D10', 'D11'];
+const WAVE3_DOMAINS: DomainId[] = ['D12', 'D13', 'D14', 'D15'];
 
 export const DomainsView: React.FC<DomainsViewProps> = ({
   selectedDomain,
@@ -184,13 +189,13 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? 'ARCHITECTURAL CUTAWAY · D1–D11 WAVE 1 & WAVE 2 FLAGSHIP PRODUCT MAP'
-              : 'EXPLORE ALL ELEVEN AI AREAS'}
+              ? 'ARCHITECTURAL CUTAWAY · D1–D15 WAVE 1–3 FLAGSHIP PRODUCT MAP'
+              : 'EXPLORE ALL FIFTEEN AI AREAS'}
           </p>
           <h1 id="domains-heading" className="hero-title">
             {techMode ? (
               <>
-                Eleven domain chambers across <em>Wave 1 software controls and Wave 2 physical systems</em>
+                Fifteen domain chambers across <em>Wave 1 software, Wave 2 physical, and Wave 3 vertical systems</em>
               </>
             ) : (
               <>
@@ -200,17 +205,17 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           </h1>
         </div>
         <StatusTag kind="reading">
-          {techMode ? `${selectedDomain} SELECTED · 11 CHAMBERS` : `Viewing ${spec.plainTitle}`}
+          {techMode ? `${selectedDomain} SELECTED · 15 CHAMBERS` : `Viewing ${spec.plainTitle}`}
         </StatusTag>
       </div>
 
-      {/* Hand-crafted 2-row Architectural Mechanism Cutaway SVG + >=14px HTML leader pins */}
-      <div className="cutaway-wrap" aria-label="Eleven domains mechanism cutaway">
+      {/* Hand-crafted 3-row Architectural Mechanism Cutaway SVG + >=14px HTML leader pins */}
+      <div className="cutaway-wrap" aria-label="Fifteen domains mechanism cutaway">
         <svg
           className="cutaway-svg"
-          viewBox="0 0 1200 375"
+          viewBox="0 0 1200 562"
           role="img"
-          aria-label="Two-row architectural cross-section of the eleven Wave 1 and Wave 2 AI domains"
+          aria-label="Three-row architectural cross-section of the fifteen Wave 1, Wave 2, and Wave 3 AI domains"
           data-testid="domains-cutaway"
         >
           <defs>
@@ -290,9 +295,38 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           />
 
           {renderChamberRow(WAVE2_DOMAINS, 125, 222, 346, 368)}
+
+          {/* Row 3 Datum: Wave 3 D12-D15 */}
+          <line x1="20" y1="392" x2="1180" y2="392" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+          <line x1="20" y1="386" x2="20" y2="398" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <line x1="1180" y1="386" x2="1180" y2="398" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <text
+            x="600"
+            y="385"
+            textAnchor="middle"
+            fill="currentColor"
+            className="cutaway-svg__label"
+          >
+            {techMode
+              ? 'ROW 3 · WAVE 3 VERTICALS (D12–D15: FINANCE, LEGAL, EDUCATION/MEDIA, AG/EARTH)'
+              : 'ROW 3 · FINANCE, LEGAL, LEARNING & FARM/EARTH STATIONS (D12–D15)'}
+          </text>
+
+          {/* Row 3 Architectural floor slab */}
+          <rect
+            x="20"
+            y="530"
+            width="1160"
+            height="12"
+            fill="url(#atlasHatch)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+
+          {renderChamberRow(WAVE3_DOMAINS, 222, 406, 530, 552)}
         </svg>
 
-        {/* Clickable >= 14px, >= 44px HTML leader pins (wraps cleanly into 2 rows on desktop) */}
+        {/* Clickable >= 14px, >= 44px HTML leader pins (3 rows of 5 on desktop) */}
         <div className="leader-pins">
           {DOMAIN_ORDER.map((domainId) => {
             const dom = crosswalk.domains.find((d) => d.domain_id === domainId);

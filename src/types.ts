@@ -9,7 +9,11 @@ export type DomainId =
   | 'D8'
   | 'D9'
   | 'D10'
-  | 'D11';
+  | 'D11'
+  | 'D12'
+  | 'D13'
+  | 'D14'
+  | 'D15';
 
 export type EvidenceTag =
   | 'Public evidence'
@@ -32,7 +36,8 @@ export type ViewId =
   | 'dossiers'
   | 'patents'
   | 'literature'
-  | 'synthesis';
+  | 'synthesis'
+  | 'longitudinal';
 
 export type FlagshipRepo =
   | 'trustplane-firewall'
@@ -51,7 +56,12 @@ export type FlagshipRepo =
   | 'voltdispatch'
   | 'auralis-voice-os'
   | 'voice-turn-latency'
-  | 'silentgrid-c2';
+  | 'silentgrid-c2'
+  | 'semantic-trust-plane'
+  | 'agentic-commerce-os'
+  | 'gpuspv-credit'
+  | 'si-rmf-2-pac'
+  | 'fleetcarbon-dmrv';
 
 export interface ThemeMapping {
   theme_id: string;
@@ -110,7 +120,7 @@ export interface StartupHiringMapping {
 
 export interface CrosswalkDomain {
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2';
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
   name: string;
   plain_name: string;
   flagship_products: string[];
@@ -157,6 +167,7 @@ export interface CrosswalkData {
     company_exact_overlaps: number;
     wave1_domains: number;
     wave2_domains?: number;
+    wave3_domains?: number;
     total_domains?: number;
   };
   theme_to_domain_map: ThemeMapping[];
@@ -356,7 +367,7 @@ export interface SynthesisSubScores {
 
 export interface SynthesisDomainScore {
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2';
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
   domain_name: string;
   domain_plain_name: string;
   primary_postings_count: number;
@@ -376,7 +387,7 @@ export interface SynthesisOpportunity {
   opportunity_id: string;
   rank: number;
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2';
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
   title_plain: string;
   title_technical: string;
   composite_score: number;
@@ -409,7 +420,7 @@ export interface SynthesisData {
 
 export interface DomainSpecMeta {
   domainId: DomainId;
-  wave: 'wave-1' | 'wave-2';
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
   plainTitle: string;
   techTitle: string;
   meshHopLabelPlain: string;
@@ -420,4 +431,110 @@ export interface DomainSpecMeta {
   verifiedMetricTech: string;
   integrationHook: string;
   humanBoundaryNote: string;
+}
+
+export interface SnapshotSummary {
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  snapshot_date: string;
+  domains_count: number;
+  total_postings: number;
+  total_companies: number;
+  dossiers_count: number;
+  patent_entries_count: number;
+  verified_patents_count: number;
+  negative_evidence_count: number;
+  literature_papers_count: number;
+  opportunities_count: number;
+  summary_plain: string;
+  summary_technical: string;
+}
+
+export interface DomainDelta {
+  domain_id: DomainId;
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  domain_name: string;
+  domain_plain_name: string;
+  postings_w1: number;
+  postings_w2: number;
+  postings_w3: number;
+  posting_delta_w1_w2: number;
+  posting_delta_w2_w3: number;
+  verified_patents_w2: number;
+  verified_patents_w3: number;
+  patent_delta_w2_w3: number;
+  negative_evidence_w2: number;
+  negative_evidence_w3: number;
+  composite_score_w2: number | null;
+  composite_score_w3: number;
+  score_delta_w2_w3: number | null;
+  delta_note_plain: string;
+  delta_note_technical: string;
+}
+
+export interface OpportunityDelta {
+  opportunity_id: string;
+  domain_id: DomainId;
+  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  title_plain: string;
+  title_technical: string;
+  rank_w2: number | null;
+  rank_w3: number;
+  rank_delta_w2_w3: number | null;
+  score_w2: number | null;
+  score_w3: number;
+  score_delta_w2_w3: number | null;
+}
+
+export interface ChokepointCount {
+  chokepoint_id: string;
+  label_plain: string;
+  label_technical: string;
+  posting_mentions: number;
+  company_count: number;
+  flagship_hook: FlagshipRepo;
+}
+
+export interface RegionalFootprint {
+  region_id: string;
+  label_plain: string;
+  label_technical: string;
+  posting_mentions: number;
+  example_companies: string[];
+}
+
+export interface SupplyChainSignals {
+  target_themes: Array<'T08' | 'T04'>;
+  total_postings: number;
+  t08_postings: number;
+  t08_companies: number;
+  t04_postings: number;
+  t04_companies: number;
+  capture_window: {
+    first_seen_min: string;
+    last_seen_max: string;
+    multi_cycle_postings: number;
+  };
+  chokepoint_counts: ChokepointCount[];
+  regional_footprints: RegionalFootprint[];
+  patent_jurisdiction_mix: {
+    USPTO: number;
+    EPO: number;
+    WIPO: number;
+    Google_Patents: number;
+  };
+  supply_chain_summary_plain: string;
+  supply_chain_summary_technical: string;
+}
+
+export interface LongitudinalData {
+  schema_version: string;
+  generated_at: string;
+  wave: 'wave-3';
+  hook_id: string;
+  sqlite_sha256: string;
+  snapshot_summaries: SnapshotSummary[];
+  domain_deltas: DomainDelta[];
+  opportunity_deltas: OpportunityDelta[];
+  supply_chain_signals: SupplyChainSignals;
+  what_this_does_not_show: string;
 }

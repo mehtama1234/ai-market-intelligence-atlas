@@ -61,11 +61,11 @@
     "completed_domains": {
       "type": "array",
       "minItems": 6,
-      "maxItems": 11,
+      "maxItems": 15,
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+        "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
       }
     },
     "metrics": {
@@ -82,9 +82,9 @@
       "properties": {
         "postings_accounted": { "type": "integer", "const": 3341 },
         "companies_accounted": { "type": "integer", "const": 389 },
-        "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 80 },
+        "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
         "patent_entries_count": { "type": "integer", "minimum": 48 },
-        "literature_papers_count": { "type": "integer", "minimum": 30, "maximum": 80 },
+        "literature_papers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
         "synthesis_opportunities_count": { "type": "integer", "minimum": 11 }
       }
     },

@@ -43,6 +43,8 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
 
   const verifiedCount = patents.entries.filter((e) => e.status === 'verified_filing').length;
   const negativeCount = patents.entries.filter((e) => e.status === 'negative_evidence').length;
+  const incumbentCount = patents.entries.filter((e) => e.entity_kind === 'incumbent').length;
+  const entityCount = patents.entries.length - incumbentCount;
   const targetDomain: DomainId = selectedDomain === 'ALL' ? 'D1' : selectedDomain;
 
   return (
@@ -83,7 +85,9 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
           </span>
           <span className="kpi-card__val">{patents.entries.length}</span>
           <span className="kpi-card__sub">
-            {techMode ? '66 entities + 22 incumbents (88 checks)' : 'Covers 66 startups and 22 large vendors'}
+            {techMode
+              ? `${entityCount} entities + ${incumbentCount} incumbents (${patents.entries.length} checks)`
+              : `Covers ${entityCount} startups and ${incumbentCount} large vendors`}
           </span>
         </div>
         <div className="kpi-card">

@@ -257,14 +257,18 @@ def build_literature_from_cache(
         }
         papers.append(paper)
 
+    has_wave3 = any(
+        rec.get("domain_id") in ("D12", "D13", "D14", "D15") for rec in records
+    )
     has_wave2 = any(
         rec.get("domain_id") in ("D7", "D8", "D9", "D10", "D11") for rec in records
     )
+    wave = "wave-3" if has_wave3 else ("wave-2" if has_wave2 else "wave-1")
 
     return {
         "schema_version": "1.0.0",
         "generated_at": extra.get("generated_at_utc", "2026-12-18T16:30:00Z"),
-        "wave": "wave-2" if has_wave2 else "wave-1",
+        "wave": wave,
         "papers": papers,
     }
 
@@ -285,11 +289,13 @@ def validate_literature_payload(
 
     papers = payload["papers"]
     dom_counts = Counter(p["domain_id"] for p in papers)
-    expected_domains = (
-        ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11")
-        if payload.get("wave") == "wave-2"
-        else ("D1", "D2", "D3", "D4", "D5", "D6")
-    )
+    wave = payload.get("wave")
+    if wave == "wave-3":
+        expected_domains: tuple[str, ...] = tuple(f"D{i}" for i in range(1, 16))
+    elif wave == "wave-2":
+        expected_domains = tuple(f"D{i}" for i in range(1, 12))
+    else:
+        expected_domains = ("D1", "D2", "D3", "D4", "D5", "D6")
     for dom in expected_domains:
         if dom_counts[dom] != 6:
             raise ValueError(f"literature.json domain {dom} expected 6 papers, got {dom_counts[dom]}")

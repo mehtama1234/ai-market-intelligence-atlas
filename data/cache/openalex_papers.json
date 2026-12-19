@@ -9110,6 +9110,3248 @@
           }
         }
       ]
+    },
+    {
+      "paper_id": "lit-d12-01",
+      "queried_doi": "10.1007/s10614-020-10042-0",
+      "id": "https://openalex.org/W3000463950",
+      "doi": "https://doi.org/10.1007/s10614-020-10042-0",
+      "ids": {
+        "openalex": "https://openalex.org/W3000463950",
+        "doi": "https://doi.org/10.1007/s10614-020-10042-0",
+        "mag": "3000463950"
+      },
+      "title": "Explainable Machine Learning in Credit Risk Management",
+      "publication_year": 2020,
+      "publication_date": "2020-09-25",
+      "type": "article",
+      "cited_by_count": 954,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://link.springer.com/content/pdf/10.1007/s10614-020-10042-0.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1007/s10614-020-10042-0",
+        "doi": "https://doi.org/10.1007/s10614-020-10042-0",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1007/s10614-020-10042-0",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/s10614-020-10042-0.pdf",
+        "source": {
+          "id": "https://openalex.org/S98984247",
+          "display_name": "Computational Economics",
+          "issn_l": "0927-7099",
+          "issn": [
+            "0927-7099",
+            "1572-9974"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-b",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-d",
+            "jufo-1",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Computational Economics",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5042010392",
+            "display_name": "Niklas Bussmann"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051364218",
+            "display_name": "Paolo Giudici"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5028189460",
+            "display_name": "Dimitri Marinelli"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5043377034",
+            "display_name": "Jochen Papenbrock"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d12-02",
+      "queried_doi": "10.1016/j.ejor.2021.06.023",
+      "id": "https://openalex.org/W3134439870",
+      "doi": "https://doi.org/10.1016/j.ejor.2021.06.023",
+      "ids": {
+        "openalex": "https://openalex.org/W3134439870",
+        "doi": "https://doi.org/10.1016/j.ejor.2021.06.023",
+        "mag": "3134439870",
+        "arxiv": "https://arxiv.org/abs/2103.01907"
+      },
+      "title": "Fairness in credit scoring: Assessment, implementation and profit implications",
+      "publication_year": 2021,
+      "publication_date": "2021-06-18",
+      "type": "article",
+      "cited_by_count": 380,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2103.01907",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1016/j.ejor.2021.06.023",
+        "doi": "https://doi.org/10.1016/j.ejor.2021.06.023",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1016/j.ejor.2021.06.023",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S103321696",
+          "display_name": "European Journal of Operational Research",
+          "issn_l": "0377-2217",
+          "issn": [
+            "0377-2217",
+            "1872-6860"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "fnege-1",
+            "jufo-2",
+            "ki-jl-2",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "European Journal of Operational Research",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5076673005",
+            "display_name": "Nikita Kozodoi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5006140048",
+            "display_name": "Johannes Jacob"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5057226223",
+            "display_name": "Stefan Lessmann"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d12-03",
+      "queried_doi": "10.48550/arXiv.1907.00503",
+      "id": "https://openalex.org/W2954395498",
+      "doi": "https://doi.org/10.48550/arxiv.1907.00503",
+      "ids": {
+        "openalex": "https://openalex.org/W2954395498",
+        "doi": "https://doi.org/10.48550/arxiv.1907.00503",
+        "mag": "2954395498",
+        "arxiv": "https://arxiv.org/abs/1907.00503"
+      },
+      "title": "Modeling Tabular data using Conditional GAN",
+      "publication_year": 2019,
+      "publication_date": "2019-12-08",
+      "type": "conference-paper",
+      "cited_by_count": 3168,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "pmh:oai:proceedings.neurips.cc:2019/254ed7d2de3b23ab10936522dd547b78",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/254ed7d2de3b23ab10936522dd547b78-Abstract.html",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363606243",
+          "display_name": "neural information processing systems",
+          "issn_l": "1049-5258",
+          "issn": [
+            "1049-5258"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "norway-2"
+          ],
+          "host_organization": "https://openalex.org/P4404678063",
+          "host_organization_name": "Neural Information Processing Systems Foundation",
+          "host_organization_lineage": [
+            "https://openalex.org/P4404678063"
+          ],
+          "host_organization_lineage_names": [
+            "Neural Information Processing Systems Foundation"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Advances in Neural Information Processing Systems 32",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5101916004",
+            "display_name": "Lei Xu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5086481607",
+            "display_name": "Maria Skoularidou"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069990831",
+            "display_name": "Alfredo Cuesta\u2010Infante"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5067352490",
+            "display_name": "Kalyan K. Veeramachaneni"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d12-04",
+      "queried_doi": "10.1145/3442381.3449989",
+      "id": "https://openalex.org/W3153858161",
+      "doi": "https://doi.org/10.1145/3442381.3449989",
+      "ids": {
+        "openalex": "https://openalex.org/W3153858161",
+        "doi": "https://doi.org/10.1145/3442381.3449989",
+        "mag": "3153858161"
+      },
+      "title": "Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection",
+      "publication_year": 2021,
+      "publication_date": "2021-04-19",
+      "type": "conference-paper",
+      "cited_by_count": 818,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3442381.3449989",
+        "any_repository_has_fulltext": false
+      },
+      "primary_location": {
+        "id": "doi:10.1145/3442381.3449989",
+        "doi": "https://doi.org/10.1145/3442381.3449989",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3442381.3449989",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3442381.3449989",
+        "source": {
+          "id": "https://openalex.org/S7407088480",
+          "display_name": "International World Wide Web Conference (WWW)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the Web Conference 2021",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100355786",
+            "display_name": "Yang Liu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068007462",
+            "display_name": "Xiang Ao"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5102899022",
+            "display_name": "Zidi Qin"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Jianfeng Chi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5012138678",
+            "display_name": "Jinghua Feng"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038736812",
+            "display_name": "Hao Yang"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100734672",
+            "display_name": "Qing He"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d12-05",
+      "queried_doi": "10.1146/annurev-financial-102620-103311",
+      "id": "https://openalex.org/W4232046918",
+      "doi": "https://doi.org/10.1146/annurev-financial-102620-103311",
+      "ids": {
+        "openalex": "https://openalex.org/W4232046918",
+        "doi": "https://doi.org/10.1146/annurev-financial-102620-103311"
+      },
+      "title": "Climate Finance",
+      "publication_year": 2021,
+      "publication_date": "2021-06-18",
+      "type": "review",
+      "cited_by_count": 1234,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-financial-102620-103311",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1146/annurev-financial-102620-103311",
+        "doi": "https://doi.org/10.1146/annurev-financial-102620-103311",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1146/annurev-financial-102620-103311",
+        "pdf_url": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-financial-102620-103311",
+        "source": {
+          "id": "https://openalex.org/S4210170931",
+          "display_name": "Annual Review of Financial Economics",
+          "issn_l": "1941-1367",
+          "issn": [
+            "1941-1367",
+            "1941-1375"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-b",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "erih-plus",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320373",
+          "host_organization_name": "Annual Reviews",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320373"
+          ],
+          "host_organization_lineage_names": [
+            "Annual Reviews"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Annual Review of Financial Economics",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5013077462",
+            "display_name": "Stefano Giglio"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101435735",
+            "display_name": "Bryan Kelly"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5072573663",
+            "display_name": "Johannes Stroebel"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d12-06",
+      "queried_doi": "10.18653/v1/2021.emnlp-main.300",
+      "id": "https://openalex.org/W3198243861",
+      "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+      "ids": {
+        "openalex": "https://openalex.org/W3198243861",
+        "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+        "mag": "3198243861",
+        "arxiv": "https://arxiv.org/abs/2109.00122"
+      },
+      "title": "FinQA: A Dataset of Numerical Reasoning over Financial Data",
+      "publication_year": 2021,
+      "publication_date": "2021-01-01",
+      "type": "conference-paper",
+      "cited_by_count": 1231,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://aclanthology.org/2021.emnlp-main.300.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.18653/v1/2021.emnlp-main.300",
+        "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.18653/v1/2021.emnlp-main.300",
+        "pdf_url": "https://aclanthology.org/2021.emnlp-main.300.pdf",
+        "source": {
+          "id": "https://openalex.org/S4363608991",
+          "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310320244",
+          "host_organization_name": "Association for Computational Linguistics",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320244"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computational Linguistics"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100626004",
+            "display_name": "Zhiyu Chen"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103103242",
+            "display_name": "Wenhu Chen"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5070646187",
+            "display_name": "Charese Smiley"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103231131",
+            "display_name": "Sameena Shah"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5015547140",
+            "display_name": "Iana Borova"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5023310058",
+            "display_name": "Dylan Langdon"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5046090251",
+            "display_name": "Reema Moussa"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074288704",
+            "display_name": "Matt Beane"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5083675499",
+            "display_name": "Ting-Hao Kenneth Huang"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5021789878",
+            "display_name": "Bryan R. Routledge"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100702488",
+            "display_name": "William Yang Wang"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-01",
+      "queried_doi": "10.1093/jla/laae003",
+      "id": "https://openalex.org/W4400047099",
+      "doi": "https://doi.org/10.1093/jla/laae003",
+      "ids": {
+        "openalex": "https://openalex.org/W4400047099",
+        "doi": "https://doi.org/10.1093/jla/laae003",
+        "arxiv": "https://arxiv.org/abs/2401.01301"
+      },
+      "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+      "publication_year": 2024,
+      "publication_date": "2024-01-01",
+      "type": "article",
+      "cited_by_count": 1015,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://academic.oup.com/jla/article-pdf/16/1/64/58336922/laae003.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1093/jla/laae003",
+        "doi": "https://doi.org/10.1093/jla/laae003",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1093/jla/laae003",
+        "pdf_url": "https://academic.oup.com/jla/article-pdf/16/1/64/58336922/laae003.pdf",
+        "source": {
+          "id": "https://openalex.org/S2735206538",
+          "display_name": "The Journal of Legal Analysis",
+          "issn_l": "1946-5319",
+          "issn": [
+            "1946-5319",
+            "2161-7201"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-2"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Legal Analysis",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5024191967",
+            "display_name": "Matthew Dahl"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5093650413",
+            "display_name": "Varun Magesh"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5009980324",
+            "display_name": "Mirac S\u00fczg\u00fcn"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5058408154",
+            "display_name": "Daniel E. Ho"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-02",
+      "queried_doi": "10.48550/arXiv.2103.06268",
+      "id": "https://openalex.org/W3199367723",
+      "doi": "https://doi.org/10.48550/arxiv.2103.06268",
+      "ids": {
+        "openalex": "https://openalex.org/W3199367723",
+        "doi": "https://doi.org/10.48550/arxiv.2103.06268",
+        "mag": "3199367723",
+        "arxiv": "https://arxiv.org/abs/2103.06268"
+      },
+      "title": "CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review",
+      "publication_year": 2021,
+      "publication_date": "2021-03-10",
+      "type": "preprint",
+      "cited_by_count": 632,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2103.06268",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2103.06268",
+        "doi": "https://doi.org/10.48550/arxiv.2103.06268",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2103.06268",
+        "pdf_url": "https://arxiv.org/pdf/2103.06268",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5020400986",
+            "display_name": "Dan Hendrycks"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5022381014",
+            "display_name": "Collin Burns"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5025082460",
+            "display_name": "Anya Chen"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5024464647",
+            "display_name": "Spencer Ball"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-03",
+      "queried_doi": "10.52202/075280-1915",
+      "id": "https://openalex.org/W7133224897",
+      "doi": "https://doi.org/10.52202/075280-1915",
+      "ids": {
+        "openalex": "https://openalex.org/W7133224897",
+        "doi": "https://doi.org/10.52202/075280-1915",
+        "arxiv": "https://arxiv.org/abs/2308.11462"
+      },
+      "title": "LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models",
+      "publication_year": 2023,
+      "publication_date": "2023-01-01",
+      "type": "conference-paper",
+      "cited_by_count": 1220,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://doi.org/10.52202/075280-1915",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.52202/075280-1915",
+        "doi": "https://doi.org/10.52202/075280-1915",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.52202/075280-1915",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363606243",
+          "display_name": "neural information processing systems",
+          "issn_l": "1049-5258",
+          "issn": [
+            "1049-5258"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "norway-2"
+          ],
+          "host_organization": "https://openalex.org/P4404678063",
+          "host_organization_name": "Neural Information Processing Systems Foundation",
+          "host_organization_lineage": [
+            "https://openalex.org/P4404678063"
+          ],
+          "host_organization_lineage_names": [
+            "Neural Information Processing Systems Foundation"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Advances in Neural Information Processing Systems 36",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5068178240",
+            "display_name": "Neel Guha"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5017688180",
+            "display_name": "Julian Nyarko"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5058408154",
+            "display_name": "Daniel E. Ho"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103852640",
+            "display_name": "Christopher R\u00e9"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5133533069",
+            "display_name": "Adam Chilton"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5127819777",
+            "display_name": "Aditya K"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5018155177",
+            "display_name": "Alex Chohlas-Wood"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5143904628",
+            "display_name": "Austin Peters"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5016533975",
+            "display_name": "Brandon Waldon"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5072455364",
+            "display_name": "Daniel N. Rockmore"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5107993696",
+            "display_name": "Diego A. Zambrano"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5092685310",
+            "display_name": "Dmitry Talisman"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5112986442",
+            "display_name": "Enam Hoque"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5025670802",
+            "display_name": "Faiz Surani"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074830377",
+            "display_name": "Frank Fagan"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5048012031",
+            "display_name": "Galit A. Sarfaty"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5109430571",
+            "display_name": "Gregory M. Dickinson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5092685312",
+            "display_name": "Haggai Porat"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5030061013",
+            "display_name": "Jason Hegland"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5127826451",
+            "display_name": "Jessica Wu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5078410925",
+            "display_name": "Joe Nudell"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5063537470",
+            "display_name": "Joel Niklaus"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5058951556",
+            "display_name": "John J. Nay"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5127865533",
+            "display_name": "Jonathan Choi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5066227262",
+            "display_name": "Kevin Patrick Tobia"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069048177",
+            "display_name": "Margaret Darin Hagan"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5022680034",
+            "display_name": "Megan Ma"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032068112",
+            "display_name": "Michael A. Livermore"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5092685314",
+            "display_name": "Nikon Rasumov-Rahe"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5017498603",
+            "display_name": "Nils Holzenberger"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5092685315",
+            "display_name": "Noam Kolt"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049073875",
+            "display_name": "Peter Henderson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077987917",
+            "display_name": "Sean Rehaag"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5027036879",
+            "display_name": "Sharad Goel"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5127835033",
+            "display_name": "Shang Gao"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5078246677",
+            "display_name": "Spencer Williams"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5112069760",
+            "display_name": "Sunny Gandhi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5075869984",
+            "display_name": "Tom Zur"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5036517255",
+            "display_name": "Varun Iyer"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100722186",
+            "display_name": "Zehua Li"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-04",
+      "queried_doi": "10.18653/v1/2022.acl-long.297",
+      "id": "https://openalex.org/W3204112174",
+      "doi": "https://doi.org/10.18653/v1/2022.acl-long.297",
+      "ids": {
+        "openalex": "https://openalex.org/W3204112174",
+        "doi": "https://doi.org/10.18653/v1/2022.acl-long.297",
+        "mag": "3204112174",
+        "arxiv": "https://arxiv.org/abs/2110.00976"
+      },
+      "title": "LexGLUE: A Benchmark Dataset for Legal Language Understanding in English",
+      "publication_year": 2022,
+      "publication_date": "2022-01-01",
+      "type": "conference-paper",
+      "cited_by_count": 914,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://aclanthology.org/2022.acl-long.297.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.18653/v1/2022.acl-long.297",
+        "doi": "https://doi.org/10.18653/v1/2022.acl-long.297",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.18653/v1/2022.acl-long.297",
+        "pdf_url": "https://aclanthology.org/2022.acl-long.297.pdf",
+        "source": {
+          "id": "https://openalex.org/S4393915740",
+          "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+          "issn_l": "0736-587X",
+          "issn": [
+            "0736-587X"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320244",
+          "host_organization_name": "Association for Computational Linguistics",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320244"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computational Linguistics"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5079179621",
+            "display_name": "Ilias Chalkidis"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5043644924",
+            "display_name": "Abhik Jana"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049792449",
+            "display_name": "Dirk Hartung"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085629068",
+            "display_name": "Michael James Bommarito"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069270736",
+            "display_name": "Ion Androutsopoulos"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038615036",
+            "display_name": "Daniel Martin Katz"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5010341007",
+            "display_name": "\u039d\u03b9\u03ba\u03cc\u03bb\u03b1\u03bf\u03c2 \u0391\u03bb\u03ad\u03c4\u03c1\u03b1\u03c2"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-05",
+      "queried_doi": "10.1145/3560827.3563379",
+      "id": "https://openalex.org/W4307823778",
+      "doi": "https://doi.org/10.1145/3560827.3563379",
+      "ids": {
+        "openalex": "https://openalex.org/W4307823778",
+        "doi": "https://doi.org/10.1145/3560827.3563379"
+      },
+      "title": "OpenFHE: Open-Source Fully Homomorphic Encryption Library",
+      "publication_year": 2022,
+      "publication_date": "2022-11-07",
+      "type": "conference-paper",
+      "cited_by_count": 505,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://hal-lirmm.ccsd.cnrs.fr/lirmm-04703074v1/file/1662760265.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1145/3560827.3563379",
+        "doi": "https://doi.org/10.1145/3560827.3563379",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/3560827.3563379",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407121287",
+          "display_name": "Workshop on Encrypted Computing & Applied Homomorphic Cryptography (WAHC)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 10th Workshop on Encrypted Computing &amp; Applied Homomorphic Cryptography",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5047000548",
+            "display_name": "Ahmad Al Badawi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5112241219",
+            "display_name": "Jack Bates"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5096146506",
+            "display_name": "F. Bergamaschi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5113691907",
+            "display_name": "David Bruce Cousins"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051415302",
+            "display_name": "Saroja Erabelli"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5059598536",
+            "display_name": "Nicholas Genise"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5073301367",
+            "display_name": "Shai Halevi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5028680313",
+            "display_name": "Hamish Hunt"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5048344015",
+            "display_name": "Andrey Kim"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100459252",
+            "display_name": "Yongwoo Lee"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100376632",
+            "display_name": "Zeyu Liu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5023640008",
+            "display_name": "Daniele Micciancio"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5017577419",
+            "display_name": "Ian Quah"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051232717",
+            "display_name": "Yuriy Polyakov"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5018853502",
+            "display_name": "R.V. Saraswathy"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5034274465",
+            "display_name": "Kurt R. Rohloff"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5087604070",
+            "display_name": "Jonathan Saylor"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5087935873",
+            "display_name": "Dmitriy Suponitsky"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5014762878",
+            "display_name": "Matthew A. Triplett"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5000240220",
+            "display_name": "Vinod Vaikuntanathan"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5066003818",
+            "display_name": "Vincent Zucca"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d13-06",
+      "queried_doi": "10.1109/tse.2023.3288901",
+      "id": "https://openalex.org/W4382318094",
+      "doi": "https://doi.org/10.1109/tse.2023.3288901",
+      "ids": {
+        "openalex": "https://openalex.org/W4382318094",
+        "doi": "https://doi.org/10.1109/tse.2023.3288901",
+        "arxiv": "https://arxiv.org/abs/2209.09722"
+      },
+      "title": "NLP-Based Automated Compliance Checking of Data Processing Agreements Against GDPR",
+      "publication_year": 2023,
+      "publication_date": "2023-06-27",
+      "type": "article",
+      "cited_by_count": 180,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://ieeexplore.ieee.org/ielx7/32/4359463/10167495.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1109/tse.2023.3288901",
+        "doi": "https://doi.org/10.1109/tse.2023.3288901",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/tse.2023.3288901",
+        "pdf_url": "https://ieeexplore.ieee.org/ielx7/32/4359463/10167495.pdf",
+        "source": {
+          "id": "https://openalex.org/S8351582",
+          "display_name": "IEEE Transactions on Software Engineering",
+          "issn_l": "0098-5589",
+          "issn": [
+            "0098-5589",
+            "1939-3520",
+            "2326-3881"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "ccf-a",
+            "cwts-core",
+            "dongbi-a",
+            "fnege-3",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320439",
+          "host_organization_name": "IEEE Computer Society",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320439",
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "IEEE Computer Society",
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Software Engineering",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5027277486",
+            "display_name": "Orlando Amaral"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082082298",
+            "display_name": "Muhammad Ilyas Azeem"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5063256854",
+            "display_name": "Sallam Abualhaija"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5078533117",
+            "display_name": "Lionel Claude Briand"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-01",
+      "queried_doi": "10.1016/j.lindif.2023.102274",
+      "id": "https://openalex.org/W4323655724",
+      "doi": "https://doi.org/10.1016/j.lindif.2023.102274",
+      "ids": {
+        "openalex": "https://openalex.org/W4323655724",
+        "doi": "https://doi.org/10.1016/j.lindif.2023.102274"
+      },
+      "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+      "publication_year": 2023,
+      "publication_date": "2023-03-09",
+      "type": "article",
+      "cited_by_count": 17389,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://epub.ub.uni-muenchen.de/125071/1/ChatGPT_for_Good_v3.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1016/j.lindif.2023.102274",
+        "doi": "https://doi.org/10.1016/j.lindif.2023.102274",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1016/j.lindif.2023.102274",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S9267903",
+          "display_name": "Learning and Individual Differences",
+          "issn_l": "1041-6080",
+          "issn": [
+            "1041-6080",
+            "1873-3425"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-d",
+            "erih-plus",
+            "jufo-3",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Learning and Individual Differences",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5008809634",
+            "display_name": "Enkelejda Kasneci"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5013346660",
+            "display_name": "Kathrin Se\u00dfler"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5050063899",
+            "display_name": "Stefan K\u00fcchemann"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5052257833",
+            "display_name": "Maria Bannert"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5043273387",
+            "display_name": "Daryna Dementieva"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5005995116",
+            "display_name": "Frank Fischer"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5052258450",
+            "display_name": "Urs Gasser"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5004398345",
+            "display_name": "Georg Groh"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074504351",
+            "display_name": "Stephan G\u00fcnnemann"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5059439673",
+            "display_name": "Eyke H\u00fcllermeier"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5044900523",
+            "display_name": "Stephan Krusche"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5090767423",
+            "display_name": "Gitta Kutyniok"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5090477420",
+            "display_name": "Tilman Michaeli"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5063270174",
+            "display_name": "Claudia Nerdel"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5030571651",
+            "display_name": "J\u00fcrgen Pfeffer"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5023504178",
+            "display_name": "Oleksandra Poquet"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5064948864",
+            "display_name": "Michael Sailer"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062196262",
+            "display_name": "Albrecht Schmidt"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5045427635",
+            "display_name": "Tina Seidel"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5016857737",
+            "display_name": "Matthias J. Stadler"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5057374299",
+            "display_name": "J. Weller"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5029469707",
+            "display_name": "Jochen K\u00fchn"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5024434748",
+            "display_name": "Gjergji Kasneci"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-02",
+      "queried_doi": "10.18653/v1/p16-1174",
+      "id": "https://openalex.org/W2514897959",
+      "doi": "https://doi.org/10.18653/v1/p16-1174",
+      "ids": {
+        "openalex": "https://openalex.org/W2514897959",
+        "doi": "https://doi.org/10.18653/v1/p16-1174",
+        "mag": "2514897959"
+      },
+      "title": "A Trainable Spaced Repetition Model for Language Learning",
+      "publication_year": 2016,
+      "publication_date": "2016-01-01",
+      "type": "conference-paper",
+      "cited_by_count": 437,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://www.aclweb.org/anthology/P16-1174.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "primary_location": {
+        "id": "doi:10.18653/v1/p16-1174",
+        "doi": "https://doi.org/10.18653/v1/p16-1174",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.18653/v1/p16-1174",
+        "pdf_url": "https://www.aclweb.org/anthology/P16-1174.pdf",
+        "source": {
+          "id": "https://openalex.org/S4393915740",
+          "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+          "issn_l": "0736-587X",
+          "issn": [
+            "0736-587X"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320244",
+          "host_organization_name": "Association for Computational Linguistics",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320244"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computational Linguistics"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5028683722",
+            "display_name": "Burr Settles"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5035604081",
+            "display_name": "Brendan Meeder"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-03",
+      "queried_doi": "10.1109/icassp49357.2023.10096956",
+      "id": "https://openalex.org/W4372260250",
+      "doi": "https://doi.org/10.1109/icassp49357.2023.10096956",
+      "ids": {
+        "openalex": "https://openalex.org/W4372260250",
+        "doi": "https://doi.org/10.1109/icassp49357.2023.10096956",
+        "arxiv": "https://arxiv.org/abs/2211.08553"
+      },
+      "title": "Hybrid Transformers for Music Source Separation",
+      "publication_year": 2023,
+      "publication_date": "2023-05-05",
+      "type": "conference-paper",
+      "cited_by_count": 470,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2211.08553",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1109/icassp49357.2023.10096956",
+        "doi": "https://doi.org/10.1109/icassp49357.2023.10096956",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/icassp49357.2023.10096956",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363607879",
+          "display_name": "IEEE International Conference on Acoustics Speech and Signal Processing",
+          "issn_l": "1520-6149",
+          "issn": [
+            "1520-6149",
+            "2379-190X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-2",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "ICASSP 2023 - 2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5084286684",
+            "display_name": "Simon Rouard"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032569443",
+            "display_name": "Francisco Massa"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5133100705",
+            "display_name": "Alexandre D\u00e9fossez"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-04",
+      "queried_doi": "10.48550/arXiv.2106.06103",
+      "id": "https://openalex.org/W3169905056",
+      "doi": "https://doi.org/10.48550/arxiv.2106.06103",
+      "ids": {
+        "openalex": "https://openalex.org/W3169905056",
+        "doi": "https://doi.org/10.48550/arxiv.2106.06103",
+        "mag": "3169905056",
+        "arxiv": "https://arxiv.org/abs/2106.06103"
+      },
+      "title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+      "publication_year": 2021,
+      "publication_date": "2021-07-01",
+      "type": "conference-paper",
+      "cited_by_count": 1349,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.mlr.press/v139/kim21f/kim21f.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "pmh:oai:proceedings.mlr.press:v139/kim21f",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://proceedings.mlr.press/v139/kim21f.html",
+        "pdf_url": "https://proceedings.mlr.press/v139/kim21f/kim21f.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306419644",
+          "display_name": "International Conference on Machine Learning",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 38th International Conference on Machine Learning",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5058721011",
+            "display_name": "Jaehyeon Kim"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5025604565",
+            "display_name": "Jungil Kong"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5002208364",
+            "display_name": "Juhee Son"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-05",
+      "queried_doi": "10.48550/arXiv.2401.17264",
+      "id": "https://openalex.org/W4391421559",
+      "doi": "https://doi.org/10.48550/arxiv.2401.17264",
+      "ids": {
+        "openalex": "https://openalex.org/W4391421559",
+        "doi": "https://doi.org/10.48550/arxiv.2401.17264",
+        "arxiv": "https://arxiv.org/abs/2401.17264"
+      },
+      "title": "Proactive Detection of Voice Cloning with Localized Watermarking",
+      "publication_year": 2024,
+      "publication_date": "2024-07-08",
+      "type": "conference-paper",
+      "cited_by_count": 231,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/san-roman24a/san-roman24a.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "pmh:oai:proceedings.mlr.press:v235/san-roman24a",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://proceedings.mlr.press/v235/san-roman24a.html",
+        "pdf_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/san-roman24a/san-roman24a.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306419644",
+          "display_name": "International Conference on Machine Learning",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 41st International Conference on Machine Learning",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5108994797",
+            "display_name": "Robin San Roman"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5088495817",
+            "display_name": "Pierre Fernandez"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "D\u00e9fossez, Alexandre"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062906790",
+            "display_name": "Teddy Furon"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5111029576",
+            "display_name": "Tuan Khanh Tran"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5040371566",
+            "display_name": "Hady Elsahar"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d14-06",
+      "queried_doi": "10.48550/arXiv.2212.04356",
+      "id": "https://openalex.org/W4311000453",
+      "doi": "https://doi.org/10.48550/arxiv.2212.04356",
+      "ids": {
+        "openalex": "https://openalex.org/W4311000453",
+        "doi": "https://doi.org/10.48550/arxiv.2212.04356",
+        "arxiv": "https://arxiv.org/abs/2212.04356"
+      },
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "publication_year": 2023,
+      "publication_date": "2023-07-03",
+      "type": "conference-paper",
+      "cited_by_count": 10324,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.mlr.press/v202/radford23a/radford23a.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "pmh:oai:proceedings.mlr.press:v202/radford23a",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://proceedings.mlr.press/v202/radford23a.html",
+        "pdf_url": "https://proceedings.mlr.press/v202/radford23a/radford23a.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306419644",
+          "display_name": "International Conference on Machine Learning",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 40th International Conference on Machine Learning",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5051250767",
+            "display_name": "Alec Radford"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100726106",
+            "display_name": "Jong Wook Kim"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100385903",
+            "display_name": "Tao Xu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040311065",
+            "display_name": "Greg Brockman"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5042623426",
+            "display_name": "Christine McLeavey"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5006446297",
+            "display_name": "Ilya Sutskever"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-01",
+      "queried_doi": "10.1109/tpami.2024.3419548",
+      "id": "https://openalex.org/W4400062053",
+      "doi": "https://doi.org/10.1109/tpami.2024.3419548",
+      "ids": {
+        "openalex": "https://openalex.org/W4400062053",
+        "doi": "https://doi.org/10.1109/tpami.2024.3419548",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/38923484",
+        "arxiv": "https://arxiv.org/abs/2306.04557"
+      },
+      "title": "PhenoBench: A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain",
+      "publication_year": 2024,
+      "publication_date": "2024-06-26",
+      "type": "article",
+      "cited_by_count": 136,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2306.04557",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1109/tpami.2024.3419548",
+        "doi": "https://doi.org/10.1109/tpami.2024.3419548",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/tpami.2024.3419548",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S199944782",
+          "display_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+          "issn_l": "0162-8828",
+          "issn": [
+            "0162-8828",
+            "1939-3539",
+            "2160-9292"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "ccf-a",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "jufo-3",
+            "medline",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320439",
+          "host_organization_name": "IEEE Computer Society",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320439",
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "IEEE Computer Society",
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5053947715",
+            "display_name": "Jan Weyler"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5042093536",
+            "display_name": "Federico Magistri"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5004673510",
+            "display_name": "Elias Marks"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077061260",
+            "display_name": "Yue Linn Chong"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5011967892",
+            "display_name": "Matteo Sodano"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5024264524",
+            "display_name": "Gianmarco Roggiolani"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079779228",
+            "display_name": "Nived Chebrolu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5011166267",
+            "display_name": "Cyrill Stachniss"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5068364473",
+            "display_name": "Jens Behley"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-02",
+      "queried_doi": "10.5194/hess-22-6005-2018",
+      "id": "https://openalex.org/W2800819102",
+      "doi": "https://doi.org/10.5194/hess-22-6005-2018",
+      "ids": {
+        "openalex": "https://openalex.org/W2800819102",
+        "doi": "https://doi.org/10.5194/hess-22-6005-2018",
+        "mag": "2800819102"
+      },
+      "title": "Rainfall\u2013runoff modelling using Long Short-Term Memory (LSTM) networks",
+      "publication_year": 2018,
+      "publication_date": "2018-11-22",
+      "type": "article",
+      "cited_by_count": 2709,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://hess.copernicus.org/articles/22/6005/2018/hess-22-6005-2018.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.5194/hess-22-6005-2018",
+        "doi": "https://doi.org/10.5194/hess-22-6005-2018",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5194/hess-22-6005-2018",
+        "pdf_url": "https://hess.copernicus.org/articles/22/6005/2018/hess-22-6005-2018.pdf",
+        "source": {
+          "id": "https://openalex.org/S93121129",
+          "display_name": "Hydrology and earth system sciences",
+          "issn_l": "1027-5606",
+          "issn": [
+            "1027-5606",
+            "1607-7938"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "dongbi-b",
+            "jufo-2",
+            "norway-2",
+            "oarl",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310313756",
+          "host_organization_name": "Copernicus Publications",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310313756"
+          ],
+          "host_organization_lineage_names": [
+            "Copernicus Publications"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Hydrology and Earth System Sciences",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5005882134",
+            "display_name": "Frederik Kratzert"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5053159516",
+            "display_name": "Daniel Klotz"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074516568",
+            "display_name": "Claire Brenner"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077334637",
+            "display_name": "Karsten Schulz"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5082330588",
+            "display_name": "Mathew Herrnegger"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-03",
+      "queried_doi": "10.1126/science.adi2336",
+      "id": "https://openalex.org/W4388654737",
+      "doi": "https://doi.org/10.1126/science.adi2336",
+      "ids": {
+        "openalex": "https://openalex.org/W4388654737",
+        "doi": "https://doi.org/10.1126/science.adi2336",
+        "pmid": "https://pubmed.ncbi.nlm.nih.gov/37962497",
+        "arxiv": "https://arxiv.org/abs/2212.12794"
+      },
+      "title": "Learning skillful medium-range global weather forecasting",
+      "publication_year": 2023,
+      "publication_date": "2023-11-14",
+      "type": "article",
+      "cited_by_count": 3574,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2212.12794",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1126/science.adi2336",
+        "doi": "https://doi.org/10.1126/science.adi2336",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1126/science.adi2336",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S3880285",
+          "display_name": "Science",
+          "issn_l": "0036-8075",
+          "issn": [
+            "0036-8075",
+            "0193-4511",
+            "1095-9203"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "erih-plus",
+            "jufo-3",
+            "ki-jl-3",
+            "medline",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310315823",
+          "host_organization_name": "American Association for the Advancement of Science",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315823"
+          ],
+          "host_organization_lineage_names": [
+            "American Association for the Advancement of Science"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Science",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5026796871",
+            "display_name": "Remi R. Lam"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5089078828",
+            "display_name": "\u00c1lvaro S\u00e1nchez\u2010Gonz\u00e1lez"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5011651740",
+            "display_name": "Matthew Willson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5037628479",
+            "display_name": "Peter Wirnsberger"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5088815712",
+            "display_name": "Meire Fortunato"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5044201500",
+            "display_name": "Ferran Alet"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5026262869",
+            "display_name": "Suman V. Ravuri"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5027028182",
+            "display_name": "Timo Ewalds"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5020267902",
+            "display_name": "Zach Eaton-Rosen"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5102025770",
+            "display_name": "Weihua Hu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5013908652",
+            "display_name": "Alexander Merose"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5070161680",
+            "display_name": "Stephan Hoyer"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "George Holland"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5003562101",
+            "display_name": "Oriol Vinyals"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068578177",
+            "display_name": "Jacklynn Stott"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062883663",
+            "display_name": "Alexander Pritzel"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5084530286",
+            "display_name": "Shakir Mohamed"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5059792149",
+            "display_name": "Peter W. Battaglia"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-04",
+      "queried_doi": "10.52202/068431-0015",
+      "id": "https://openalex.org/W7133201458",
+      "doi": "https://doi.org/10.52202/068431-0015",
+      "ids": {
+        "openalex": "https://openalex.org/W7133201458",
+        "doi": "https://doi.org/10.52202/068431-0015",
+        "arxiv": "https://arxiv.org/abs/2207.08051"
+      },
+      "title": "SatMAE: Pre-Training Transformers for Temporal and Multi-Spectral Satellite Imagery",
+      "publication_year": 2022,
+      "publication_date": "2022-01-01",
+      "type": "conference-paper",
+      "cited_by_count": 1038,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/01c561df365429f33fcd7a7faa44c985-Paper-Conference.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.52202/068431-0015",
+        "doi": "https://doi.org/10.52202/068431-0015",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.52202/068431-0015",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363606243",
+          "display_name": "neural information processing systems",
+          "issn_l": "1049-5258",
+          "issn": [
+            "1049-5258"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "norway-2"
+          ],
+          "host_organization": "https://openalex.org/P4404678063",
+          "host_organization_name": "Neural Information Processing Systems Foundation",
+          "host_organization_lineage": [
+            "https://openalex.org/P4404678063"
+          ],
+          "host_organization_lineage_names": [
+            "Neural Information Processing Systems Foundation"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Advances in Neural Information Processing Systems 35",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5046034280",
+            "display_name": "Yezhen Cong"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5043225104",
+            "display_name": "Samar Khanna"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103112611",
+            "display_name": "Chenlin Meng"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5127826607",
+            "display_name": "Patrick Liu"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5014920713",
+            "display_name": "Erik Rozi"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5146864974",
+            "display_name": "Yutong He"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5042407637",
+            "display_name": "Marshall Burke"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5026642372",
+            "display_name": "David B. Lobell"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5091179481",
+            "display_name": "Stefano Ermon"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-05",
+      "queried_doi": "10.1111/1752-1688.12956",
+      "id": "https://openalex.org/W3208469531",
+      "doi": "https://doi.org/10.1111/1752-1688.12956",
+      "ids": {
+        "openalex": "https://openalex.org/W3208469531",
+        "doi": "https://doi.org/10.1111/1752-1688.12956",
+        "mag": "3208469531"
+      },
+      "title": "OpenET: Filling a Critical Data Gap in Water Management for the Western United States",
+      "publication_year": 2021,
+      "publication_date": "2021-11-02",
+      "type": "article",
+      "cited_by_count": 444,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1752-1688.12956",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1111/1752-1688.12956",
+        "doi": "https://doi.org/10.1111/1752-1688.12956",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1111/1752-1688.12956",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1752-1688.12956",
+        "source": {
+          "id": "https://openalex.org/S37976914",
+          "display_name": "JAWRA Journal of the American Water Resources Association",
+          "issn_l": "1093-474X",
+          "issn": [
+            "1093-474X",
+            "1752-1688"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "JAWRA Journal of the American Water Resources Association",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5051237123",
+            "display_name": "Forrest S. Melton"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103059572",
+            "display_name": "Justin Huntington"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049930607",
+            "display_name": "Robyn Grimm"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5033704271",
+            "display_name": "Jamie Herring"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5037030483",
+            "display_name": "Maurice Hall"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Dana Rollison"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5031184932",
+            "display_name": "Tyler A. Erickson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101924772",
+            "display_name": "Richard G. Allen"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082926470",
+            "display_name": "Martha C. Anderson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5070335316",
+            "display_name": "Joshua B. Fisher"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049513505",
+            "display_name": "Ay\u015fe Kili\u00e7"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5001547699",
+            "display_name": "G. B. Senay"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068963283",
+            "display_name": "John M. Volk"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5072480434",
+            "display_name": "Christopher Hain"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5050241606",
+            "display_name": "Lee F. Johnson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5056353807",
+            "display_name": "Anderson Luis Ruhoff"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085458041",
+            "display_name": "Philip A. Blankenau"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051329869",
+            "display_name": "Matt Bromley"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5075731472",
+            "display_name": "Will Carrara"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5057571847",
+            "display_name": "Britta Daudert"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5065657796",
+            "display_name": "Conor T. Doherty"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5014427756",
+            "display_name": "Christian Dunkerly"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5046829320",
+            "display_name": "MacKenzie O. Friedrichs"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5114142685",
+            "display_name": "Alberto Guzman"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5043739662",
+            "display_name": "Gregory H. Halverson"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103885040",
+            "display_name": "Jody Hansen"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5030346217",
+            "display_name": "Jordan Harding"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5016906302",
+            "display_name": "Yanghui Kang"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5057349182",
+            "display_name": "David G. Ketchum"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5064477855",
+            "display_name": "Blake A. Minor"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5112382486",
+            "display_name": "Charles G. Morton"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068960604",
+            "display_name": "Samuel Ortega\u2010Salazar"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5152870306",
+            "display_name": "Thomas J. Ott"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074817070",
+            "display_name": "Mutlu \u00d6zdo\u011fan"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5048709934",
+            "display_name": "Peter M. ReVelle"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079618309",
+            "display_name": "Mitchell A. Schull"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5053614334",
+            "display_name": "Carlos Wang"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101586875",
+            "display_name": "Yun Yang"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5035404532",
+            "display_name": "Ray G. Anderson"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d15-06",
+      "queried_doi": "10.1177/0278364919841437",
+      "id": "https://openalex.org/W2891591747",
+      "doi": "https://doi.org/10.1177/0278364919841437",
+      "ids": {
+        "openalex": "https://openalex.org/W2891591747",
+        "doi": "https://doi.org/10.1177/0278364919841437",
+        "mag": "2891591747",
+        "arxiv": "https://arxiv.org/abs/1809.06413"
+      },
+      "title": "The Rosario dataset: Multisensor data for localization and mapping in agricultural environments",
+      "publication_year": 2019,
+      "publication_date": "2019-04-08",
+      "type": "article",
+      "cited_by_count": 113,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/1809.06413",
+        "any_repository_has_fulltext": true
+      },
+      "primary_location": {
+        "id": "doi:10.1177/0278364919841437",
+        "doi": "https://doi.org/10.1177/0278364919841437",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1177/0278364919841437",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S73484101",
+          "display_name": "The International Journal of Robotics Research",
+          "issn_l": "0278-3649",
+          "issn": [
+            "0278-3649",
+            "1741-3176"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "jufo-3",
+            "norway-1",
+            "poland-200",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320017",
+          "host_organization_name": "SAGE Publishing",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320017"
+          ],
+          "host_organization_lineage_names": [
+            "SAGE Publishing"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "The International Journal of Robotics Research",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5042249956",
+            "display_name": "Taih\u00fa Pire"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051529604",
+            "display_name": "Mart\u00edn Mujica"
+          }
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077355742",
+            "display_name": "Javier Civera"
+          }
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5005907522",
+            "display_name": "Ernesto Kofman"
+          }
+        }
+      ]
     }
   ]
 }

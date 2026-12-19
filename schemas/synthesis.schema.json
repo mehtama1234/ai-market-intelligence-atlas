@@ -16,7 +16,7 @@
   "$defs": {
     "domainId": {
       "type": "string",
-      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"]
+      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
     },
     "subScores": {
       "type": "object",
@@ -53,7 +53,12 @@
         "voltdispatch",
         "auralis-voice-os",
         "voice-turn-latency",
-        "silentgrid-c2"
+        "silentgrid-c2",
+        "semantic-trust-plane",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "si-rmf-2-pac",
+        "fleetcarbon-dmrv"
       ]
     }
   },
@@ -92,8 +97,8 @@
     },
     "domain_scores": {
       "type": "array",
-      "minItems": 11,
-      "maxItems": 11,
+      "minItems": 15,
+      "maxItems": 15,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -116,7 +121,7 @@
         ],
         "properties": {
           "domain_id": { "$ref": "#/$defs/domainId" },
-          "wave": { "type": "string", "enum": ["wave-1", "wave-2"] },
+          "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
           "domain_name": { "type": "string", "minLength": 1 },
           "domain_plain_name": { "type": "string", "minLength": 1 },
           "primary_postings_count": { "type": "integer", "minimum": 1 },
@@ -139,7 +144,7 @@
     },
     "opportunities": {
       "type": "array",
-      "minItems": 11,
+      "minItems": 30,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -164,10 +169,10 @@
           "what_this_does_not_show"
         ],
         "properties": {
-          "opportunity_id": { "type": "string", "pattern": "^ws-d(?:[1-9]|10|11)-[0-9]{2}$" },
+          "opportunity_id": { "type": "string", "pattern": "^ws-d(?:[1-9]|1[0-5])-[0-9]{2}$" },
           "rank": { "type": "integer", "minimum": 1 },
           "domain_id": { "$ref": "#/$defs/domainId" },
-          "wave": { "type": "string", "enum": ["wave-1", "wave-2"] },
+          "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
           "title_plain": { "type": "string", "minLength": 1 },
           "title_technical": { "type": "string", "minLength": 1 },
           "composite_score": { "type": "number", "minimum": 0, "maximum": 100 },
@@ -179,12 +184,12 @@
           "cluster_ids": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|10|11)-[0-9]{2}$" }
+            "items": { "type": "string", "pattern": "^rc-d(?:[1-9]|1[0-5])-[0-9]{2}$" }
           },
           "entity_ids": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "pattern": "^d(?:[1-9]|10|11)-[a-z0-9-]+$" }
+            "items": { "type": "string", "pattern": "^d(?:[1-9]|1[0-5])-[a-z0-9-]+$" }
           },
           "patent_entry_ids": {
             "type": "array",
@@ -194,7 +199,7 @@
           "paper_ids": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "pattern": "^lit-d(?:[1-9]|10|11)-[0-9]{2}$" }
+            "items": { "type": "string", "pattern": "^lit-d(?:[1-9]|1[0-5])-[0-9]{2}$" }
           },
           "flagship_repo": { "$ref": "#/$defs/flagshipRepo" },
           "concrete_hook": { "type": "string", "minLength": 1 },

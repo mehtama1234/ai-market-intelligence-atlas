@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
-import { DOMAIN_ORDER, DOMAIN_SPECS, synthesis, toStatusTagKind } from '../data';
+import { DOMAIN_ORDER, DOMAIN_SPECS, literature, synthesis, toStatusTagKind } from '../data';
 import type { DomainId, SynthesisDomainScore, SynthesisOpportunity, SynthesisSubScores } from '../types';
 
 export type RadarSortKey = 'composite' | 'hiring' | 'patent_gap' | 'literature';
-export type WaveFilter = 'ALL' | 'wave-1' | 'wave-2';
+export type WaveFilter = 'ALL' | 'wave-1' | 'wave-2' | 'wave-3';
 
 interface WhiteSpaceRadarViewProps {
   selectedDomain: DomainId | 'ALL';
@@ -96,6 +96,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
   const topOpportunity = filteredOpportunities[0] ?? synthesis.opportunities[0];
   const wave1OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-1').length;
   const wave2OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-2').length;
+  const wave3OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-3').length;
 
   return (
     <section aria-labelledby="synthesis-heading">
@@ -170,7 +171,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
             {Math.round(synthesis.rubric.weights.literature_bottleneck_score * 100)}%
           </span>
           <span className="kpi-card__sub">
-            {techMode ? 'academic_only / OSS + open bottlenecks' : 'Unsolved limits in 66 anchor papers'}
+            {techMode ? 'academic_only / OSS + open bottlenecks' : `Unsolved limits in ${literature.papers.length} anchor papers`}
           </span>
         </div>
         <div className="kpi-card">
@@ -199,7 +200,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           </div>
           <StatusTag kind="public">
             {techMode
-              ? `${wave1OppCount} W1 + ${wave2OppCount} W2 POCKETS`
+              ? `${wave1OppCount} W1 + ${wave2OppCount} W2 + ${wave3OppCount} W3 POCKETS`
               : `${synthesis.opportunities.length} ranked pockets`}
           </StatusTag>
         </div>
@@ -213,7 +214,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           data-testid="synthesis-wave-ALL"
           onClick={() => setWaveFilter('ALL')}
         >
-          {techMode ? 'All Waves (D1–D11)' : 'All 11 Areas'}
+          {techMode ? 'All Waves (D1–D15)' : 'All 15 Areas'}
         </button>
         <button
           type="button"
@@ -229,7 +230,15 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           data-testid="synthesis-wave-wave-2"
           onClick={() => setWaveFilter('wave-2')}
         >
-          {techMode ? 'Wave 2 (D7–D11)' : 'Wave 2 (5 new areas)'}
+          {techMode ? 'Wave 2 (D7–D11)' : 'Wave 2 (5 areas)'}
+        </button>
+        <button
+          type="button"
+          className={`btn-ink ${waveFilter === 'wave-3' ? 'is-selected' : ''}`}
+          data-testid="synthesis-wave-wave-3"
+          onClick={() => setWaveFilter('wave-3')}
+        >
+          {techMode ? 'Wave 3 (D12–D15)' : 'Wave 3 (4 new areas)'}
         </button>
 
         <button
@@ -289,13 +298,13 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
         ))}
       </div>
 
-      {/* Signal Desk BarChart across D1-D11 */}
+      {/* Signal Desk BarChart across D1-D15 */}
       <div className="plate" data-testid="synthesis-barchart">
         <BarChart
           title={
             techMode
               ? `Domain Ranking by ${getSortLabel(sortBy, true)}`
-              : `11-Area Ranking by ${getSortLabel(sortBy, false)}`
+              : `15-Area Ranking by ${getSortLabel(sortBy, false)}`
           }
           subtitle={
             techMode
@@ -309,8 +318,8 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           axisTitle={getSortLabel(sortBy, techMode)}
           source={
             techMode
-              ? 'data/synthesis.json (Wave 1 + Wave 2, D1–D11)'
-              : 'Cross-Wave White-Space Synthesis (D1–D11)'
+              ? 'data/synthesis.json (Wave 1–3, D1–D15)'
+              : 'Cross-Wave White-Space Synthesis (D1–D15)'
           }
           bars={sortedDomainScores.map((d) => ({
             label: techMode ? `${d.domain_id} · ${d.domain_name}` : d.domain_plain_name,
@@ -345,7 +354,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
               </h3>
               <p className="plate__sub">
                 {techMode
-                  ? 'Reset Wave or Domain scope to view all 22 ranked pockets.'
+                  ? `Reset Wave or Domain scope to view all ${synthesis.opportunities.length} ranked pockets.`
                   : 'Switch back to All Waves or All Areas to inspect all opportunities.'}
               </p>
               <div className="hero-actions">
@@ -378,7 +387,11 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
                         {techMode
                           ? `#${idx + 1} (Global #${opp.rank}) · ${opp.opportunity_id} · ${opp.domain_id} · ${opp.wave}`
                           : `Rank #${idx + 1} · ${DOMAIN_SPECS[opp.domain_id].plainTitle} · ${
-                              opp.wave === 'wave-1' ? 'Wave 1' : 'Wave 2'
+                              opp.wave === 'wave-1'
+                                ? 'Wave 1'
+                                : opp.wave === 'wave-2'
+                                ? 'Wave 2'
+                                : 'Wave 3'
                             }`}
                       </span>
                       <StatusTag kind={toStatusTagKind(opp.evidence_tag)}>

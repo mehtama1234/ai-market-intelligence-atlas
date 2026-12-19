@@ -69,6 +69,7 @@ NAV_SLUGS: tuple[str, ...] = (
     "patents",
     "literature",
     "synthesis",
+    "longitudinal",
 )
 
 
@@ -113,6 +114,7 @@ def dist_base_url() -> Iterator[str]:
 def test_dist_bundled_woff2_fonts_and_zero_external_cdns() -> None:
     _skip_if_ci_missing_dist()
     assert (DIST_DIR / "index.html").is_file(), "Missing dist/index.html"
+    assert (DIST_DIR / ".nojekyll").is_file(), "Missing dist/.nojekyll for GitHub Pages"
     assets_dir = DIST_DIR / "assets"
     assert assets_dir.is_dir(), f"Missing {assets_dir}"
 
@@ -120,6 +122,9 @@ def test_dist_bundled_woff2_fonts_and_zero_external_cdns() -> None:
     assert woff2_files, "Expected bundled .woff2 font files in dist/assets/"
 
     index_html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
+    assert "<title>AI Market Intelligence Atlas — Wave 1–3</title>" in index_html, (
+        "dist/index.html must use the Wave 1–3 title"
+    )
     assert not re.search(r"https?://", index_html, re.I), (
         "dist/index.html must not reference external http(s):// URLs"
     )
@@ -223,6 +228,28 @@ _DOM_AUDIT_JS = """
     Math.abs(c.g - targetRust.g) <= 4 &&
     Math.abs(c.b - targetRust.b) <= 4;
 
+  const relLum = (rgb) => {
+    const ch = [rgb.r, rgb.g, rgb.b].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const contrastRatio = (fg, bg) => {
+    const l1 = relLum(fg);
+    const l2 = relLum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const effectiveBg = (el, fallbackBg) => {
+    let cur = el;
+    while (cur) {
+      const bg = parseRgb(getComputedStyle(cur).backgroundColor);
+      if (bg && bg.a >= 0.9) return bg;
+      cur = cur.parentElement;
+    }
+    return fallbackBg;
+  };
+
   // 1. Horizontal overflow
   if (document.documentElement.scrollWidth > window.innerWidth + 1) {
     issues.push(`Horizontal overflow: scrollWidth=${document.documentElement.scrollWidth} > innerWidth=${window.innerWidth}`);
@@ -320,6 +347,14 @@ _DOM_AUDIT_JS = """
         if (fs < 13.99) {
           issues.push(`HTML text < 14px (${fs.toFixed(2)}px) on <${el.tagName.toLowerCase()}>: "${el.textContent?.trim().slice(0, 40)}"`);
         }
+        const fg = parseRgb(style.color);
+        const bg = effectiveBg(el, bodyBg || { r: 243, g: 237, b: 226 });
+        if (fg && bg) {
+          const cr = contrastRatio(fg, bg);
+          if (cr < 4.5) {
+            issues.push(`WCAG contrast ${cr.toFixed(2)}:1 < 4.5:1 on <${el.tagName.toLowerCase()}>: "${el.textContent?.trim().slice(0, 40)}"`);
+          }
+        }
       }
     } else if (el.tagName.toLowerCase() === "text" || el.tagName.toLowerCase() === "tspan") {
       if (el.textContent && el.textContent.trim().length > 0) {
@@ -358,6 +393,21 @@ _DOM_AUDIT_JS = """
     }
   }
 
+  // 7. Zero inline style= attributes in rendered DOM
+  const styledEls = document.querySelectorAll("[style]");
+  if (styledEls.length > 0) {
+    issues.push(`Found ${styledEls.length} rendered DOM elements with inline style=`);
+  }
+
+  // 8. Explicit "What this does not show" boundary box visible on every view
+  const boundaryBoxes = Array.from(document.querySelectorAll(".boundary-box")).filter(isVisible);
+  const hasBoundary = boundaryBoxes.some((box) =>
+    (box.textContent || "").toLowerCase().includes("what this does not show")
+  );
+  if (!hasBoundary) {
+    issues.push('Missing visible "What this does not show" .boundary-box');
+  }
+
   return issues;
 }
 """
@@ -382,7 +432,12 @@ def test_playwright_visual_atlas_playbook_guards_and_toggles(dist_base_url: str)
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            for vp_name, width, height in (("desktop", 1440, 900), ("mobile", 390, 844)):
+            for vp_name, width, height in (
+                ("desktop", 1440, 900),
+                ("desktop-1200", 1200, 800),
+                ("mobile", 390, 844),
+            ):
+                is_desktop = vp_name.startswith("desktop")
                 context = browser.new_context(viewport={"width": width, "height": height})
                 page = context.new_page()
 
@@ -415,12 +470,12 @@ def test_playwright_visual_atlas_playbook_guards_and_toggles(dist_base_url: str)
                         page.wait_for_timeout(120)
 
                     for slug in NAV_SLUGS:
-                        _click_visible(page, _nav_selector(vp_name, slug))
+                        _click_visible(page, _nav_selector("desktop" if is_desktop else "mobile", slug))
                         page.wait_for_timeout(120)
 
                         issues = page.evaluate(
                             _DOM_AUDIT_JS,
-                            {"mode": mode, "isDesktop": vp_name == "desktop"},
+                            {"mode": mode, "isDesktop": is_desktop},
                         )
                         assert not issues, (
                             f"Playbook DOM/CSS guard failed ({vp_name}, {mode}, {slug}):\n"
@@ -433,12 +488,12 @@ def test_playwright_visual_atlas_playbook_guards_and_toggles(dist_base_url: str)
                             f"Rendered DOM ({vp_name}, {mode}, {slug}) contains banned cliches: {cliche_hits}"
                         )
 
-                # Verify Plain words <-> Technical codes toggle mutates rendered copy on all 7 views
-                if vp_name == "desktop":
+                # Verify Plain words <-> Technical codes toggle mutates rendered copy on all 8 views (and stays 1-line at 1200px)
+                if is_desktop:
                     _click_visible(page, '[data-testid="theme-toggle-btn"]')
                     page.wait_for_timeout(100)
                     for slug in NAV_SLUGS:
-                        _click_visible(page, _nav_selector(vp_name, slug))
+                        _click_visible(page, _nav_selector("desktop", slug))
                         page.wait_for_timeout(100)
 
                         plain_text = page.evaluate(
@@ -454,6 +509,15 @@ def test_playwright_visual_atlas_playbook_guards_and_toggles(dist_base_url: str)
                         assert plain_text != tech_text, (
                             f"{slug}: Plain words <-> Technical codes toggle did not update rendered copy"
                         )
+                        if vp_name == "desktop-1200":
+                            tech_issues = page.evaluate(
+                                _DOM_AUDIT_JS,
+                                {"mode": "light", "isDesktop": True},
+                            )
+                            assert not tech_issues, (
+                                f"1200x800 tech-mode DOM/topbar guard failed ({slug}):\n"
+                                + "\n".join(tech_issues)
+                            )
 
                         # Toggle back to Plain words so each view starts clean
                         _click_visible(page, '[data-testid="tech-mode-toggle"]')
@@ -498,7 +562,7 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
 
             _click_visible(page, '[data-testid="nav-synthesis"]')
             page.wait_for_timeout(100)
-            assert "view 7 of 7" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert "view 7 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
 
             # Plain <-> Technical morphing on synthesis-headline
             headline = page.get_by_test_id("synthesis-headline")
@@ -534,7 +598,7 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
                 return [r["oid"] for r in rows], [float(r["score"]) for r in rows]
 
             all_ids, all_scores = _card_ids_and_scores()
-            assert len(all_ids) == 22
+            assert len(all_ids) == 30
             assert all_scores == sorted(all_scores, reverse=True)
 
             _click_visible(page, '[data-testid="synthesis-wave-wave-1"]')
@@ -549,17 +613,25 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
             assert len(w2_ids) == 10
             assert all(oid.startswith(("ws-d7-", "ws-d8-", "ws-d9-", "ws-d10-", "ws-d11-")) for oid in w2_ids)
 
+            _click_visible(page, '[data-testid="synthesis-wave-wave-3"]')
+            page.wait_for_timeout(60)
+            w3_ids, _ = _card_ids_and_scores()
+            assert len(w3_ids) == 8
+            assert all(oid.startswith(("ws-d12-", "ws-d13-", "ws-d14-", "ws-d15-")) for oid in w3_ids)
+            first_w3_card_text = page.locator('[data-testid^="synthesis-card-"]').first.inner_text().lower()
+            assert "wave 3" in first_w3_card_text and "wave 2" not in first_w3_card_text
+
             _click_visible(page, '[data-testid="synthesis-wave-ALL"]')
             page.wait_for_timeout(60)
             restored_ids, _ = _card_ids_and_scores()
-            assert len(restored_ids) == 22
+            assert len(restored_ids) == 30
 
             # Rubric sort modes
             for sort_slug in ("hiring", "patent_gap", "literature"):
                 _click_visible(page, f'[data-testid="synthesis-sort-{sort_slug}"]')
                 page.wait_for_timeout(60)
                 sorted_ids, sorted_scores = _card_ids_and_scores()
-                assert len(sorted_ids) == 22
+                assert len(sorted_ids) == 30
                 assert sorted_scores == sorted(sorted_scores, reverse=True), (
                     f"Sort {sort_slug} did not produce descending scores: {sorted_scores}"
                 )
@@ -595,13 +667,17 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
     assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)
 
 
-def test_playwright_domains_wave2_cutaway_pins(dist_base_url: str) -> None:
-    expected_w2_domains = (
+def test_playwright_domains_wave2_and_wave3_cutaway_pins(dist_base_url: str) -> None:
+    expected_domains = (
         ("D7", "Physical Robots & Safety Limits", "393 primary postings", "40 companies"),
         ("D8", "Custom Chips & Light Links", "348 primary postings", "35 companies"),
-        ("D9", "Power Grids & Factory Control", "152 primary postings", "47 companies"),
+        ("D9", "Power Grids & Factory Control", "129 primary postings", "41 companies"),
         ("D10", "Live Voice & Turn Timing", "72 primary postings", "33 companies"),
         ("D11", "Defense Autonomy & Flight Checks", "32 primary postings", "10 companies"),
+        ("D12", "Finance Risk & Fraud Audits", "93 primary postings", "18 companies"),
+        ("D13", "Legal Contracts & Rule Proof", "44 primary postings", "14 companies"),
+        ("D14", "Learning Tools & Media Proof", "49 primary postings", "17 companies"),
+        ("D15", "Farms, Water & Earth Sensors", "23 primary postings", "6 companies"),
     )
 
     with sync_playwright() as pw:
@@ -618,12 +694,12 @@ def test_playwright_domains_wave2_cutaway_pins(dist_base_url: str) -> None:
             cutaway = page.get_by_test_id("domains-cutaway")
             assert cutaway.is_visible()
             cutaway_text = cutaway.text_content() or ""
-            assert "ROW 1" in cutaway_text and "ROW 2" in cutaway_text
+            assert "ROW 1" in cutaway_text and "ROW 2" in cutaway_text and "ROW 3" in cutaway_text
 
-            for i in range(1, 12):
+            for i in range(1, 16):
                 assert page.get_by_test_id(f"domain-pin-D{i}").is_visible()
 
-            for dom_id, plain_title, postings_str, companies_str in expected_w2_domains:
+            for dom_id, plain_title, postings_str, companies_str in expected_domains:
                 pin = page.get_by_test_id(f"domain-pin-{dom_id}")
                 pin.click()
                 page.wait_for_timeout(60)
@@ -638,3 +714,144 @@ def test_playwright_domains_wave2_cutaway_pins(dist_base_url: str) -> None:
             context.close()
         finally:
             browser.close()
+
+
+def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    external_requests: list[str] = []
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = context.new_page()
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on(
+                "request",
+                lambda req: external_requests.append(req.url)
+                if not req.url.startswith(("http://127.0.0.1:", "data:", "blob:"))
+                else None,
+            )
+
+            page.goto(dist_base_url, wait_until="networkidle")
+            page.evaluate("() => document.fonts.ready")
+            assert page.title() == "AI Market Intelligence Atlas — Wave 1–3"
+
+            # Keyboard shortcut '8' switches to Longitudinal view (View 8 of 8)
+            page.keyboard.press("8")
+            page.wait_for_timeout(80)
+            assert page.get_by_test_id("nav-longitudinal").get_attribute("aria-current") == "page"
+            assert "view 8 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
+
+            # Plain <-> Technical morphing on longitudinal-headline
+            headline = page.get_by_test_id("longitudinal-headline")
+            plain_headline = headline.inner_text().strip()
+            _click_visible(page, '[data-testid="tech-mode-toggle"]')
+            page.wait_for_timeout(60)
+            tech_headline = headline.inner_text().strip()
+            assert tech_headline and tech_headline != plain_headline
+            assert "T08" in tech_headline and "T04" in tech_headline
+            _click_visible(page, '[data-testid="tech-mode-toggle"]')
+            page.wait_for_timeout(60)
+            assert headline.inner_text().strip() == plain_headline
+
+            # Snapshots, BarChart, Supply-Chain panel & explicit boundary visible
+            assert page.get_by_test_id("longitudinal-snapshots").is_visible()
+            assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
+            assert page.get_by_test_id("longitudinal-supply-chain").is_visible()
+            boundary = page.get_by_test_id("longitudinal-what-this-does-not-show")
+            assert boundary.is_visible()
+            assert "what this does not show" in boundary.inner_text().lower()
+
+            # Domain deltas table & opportunity delta cards filter cleanly
+            delta_rows = page.locator('[data-testid="longitudinal-domain-deltas-table"] tbody tr')
+            opp_cards = page.locator('[data-testid="longitudinal-opportunity-deltas"] article')
+            assert delta_rows.count() == 15
+            assert opp_cards.count() == 30
+
+            _click_visible(page, '[data-testid="longitudinal-filter-supply"]')
+            page.wait_for_timeout(50)
+            assert delta_rows.count() == 2
+            assert opp_cards.count() == 4
+
+            _click_visible(page, '[data-testid="longitudinal-filter-wave3"]')
+            page.wait_for_timeout(50)
+            assert delta_rows.count() == 4
+            assert opp_cards.count() == 8
+
+            _click_visible(page, '[data-testid="longitudinal-filter-ALL"]')
+            page.wait_for_timeout(50)
+            assert delta_rows.count() == 15
+            assert opp_cards.count() == 30
+
+            # Chart modes toggle cleanly, including longitudinal-chart-score-w2 with hovered .btn-ink.is-selected contrast & D12-D15 labels
+            for mode_tid in (
+                "longitudinal-chart-postings-w2",
+                "longitudinal-chart-score-w3",
+                "longitudinal-chart-score-w2",
+            ):
+                _click_visible(page, f'[data-testid="{mode_tid}"]')
+                page.wait_for_timeout(40)
+                assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
+
+            score_w2_btn = page.get_by_test_id("longitudinal-chart-score-w2")
+            assert "is-selected" in (score_w2_btn.get_attribute("class") or "")
+            chart_text = page.get_by_test_id("longitudinal-barchart").inner_text()
+            for w3_label in (
+                "Finance Risk & Fraud Audits",
+                "Legal Contracts & Rule Proof",
+                "Learning Tools & Media Proof",
+                "Farms, Water & Earth Sensors",
+            ):
+                assert w3_label in chart_text, f"longitudinal-chart-score-w2 missing {w3_label!r}"
+
+            score_w2_btn.hover()
+            page.wait_for_timeout(40)
+            hover_issues = page.evaluate(
+                _DOM_AUDIT_JS,
+                {"mode": "light", "isDesktop": True},
+            )
+            assert not hover_issues, (
+                "Playbook DOM/contrast guard failed on hovered .btn-ink.is-selected (longitudinal-chart-score-w2):\n"
+                + "\n".join(hover_issues)
+            )
+
+            _click_visible(page, '[data-testid="longitudinal-chart-postings-w3"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
+
+            # Supply-chain chokepoints, regions, jurisdiction mix, and flagship hooks
+            for cp_id in (
+                "hbm_memory",
+                "power_cooling",
+                "photonics_optical",
+                "fab_packaging",
+                "sovereign_export",
+            ):
+                assert page.get_by_test_id(f"supply-chokepoint-{cp_id}").is_visible()
+            assert page.get_by_test_id("supply-regional-footprints").locator(".ledger-card").count() == 3
+            assert "USPTO" in page.get_by_test_id("supply-jurisdiction-mix").inner_text()
+            hooks_text = page.get_by_test_id("supply-flagship-hooks").inner_text()
+            for hook in (
+                "ai-hardware-analysis",
+                "inferlens-bench",
+                "gridcompute-os",
+                "agentic-commerce-os",
+            ):
+                assert hook in hooks_text
+
+            # Primary CTA jumps to D8 in Domains view (View 2 of 8)
+            _click_visible(page, '[data-testid="longitudinal-primary-cta"]')
+            page.wait_for_timeout(80)
+            assert "view 2 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert page.get_by_test_id("domain-pin-D8").get_attribute("aria-pressed") == "true"
+
+            context.close()
+        finally:
+            browser.close()
+
+    assert not console_errors, "Console errors detected:\n" + "\n".join(console_errors)
+    assert not page_errors, "Uncaught page errors detected:\n" + "\n".join(page_errors)
+    assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)

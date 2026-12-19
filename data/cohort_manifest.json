@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T15:45:00Z",
-  "wave": "wave-2",
+  "generated_at": "2026-12-18T20:40:00Z",
+  "wave": "wave-3",
   "wave1_entities": [
     {
       "entity_id": "d1-hiddenlayer",
@@ -940,6 +940,371 @@
       ]
     }
   ],
+  "wave3_entities": [
+    {
+      "entity_id": "d12-evervault",
+      "name": "Evervault",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-evervault",
+      "sl_slug": "evervault",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "in-app-data-protection",
+      "problem_type_id": "data-that-cannot-move",
+      "sqlite_company_name": null,
+      "flagship_repo": "trustplane-firewall",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d12-hazy",
+      "name": "Hazy",
+      "domain_id": "D12",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-hazy",
+      "sl_slug": "hazy",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "privacy-safe-data",
+      "problem_type_id": "data-that-cannot-move",
+      "sqlite_company_name": null,
+      "flagship_repo": "dataforge-align",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d12-floodflash",
+      "name": "FloodFlash",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-floodflash",
+      "sl_slug": "floodflash",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "parametric-disaster-cover",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": null,
+      "flagship_repo": "agentic-commerce-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d12-climate-x",
+      "name": "Climate X",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-climate-x",
+      "sl_slug": "climate-x",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "physical-risk-analytics",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": null,
+      "flagship_repo": "gpuspv-credit",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d12-modo-energy",
+      "name": "Modo Energy",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-modo-energy",
+      "sl_slug": "modo-energy",
+      "sl_theme": "grid-power-systems",
+      "sl_subtheme": "market-prices-forecasts-and-trading",
+      "problem_type_id": "grid-capacity-flexibility",
+      "sqlite_company_name": null,
+      "flagship_repo": "gpuspv-credit",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d12-cluster-fintech-underwriting",
+      "name": "Fintech Underwriting & Fraud Audit Cluster",
+      "domain_id": "D12",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_slug": null,
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "financial-ops-software",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": "Ramp",
+      "flagship_repo": "semantic-trust-plane",
+      "cluster_members": [
+        "Ramp",
+        "Brex",
+        "Coalition",
+        "Upstart",
+        "Sardine",
+        "Affirm"
+      ]
+    },
+    {
+      "entity_id": "d13-document-crunch",
+      "name": "Document Crunch",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-document-crunch",
+      "sl_slug": "document-crunch",
+      "sl_theme": "construction-built-environment",
+      "sl_subtheme": "schedule-contract-risk",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "vericite-rag",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d13-blindata",
+      "name": "Blindata",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-blindata",
+      "sl_slug": "blindata",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "in-app-data-protection",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": null,
+      "flagship_repo": "semantic-trust-plane",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d13-duality-technologies",
+      "name": "Duality Technologies",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-duality-technologies",
+      "sl_slug": "duality-technologies",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "cross-org-collaboration",
+      "problem_type_id": "data-that-cannot-move",
+      "sqlite_company_name": null,
+      "flagship_repo": "si-rmf-2-pac",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d13-enveil",
+      "name": "Enveil",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-enveil",
+      "sl_slug": "enveil",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "sqlite_company_name": null,
+      "flagship_repo": "semantic-trust-plane",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d13-privado-id",
+      "name": "Privado ID",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-privado-id",
+      "sl_slug": "privado-id",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "identity-access",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": null,
+      "flagship_repo": "si-rmf-2-pac",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d13-cluster-legal-ediscovery",
+      "name": "Legal Review, E-Discovery & Compliance Cluster",
+      "domain_id": "D13",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_slug": null,
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "legal-finance-document-work",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": "Everlaw",
+      "flagship_repo": "vericite-rag",
+      "cluster_members": [
+        "Everlaw",
+        "Legora",
+        "SpotDraft",
+        "Litify",
+        "Orbital",
+        "Vanta"
+      ]
+    },
+    {
+      "entity_id": "d14-audioshake",
+      "name": "AudioShake",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-audioshake",
+      "sl_slug": "audioshake",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "media-localisation-performance",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "auralis-voice-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d14-respeecher",
+      "name": "Respeecher",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-respeecher",
+      "sl_slug": "respeecher",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "synthetic-voice-fraud",
+      "problem_type_id": "software-and-ai-security",
+      "sqlite_company_name": null,
+      "flagship_repo": "auralis-voice-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d14-wellsaid-labs",
+      "name": "WellSaid Labs",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-wellsaid-labs",
+      "sl_slug": "wellsaid-labs",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "voiceover-production",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "auralis-voice-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d14-papercup",
+      "name": "Papercup",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-papercup",
+      "sl_slug": "papercup",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "media-localisation-performance",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "voice-turn-latency",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d14-yoodli",
+      "name": "Yoodli",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-yoodli",
+      "sl_slug": "yoodli",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "measuring-people-in-conversation",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "dataforge-align",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d14-cluster-adaptive-edtech",
+      "name": "Adaptive Education & Psychometrics Cluster",
+      "domain_id": "D14",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_slug": null,
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "measuring-people-in-conversation",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Duolingo",
+      "flagship_repo": "vericite-rag",
+      "cluster_members": [
+        "Duolingo",
+        "Coursera",
+        "Kira Learning",
+        "Khan Academy",
+        "Playlab",
+        "PrairieLearn"
+      ]
+    },
+    {
+      "entity_id": "d15-carbon-robotics",
+      "name": "Carbon Robotics",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-carbon-robotics",
+      "sl_slug": "carbon-robotics",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "field-robots",
+      "problem_type_id": "physical-labour-shortage",
+      "sqlite_company_name": null,
+      "flagship_repo": "gauntlet-sim2real",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d15-kilimo",
+      "name": "Kilimo",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-kilimo",
+      "sl_slug": "kilimo",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "corporate-water-carbon",
+      "problem_type_id": "grower-economics",
+      "sqlite_company_name": null,
+      "flagship_repo": "fleetcarbon-dmrv",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d15-waterplan",
+      "name": "Waterplan",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-waterplan",
+      "sl_slug": "waterplan",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "corporate-water-carbon",
+      "problem_type_id": "provable-compliance-outcomes",
+      "sqlite_company_name": null,
+      "flagship_repo": "fleetcarbon-dmrv",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d15-onesoil",
+      "name": "OneSoil",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-onesoil",
+      "sl_slug": "onesoil",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "grower-operations",
+      "problem_type_id": "seeing-physical-assets",
+      "sqlite_company_name": null,
+      "flagship_repo": "sim2real-envelope",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d15-jupiter-intelligence",
+      "name": "Jupiter Intelligence",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-jupiter-intelligence",
+      "sl_slug": "jupiter-intelligence",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "physical-risk-analytics",
+      "problem_type_id": "seeing-physical-assets",
+      "sqlite_company_name": "Jupiter Intelligence",
+      "flagship_repo": "grid-forecast-dispatch",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d15-cluster-ag-earth-telemetry",
+      "name": "Field Robotics & Earth Telemetry Cluster",
+      "domain_id": "D15",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_slug": null,
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "field-robots",
+      "problem_type_id": "seeing-physical-assets",
+      "sqlite_company_name": "Orchard Robotics",
+      "flagship_repo": "sim2real-envelope",
+      "cluster_members": [
+        "Orchard Robotics",
+        "Jua.ai",
+        "Planet",
+        "Agtonomy",
+        "Burro"
+      ]
+    }
+  ],
   "role_clusters": [
     {
       "cluster_id": "rc-d1-01",
@@ -1237,6 +1602,114 @@
       "why_under_explored": "Sensor fusion, multi-agent coordination under link denial, and orbital computer vision require specialized simulation and assurance.",
       "startup_gap_note": "Contested-autonomy startups combine mission-planning software with optical and tracking simulation while open assurance harnesses lag.",
       "match_keywords": ["mission planning", "tracking systems", "multi-agents", "space", "optical payload", "contested"]
+    },
+    {
+      "cluster_id": "rc-d12-01",
+      "domain_id": "D12",
+      "title_plain": "Loan and Insurance Risk Modelers",
+      "title_technical": "Credit & Risk Underwriting ML Engineers",
+      "why_under_explored": "Credit, cyber insurance, and parametric risk underwriting demand deterministic feature lineage and adverse-action explanations rather than opaque scores.",
+      "startup_gap_note": "Fintech and insurance platforms hire underwriting modelers while standardized benchmark graders for automated credit and cyber scanning remain thin.",
+      "match_keywords": ["underwriting", "credit", "risk", "finance", "scanning", "modeling"]
+    },
+    {
+      "cluster_id": "rc-d12-02",
+      "domain_id": "D12",
+      "title_plain": "Live Fraud and Payment Checkers",
+      "title_technical": "Fraud & Transaction Risk Decision Engineers",
+      "why_under_explored": "Agentic commerce and real-time payment rails require signed mandate logs, device-signal scoring, and low false-positive fraud guardrails.",
+      "startup_gap_note": "Payment and fintech startups staff specialized fraud decision engineers yet lack shared cross-merchant agent mandate evidence bundles.",
+      "match_keywords": ["fraud", "transaction", "payment", "commerce", "mandate", "guardrails"]
+    },
+    {
+      "cluster_id": "rc-d12-03",
+      "domain_id": "D12",
+      "title_plain": "Finance Rule and Audit Specialists",
+      "title_technical": "Financial Model Governance & SEC/FINRA Audit Leads",
+      "why_under_explored": "Model risk management, SEC/FINRA auditability, and encrypted financial data processing bridge compliance officers and ML infrastructure teams.",
+      "startup_gap_note": "Fintech leaders build internal compliance benchmark suites while privacy-preserving underwriting startups run lean security engineering teams.",
+      "match_keywords": ["compliance", "model risk", "governance", "audit", "evaluation", "security"]
+    },
+    {
+      "cluster_id": "rc-d13-01",
+      "domain_id": "D13",
+      "title_plain": "Contract Reading and Legal Tool Builders",
+      "title_technical": "Legal AI Workflow & Contract Extraction Engineers",
+      "why_under_explored": "Clause risk extraction across construction, corporate, and procurement contracts requires domain-tuned schemas beyond generic document summarization.",
+      "startup_gap_note": "Legal workflow startups hire product architects to translate messy legal review into deterministic pipelines with thin cross-firm standards.",
+      "match_keywords": ["legal", "contract", "workflow", "document", "product architect", "counsel"]
+    },
+    {
+      "cluster_id": "rc-d13-02",
+      "domain_id": "D13",
+      "title_plain": "Exact Legal Quote Verifiers",
+      "title_technical": "E-Discovery Citation & Sub-Span Grounding Architects",
+      "why_under_explored": "Courtroom e-discovery and regulatory filings cannot tolerate ungrounded claims or missing character offsets across multi-thousand-page records.",
+      "startup_gap_note": "Legal AI platforms build proprietary grading harnesses internally while open sub-span legal citation verification benchmarks remain scarce.",
+      "match_keywords": ["evaluation", "eval", "grading", "discovery", "retrieval", "agents"]
+    },
+    {
+      "cluster_id": "rc-d13-03",
+      "domain_id": "D13",
+      "title_plain": "Privacy Law and Audit Trail Engineers",
+      "title_technical": "Regulatory Compliance & Privacy Provenance Engineers",
+      "why_under_explored": "Confidential computing, zero-knowledge identity verification, and automated compliance evidence collection require cryptographic provenance.",
+      "startup_gap_note": "Compliance and encrypted-query vendors bridge legal rules and cryptography with specialized trust and security engineers.",
+      "match_keywords": ["privacy", "trust", "security", "compliance", "policy", "observability"]
+    },
+    {
+      "cluster_id": "rc-d14-01",
+      "domain_id": "D14",
+      "title_plain": "Adaptive Learning and Test Measurers",
+      "title_technical": "Learning Science, Psychometrics & Assessment AI Engineers",
+      "why_under_explored": "Effective tutoring and adaptive assessments require psychometric item calibration and pedagogy guardrails rather than open-ended chat.",
+      "startup_gap_note": "Education platforms recruit applied AI and learning research engineers while verifiable retrieval-to-curriculum evaluation remains fragmented.",
+      "match_keywords": ["learning", "education", "retrieval", "evaluation", "tutoring", "learners"]
+    },
+    {
+      "cluster_id": "rc-d14-02",
+      "domain_id": "D14",
+      "title_plain": "Audio, Video and 3D Tool Builders",
+      "title_technical": "Multimodal Creative Tooling & Creator Workflow Engineers",
+      "why_under_explored": "Stem separation, multilingual dubbing, and 3D world generation demand frame-accurate temporal control and creator-in-the-loop editing.",
+      "startup_gap_note": "Creative AI startups hire post-training and multimodal systems engineers while cross-modal latency and editability tools stay proprietary.",
+      "match_keywords": ["multimodal", "asr", "tts", "fine-tune", "post-train", "reasoning"]
+    },
+    {
+      "cluster_id": "rc-d14-03",
+      "domain_id": "D14",
+      "title_plain": "Media Consent and Student Safety Leads",
+      "title_technical": "Content Provenance, Watermarking & EdTech Safety Leads",
+      "why_under_explored": "Voice-actor consent verification, C2PA media provenance, and WCAG accessibility compliance rarely appear in generic consumer AI postings.",
+      "startup_gap_note": "Accessibility and voice-licensing firms enforce strict consent and code-review standards ahead of generalized industry watermarking norms.",
+      "match_keywords": ["accessibility", "responsible ai", "security", "safety", "standards", "compliance"]
+    },
+    {
+      "cluster_id": "rc-d15-01",
+      "domain_id": "D15",
+      "title_plain": "Farm Robot and Vision Builders",
+      "title_technical": "Rugged Field & Crop Perception Robotics Engineers",
+      "why_under_explored": "Orchard canopies, soil weeds, and outdoor dust break indoor warehouse vision models and demand rugged stereo/GNSS localization.",
+      "startup_gap_note": "Field robotics startups hire perception, testing, and field operations engineers with limited shared open agricultural fault datasets.",
+      "match_keywords": ["perception", "localization", "robotics", "camera", "field", "stereo"]
+    },
+    {
+      "cluster_id": "rc-d15-02",
+      "domain_id": "D15",
+      "title_plain": "Satellite, Weather and Earth Modelers",
+      "title_technical": "Earth Observation, Weather & Geospatial Modeling Engineers",
+      "why_under_explored": "High-resolution weather physics, orbital imagery, and Xarray/Polars geospatial pipelines require scientific computing alongside ML inference.",
+      "startup_gap_note": "Earth-observation and climate-hazard firms recruit specialized geospatial engineers while cross-sensor calibration pipelines remain siloed.",
+      "match_keywords": ["geospatial", "weather", "earth", "climate", "satellite", "xarray"]
+    },
+    {
+      "cluster_id": "rc-d15-03",
+      "domain_id": "D15",
+      "title_plain": "Field Sensor and Water Data Checkers",
+      "title_technical": "Agricultural Telemetry Validation & Water Resilience Leads",
+      "why_under_explored": "Verifying irrigation savings, soil telemetry, and satellite firmware updates before rollout demands rigorous system validation and anti-double-counting ledgers.",
+      "startup_gap_note": "Satellite and farm-telemetry teams maintain custom validation suites while auditable water and carbon verification schemas remain nascent.",
+      "match_keywords": ["validation", "telemetry", "firmware", "testing", "data", "mission"]
     }
   ],
   "incumbents": [
@@ -1393,6 +1866,62 @@
       "domain_id": "D11",
       "assignee_aliases": ["L3Harris Technologies, Inc.", "Harris Corporation", "L3Harris Technologies"],
       "rationale": "Tactical resilient communications, electronic warfare, optical payloads, and autonomous maritime/air systems patent holder."
+    },
+    {
+      "entity_id": "inc-d12-visa",
+      "name": "Visa Inc.",
+      "domain_id": "D12",
+      "assignee_aliases": ["Visa International Service Association", "Visa Inc.", "Visa U.S.A. Inc."],
+      "rationale": "Global payment network incumbent holding foundational real-time fraud scoring, tokenization, and risk authorization patents."
+    },
+    {
+      "entity_id": "inc-d12-fico",
+      "name": "Fair Isaac Corporation (FICO)",
+      "domain_id": "D12",
+      "assignee_aliases": ["Fair Isaac Corporation", "FICO"],
+      "rationale": "Credit risk scoring, fraud decision management, and explainable adverse-action underwriting patent incumbent."
+    },
+    {
+      "entity_id": "inc-d13-thomson-reuters",
+      "name": "Thomson Reuters",
+      "domain_id": "D13",
+      "assignee_aliases": ["Thomson Reuters Enterprise Centre GmbH", "Thomson Reuters", "West Publishing Corporation"],
+      "rationale": "Legal research, Westlaw citation graph, contract review, and regulatory compliance workflow patent incumbent."
+    },
+    {
+      "entity_id": "inc-d13-relx",
+      "name": "RELX / LexisNexis",
+      "domain_id": "D13",
+      "assignee_aliases": ["LexisNexis", "Reed Elsevier", "RELX Inc.", "LEXISNEXIS RISK SOLUTIONS INC."],
+      "rationale": "Legal document retrieval, risk analytics, e-discovery citation indexing, and compliance provenance patent holder."
+    },
+    {
+      "entity_id": "inc-d14-adobe",
+      "name": "Adobe Inc.",
+      "domain_id": "D14",
+      "assignee_aliases": ["Adobe Inc.", "Adobe Systems Incorporated", "Adobe"],
+      "rationale": "Creative tooling, Content Credentials (C2PA) cryptographic provenance, watermarking, and generative media editing patent leader."
+    },
+    {
+      "entity_id": "inc-d14-pearson",
+      "name": "Pearson plc",
+      "domain_id": "D14",
+      "assignee_aliases": ["Pearson Education, Inc.", "NCS Pearson, Inc.", "Pearson plc"],
+      "rationale": "Adaptive educational assessment, automated scoring, psychometrics, and digital learning workflow patent incumbent."
+    },
+    {
+      "entity_id": "inc-d15-john-deere",
+      "name": "Deere & Company",
+      "domain_id": "D15",
+      "assignee_aliases": ["Deere & Company", "John Deere", "Blue River Technology"],
+      "rationale": "Autonomous agricultural machinery, precision weed spraying, orchard perception, and farm telemetry patent incumbent."
+    },
+    {
+      "entity_id": "inc-d15-trimble",
+      "name": "Trimble Inc.",
+      "domain_id": "D15",
+      "assignee_aliases": ["Trimble Inc.", "Trimble Navigation Limited", "Trimble"],
+      "rationale": "GNSS precision positioning, agricultural guidance, water/earth geospatial mapping, and autonomous field control patent incumbent."
     }
   ]
 }

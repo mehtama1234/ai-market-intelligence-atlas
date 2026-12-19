@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T16:15:00Z",
-  "wave": "wave-2",
+  "generated_at": "2026-12-18T20:45:00Z",
+  "wave": "wave-3",
   "dossiers": [
     {
       "entity_id": "d1-hiddenlayer",
@@ -5731,6 +5731,2041 @@
         }
       },
       "what_this_does_not_show": "Cluster-level SQLite footprint reports 0 because cohort_manifest tracks the cluster separately (members Zipline 6, Harmattan AI 7, NODA AI 4, and Tycho.AI 4 hold 21 postings combined); classified flight-test outcomes are undisclosed."
+    },
+    {
+      "entity_id": "d12-evervault",
+      "name": "Evervault",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-evervault",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "in-app-data-protection",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Evervault encrypts card numbers and private customer details before they hit company servers so payment apps and agents never handle raw secrets.",
+      "technical_summary_code": "Client-side card/PII encryption SDKs, Relay decrypting proxy, AWS Nitro Enclave runtime, network tokenization, and scoped agent payment credentials.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Storing plain card numbers or personal records in logs and app servers creates heavy breach exposure and expensive payment audit rules.",
+          "technical": "Plaintext PAN/CVV and PII exposure across microservices, logs, and AI agent browser contexts expands PCI DSS scope and vendor lock-in to processor vaults.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/evervault/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Apps and automated checkout tools still need to send card details to external payment processors without seeing the real numbers.",
+          "technical": "Multi-PSP routing and agentic checkout require low-latency (<5ms) selective decryption inside attested enclaves without leaking raw secrets into LLM contexts or host memory.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/evervault/spec.json",
+            "startups-landscape/products/privacy-preserving-computation/evervault/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Evervault seals sensitive fields at intake, swaps them back only inside isolated hardware enclaves, and routes across any payment processor.",
+          "technical": "Combines client encryption SDKs, Relay outbound proxy, AWS Nitro Enclaves, network tokens/3DS, and agent card tokens to isolate plaintext from application servers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/evervault/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Payment platforms shrink card-audit costs, avoid single-processor lock-in, and let automated buying tools check out safely without reading private numbers.",
+          "technical": "Reduces PCI DSS compliance surface for fintech platforms and supports SEC/FINRA financial record controls by keeping raw PAN/PII out of application logs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/evervault/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/evervault/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Evervault charges a monthly platform fee starting near one thousand dollars plus small per-decrypt and per-token usage fees.",
+          "technical": "Subscription plus usage pricing ($995/mo platform tier, $0.005/decrypt, $0.25/agent card token, $0.03/network token); costs center on Nitro enclaves and PCI certification.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/evervault/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve developer tools and direct fintech sales drive adoption among payment teams. No Evervault postings appear in our job database.",
+          "technical": "Self-serve SDK/pricing funnel paired with direct fintech enterprise sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Evervault']",
+            "startups-landscape/products/privacy-preserving-computation/evervault/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "TrustPlane Firewall complements encrypted vaults by blocking prompt tricks and enforcing signed tool permissions before any payment call runs.",
+          "technical": "Pairs with Evervault's enclave tokenization via `trustplane-firewall` (`mcp_guard.py` HMAC-SHA256 capability tokens, Luhn PAN redaction, and `audit.py` SHA-256 hash-chained SEC/FINRA audit trail).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "trustplane-firewall/README.md",
+            "trustplane-firewall/src/trustplane_firewall/mcp_guard.py",
+            "trustplane-firewall/src/trustplane_firewall/audit.py"
+          ],
+          "flagship_repo": "trustplane-firewall",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "trustplane-firewall mcp_guard.py HMAC-SHA256 capability gate + audit.py SHA-256 hash-chained ledger ahead of Relay payment calls"
+        }
+      },
+      "what_this_does_not_show": "Public pricing and customer announcements omit standalone enclave attestation latency logs, enterprise contract retention rates, and independent cryptographic audit reports."
+    },
+    {
+      "entity_id": "d12-hazy",
+      "name": "Hazy",
+      "domain_id": "D12",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-hazy",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "privacy-safe-data",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Hazy generates realistic fake copies of sensitive bank tables so risk teams can train fraud and credit models without exposing real customers.",
+      "technical_summary_code": "Differentially private multi-table and time-series synthetic data generators with lineage/audit logs, acquired by SAS to power SAS Data Maker.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Strict privacy laws block bank engineers from sharing real customer tables, delaying fraud and credit model testing for weeks.",
+          "technical": "GDPR, GLBA, and internal bank governance block multi-table transaction data movement, creating multi-week approval queues and thin rare-fraud training sets.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Scrambling one column breaks links across bank accounts and transaction timelines, while naive fake rows can still leak real people.",
+          "technical": "Preserving referential integrity across multi-table relational schemas and temporal fraud sequences while enforcing formal differential privacy guarantees is hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Hazy builds statistically faithful multi-table copies inside existing analytics environments along with privacy proof charts for bank auditors.",
+          "technical": "Enterprise connectors feed differentially private multi-table/time-series generators with visual utility/privacy evaluation and regulator-ready lineage logs inside SAS Data Maker.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Financial risk teams cut privacy review delays and improve fraud models on scarce edge cases using documented synthetic data.",
+          "technical": "SAS acquired Hazy IP in 2024 and launched SAS Data Maker in 2025; preview bank deployments reported faster data access and +28% accuracy on thin segments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Hazy shifted from standalone enterprise subscriptions into annual software add-ons sold inside the broader data analytics suite.",
+          "technical": "Enterprise subscription model now embedded in SAS Data Maker and cloud marketplace offers; costs span privacy research engineering and customer-cloud compute.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/dossier.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Distribution now runs through the acquirer's global bank sales force and cloud marketplaces. No Hazy postings appear in our database.",
+          "technical": "Direct enterprise sales and cloud marketplace distribution through SAS financial-services accounts; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Hazy']",
+            "startups-landscape/products/data-knowledge-infrastructure/hazy/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "DataForge Align audits synthetic and preference training batches for duplicates, leaked test records, and label drift before tuning finance models.",
+          "technical": "Complements Hazy/SAS Data Maker synthetic tables via `dataforge-align` (`pref_audit.py`, `dedup.py`, `leakage.py`) enforcing contamination-free financial underwriting datasets and SEC/FINRA model-risk audit trails.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "dataforge-align/README.md",
+            "dataforge-align/src/dataforge_align/pref_audit.py"
+          ],
+          "flagship_repo": "dataforge-align",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "dataforge-align audit (dedup.py + leakage.py + pref_audit.py) gating synthetic financial datasets before underwriting model training"
+        }
+      },
+      "what_this_does_not_show": "Acquisition announcements and preview claims omit standalone customer retention denominators, independent membership-inference attack benchmarks, and SAS Data Maker unit pricing."
+    },
+    {
+      "entity_id": "d12-floodflash",
+      "name": "FloodFlash",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-floodflash",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "parametric-disaster-cover",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "FloodFlash mounts water-depth sensors on flood-prone buildings and pays commercial insurance claims within hours when water hits an agreed level.",
+      "technical_summary_code": "On-site cellular IoT water-depth sensors, customer-selected parametric trigger curves, automated event adjudication, and Lloyd's coverholder underwriting.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Businesses hit by floods often lose affordable insurance coverage, and traditional claim payouts stall for months waiting on human adjusters.",
+          "technical": "Traditional indemnity insurers withdraw from flood-exposed commercial properties while slow manual loss-adjuster settlement delays working-capital recovery.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Regional river gauges miss street-level flooding, while building sensors must resist tampering, survive blackouts, and satisfy strict insurance regulators.",
+          "technical": "Basis risk between regional gauges and site water depth, ruggedized cellular IoT telemetry integrity during grid/network outages, and Lloyd's coverholder underwriting discipline.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json",
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Businesses pick trigger depths and payout amounts upfront, and an engineer-installed wall sensor triggers fast payout without loss adjusters.",
+          "technical": "Combines engineer-mounted building water-depth IoT sensors, automated telemetry alerts, pre-agreed depth-payout schedules, and Lloyd's capacity.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Small businesses and public properties in high-risk flood zones get fast, predictable cash within hours instead of waiting months.",
+          "technical": "Eliminates adjuster dispute lag in US and UK commercial flood markets via deterministic sensor-depth triggers backed by Lloyd's coverholder capacity.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "FloodFlash earns coverholder commissions and service fees from commercial policies starting around twenty-five thousand dollars in newer US states.",
+          "technical": "Parametric policy commission and hardware-plus-service underwriting ($25,000 minimum premium outside 15 core US states); costs cover sensors, field install, and coverholder compliance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Commercial insurance brokers distribute policies across flood-exposed towns in the UK and US. No postings appear in our job database.",
+          "technical": "Broker-partner channel across UK and US commercial property portfolios; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='FloodFlash']",
+            "startups-landscape/products/climate-adaptation-resilience/floodflash/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our agent commerce mandate kernel records signed trigger approvals and immutable settlement evidence bundles so automated claim payouts survive disputes.",
+          "technical": "Complements parametric payout execution via `agentic-commerce-os` (`src/ledger.mjs` `PersistentLedger` Ed25519 hash-chained AP2 mandates, `GET /api/ledger/verify`, and `/ap2/mandates/:id/dispute-bundle` SEC/FINRA-grade settlement audit trail).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "agentic-commerce-os/README.md",
+            "agentic-commerce-os/src/ledger.mjs"
+          ],
+          "flagship_repo": "agentic-commerce-os",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "agentic-commerce-os PersistentLedger Ed25519 hash-chained payout mandate + /ap2/mandates/:id/dispute-bundle audit export"
+        }
+      },
+      "what_this_does_not_show": "Public expansion announcements omit loss-ratio history, sensor false-trigger rates, hazard model version logs, and full claims timing denominators."
+    },
+    {
+      "entity_id": "d12-climate-x",
+      "name": "Climate X",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-climate-x",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "physical-risk-analytics",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Climate X scores physical weather damage and repair paybacks across bank loan books and property portfolios with audit-ready loss figures.",
+      "technical_summary_code": "Spectra asset-level hazard and loss modeling (2B assets, 11 hazards to 2100), Adapt retrofit ROI engine, and Carta 18.7M-company exposure graph.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Bank regulators demand property-level weather stress tests, yet most lenders cannot trace how extreme weather erodes loan collateral.",
+          "technical": "Central-bank climate stress tests and commercial real estate underwriting require asset-level physical-risk loss estimates that coarse public maps cannot trace.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Turning global climate simulations into building-level dollar loss and retrofit payback requires linking terrain physics to local structural traits.",
+          "technical": "Downscaling multi-hazard climate projections across billions of structures while preserving transparent vulnerability curves for bank Model Risk Management is compute- and data-intensive.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json",
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Climate X scores entire loan books in minutes across eleven weather hazards and shows which building upgrades pay back repair risk.",
+          "technical": "Spectra scores 2B assets across 11 perils to 2100, paired with Adapt retrofit ROI costing and Carta corporate exposure APIs with traceable audit outputs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Major UK banks, global insurers, and real estate advisers use the tool to price physical risk into mortgages and retrofits.",
+          "technical": "Named enterprise deployments include Virgin Money, Triodos, CBRE, Legal & General, and Federated Hermes for supervisory stress testing and credit underwriting.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json",
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Climate X sells annual enterprise software subscriptions for portfolio dashboards, reports, and data feeds to banks and property investors.",
+          "technical": "Enterprise SaaS and API subscription contracts priced by portfolio scope; cost drivers cover climate modeling compute, vulnerability datasets, and UK/US enterprise sales.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to bank risk teams combine with global real estate advisory partnerships. No postings appear in our job database.",
+          "technical": "Direct banking/insurer sales and real-estate consultancy partnerships (CBRE); 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Climate X']",
+            "startups-landscape/products/climate-adaptation-resilience/climate-x/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our collateral credit workbench translates physical hazard losses into loan-coverage floors, collateral haircuts, and mandatory credit committee sign-off logs.",
+          "technical": "Integrates Spectra asset-loss metrics into `gpuspv-credit` (`gpuspv_credit/app.py` `evaluate_spv()` DSCR floor `1.35x`, `25%` haircut ceiling, `physical_execution_authorized = False`) for SEC/FINRA-ready credit committee reserve holds.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "gpuspv-credit/README.md",
+            "gpuspv-credit/gpuspv_credit/app.py"
+          ],
+          "flagship_repo": "gpuspv-credit",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "gpuspv_credit/app.py evaluate_spv() DSCR/haircut covenant hold & Credit Committee signoff ledger (physical_execution_authorized=False)"
+        }
+      },
+      "what_this_does_not_show": "Named bank and real-estate partnerships omit independent out-of-sample loss-calibration benchmarks, model-validation failure rates, and contract dollar values."
+    },
+    {
+      "entity_id": "d12-modo-energy",
+      "name": "Modo Energy",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-modo-energy",
+      "sl_theme": "grid-power-systems",
+      "sl_subtheme": "market-prices-forecasts-and-trading",
+      "problem_type_id": "grid-capacity-flexibility",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Modo Energy publishes independent daily revenue benchmarks and long-term forecasts for grid batteries so lenders and developers can price project debt.",
+      "technical_summary_code": "Daily grid-scale BESS revenue indices, per-asset operational library, bankable long-term price/ancillary forecasts, and Ko research assistant.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Grid battery developers and banks lacked an independent yardstick to check what storage assets actually earn or size project loans.",
+          "technical": "Opaque optimizer reporting and volatile ancillary-service revenues left BESS developers and project-finance lenders without standardized, bankable revenue benchmarks.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Tracking every battery's real trading revenue across complex national grid rules requires cleaning messy telemetry and defending forecast assumptions.",
+          "technical": "Reconciling settlement telemetry, degradation constraints, and stacked revenue streams across ERCOT, GB, and European power markets demands deep market-rule modeling.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json",
+            "startups-landscape/products/grid-power-systems/modo-energy/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Modo Energy combines daily battery earnings indices, asset-by-asset revenue libraries, and bankable forecasts inside one benchmark platform.",
+          "technical": "Delivers daily BESS revenue indices, granular per-asset benchmarking, long-horizon bankable revenue curves, and the Ko AI market analyst integrated with Microsoft Copilot.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Battery owners audit trading software performance, utilities benchmark assets, and lenders size project debt against trusted independent numbers.",
+          "technical": "Named adopters include Hunt Energy Network, Gridmatic, SSE, and Statkraft using Modo indices for optimizer benchmarking and project-finance debt sizing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json",
+            "startups-landscape/products/grid-power-systems/modo-energy/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Modo Energy sells annual subscriptions and data licenses to battery developers, trading teams, and infrastructure lenders.",
+          "technical": "Subscription and index licensing model; costs center on regional power-market analysts, settlement data ingestion, benchmark governance, and Ko AI inference.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Free public market indices draw storage operators into paid forecasts and enterprise data licenses. No postings appear in our database.",
+          "technical": "Product-led benchmark indices, direct institutional sales, and Microsoft Copilot partner distribution; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Modo Energy']",
+            "startups-landscape/products/grid-power-systems/modo-energy/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our collateral credit workbench converts volatile asset earnings into debt-coverage floors, utilization triggers, and signed credit committee holds.",
+          "technical": "Maps Modo revenue volatility into `gpuspv-credit` (`gpuspv_credit/app.py` `evaluate_spv()`, `summarize()` reserve call sizing, `physical_execution_authorized = False`) for bankable project-credit underwriting and SEC/FINRA auditability.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "gpuspv-credit/README.md",
+            "gpuspv-credit/gpuspv_credit/app.py"
+          ],
+          "flagship_repo": "gpuspv-credit",
+          "integration_mode": "complement",
+          "concrete_hook": "gpuspv_credit/app.py evaluate_spv() & summarize() debt-service coverage floor + Credit Committee sign-off ledger"
+        }
+      },
+      "what_this_does_not_show": "Named utility and developer deployments omit matched forecast-error audits, realized-vs-projected return denominators, and subscription pricing."
+    },
+    {
+      "entity_id": "d12-cluster-fintech-underwriting",
+      "name": "Fintech Underwriting & Fraud Audit Cluster",
+      "domain_id": "D12",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "financial-ops-software",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 15,
+        "themes": [
+          "T06",
+          "T11",
+          "T15"
+        ]
+      },
+      "layman_summary_plain": "This fintech cluster tracks six fast-growing lenders, corporate card platforms, and fraud checkers hiring heavily for risk models and audit trails.",
+      "technical_summary_code": "Cluster anchored by Ramp (15 posts) alongside Brex (11), Coalition (11), Upstart (9), Affirm (8), and Sardine (7): 61 postings spanning credit ML, agentic fraud, and SEC/FINRA model governance.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Modern lenders and payment networks must approve loans and block fraud in milliseconds while proving every model decision to regulators.",
+          "technical": "Fintech underwriting, cyber insurance, and real-time payment platforms face simultaneous pressure to automate credit/fraud decisions while satisfying SEC, FINRA, and fair-lending model governance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Ramp','Brex','Coalition','Upstart','Sardine','Affirm')]"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Automated finance models drift as fraudsters adapt, yet rules require clear adverse-action reasons and locked permission checks before money moves.",
+          "technical": "Integrating LLM agents and ML risk scorers with deterministic feature lineage, adverse-action explainability, and first-line model risk governance avoids silent regulatory breaches.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "crosswalk.json#domains[D12]",
+            "expansion.sqlite#postings[company IN ('Ramp','Brex','Coalition','Upstart','Sardine','Affirm')]"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "These six firms embed automated fraud checks, cyber scanning, and loan governance directly inside corporate spend, checkout, and lending flows.",
+          "technical": "Combines Ramp/Brex spend & underwriting controls, Coalition active cyber-risk underwriting, Upstart/Affirm ML credit governance, and Sardine device/agentic-commerce fraud decisioning.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D12]"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Sixty-one open roles across these six firms show intense hiring for fraud backends, credit risk engineers, and model governance leads.",
+          "technical": "61 postings in expansion.sqlite (Ramp 15, Brex 11, Coalition 11, Upstart 9, Affirm 8, Sardine 7) target credit ML, fraud/identity backends, agentic commerce, and model governance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Ramp','Brex','Coalition','Upstart','Sardine','Affirm')]"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Members monetize through card interchange, loan origination fees, cyber insurance premiums, and risk software subscriptions across businesses and consumers.",
+          "technical": "Mix of commercial interchange/SaaS (Ramp, Brex), cyber insurance commissions (Coalition), consumer lending/BNPL spreads (Upstart, Affirm), and fraud API SaaS (Sardine).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D12]"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Embedded checkout buttons, corporate card onboarding, and broker channels drive scale. Ramp anchors the cluster with fifteen database postings.",
+          "technical": "Embedded merchant checkout, corporate treasury adoption, and insurance broker channels; Ramp contributes 15 postings in expansion.sqlite (T06, T11, T15) and the 6 members total 61.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Ramp']",
+            "crosswalk.json#domains[D12]"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane locks underwriting metrics to signed policy contracts and emits tamper-proof compliance bundles for financial auditors.",
+          "technical": "Provides SEC/FINRA-grounded auditability via `semantic-trust-plane` (`compliance_engine.py` `verify_compliance_bundle()`, `proof_exchange.py` `OKF-Exchange v1` zero-PII claim packets, and `delegation.py` monotone capability attenuation).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "semantic-trust-plane/README.md",
+            "semantic-trust-plane/src/semantic_trust_plane/compliance_engine.py",
+            "semantic-trust-plane/src/semantic_trust_plane/proof_exchange.py"
+          ],
+          "flagship_repo": "semantic-trust-plane",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "semantic-trust-plane compliance_engine.py certify + OKF-Exchange v1 proof_exchange.py zero-PII underwriting audit packets"
+        }
+      },
+      "what_this_does_not_show": "Cluster sqlite_footprint tracks anchor Ramp (15 postings) while Brex (11), Coalition (11), Upstart (9), Affirm (8), and Sardine (7) add 46 postings; private loss rates and FINRA exam outcomes are undisclosed."
+    },
+    {
+      "entity_id": "d13-document-crunch",
+      "name": "Document Crunch",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-document-crunch",
+      "sl_theme": "construction-built-environment",
+      "sl_subtheme": "schedule-contract-risk",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Document Crunch reads dense construction contracts and project specs, flagging hidden financial risks linked directly to the exact contract clause.",
+      "technical_summary_code": "CrunchAI clause-level construction contract risk extraction, project compliance playbooks, and Project Assist agent for submittals, notices, and RFIs (acquired by Trimble).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Buried indemnity and delay clauses in massive construction contracts cause costly disputes because field teams lack time for legal review.",
+          "technical": "Long-form EPC/subcontract agreements hide notice deadlines and liquidated-damage traps while manual legal review bottlenecks preconstruction and field compliance.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Generic chat tools miss construction legal nuances and invent summaries without pointing project managers back to the exact binding paragraph.",
+          "technical": "Requires construction-law-calibrated extraction schemas across multi-hundred-page specs, cross-referencing submittals/RFIs with exact sub-span clause citations.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json",
+            "startups-landscape/products/construction-built-environment/document-crunch/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "The software checks every agreement against company risk standards, highlights exact clauses, and builds field checklists from bid to closeout.",
+          "technical": "CrunchAI pairs construction-law-labeled extraction with custom risk playbooks, sub-span clause citations, and Project Assist compliance tracking.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Major builders use it to cut outside legal bills and catch missed notice deadlines, leading to its acquisition by Trimble.",
+          "technical": "Named contractor deployments (Balfour Beatty, McCownGordon, E-J Electric) and 2026 Trimble acquisition integrating CrunchAI into ProjectSight workflows.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json",
+            "startups-landscape/products/construction-built-environment/document-crunch/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Document Crunch sells annual software subscriptions to contractors and insurers, now bundled alongside Trimble's project management tools.",
+          "technical": "Enterprise SaaS subscription model; main costs are long-document LLM inference, construction-law labeling teams, security compliance, and enterprise sales.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to builders combine with construction insurer partnerships and Trimble's software suite. No postings appear in our database.",
+          "technical": "Direct contractor sales, construction insurance channels, and Trimble ProjectSight integration; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Document Crunch']",
+            "startups-landscape/products/construction-built-environment/document-crunch/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG verifies every extracted contract risk back to exact character spans and refuses to guess when clause evidence is weak.",
+          "technical": "Strengthens CrunchAI sub-span clause provenance via `vericite-rag` (`src/vericite_rag/verifier.py` `CitationVerifier` character-offset grounding, `Citation Precision=0.9537`, `Abstention=1.0000`).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "vericite-rag/README.md",
+            "vericite-rag/src/vericite_rag/verifier.py"
+          ],
+          "flagship_repo": "vericite-rag",
+          "integration_mode": "complement",
+          "concrete_hook": "vericite-rag verifier.py CitationVerifier exact character-offset sub-span contract citation verification & abstention gate"
+        }
+      },
+      "what_this_does_not_show": "Customer logos and Trimble acquisition notices omit independent clause-recall precision benchmarks, missed-notice dispute rates, and contract pricing."
+    },
+    {
+      "entity_id": "d13-blindata",
+      "name": "Blindata",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-blindata",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "in-app-data-protection",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Blindata maps company databases, tracks data lineage, and logs user privacy consent so staff and AI agents use records lawfully.",
+      "technical_summary_code": "Enterprise data catalog, business glossary, SQL lineage, GDPR Processing Registry & Consent Notary, and ontology-grounded metadata assistant.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Companies lack an up-to-date map of where personal data lives, who owns it, and whether privacy consent still holds.",
+          "technical": "Fragmented spreadsheets and silos break GDPR processing records, consent proof, and computational data contracts needed by decentralized data meshes and AI agents.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Keeping privacy registries synced with fast-changing database tables requires linking legal rules directly to live code pipelines.",
+          "technical": "Bridging legal GDPR processing/consent registries with automated SQL lineage, CI/CD data contracts, and RBAC-scoped ontology AI assistants is rarely unified.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/blindata/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "One workspace connects business glossaries, automated database lineage, and a legal consent registry under existing access permissions.",
+          "technical": "Combines data discovery/catalog, computational SLA contracts, SQL lineage, GDPR Processing Registry + Consent Notary, and an access-controlled ontology AI assistant.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "European firms adopting decentralized data teams cut manual privacy paperwork and give compliance officers auditable proof of lawful data use.",
+          "technical": "Provides audit-ready GDPR processing/consent evidence and certified data products for European corporate groups and multi-entity consultancies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/blindata/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Blindata sells software subscriptions plus public cloud marketplace listings priced around twelve dollars per hour with annual discounts.",
+          "technical": "Subscription plus usage-based pricing ($12.00/hr AWS Marketplace AMI software fee, up to 50% off on 365-day contracts); costs center on connectors and LLM inference.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "European data consultancies and cloud marketplace listings drive customer reach. No Blindata postings appear in our hiring database.",
+          "technical": "Consultancy partner network (Quantyca) in Italy/EU plus AWS Marketplace and direct enterprise sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Blindata']",
+            "startups-landscape/products/privacy-preserving-computation/blindata/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane pairs live privacy registries with cryptographic policy hashes and downloadable compliance proof bundles for European AI rules.",
+          "technical": "Extends Blindata's GDPR registry via `semantic-trust-plane` (`compliance_engine.py` `eu_ai_act`/`soc2_type2`/`iso_42001` certification matrices and SHA-256 attested SQL lineage).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "semantic-trust-plane/README.md",
+            "semantic-trust-plane/src/semantic_trust_plane/compliance_engine.py"
+          ],
+          "flagship_repo": "semantic-trust-plane",
+          "integration_mode": "complement",
+          "concrete_hook": "semantic-trust-plane compliance_engine.py eu_ai_act/soc2_type2 matrix + OKF<->Ossie SHA-256 lineage attestation"
+        }
+      },
+      "what_this_does_not_show": "AWS Marketplace listings and partner notes omit named end-customer production outcomes, steward time savings, and full compliance audit findings."
+    },
+    {
+      "entity_id": "d13-duality-technologies",
+      "name": "Duality Technologies",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-duality-technologies",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "cross-org-collaboration",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Duality lets banks, hospitals, and defense agencies run joint fraud or research queries on encrypted files without ever exposing raw records.",
+      "technical_summary_code": "OpenFHE homomorphic encryption, federated analytics, cloud enclaves, Duality Query encrypted multi-party queries, and Secure Collaborative AI.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Cross-border privacy rules stop banks and government agencies from pooling sensitive records, hiding financial crime rings that cross institutions.",
+          "technical": "Data residency, classification, and anti-money-laundering laws prohibit pooling raw records or exposing investigative query intent across institutions and borders.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running math directly on locked, encrypted data is slow and requires hiding both the underlying database and the analyst's question.",
+          "technical": "Fully homomorphic encryption (OpenFHE) and confidential enclaves carry steep compute overhead and require government-grade accreditation for multi-party governance.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Analysts query partner datasets through encrypted math so the data owner, the question, and the AI model stay hidden.",
+          "technical": "Combines OpenFHE homomorphic encryption, federated analytics, and confidential cloud enclaves under Duality Query and Secure Collaborative AI.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Allied defense teams and banks uncover cross-institution financial crime and run medical collaborations that legal rules previously blocked.",
+          "technical": "Reported production defense deployments and UK NSSIF backing demonstrate regulated cross-org fraud, AML, and mission-analytics demand.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Duality sells software subscriptions, enterprise licenses, and government research contracts, with exact contract prices kept private.",
+          "technical": "Enterprise subscriptions, multi-party licenses, and government grants; cost structure centers on cryptography R&D, security accreditation, and FHE compute.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Government procurement contracts, cloud marketplaces, and bank compliance sales drive growth. No postings appear in our job database.",
+          "technical": "Direct government/defense procurement, cloud marketplaces, and financial-crime partner integrations; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Duality Technologies']",
+            "startups-landscape/products/privacy-preserving-computation/duality-technologies/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our regulatory control plane wraps encrypted cross-firm queries with automated compliance checks, human pause gates, and downloadable audit archives.",
+          "technical": "Complements Duality's FHE/enclave queries via `si-rmf-2-pac` (`admission_server.py` `POST /v1/evaluate`, `zk_compliance_proof.py`, and `audit_pack_exporter.py` `build_audit_pack_zip()` NIST SP 2400-101 evidence).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "si-rmf-2-pac/README.md",
+            "si-rmf-2-pac/server/admission_server.py",
+            "si-rmf-2-pac/engine/audit_pack_exporter.py"
+          ],
+          "flagship_repo": "si-rmf-2-pac",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "si-rmf-2-pac POST /v1/evaluate & audit_pack_exporter.py build_audit_pack_zip() NIST SP 2400-101 compliance archive"
+        }
+      },
+      "what_this_does_not_show": "Public defense and partner notices omit independent FHE throughput benchmarks, NSSIF investment dollar amounts, and bank AML detection lift."
+    },
+    {
+      "entity_id": "d13-enveil",
+      "name": "Enveil",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-enveil",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Enveil encrypts the search question itself so banks and intelligence analysts can check partner watchlists without revealing who they are investigating.",
+      "technical_summary_code": "ZeroReveal Search & ZeroReveal ML encrypted-in-use query/inference proxies and Enveil Orbit cross-silo collaboration platform.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Even asking a partner bank or agency about a suspect leaks sensitive investigation intent across borders and security clearances.",
+          "technical": "Query-side exposure reveals investigative targets or watchlists to external data holders when records cannot be centralized or pooled.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Hiding the question while searching massive existing databases without forcing data owners to rebuild their systems takes specialized encryption.",
+          "technical": "Encrypted-query search and ML evaluation at scale must deploy as a drop-in proxy with zero schema changes to legacy bank or defense data stores.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/enveil/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Enveil runs encrypted searches and model checks right where partner data already sits, keeping both questions and answers private.",
+          "technical": "ZeroReveal Search, ZeroReveal ML, and Enveil Orbit operate as point-to-point encrypted proxies protecting query intent and match results in place.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Defense innovation awards and bank compliance pilots show buyers paying to search restricted partner records without legal data transfers.",
+          "technical": "Verified US Defense Innovation Unit (DIU) contract and financial-crime watchlisting deployments demonstrate accredited cross-silo utility.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/enveil/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Enveil sells enterprise and government software licenses, while exact deal values remain private behind classified and bank procurement rules.",
+          "technical": "Software licensing across defense and financial institutions; cost drivers include cleared cryptographers, accreditation, and field deployment engineering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct government innovation awards and banking compliance sales drive adoption. No Enveil postings appear in our job database.",
+          "technical": "US defense/intelligence procurement (DIU) and bank compliance direct/partner sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Enveil']",
+            "startups-landscape/products/privacy-preserving-computation/enveil/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane pairs encrypted cross-firm searches with signed claim packets that prove threshold checks passed without sharing raw rows.",
+          "technical": "Complements ZeroReveal encrypted queries via `semantic-trust-plane` (`proof_exchange.py` `OKF-Exchange v1` Ed25519 + Cosign DSSE claims, `FORBIDDEN_EXCHANGE_KEYS` zero-raw-row leakage guard).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "semantic-trust-plane/README.md",
+            "semantic-trust-plane/src/semantic_trust_plane/proof_exchange.py"
+          ],
+          "flagship_repo": "semantic-trust-plane",
+          "integration_mode": "complement",
+          "concrete_hook": "semantic-trust-plane proof_exchange.py OKF-Exchange v1 ClaimIssuer/ClaimVerifier with FORBIDDEN_EXCHANGE_KEYS zero-row enforcement"
+        }
+      },
+      "what_this_does_not_show": "Public DIU and product summaries omit independent cryptographic attack testing, search latency under load, and contract pricing."
+    },
+    {
+      "entity_id": "d13-privado-id",
+      "name": "Privado ID",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-privado-id",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "identity-access",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Privado lets people and software agents prove age, identity checks, or permissions using math proofs without handing over passport copies.",
+      "technical_summary_code": "Spun-out Polygon Labs / Billions Network W3C DID/VC stack using Iden3 zero-knowledge proofs for off-chain APIs and on-chain KYC/Sybil checks.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Repeated identity uploads force people to scatter passport photos everywhere, while websites struggle to separate unique humans from bots.",
+          "technical": "Centralized KYC creates honeypots of sensitive documents while protocols lack reusable, unlinkable proof-of-personhood and Know-Your-Agent verification.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/privado-id/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Apps must verify a claim is fresh, unrevoked, and from a real issuer without letting different websites link the user across visits.",
+          "technical": "Achieving trustless revocation freshness, >=112-bit curve security, and cross-service unlinkability while binding to legally trusted PKI/EUDI issuers is non-trivial.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/privado-id/spec.json",
+            "startups-landscape/products/privacy-preserving-computation/privado-id/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Users keep digital credentials in a private wallet and share selective zero-knowledge proofs that apps verify on or off blockchains.",
+          "technical": "Open-source Iden3 issuer node, browser/mobile ZK wallets, and off-chain/on-chain W3C DID/VC verifiers supporting selective disclosure without verifier-to-issuer callbacks.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/privado-id/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/privado-id/research.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Telecom and compliance partners use reusable digital proofs to cut repeated identity checks and hold less private customer data.",
+          "technical": "Named partnerships (Telefonica Tech, Hovi, DigiShares, SingularityNET) and Nethermind-style contract audits support reusable KYC and agent-identity verification.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/privado-id/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/privado-id/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Core identity tools are open source, while commercial pricing and enterprise revenue terms remain undisclosed in public filings.",
+          "technical": "Open-source protocol/SDK adoption with enterprise integrations; commercial pricing and revenue model are not publicly stated; costs span cryptography R&D and security audits.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/privado-id/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Open-source developer kits and telecom integration partners spread adoption. No postings for this firm appear in our job database.",
+          "technical": "Open-source SDKs, telecom/KYC integration partners, and cloud marketplaces; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Privado ID']",
+            "startups-landscape/products/privacy-preserving-computation/privado-id/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our security policy engine verifies short-lived employee and agent passes in milliseconds and creates tamper-proof audit logs for regulators.",
+          "technical": "Pairs Privado ID's ZK identity proofs with `si-rmf-2-pac` (`admission_server.py` `GET /v1/audit/verify`, `zk_compliance_proof.py`, and 0.39s offboarding pass revocation).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "si-rmf-2-pac/README.md",
+            "si-rmf-2-pac/server/admission_server.py"
+          ],
+          "flagship_repo": "si-rmf-2-pac",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "si-rmf-2-pac admission_server.py zk_compliance_proof + GET /v1/audit/verify SHA-256 hash-chained identity-gate ledger"
+        }
+      },
+      "what_this_does_not_show": "Documentation and partner announcements omit production verification volume, issuer-truth guarantees, and standalone commercial revenue."
+    },
+    {
+      "entity_id": "d13-cluster-legal-ediscovery",
+      "name": "Legal Review, E-Discovery & Compliance Cluster",
+      "domain_id": "D13",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "legal-finance-document-work",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 3,
+        "themes": [
+          "T01",
+          "T03",
+          "T15"
+        ]
+      },
+      "layman_summary_plain": "This legal cluster groups six courtroom discovery, contract review, and compliance software firms hiring builders to verify exact document quotes.",
+      "technical_summary_code": "Cluster anchored by Everlaw (3 posts) alongside Vanta (10), Legora (4), SpotDraft (2), Litify (1), and Orbital (1): 21 postings spanning e-discovery, contract AI, and compliance governance.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Lawyers and compliance teams review millions of pages where one misquoted clause or fabricated case citation causes severe court sanctions.",
+          "technical": "Litigation e-discovery, real-estate due diligence, and corporate compliance cannot tolerate ungrounded summaries or missing sub-span provenance across multi-thousand-page records.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Everlaw','Legora','SpotDraft','Litify','Orbital','Vanta')]"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Long legal files cross-reference earlier exhibits, and standard search benchmarks miss whether an answer actually matches the exact source sentence.",
+          "technical": "Building deterministic grading harnesses, heading-aware chunking, and strict abstention gates across adversarial discovery corpora remains largely proprietary per vendor.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "crosswalk.json#domains[D13]",
+            "expansion.sqlite#postings[company IN ('Everlaw','Legora','SpotDraft','Litify','Orbital','Vanta')]"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "These six firms embed automated document review, contract drafting, and continuous compliance evidence directly into legal and security teams.",
+          "technical": "Combines Everlaw cloud e-discovery, Legora/SpotDraft/Litify/Orbital legal workflow and contract AI, and Vanta automated SOC 2/AI risk governance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D13]"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Twenty-one open jobs across these six firms highlight urgent demand for legal engineers, retrieval graders, and compliance builders.",
+          "technical": "21 postings in expansion.sqlite (Vanta 10, Legora 4, Everlaw 3, SpotDraft 2, Litify 1, Orbital 1) focus on AI platform, legal engineering, and risk governance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Everlaw','Legora','SpotDraft','Litify','Orbital','Vanta')]"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Members sell per-seat and data-volume software subscriptions to law firms, corporate counsel offices, and security compliance teams.",
+          "technical": "Enterprise SaaS subscriptions priced by seat, matter storage volume, or compliance framework modules across BigLaw, in-house legal, and enterprise GRC buyers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D13]"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Law firm pilots, document-suite plugins, and audit readiness requirements drive enterprise deals. Everlaw anchors the cluster with three postings.",
+          "technical": "Law-firm and corporate-counsel direct sales plus SOC 2/ISO buyer pull; anchor Everlaw holds 3 postings in expansion.sqlite (T01, T03, T15) and the 6 members total 21.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Everlaw']",
+            "crosswalk.json#domains[D13]"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG ties every legal claim to exact character positions in retrieved documents and refuses to answer when proof is missing.",
+          "technical": "Provides standardized sub-span legal citation verification via `vericite-rag` (`src/vericite_rag/verifier.py` `CitationVerifier`, `Recall@5=0.9722`, `Citation Precision=0.9537`, `Abstention=1.0000`).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "vericite-rag/README.md",
+            "vericite-rag/src/vericite_rag/verifier.py"
+          ],
+          "flagship_repo": "vericite-rag",
+          "integration_mode": "complement",
+          "concrete_hook": "vericite-rag verifier.py CitationVerifier sub-span provenance & threshold abstention (Citation Precision=0.9537, Abstention=1.0000)"
+        }
+      },
+      "what_this_does_not_show": "Cluster sqlite_footprint tracks anchor Everlaw (3 postings) while Vanta (10), Legora (4), SpotDraft (2), Litify (1), and Orbital (1) hold 18 more; proprietary legal grading scores are private."
+    },
+    {
+      "entity_id": "d14-audioshake",
+      "name": "AudioShake",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-audioshake",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "media-localisation-performance",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "AudioShake splits finished songs, films, and television soundtracks into clean dialogue, music, and effects tracks so studios can dub and license them.",
+      "technical_summary_code": "Stem separation, dialogue/music/effects (DME) localization splitting, Speech Denoise/DeReverb, and multi-speaker separation via Web Studio, API, and on-device SDK.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Older movies, shows, and songs often lack separate voice and music tracks, blocking foreign dubbing and sync licensing deals.",
+          "technical": "Legacy catalogs exist only as flattened stereo mixes without M&E stems, forcing costly manual foley rebuilding or restricting international localization to subtitles.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/audioshake/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Removing speech without leaving weird echoes or hurting background music requires separating overlapping sounds cleanly enough for studio quality checks.",
+          "technical": "Noisy, reverberant, and multi-speaker mixes cause dialogue bleed or phase artifacts when separated, failing broadcast dubbing QC without careful stem recombination.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/audioshake/canvas.json",
+            "startups-landscape/products/speech-voice/audioshake/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Upload any finished soundtrack and quickly receive clean separate tracks for voices, music, sound effects, and instruments ready for dubbing.",
+          "technical": "Offers music stem separation, lyric transcription, DME isolation, Speech Denoise/DeReverb, and multi-speaker separation across Studio, API, and on-premise SDKs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/audioshake/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Music labels, film studios, and dubbing vendors open international sales on back catalogs in hours rather than weeks of manual rebuilding.",
+          "technical": "Named studio and publisher customers plus $14M financing and independent SAM Audio-Bench evaluations validate commercial localization demand.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/audioshake/canvas.json",
+            "startups-landscape/products/speech-voice/audioshake/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "AudioShake sells twenty-dollar and forty-dollar monthly creator plans alongside usage-based developer credits and enterprise studio licenses.",
+          "technical": "Tiered self-serve SaaS ($20/mo Starter, $40/mo Pro), usage-based API credits, and enterprise on-premise licensing; costs span GPU inference and separation R&D.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/audioshake/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct music and studio deals pair with dubbing platform integrations and self-serve web tools. No postings appear in our database.",
+          "technical": "Direct media/label sales, dubbing partner API embeds, and self-serve Studio web app; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='AudioShake']",
+            "startups-landscape/products/speech-voice/audioshake/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our live voice kernel adds rights approval checks and tenant tracking around automated stem splitting and dubbing studio pipelines.",
+          "technical": "Pairs AudioShake stem extraction with `auralis-voice-os` (`FullDuplexLiveRelay`, `ApprovalPolicyEngine` consent/rights write gates, and `telephony.py` streaming audio isolation).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "auralis-voice-os/README.md",
+            "auralis-voice-os/services/api-bff/app/routes/telephony.py"
+          ],
+          "flagship_repo": "auralis-voice-os",
+          "integration_mode": "complement",
+          "concrete_hook": "auralis-voice-os ApprovalPolicyEngine rights-consent gate + FullDuplexLiveRelay downstream localization audio pipeline"
+        }
+      },
+      "what_this_does_not_show": "Partner announcements and benchmark summaries omit per-customer catalog volumes, worst-era broadcast QC pass rates, and enterprise contract margins."
+    },
+    {
+      "entity_id": "d14-respeecher",
+      "name": "Respeecher",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-respeecher",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "synthetic-voice-fraud",
+      "problem_type_id": "software-and-ai-security",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Respeecher converts an actor's live performance into another licensed voice for films and games while enforcing strict owner permission and royalties.",
+      "technical_summary_code": "Speech-to-speech voice conversion, Pro Tools Voice Marketplace plugin, real-time TTS API, consent-verified actor licensing, and clinical voice restoration.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Studios need younger or unavailable voices for films and games, yet unconsented voice cloning creates severe legal and ethical harm.",
+          "technical": "Film/game localization and legacy character roles require expressive speech-to-speech conversion, while unauthorized voice cloning creates talent-rights liability and fraud risk.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/respeecher/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Keeping subtle human emotion in converted speech while proving actor consent and paying royalties per minute requires both audio science and controls.",
+          "technical": "Preserving actor prosody/timing in speech-to-speech conversion while enforcing rights-holder consent verification, watermarking, and royalty metering is technically demanding.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/respeecher/canvas.json",
+            "startups-landscape/products/speech-voice/respeecher/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "An actor performs the line naturally, and Respeecher swaps the voice timbre using models built with signed permission from the voice owner.",
+          "technical": "Pairs speech-to-speech conversion and a Pro Tools Voice Marketplace with documented actor consent agreements, real-time TTS APIs, and medical voice banking.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/respeecher/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Major studios gain compliant voice tools, voice actors earn licensed royalties, and patients who lost speech regain natural voices.",
+          "technical": "Verified Hollywood studio credits, public Marketplace pricing, and laryngectomy voice-restoration deployments establish consented production utility.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/respeecher/canvas.json",
+            "startups-landscape/products/speech-voice/respeecher/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Respeecher offers five-dollar starter credit packs, monthly creator subscriptions, and custom studio production services with actor royalty shares.",
+          "technical": "Pay-as-you-go ($5/5 credits), Creator ($74/mo), Power ($414/mo), and custom studio services; costs include GPU conversion, sound engineers, and voice-owner royalties.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/respeecher/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Studio post-production teams, audio editing plugins, and self-serve creator marketplaces drive adoption. No postings appear in our database.",
+          "technical": "Direct film/game studio sales, Pro Tools plugin distribution, and self-serve Voice Marketplace; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Respeecher']",
+            "startups-landscape/products/speech-voice/respeecher/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our live voice kernel enforces consent checks, watermark tracking, and human approval gates before any synthetic voice runs on phone lines.",
+          "technical": "Pairs Respeecher's licensed voice models with `auralis-voice-os` (`ApprovalPolicyEngine` voice-consent/watermark gates and `FullDuplexLiveRelay` real-time failover).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "auralis-voice-os/README.md",
+            "auralis-voice-os/services/api-bff/app/routes/telephony.py"
+          ],
+          "flagship_repo": "auralis-voice-os",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "auralis-voice-os ApprovalPolicyEngine synthetic-voice consent & provenance gate ahead of FullDuplexLiveRelay calls"
+        }
+      },
+      "what_this_does_not_show": "Published case studies and Marketplace pricing omit blind likeness evaluations, royalty payout splits, and enterprise studio retention rates."
+    },
+    {
+      "entity_id": "d14-wellsaid-labs",
+      "name": "WellSaid Labs",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-wellsaid-labs",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "voiceover-production",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "WellSaid Labs turns written training scripts into clear studio voiceovers using paid, consenting voice actors with legal rights protection for companies.",
+      "technical_summary_code": "Consented actor-licensed TTS library, line-by-line pace/pronunciation controls, 48 kHz LMS delivery, MCP agent access, and SOC 2/GDPR provenance governance.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Rebooking voice actors every time a software screen or training manual changes delays corporate courses and creates unverified copyright risk.",
+          "technical": "Re-recording studio narration lags rapid product updates while unconsented consumer voice models fail enterprise legal/procurement copyright and provenance audits.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Keeping exact pronunciations, tone, and legal actor rights consistent across fifty-five languages requires tight editorial tools and clean data licensing.",
+          "technical": "Enforcing persistent lexicon/pronunciation rules across 55+ languages while funding consenting voice-actor recording sessions and per-use royalties raises unit costs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json",
+            "startups-landscape/products/speech-voice/wellsaid-labs/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Teams direct pace and pronunciation line by line using legally cleared actor voices and export broadcast-ready audio straight into learning tools.",
+          "technical": "Provides licensed actor-recorded voices, deterministic markup/pronunciation controls, versioned team sign-off, 48 kHz LMS exports, and MCP/streaming APIs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Training departments shrink script narration from weeks to minutes while corporate legal teams approve AI audio backed by signed actor consent.",
+          "technical": "Named enterprise training/L&D deployments backed by indemnifiable voice-actor provenance, SOC 2, and GDPR compliance controls.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json",
+            "startups-landscape/products/speech-voice/wellsaid-labs/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "WellSaid Labs sells team subscriptions and developer voiceover usage plans, funding actor recording sessions and ongoing usage royalties.",
+          "technical": "SaaS subscription and usage-based API revenue model; key cost drivers are paid actor recording/royalties, owned inference, and SOC 2/moderation compliance.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Corporate learning teams, software marketplaces, and AI assistant plugins drive adoption. No postings appear in our hiring database.",
+          "technical": "Direct enterprise L&D/legal sales, self-serve plans, and MCP tool integrations; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='WellSaid Labs']",
+            "startups-landscape/products/speech-voice/wellsaid-labs/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our live voice kernel adds provider failover, consent policy enforcement, and signed release logs when enterprise training tools call narration models.",
+          "technical": "Integrates WellSaid's licensed TTS into `auralis-voice-os` (`ApprovalPolicyEngine` consent/provenance verification and `FullDuplexLiveRelay` streaming voice orchestration).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "auralis-voice-os/README.md",
+            "auralis-voice-os/services/api-bff/app/routes/telephony.py"
+          ],
+          "flagship_repo": "auralis-voice-os",
+          "integration_mode": "complement",
+          "concrete_hook": "auralis-voice-os ApprovalPolicyEngine licensed-voice consent check + FullDuplexLiveRelay multi-tenant narration relay"
+        }
+      },
+      "what_this_does_not_show": "Named customer scale claims omit controlled comparative listening tests, exact actor-royalty formulas, and net enterprise revenue retention."
+    },
+    {
+      "entity_id": "d14-papercup",
+      "name": "Papercup",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-papercup",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "media-localisation-performance",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Papercup dubs existing video libraries into new languages with expressive synthetic voices checked by native speakers before publication.",
+      "technical_summary_code": "ASR + translation + cross-lingual prosody-transfer TTS paired with native-speaker HITL editing, acquired by localization giant RWS in 2025.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Human studio dubbing costs too much for most video catalogs, while purely automatic voices sound robotic and make translation mistakes.",
+          "technical": "Publishers miss international video monetization because studio dubbing is too expensive while unreviewed MT+TTS loses speaker emotion and accuracy.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/papercup/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Matching the original speaker's pacing, pauses, and emotion in another language still requires human language reviewers to catch subtle errors.",
+          "technical": "Cross-lingual prosody transfer and strict lip/time alignment across diverse dialects require native-speaker HITL editing loops to meet broadcast quality.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/papercup/canvas.json",
+            "startups-landscape/products/speech-voice/papercup/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Automated speech translation and expressive voice synthesis do the heavy lifting, and native speakers polish the final track.",
+          "technical": "Combines ASR, translation, expressive cross-lingual prosody-transfer TTS, and native-speaker human-in-the-loop QA inside RWS localization workflows.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/papercup/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Digital publishers reach global viewers at lower cost than studio dubbing, leading a global translation and localization group to buy the technology.",
+          "technical": "Named media publishers deployed Papercup for catalog expansion, and RWS acquired Papercup in 2025 to embed AI dubbing across enterprise localization.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/papercup/canvas.json",
+            "startups-landscape/products/speech-voice/papercup/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Papercup sells usage-based dubbing minutes and human-reviewed localization services, now offered as part of its parent company's enterprise catalog.",
+          "technical": "Usage-based per-minute and managed localization service pricing under RWS; costs center on native-speaker QA editors, translation, and GPU inference.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/papercup/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Global localization accounts and publisher partnerships drive enterprise adoption. No Papercup postings appear in our job database.",
+          "technical": "RWS enterprise localization sales channel plus publisher direct/partner deals; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Papercup']",
+            "startups-landscape/products/speech-voice/papercup/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Voice Turn Latency measures timing jitter across recognition, translation, and voice synthesis so localized streams stay locked to video.",
+          "technical": "Instruments Papercup/RWS multilingual dubbing stages using `voice-turn-latency` (`core.py` stream-sim & jitter CLI) to budget streaming ASR, translation, and prosody-transfer TTS latency.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-engineering-portfolio/packages/voice-turn-latency/README.md",
+            "ai-engineering-portfolio/packages/voice-turn-latency/src/voice_turn_latency/core.py"
+          ],
+          "flagship_repo": "voice-turn-latency",
+          "integration_mode": "complement",
+          "concrete_hook": "voice-turn-latency stream-sim & jitter CLI attributing p95 latency across ASR, translation, and multilingual TTS stages"
+        }
+      },
+      "what_this_does_not_show": "RWS acquisition reports omit standalone dubbing gross margins after native-speaker QA, per-minute error rates, and post-acquisition retention."
+    },
+    {
+      "entity_id": "d14-yoodli",
+      "name": "Yoodli",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-yoodli",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "measuring-people-in-conversation",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Yoodli lets sales and leadership teams practice tough customer conversations with AI roleplay partners graded against company scoring rubrics.",
+      "technical_summary_code": "Prompt-built SCORM/LTI conversational roleplays, multi-persona buying-committee simulations, Gong/Kaia call coaching, and CRM readiness dashboards.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Companies spend heavily on training yet cannot tell who is actually ready because manager-led roleplay does not scale across large teams.",
+          "technical": "Static LMS courses and scarce manager coaching leave enablement teams unable to certify reps on changing product launches or link practice to CRM pipeline.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/yoodli/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Simulating realistic multi-person buyer pushback while grading answers fairly without turning into a flaky chatbot requires structured rubrics.",
+          "technical": "Low-latency video/avatar roleplay across multi-persona committees paired with calibrated rubric grading, LMS/SCORM embedding, and enterprise SOC 2 privacy is complex.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/yoodli/canvas.json",
+            "startups-landscape/products/speech-voice/yoodli/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Teams spin up custom product roleplays from a prompt, embed them inside existing training portals, and track certification readiness.",
+          "technical": "Unifies prompt-generated SCORM/LTI roleplays, configurable buying personas, Gong/Kaia real-call coaching digests, and CRM-linked Measure readiness dashboards.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/yoodli/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Enablement teams certify thousands of employees on launch day without overloading managers, while individuals practice speaking on the free tier.",
+          "technical": "Enterprise revenue-enablement and L&D adoption alongside individual freemium practice and training-partner embeds.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/yoodli/canvas.json",
+            "startups-landscape/products/speech-voice/yoodli/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Yoodli offers a free personal speaking tier and sells annual per-seat organization subscriptions at undisclosed enterprise prices.",
+          "technical": "Freemium individual tier plus annual per-seat enterprise SaaS (pricing unpublished); costs cover conversational video/avatar inference, integrations, and SOC 2 compliance.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/yoodli/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Free individual users and training-consultancy partners feed direct enterprise sales. No Yoodli postings appear in our job database.",
+          "technical": "Self-serve freemium funnel, training-partner embeds, cloud marketplaces, and direct enterprise sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Yoodli']",
+            "startups-landscape/products/speech-voice/yoodli/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "DataForge Align audits conversational scoring data before tuning so roleplay graders do not reward long answers or memorize test prompts.",
+          "technical": "Audits Yoodli rubric preference pairs and scoring datasets via `dataforge-align` (`pref_audit.py` length-bias/label-flip checks and `leakage.py` holdout guard) for psychometrically sound evaluation.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "dataforge-align/README.md",
+            "dataforge-align/src/dataforge_align/pref_audit.py"
+          ],
+          "flagship_repo": "dataforge-align",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "dataforge-align pref_audit.py + leakage.py removing length bias & rubric contamination before roleplay grader tuning"
+        }
+      },
+      "what_this_does_not_show": "Company case studies omit independent causal skill-gain trials, rubric inter-rater reliability scores, and per-seat enterprise pricing."
+    },
+    {
+      "entity_id": "d14-cluster-adaptive-edtech",
+      "name": "Adaptive Education & Psychometrics Cluster",
+      "domain_id": "D14",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "measuring-people-in-conversation",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 12,
+        "themes": [
+          "T11",
+          "T15"
+        ]
+      },
+      "layman_summary_plain": "This education cluster tracks six leading learning platforms hiring speech, measurement, and student-safety engineers for adaptive tutoring tools.",
+      "technical_summary_code": "Cluster anchored by Duolingo (12 posts) alongside Coursera (8), Kira Learning (8), Playlab (5), Khan Academy (2), and PrairieLearn (1): 36 postings spanning psychometrics, tutoring RAG, and EdTech safety.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Generic chatbots give away homework answers or teach wrong facts instead of guiding students step by step at their true skill level.",
+          "technical": "Open-ended LLMs lack psychometric item calibration, curriculum-grounded citations, and child-safety guardrails required for accredited tutoring and assessments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Duolingo','Coursera','Kira Learning','Khan Academy','Playlab','PrairieLearn')]"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Measuring what a learner actually understands across languages and math steps requires calibrated tests, safe prompts, and strict student privacy.",
+          "technical": "Combining speech recognition, item-response psychometrics, curriculum retrieval verification, and WCAG/COPPA/FERPA trust-and-safety controls across millions of learners is hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "crosswalk.json#domains[D14]",
+            "expansion.sqlite#postings[company IN ('Duolingo','Coursera','Kira Learning','Khan Academy','Playlab','PrairieLearn')]"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "These six platforms blend adaptive skill checks, AI teaching assistants, and safe classroom tools grounded in vetted course materials.",
+          "technical": "Unites Duolingo speech/language psychometrics, Coursera/Kira/Khan Academy adaptive tutoring and learning science, Playlab school-safe AI, and PrairieLearn automated mastery assessments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D14]"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Thirty-six open jobs across these six firms confirm strong hiring for language measurement scientists, tutoring builders, and student safety leads.",
+          "technical": "36 postings in expansion.sqlite (Duolingo 12, Coursera 8, Kira Learning 8, Playlab 5, Khan Academy 2, PrairieLearn 1) target speech AI, psychometrics, LLMOps, and EdTech trust & safety.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Duolingo','Coursera','Kira Learning','Khan Academy','Playlab','PrairieLearn')]"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Members earn revenue from consumer subscriptions, university and employer course licenses, school district contracts, and philanthropic grants.",
+          "technical": "Freemium consumer subscriptions (Duolingo), enterprise/university SaaS (Coursera, Kira, PrairieLearn), and district/nonprofit funding (Khan Academy, Playlab).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D14]"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Free consumer apps, university course catalogs, and public school pilots drive massive learner reach. Duolingo anchors the cluster with twelve postings.",
+          "technical": "Consumer freemium apps, MOOC/university channels, and K-12 district deployments; anchor Duolingo holds 12 postings in expansion.sqlite (T11, T15) and the 6 members total 36.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Duolingo']",
+            "crosswalk.json#domains[D14]"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG ties tutoring hints directly to exact textbook paragraphs and stops the tutor from guessing when lesson sources lack support.",
+          "technical": "Grounds adaptive tutoring responses against vetted curricula via `vericite-rag` (`src/vericite_rag/verifier.py` `CitationVerifier` sub-span attribution and `Abstention=1.0000` on unsupported prompts).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "vericite-rag/README.md",
+            "vericite-rag/src/vericite_rag/verifier.py"
+          ],
+          "flagship_repo": "vericite-rag",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "vericite-rag verifier.py CitationVerifier sub-span textbook grounding & threshold abstention for adaptive tutors"
+        }
+      },
+      "what_this_does_not_show": "Cluster sqlite_footprint tracks anchor Duolingo (12 postings) while Coursera (8), Kira Learning (8), Playlab (5), Khan Academy (2), and PrairieLearn (1) hold 24 more; longitudinal student efficacy data is omitted."
+    },
+    {
+      "entity_id": "d15-carbon-robotics",
+      "name": "Carbon Robotics",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-carbon-robotics",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "field-robots",
+      "problem_type_id": "physical-labour-shortage",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Carbon Robotics builds tractor-pulled laser machines that spot and zap individual weeds with thermal beams without spraying chemicals or disturbing soil.",
+      "technical_summary_code": "LaserWeeder G2 vision-guided high-power laser weeding implements, Large Plant Model crop/weed classification, and Carbon Autonomy tractor retrofit kit.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Hand-weeding crews are scarce and expensive for vegetable farms, while chemical weed killers face resistance and ruin organic crop certifications.",
+          "technical": "Specialty-crop and organic growers face severe hand-weeding labor shortages, herbicide resistance, and crop yield damage from mechanical cultivation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Telling tiny weeds apart from young crops in bright sun, mud, and dust while firing high-power lasers safely requires rugged perception.",
+          "technical": "Sub-centimeter weed-vs-crop classification across bumpy rows, dusty optics, and high-power laser thermal/eye-safety abort interlocks strains edge GPUs and actuators.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Cameras and plant-vision models spot weeds between crops in real time and zap each weed stem with targeted thermal laser pulses.",
+          "technical": "Combines LaserWeeder G2 camera/GPU/laser modules, Large Plant Model plant profiles, Carbon Autonomy Deere tractor retrofits, and remote fleet supervision.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Large vegetable and organic growers replace hundreds of thousands of dollars in annual hand-weeding and chemical costs within one to three seasons.",
+          "technical": "Named commercial vegetable/leafy-greens grower deployments report 1-3 season payback replacing manual weeding crews and herbicide spend.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Carbon Robotics sells or leases weeding machines with ongoing software and remote support, priced under twenty-five thousand dollars per month.",
+          "technical": "Hardware sales plus financed/leased equipment (<$25k/mo company claim) and service subscriptions; costs cover lasers, optics, GPUs, manufacturing, and field support.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct farm sales, live field demos, and tractor retrofit compatibility drive grower adoption. No postings appear in our job database.",
+          "technical": "Direct specialty-grower sales, field demonstrations, and John Deere tractor retrofit partners; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Carbon Robotics']",
+            "startups-landscape/products/water-agtech-foodtech/carbon-robotics/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Gauntlet Sim2Real stress-tests vision, dust interference, and automatic laser shutoff boundaries before any field autonomy update ships to tractors.",
+          "technical": "Applies `gauntlet-sim2real` (`gauntlet_sim2real/app.py` `evaluate_gauntlet()`, `t4_pass_pct >= 95%`, `human_zone_m >= 1.0m`) to enforce verifiable sensor-fault abort provenance and laser safety holds.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "gauntlet-sim2real/README.md",
+            "gauntlet-sim2real/gauntlet_sim2real/app.py"
+          ],
+          "flagship_repo": "gauntlet-sim2real",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "gauntlet_sim2real/app.py evaluate_gauntlet() sensor-fault abort envelope & human_zone_m safety hold before field release"
+        }
+      },
+      "what_this_does_not_show": "Company-reported payback claims and grower deployments omit uniform multi-farm weed-kill denominators, dust-induced abort logs, and full unit margins."
+    },
+    {
+      "entity_id": "d15-kilimo",
+      "name": "Kilimo",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-kilimo",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "corporate-water-carbon",
+      "problem_type_id": "grower-economics",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Kilimo pairs satellite irrigation advice for farmers with verified water-savings accounting so corporations can prove real freshwater replenishment.",
+      "technical_summary_code": "Basin hydrological assessments, satellite-driven AI irrigation scheduling for growers, and auditable volumetric water benefit accounting for corporate buyers.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Global companies pledge to restore freshwater in stressed basins, yet farming uses most local water and rarely tracks true crop demand.",
+          "technical": "Corporate water-positive commitments lack verifiable volumetric accounting while irrigators track water pumped rather than crop-specific evapotranspiration need.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Proving that a farmer's changed watering schedule actually saved basin water requires trustworthy field checks without costly sensors on every acre.",
+          "technical": "Verifying volumetric water savings across heterogeneous fields via satellite evapotranspiration, weather feeds, and field agronomists without double-counting is challenging.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/kilimo/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Kilimo guides farmers on exact irrigation timing using satellite and weather data, then bundles verified water savings for corporate sponsors.",
+          "technical": "Combines basin hydrology mapping, AI irrigation scheduling, regenerative practice conversion, and volumetric water-benefit reporting for enterprise buyers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Farmers cut pumping and water waste while global corporations obtain auditable volumetric water gains in the exact watersheds where they operate.",
+          "technical": "Verified basin projects funded by corporate water-stewardship budgets alongside nearly $5M cumulative financing validate the dual grower-corporate model.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/kilimo/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Kilimo sells verified water-stewardship project services to large corporations alongside irrigation software subscriptions for growers.",
+          "technical": "Corporate water-stewardship service contracts and grower software subscriptions; costs span basin agronomists, satellite/weather feeds, and MRV verification.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct corporate sustainability contracts fund local farmer networks in priority water basins. No Kilimo postings appear in our job database.",
+          "technical": "Direct enterprise sustainability sales and regional agronomist partner networks; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Kilimo']",
+            "startups-landscape/products/water-agtech-foodtech/kilimo/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our digital verification ledger seals each field measurement with unique cryptographic fingerprints so water and carbon claims cannot be counted twice.",
+          "technical": "Applies `fleetcarbon-dmrv` (`fleetcarbon/dmrv.py` `compute_session_fingerprint()`, `evaluate_dmrv_claim()` SHA-256 anti-double-counting seals, and `/attest/<claim_id>`) to Kilimo's volumetric water-benefit verification.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "fleetcarbon-dmrv/README.md",
+            "fleetcarbon-dmrv/fleetcarbon/dmrv.py",
+            "fleetcarbon-dmrv/fleetcarbon/server.py"
+          ],
+          "flagship_repo": "fleetcarbon-dmrv",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "fleetcarbon/dmrv.py compute_session_fingerprint() SHA-256 anti-double-counting ledger + /attest/<claim_id> verifier pages"
+        }
+      },
+      "what_this_does_not_show": "Company interviews and project summaries omit independent counterfactual hydrology audits, basin-wide claim denominators, and corporate contract pricing."
+    },
+    {
+      "entity_id": "d15-waterplan",
+      "name": "Waterplan",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-waterplan",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "corporate-water-carbon",
+      "problem_type_id": "provable-compliance-outcomes",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Waterplan helps factories, bottlers, and data centers measure local water scarcity and flood risk site by site and track stewardship plans.",
+      "technical_summary_code": "Site-level Water Risk & Stewardship SaaS, Water Security Roadmaps, and AI-assisted data-center siting workflows backed by hydrology experts.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Factories and data centers face sudden local water shortages and floods, yet environmental teams rely on slow consultants and static public maps.",
+          "technical": "Fragmented local watershed data and generic global risk filters (WRI Aqueduct) leave site EHS leads unable to verify facility-level water resilience or corporate targets.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Turning satellite hydrology and local watershed rules into an actionable site investment plan requires both hydrologists and clean software pipelines.",
+          "technical": "Integrating heterogeneous local basin permits, satellite telemetry, and corporate disclosure standards into auditable per-site operational roadmaps is resource-intensive.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/waterplan/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Waterplan scores water threats at each factory or data center and tracks mitigation projects and progress reports in one workspace.",
+          "technical": "Combines annual per-site Water Risk and Water Stewardship licenses, Water Security Roadmaps, and data-center siting analytics backed by staff hydrologists.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Beverage makers and data center builders protect factory operating permits, verify public water goals, and cut recurring environmental consulting bills.",
+          "technical": "Named customer workflows at Colgate-Palmolive and Patron/Bacardi establish commercial enterprise adoption across food, beverage, and industrial sites.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/waterplan/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Waterplan charges annual per-site software licenses alongside expert water roadmap services, with exact dollar fees undisclosed.",
+          "technical": "Annual per-site SaaS subscriptions plus advisory services (pricing undisclosed); costs include staff hydrologists, satellite/climate data, and per-site customer success.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales target corporate sustainability chiefs and data center site developers. No Waterplan postings appear in our job database.",
+          "technical": "Direct enterprise sales to EHS/sustainability teams and data-center developers; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Waterplan']",
+            "startups-landscape/products/water-agtech-foodtech/waterplan/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Our digital verification ledger locks site water-meter telemetry to tamper-evident receipts and blocks filing when field sensors need calibration.",
+          "technical": "Pairs Waterplan site stewardship tracking with `fleetcarbon-dmrv` (`fleetcarbon/dmrv.py` `HOLD_UNCALIBRATED_METER` fault gate, SHA-256 `dmrv_seal_sha256`, and `/api/v1/reports/lcfs_filing.csv` style audit exports).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "fleetcarbon-dmrv/README.md",
+            "fleetcarbon-dmrv/fleetcarbon/dmrv.py",
+            "fleetcarbon-dmrv/fleetcarbon/server.py"
+          ],
+          "flagship_repo": "fleetcarbon-dmrv",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "fleetcarbon/dmrv.py evaluate_dmrv_claim() HOLD_UNCALIBRATED_METER sensor-fault gate & SHA-256 dmrv_seal_sha256 ledger"
+        }
+      },
+      "what_this_does_not_show": "Published case studies omit independent hydrological forecast accuracy metrics, per-site annual license fees, and customer renewal denominators."
+    },
+    {
+      "entity_id": "d15-onesoil",
+      "name": "OneSoil",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-onesoil",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "grower-operations",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "OneSoil turns free satellite crop monitoring into paid variable-rate seeding and fertilizer maps so farms waste fewer chemicals per acre.",
+      "technical_summary_code": "Satellite field boundary and NDVI monitoring, VRA productivity-zone prescription maps, soil-sampling scouting app, AI Agronomist, and global crop analytics.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Spreading seed and fertilizer evenly across uneven fields wastes costly farm inputs, while walking every acre takes too much time.",
+          "technical": "Uniform input application wastes fertilizer on variable soils while many precision-ag suites remain too complex for broad grower adoption.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Cloud cover, mixed soil types, and noisy satellite pixels make it tricky to generate reliable prescriptions without breaking farm equipment workflows.",
+          "technical": "Cross-season satellite calibration across cloudy regions and translating productivity zones into machinery-ready VRA prescriptions requires clean sensor validation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/onesoil/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Farmers draw fields on free satellite maps and upgrade to tailored zone prescriptions, soil-sampling routes, and scouting advice.",
+          "technical": "Freemium satellite crop monitoring converts growers into paid VRA prescription maps, soil-sampling tools, AI Agronomist, and enterprise crop analytics.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Growers lower fertilizer and seed bills per acre while food buyers and lenders gain independent satellite-based crop tracking.",
+          "technical": "Backed by $5M Series A financing and serving arable farms, input suppliers, and food buyers seeking independent field-level crop visibility.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/onesoil/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "OneSoil offers free basic field monitoring and charges subscriptions and data licenses for variable-rate maps and global crop analytics.",
+          "technical": "Freemium SaaS subscriptions, usage-based maps, and enterprise analytics licenses; costs include satellite imagery licenses, cloud processing, and ML engineering.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve grower apps pair with agri-input and machinery partnerships. No OneSoil postings appear in our hiring database.",
+          "technical": "Self-serve farmer mobile/web acquisition plus direct agri-input/food-buyer enterprise partnerships; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='OneSoil']",
+            "startups-landscape/products/water-agtech-foodtech/onesoil/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Sim2Real Envelope checks whether satellite crop zones stay reliable when weather, sensor noise, or cloud gaps shift field readings.",
+          "technical": "Applies `sim2real-envelope` (`core.py` `fit_mahalanobis_detector`, `build_failure_boundary_grid`) to flag out-of-distribution satellite telemetry and trigger sensor-fault abort provenance before VRA prescription export.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-engineering-portfolio/packages/sim2real-envelope/README.md",
+            "ai-engineering-portfolio/packages/sim2real-envelope/src/sim2real_envelope/core.py"
+          ],
+          "flagship_repo": "sim2real-envelope",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "sim2real-envelope core.py fit_mahalanobis_detector & build_failure_boundary_grid gating noisy satellite telemetry before VRA export"
+        }
+      },
+      "what_this_does_not_show": "Discovery and company records omit independent yield-gain trials, paid conversion rates from free satellite monitoring, and current subscription pricing."
+    },
+    {
+      "entity_id": "d15-jupiter-intelligence",
+      "name": "Jupiter Intelligence",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-jupiter-intelligence",
+      "sl_theme": "climate-adaptation-resilience",
+      "sl_subtheme": "physical-risk-analytics",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 1,
+        "themes": [
+          "T13"
+        ]
+      },
+      "layman_summary_plain": "Jupiter Intelligence turns global climate models into bank-approved local hazard and financial loss numbers for lenders, insurers, and energy operators.",
+      "technical_summary_code": "ClimateScore Global SaaS/API, RiskSignal to 2100, MetricEngine asset loss curves, Adaptation Hub ROI, and Compliance Hub for CSRD/TCFD.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Black-box weather risk scores fail bank model reviews because executives need actual dollar loss and cash-flow impacts, not vague ratings.",
+          "technical": "Opaque 1-to-100 climate scores fail bank Model Risk Management (MRM) validation and leave TCFD/CSRD disclosures disconnected from credit PD/LGD and asset cash flows.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/canvas.json",
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/research.md"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Downscaling global climate simulations to exact property addresses while proving statistical calibration against historical storms takes deep atmospheric science.",
+          "technical": "Multi-GCM ensemble downscaling, calibrated uncertainty propagation into loss curves, and auditable bank MRM documentation require intensive scientific compute.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/spec.json",
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Its platform maps multi-hazard exposure to year twenty-one-hundred, builds asset loss curves, and outputs reports tailored for bank model auditors.",
+          "technical": "ClimateScore Global unites RiskSignal multi-peril projections, MetricEngine loss curves, Adaptation Hub ROI, and Compliance Hub via SaaS, API, and MRM support.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Large US banks, energy utilities, and global firms like AstraZeneca rely on its audited numbers for capital and compliance choices.",
+          "technical": "Company reports nearly $100M raised and deployments across AstraZeneca, BP, ConEd, JLL, Arcadis, and Tier-1 US banks with MRM validation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/research.md",
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/dossier.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Jupiter sells enterprise software subscriptions and tailored climate-analytics services to banks, insurers, and infrastructure owners.",
+          "technical": "Enterprise SaaS/API subscriptions plus custom MRM analytics services; costs center on climate scientists, ensemble modeling compute/storage, and enterprise sales.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct bank sales combine with engineering consultancy partners. One quantitative economic modeler role appears in our hiring database.",
+          "technical": "Direct enterprise sales and engineering/real-estate consultancy partners (Arcadis, JLL, Cushman & Wakefield); 1 T13 posting (`Quantitative Economic Modeler - Contractor`) in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Jupiter Intelligence']",
+            "startups-landscape/products/climate-adaptation-resilience/jupiter-intelligence/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Grid Forecast Dispatch translates calibrated weather uncertainty into safe operating schedules for batteries and power equipment under extreme storm scenarios.",
+          "technical": "Pairs RiskSignal hazard uncertainty with `grid-forecast-dispatch` (`extensions.py` `RecedingHorizonScheduler` and `CycleDegradationModel`) to test infrastructure dispatch reserves against verifiable weather telemetry.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-engineering-portfolio/packages/grid-forecast-dispatch/README.md",
+            "ai-engineering-portfolio/packages/grid-forecast-dispatch/src/grid_forecast_dispatch/extensions.py"
+          ],
+          "flagship_repo": "grid-forecast-dispatch",
+          "integration_mode": "complement",
+          "concrete_hook": "grid-forecast-dispatch RecedingHorizonScheduler + CycleDegradationModel consuming RiskSignal tail-weather scenarios for reserve dispatch"
+        }
+      },
+      "what_this_does_not_show": "Named customer logos and aggregate funding statements omit independent out-of-sample hindcast calibration scores, contract values, and current solvency metrics."
+    },
+    {
+      "entity_id": "d15-cluster-ag-earth-telemetry",
+      "name": "Field Robotics & Earth Telemetry Cluster",
+      "domain_id": "D15",
+      "entity_kind": "cluster",
+      "sl_company_id": null,
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "field-robots",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 8,
+        "themes": [
+          "T11",
+          "T13"
+        ]
+      },
+      "layman_summary_plain": "This field-telemetry cluster groups five farm robot and earth-imaging firms hiring perception, weather, and hardware test engineers for rugged outdoor deployments.",
+      "technical_summary_code": "Cluster anchored by Orchard Robotics (8 posts) alongside Jua.ai (7), Planet (4), Agtonomy (3), and Burro (2): 24 postings spanning orchard stereo vision, satellite mission ops, and weather physics.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Outdoor farms, orchards, and weather networks break clean indoor vision models with harsh sun, dust, and unreliable rural internet links.",
+          "technical": "Agricultural autonomy and earth observation face extreme lighting/dust domain shifts, canopy occlusion, and sparse open fault datasets for rugged sensor verification.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Orchard Robotics','Jua.ai','Planet','Agtonomy','Burro')]"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Robots working near trees and farm crews must stop immediately if cameras or positioning sensors fail, before colliding with crops or people.",
+          "technical": "Synchronizing stereo cameras, GNSS/RTK, and onboard inference under vibration and dust while guaranteeing deterministic sensor-fault abort provenance is hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "crosswalk.json#domains[D15]",
+            "expansion.sqlite#postings[company IN ('Orchard Robotics','Jua.ai','Planet','Agtonomy','Burro')]"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Together these five firms link autonomous orchard tractors and farm carriers with daily satellite imagery and high-resolution weather forecasts.",
+          "technical": "Combines Orchard Robotics crop-load stereo vision, Agtonomy/Burro autonomous farm vehicles, Planet orbital imagery pipelines, and Jua.ai physics-informed weather models.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D15]"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Twenty-four open jobs across these five firms show focused hiring for field robotics perception, satellite mission pipelines, and test engineers.",
+          "technical": "24 postings in expansion.sqlite (Orchard Robotics 8, Jua.ai 7, Planet 4, Agtonomy 3, Burro 2) target stereo/localization, Xarray/geospatial backends, and hardware/SDET validation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company IN ('Orchard Robotics','Jua.ai','Planet','Agtonomy','Burro')]"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Members combine farm robotics hardware sales and service subscriptions with satellite imagery and weather data licenses.",
+          "technical": "Mix of agricultural RaaS/hardware retrofits (Orchard Robotics, Agtonomy, Burro) and recurring geospatial/weather API subscriptions (Planet, Jua.ai).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "crosswalk.json#domains[D15]"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct orchard trials, tractor dealer retrofits, and enterprise weather data feeds drive growth. Orchard Robotics anchors the cluster with eight database postings.",
+          "technical": "Specialty-crop grower pilots, OEM tractor integrations, and energy/ag API sales; anchor Orchard Robotics holds 8 postings in expansion.sqlite (T11, T13) and the 5 members total 24.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Orchard Robotics']",
+            "crosswalk.json#domains[D15]"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Sim2Real Envelope maps sensor limits and triggers safe aborts whenever dust, glare, or wheel slip pushes field robots past verified bounds.",
+          "technical": "Applies `sim2real-envelope` (`core.py` `fit_mahalanobis_detector`, `build_failure_boundary_grid`) to record verifiable field telemetry and sensor-fault abort provenance across outdoor crop and satellite pipelines.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-engineering-portfolio/packages/sim2real-envelope/README.md",
+            "ai-engineering-portfolio/packages/sim2real-envelope/src/sim2real_envelope/core.py"
+          ],
+          "flagship_repo": "sim2real-envelope",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "sim2real-envelope core.py fit_mahalanobis_detector & build_failure_boundary_grid sensor-fault abort provenance gate"
+        }
+      },
+      "what_this_does_not_show": "Cluster sqlite_footprint tracks anchor Orchard Robotics (8 postings) while Jua.ai (7), Planet (4), Agtonomy (3), and Burro (2) hold 16 more; field fault-abort logs are undisclosed."
     }
   ]
 }

@@ -1,0 +1,523 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+CACHE_DIR = DATA_DIR / "cache"
+SCHEMAS_DIR = ROOT_DIR / "schemas"
+
+DEFAULT_DB_PATH = Path(
+    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+)
+BASELINE_PATH = CACHE_DIR / "wave_snapshots_baseline.json"
+OUTPUT_PATH = DATA_DIR / "longitudinal.json"
+SCHEMA_PATH = SCHEMAS_DIR / "longitudinal.schema.json"
+
+EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
+
+CHOKEPOINT_SPECS: tuple[tuple[str, str, str, str, str], ...] = (
+    (
+        "hbm_memory",
+        "High-speed chip memory limits",
+        "HBM / SRAM Bandwidth & KV-Cache Memory Wall",
+        r"\b(hbm|memory|sram|dram|kv[\s-]?cache|bandwidth|memory wall)\b",
+        "ai-hardware-analysis",
+    ),
+    (
+        "power_cooling",
+        "Rack power and liquid cooling limits",
+        "Rack Power Delivery, Liquid Cooling & Thermal Envelope",
+        r"\b(power|cooling|thermal|liquid|watt|energy|tdp|dvfs|efficiency)\b",
+        "gridcompute-os",
+    ),
+    (
+        "photonics_optical",
+        "Optical chip-to-chip light links",
+        "Co-Packaged Photonics, Optical Fabrics & RDMA Scale-Out",
+        r"\b(optical|photonic|photonics|interconnect|nvlink|cpo|fabric|rdma|networking)\b",
+        "ai-hardware-analysis",
+    ),
+    (
+        "fab_packaging",
+        "Chip packaging and factory test checks",
+        "RTL Verification, Foundry Packaging & Post-Silicon Bring-Up",
+        r"\b(silicon|rtl|tape[\s-]?out|asic|chiplet|foundry|packaging|bring[\s-]?up|dft|post[\s-]?silicon|verification)\b",
+        "inferlens-bench",
+    ),
+    (
+        "sovereign_export",
+        "Cross-border supply and export rules",
+        "Cross-Border Neocloud Capacity & Sovereign Compute Controls",
+        r"\b(europe|eu|uk|korea|canada|sovereign|export|cross[\s-]?border|global|neocloud|distributed|multi[\s-]?region|european|tokyo|london|paris|seoul|toronto|munich|zurich|amsterdam)\b",
+        "agentic-commerce-os",
+    ),
+)
+
+REGION_SPECS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "north_america",
+        "North America hub cities",
+        "North America (Bay Area, New York, Seattle, Austin, Toronto)",
+        r"\b(san francisco|bay area|palo alto|mountain view|sunnyvale|santa clara|san jose|new york|nyc|seattle|austin|boston|toronto|canada|united states|usa|us|california|texas|raleigh|durham|cambridge,\s*ma)\b",
+    ),
+    (
+        "asia_pacific",
+        "Asia-Pacific chip and cloud hubs",
+        "Asia-Pacific (Seoul, Tokyo, Taiwan, Singapore, Bengaluru)",
+        r"\b(seoul|korea|tokyo|japan|singapore|taiwan|taipei|india|bengaluru|bangalore|apac|asia)\b",
+    ),
+    (
+        "europe_uk",
+        "Europe and UK hubs",
+        "Europe & UK (London, Paris, Munich, Zurich, Amsterdam, Warsaw)",
+        r"\b(london|uk|united kingdom|paris|france|munich|berlin|germany|zurich|switzerland|amsterdam|netherlands|europe|eu|warsaw|poland|bristol|dublin|ireland)\b",
+    ),
+)
+
+
+def compute_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest().upper()
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def query_supply_chain_rows(db_path: Path) -> list[dict[str, Any]]:
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        cur = conn.cursor()
+        rows = cur.execute(
+            """
+            SELECT canonical_theme_id, company, title, source_url,
+                   first_seen_date, last_seen_date, first_cycle, last_cycle,
+                   capture_count, cycles_json, raw_subthemes_json, evidence_spans_json
+            FROM postings
+            WHERE canonical_theme_id IN ('T08', 'T04')
+            """
+        ).fetchall()
+    finally:
+        conn.close()
+
+    records: list[dict[str, Any]] = []
+    for r in rows:
+        cycles = json.loads(r[9] or "[]")
+        records.append(
+            {
+                "theme_id": r[0],
+                "company": r[1],
+                "title": r[2] or "",
+                "source_url": r[3] or "",
+                "first_seen_date": r[4] or "",
+                "last_seen_date": r[5] or "",
+                "first_cycle": r[6] or "",
+                "last_cycle": r[7] or "",
+                "capture_count": int(r[8] or 0),
+                "cycles": cycles,
+                "raw_subthemes_json": r[10] or "[]",
+                "evidence_spans_json": r[11] or "[]",
+            }
+        )
+    return records
+
+
+def build_domain_delta_note_plain(
+    dom_id: str,
+    wave: str,
+    post_w2: int,
+    post_w3: int,
+    delta_w2_w3: int,
+    pat_w2: int,
+    pat_w3: int,
+    score_w2: float | None,
+    score_w3: float,
+) -> str:
+    if wave == "wave-3":
+        return (
+            f"New in Wave 3 with {post_w3} matched job postings and {pat_w3} verified patents. "
+            f"Scores {score_w3:.2f} out of 100 on the public opportunity rubric."
+        )
+    if delta_w2_w3 < 0:
+        moved = abs(delta_w2_w3)
+        return (
+            f"Moved {moved} postings into focused Wave 3 vertical areas, leaving {post_w3} postings here. "
+            f"Verified patents stayed at {pat_w3} while score moved from {score_w2:.2f} to {score_w3:.2f}."
+        )
+    if score_w2 is not None and abs(score_w3 - score_w2) >= 0.01:
+        return (
+            f"Posting count held steady at {post_w3} with {pat_w3} verified patents. "
+            f"Relative demand score shifted slightly from {score_w2:.2f} to {score_w3:.2f}."
+        )
+    return (
+        f"Posting count held steady at {post_w3} with {pat_w3} verified patents. "
+        f"Opportunity score stayed unchanged at {score_w3:.2f}."
+    )
+
+
+def build_domain_delta_note_technical(
+    dom_id: str,
+    wave: str,
+    post_w1: int,
+    post_w2: int,
+    post_w3: int,
+    delta_w1_w2: int,
+    delta_w2_w3: int,
+    pat_w2: int,
+    pat_w3: int,
+    score_w2: float | None,
+    score_w3: float,
+) -> str:
+    if wave == "wave-3":
+        return (
+            f"{dom_id} introduced in wave-3 via disjoint sub-cohort split (+{post_w3} postings vs W2; "
+            f"{pat_w3} verified filings; W3 composite={score_w3:.2f})."
+        )
+    score_delta = (score_w3 - score_w2) if score_w2 is not None else 0.0
+    return (
+        f"{dom_id} postings W1={post_w1} -> W2={post_w2} ({delta_w1_w2:+d}) -> W3={post_w3} ({delta_w2_w3:+d}); "
+        f"verified patents W2={pat_w2} -> W3={pat_w3} ({pat_w3 - pat_w2:+d}); "
+        f"composite {score_w2:.2f} -> {score_w3:.2f} ({score_delta:+.2f})."
+    )
+
+
+def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
+    pre_sha = compute_sha256(db_path)
+    if pre_sha != EXPECTED_SQLITE_SHA256:
+        raise RuntimeError(f"Pre-check SQLite SHA-256 mismatch: {pre_sha} != {EXPECTED_SQLITE_SHA256}")
+
+    baseline = load_json(BASELINE_PATH)
+    crosswalk = load_json(DATA_DIR / "crosswalk.json")
+    dossiers_doc = load_json(DATA_DIR / "dossiers.json")
+    patents_doc = load_json(DATA_DIR / "patents.json")
+    literature_doc = load_json(DATA_DIR / "literature.json")
+    synthesis = load_json(DATA_DIR / "synthesis.json")
+
+    w1 = baseline["wave_1"]
+    w2 = baseline["wave_2"]
+
+    now_utc = datetime.now(UTC)
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    today_date = now_utc.strftime("%Y-%m-%d")
+
+    pat_entries = patents_doc["entries"]
+    w3_verified = sum(1 for p in pat_entries if p["status"] == "verified_filing")
+    w3_negative = sum(1 for p in pat_entries if p["status"] == "negative_evidence")
+
+    snapshot_summaries: list[dict[str, Any]] = [
+        {
+            "wave": "wave-1",
+            "snapshot_date": w1["snapshot_date"],
+            "domains_count": w1["domains_count"],
+            "total_postings": w1["total_postings"],
+            "total_companies": w1["total_companies"],
+            "dossiers_count": w1["dossiers_count"],
+            "patent_entries_count": w1["patent_entries_count"],
+            "verified_patents_count": w1["verified_patents_count"],
+            "negative_evidence_count": w1["negative_evidence_count"],
+            "literature_papers_count": w1["literature_papers_count"],
+            "opportunities_count": w1["opportunities_count"],
+            "summary_plain": (
+                "Wave 1 mapped 3,341 job postings across 6 core areas and 36 startups. "
+                "It built 48 patent checks and 36 research summaries."
+            ),
+            "summary_technical": (
+                "Wave 1 core partition across D1-D6 (T01-T15 overflow-mapped): 3,341 postings, 389 companies, "
+                "36 R2 dossiers, 48 R3 patent checks (37 verified / 11 negative), and 36 R4 anchor papers."
+            ),
+        },
+        {
+            "wave": "wave-2",
+            "snapshot_date": w2["snapshot_date"],
+            "domains_count": w2["domains_count"],
+            "total_postings": w2["total_postings"],
+            "total_companies": w2["total_companies"],
+            "dossiers_count": w2["dossiers_count"],
+            "patent_entries_count": w2["patent_entries_count"],
+            "verified_patents_count": w2["verified_patents_count"],
+            "negative_evidence_count": w2["negative_evidence_count"],
+            "literature_papers_count": w2["literature_papers_count"],
+            "opportunities_count": w2["opportunities_count"],
+            "summary_plain": (
+                "Wave 2 split out 5 physical, chip, energy, voice, and defense areas into 11 total areas. "
+                "It added ranked white-space scores across 22 opportunities."
+            ),
+            "summary_technical": (
+                "Wave 2 expanded D1-D11 without double-counting: 66 dossiers, 88 patent entries (71 verified / 17 negative), "
+                "66 anchor papers, and 22 ranked synthesis pockets under the 0.30/0.30/0.25/0.15 rubric."
+            ),
+        },
+        {
+            "wave": "wave-3",
+            "snapshot_date": today_date,
+            "domains_count": len(crosswalk["domains"]),
+            "total_postings": crosswalk["totals"]["unique_postings"],
+            "total_companies": crosswalk["totals"]["unique_companies"],
+            "dossiers_count": len(dossiers_doc["dossiers"]),
+            "patent_entries_count": len(pat_entries),
+            "verified_patents_count": w3_verified,
+            "negative_evidence_count": w3_negative,
+            "literature_papers_count": len(literature_doc["papers"]),
+            "opportunities_count": len(synthesis["opportunities"]),
+            "summary_plain": (
+                "Wave 3 added finance, legal, education, and farm areas for 15 total areas. "
+                "Coverage reached 90 startups, 120 patent checks, and 30 ranked opportunities."
+            ),
+            "summary_technical": (
+                "Wave 3 completes D1-D15 disjoint partition (3,341 postings, 389 companies): 90 R2 dossiers, "
+                f"120 R3 patent entries ({w3_verified} verified / {w3_negative} negative), 90 R4 papers, "
+                "30 ranked synthesis pockets, and T08/T04 supply-chain deltas."
+            ),
+        },
+    ]
+
+    # Domain deltas (D1..D15)
+    cw_by_id = {d["domain_id"]: d for d in crosswalk["domains"]}
+    w2_domains = w2["domains"]
+    w1_postings = w1["postings_by_domain"]
+
+    domain_deltas: list[dict[str, Any]] = []
+    for ds in synthesis["domain_scores"]:
+        did = ds["domain_id"]
+        cw_dom = cw_by_id[did]
+        p_w1 = int(w1_postings.get(did, 0))
+        w2_dom = w2_domains.get(did)
+        p_w2 = int(w2_dom["postings_w2"]) if w2_dom else 0
+        p_w3 = int(cw_dom["primary_postings_count"])
+        pat_w2 = int(w2_dom["verified_patents_w2"]) if w2_dom else 0
+        pat_w3 = int(ds["verified_patents_count"])
+        neg_w2 = int(w2_dom["negative_evidence_w2"]) if w2_dom else 0
+        neg_w3 = int(ds["negative_evidence_count"])
+        score_w2 = float(w2_dom["composite_score_w2"]) if w2_dom else None
+        score_w3 = float(ds["composite_score"])
+        score_delta = round(score_w3 - score_w2, 2) if score_w2 is not None else None
+
+        domain_deltas.append(
+            {
+                "domain_id": did,
+                "wave": ds["wave"],
+                "domain_name": ds["domain_name"],
+                "domain_plain_name": ds["domain_plain_name"],
+                "postings_w1": p_w1,
+                "postings_w2": p_w2,
+                "postings_w3": p_w3,
+                "posting_delta_w1_w2": p_w2 - p_w1,
+                "posting_delta_w2_w3": p_w3 - p_w2,
+                "verified_patents_w2": pat_w2,
+                "verified_patents_w3": pat_w3,
+                "patent_delta_w2_w3": pat_w3 - pat_w2,
+                "negative_evidence_w2": neg_w2,
+                "negative_evidence_w3": neg_w3,
+                "composite_score_w2": score_w2,
+                "composite_score_w3": score_w3,
+                "score_delta_w2_w3": score_delta,
+                "delta_note_plain": build_domain_delta_note_plain(
+                    dom_id=did,
+                    wave=ds["wave"],
+                    post_w2=p_w2,
+                    post_w3=p_w3,
+                    delta_w2_w3=p_w3 - p_w2,
+                    pat_w2=pat_w2,
+                    pat_w3=pat_w3,
+                    score_w2=score_w2,
+                    score_w3=score_w3,
+                ),
+                "delta_note_technical": build_domain_delta_note_technical(
+                    dom_id=did,
+                    wave=ds["wave"],
+                    post_w1=p_w1,
+                    post_w2=p_w2,
+                    post_w3=p_w3,
+                    delta_w1_w2=p_w2 - p_w1,
+                    delta_w2_w3=p_w3 - p_w2,
+                    pat_w2=pat_w2,
+                    pat_w3=pat_w3,
+                    score_w2=score_w2,
+                    score_w3=score_w3,
+                ),
+            }
+        )
+
+    # Opportunity deltas (30 opportunities in Wave 3 rank order)
+    w2_opp_by_id = {o["opportunity_id"]: o for o in w2["opportunities"]}
+    opportunity_deltas: list[dict[str, Any]] = []
+    for o in synthesis["opportunities"]:
+        oid = o["opportunity_id"]
+        prev = w2_opp_by_id.get(oid)
+        rank_w2 = int(prev["rank_w2"]) if prev else None
+        rank_w3 = int(o["rank"])
+        score_w2 = float(prev["score_w2"]) if prev else None
+        score_w3 = float(o["composite_score"])
+        opportunity_deltas.append(
+            {
+                "opportunity_id": oid,
+                "domain_id": o["domain_id"],
+                "wave": o["wave"],
+                "title_plain": o["title_plain"],
+                "title_technical": o["title_technical"],
+                "rank_w2": rank_w2,
+                "rank_w3": rank_w3,
+                "rank_delta_w2_w3": (rank_w2 - rank_w3) if rank_w2 is not None else None,
+                "score_w2": score_w2,
+                "score_w3": score_w3,
+                "score_delta_w2_w3": round(score_w3 - score_w2, 2) if score_w2 is not None else None,
+            }
+        )
+
+    # Supply chain signals (T08 + T04 from read-only SQLite)
+    sc_rows = query_supply_chain_rows(db_path)
+    t08_rows = [r for r in sc_rows if r["theme_id"] == "T08"]
+    t04_rows = [r for r in sc_rows if r["theme_id"] == "T04"]
+
+    first_seen_min = min(r["first_seen_date"] for r in sc_rows if r["first_seen_date"])
+    last_seen_max = max(r["last_seen_date"] for r in sc_rows if r["last_seen_date"])
+    multi_cycle_postings = sum(1 for r in sc_rows if len(r["cycles"]) > 1)
+
+    chokepoint_counts: list[dict[str, Any]] = []
+    for cp_id, lbl_plain, lbl_tech, pattern, hook in CHOKEPOINT_SPECS:
+        rx = re.compile(pattern, re.I)
+        matched = [
+            r
+            for r in sc_rows
+            if rx.search(f"{r['title']} {r['evidence_spans_json']} {r['raw_subthemes_json']}")
+        ]
+        chokepoint_counts.append(
+            {
+                "chokepoint_id": cp_id,
+                "label_plain": lbl_plain,
+                "label_technical": lbl_tech,
+                "posting_mentions": len(matched),
+                "company_count": len({r["company"] for r in matched}),
+                "flagship_hook": hook,
+            }
+        )
+
+    regional_footprints: list[dict[str, Any]] = []
+    for reg_id, lbl_plain, lbl_tech, pattern in REGION_SPECS:
+        rx = re.compile(pattern, re.I)
+        matched = [
+            r
+            for r in sc_rows
+            if rx.search(f"{r['title']} {r['source_url']} {r['evidence_spans_json']}")
+        ]
+        comp_counts = Counter(r["company"] for r in matched)
+        examples = [comp for comp, _ in sorted(comp_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:6]]
+        regional_footprints.append(
+            {
+                "region_id": reg_id,
+                "label_plain": lbl_plain,
+                "label_technical": lbl_tech,
+                "posting_mentions": len(matched),
+                "example_companies": examples,
+            }
+        )
+
+    jur_counts = Counter(
+        p["jurisdiction"] for p in pat_entries if p["status"] == "verified_filing"
+    )
+    patent_jurisdiction_mix = {
+        "USPTO": int(jur_counts.get("USPTO", 0)),
+        "EPO": int(jur_counts.get("EPO", 0)),
+        "WIPO": int(jur_counts.get("WIPO", 0)),
+        "Google_Patents": int(jur_counts.get("Google Patents", 0)),
+    }
+
+    supply_chain_signals: dict[str, Any] = {
+        "target_themes": ["T08", "T04"],
+        "total_postings": len(sc_rows),
+        "t08_postings": len(t08_rows),
+        "t08_companies": len({r["company"] for r in t08_rows}),
+        "t04_postings": len(t04_rows),
+        "t04_companies": len({r["company"] for r in t04_rows}),
+        "capture_window": {
+            "first_seen_min": first_seen_min,
+            "last_seen_max": last_seen_max,
+            "multi_cycle_postings": multi_cycle_postings,
+        },
+        "chokepoint_counts": chokepoint_counts,
+        "regional_footprints": regional_footprints,
+        "patent_jurisdiction_mix": patent_jurisdiction_mix,
+        "supply_chain_summary_plain": (
+            f"Hardware and model serving roles cover {len(sc_rows)} job postings with {multi_cycle_postings} repeating across cycles. "
+            "Hiring concentrates on chip packaging checks, optical links, rack cooling, and fast memory walls."
+        ),
+        "supply_chain_summary_technical": (
+            f"T08 (348 postings / 35 companies) and T04 (325 postings / 75 companies) form a 673-posting compute supply-chain pool "
+            f"across {first_seen_min}..{last_seen_max} ({multi_cycle_postings} multi-cycle postings). "
+            "Chokepoints concentrate in fab/packaging bring-up, photonics fabrics, power/cooling, sovereign cross-border buildouts, and HBM limits."
+        ),
+    }
+
+    longitudinal: dict[str, Any] = {
+        "schema_version": "1.0.0",
+        "generated_at": now_iso,
+        "wave": "wave-3",
+        "hook_id": "w3-compute-supply-chain-longitudinal-deltas",
+        "sqlite_sha256": EXPECTED_SQLITE_SHA256,
+        "snapshot_summaries": snapshot_summaries,
+        "domain_deltas": domain_deltas,
+        "opportunity_deltas": opportunity_deltas,
+        "supply_chain_signals": supply_chain_signals,
+        "what_this_does_not_show": (
+            "Deltas track how our fixed job database was grouped across Wave 1, Wave 2, and Wave 3. "
+            "They do not measure live monthly hiring changes, foundry wafer counts, or unannounced regional fabs."
+        ),
+    }
+
+    schema = load_json(SCHEMA_PATH)
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    schema_errs = list(validator.iter_errors(longitudinal))
+    if schema_errs:
+        details = "; ".join(f"{list(e.absolute_path)}: {e.message}" for e in schema_errs[:5])
+        raise ValueError(f"longitudinal.json failed schema validation: {details}")
+
+    post_sha = compute_sha256(db_path)
+    if post_sha != EXPECTED_SQLITE_SHA256:
+        raise RuntimeError(f"Post-check SQLite SHA-256 mismatch: {post_sha} != {EXPECTED_SQLITE_SHA256}")
+
+    # Double-check all domain_deltas postings sum cleanly across W1, W2, W3
+    assert sum(d["postings_w1"] for d in domain_deltas) == 3341
+    assert sum(d["postings_w2"] for d in domain_deltas) == 3341
+    assert sum(d["postings_w3"] for d in domain_deltas) == 3341
+    assert sum(patent_jurisdiction_mix.values()) == w3_verified
+
+    return longitudinal
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build Wave 1->3 longitudinal deltas and T08/T04 supply-chain ledger (data/longitudinal.json)"
+    )
+    parser.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH)
+    args = parser.parse_args()
+
+    doc = build_longitudinal(db_path=args.db_path)
+    OUTPUT_PATH.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    sc = doc["supply_chain_signals"]
+    print(
+        f"Wrote {OUTPUT_PATH} | snapshots={len(doc['snapshot_summaries'])} "
+        f"| domain_deltas={len(doc['domain_deltas'])} "
+        f"| opportunity_deltas={len(doc['opportunity_deltas'])} "
+        f"| supply_chain={sc['total_postings']} (multi_cycle={sc['capture_window']['multi_cycle_postings']}) "
+        f"| sqlite_sha256={doc['sqlite_sha256']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
