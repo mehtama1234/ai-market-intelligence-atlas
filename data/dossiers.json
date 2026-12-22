@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T20:45:00Z",
-  "wave": "wave-3",
+  "generated_at": "2026-12-22T04:15:00Z",
+  "wave": "wave-4",
   "dossiers": [
     {
       "entity_id": "d1-hiddenlayer",
@@ -7766,6 +7766,2577 @@
         }
       },
       "what_this_does_not_show": "Cluster sqlite_footprint tracks anchor Orchard Robotics (8 postings) while Jua.ai (7), Planet (4), Agtonomy (3), and Burro (2) hold 16 more; field fault-abort logs are undisclosed."
+    },
+    {
+      "entity_id": "d16-anysphere",
+      "name": "Anysphere",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-anysphere",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "coding-capacity-agents",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Anysphere built the Cursor code editor that understands whole software repositories and runs multi-step coding agents. Its tools now sit inside SpaceX under the Grok Build name.",
+      "technical_summary_code": "Full AI-native IDE (Cursor / Grok Build) with semantic codebase embedding index, in-house and third-party model routing, and coordinator sub-agents with shell/edit tools.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Writing, finding, and updating code inside large shared repositories slows engineers down. Engineering leaders worry about slow shipping while struggling to roll tools out safely.",
+          "technical": "Navigating 500k+ file monorepos, slow multi-file edits, and high rollout friction across enterprise engineering teams constrain developer throughput.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "A fast code editor can make the author feel faster while shifting extra bug-hunting work onto reviewers. Stale branch context and hidden security flaws create false confidence.",
+          "technical": "Requires fresh repository indexing across active branches, safe shell/tool sandboxing, and evidence showing fewer net developer-and-reviewer hours rather than noisy draft diffs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/VISION.md",
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/spec.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Instead of selling a small plugin, Anysphere controls the entire code editor and repository index. Coordinator agents search, edit, and run terminal commands using whichever model fits best.",
+          "technical": "Owns the full IDE surface, semantic codebase embedding index, coordinator/sub-agent loop, and multi-model routing alongside proprietary in-house code models.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/CANVAS.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cursor reached over one billion dollars in annualized revenue and named customers like Dropbox. However, one independent trial showed mixed speed results for veteran open-source contributors.",
+          "technical": "Reported >$1B ARR (Nov 2025) and Dropbox monorepo deployment, contrasted with an early-2025 randomized trial (arXiv:2507.09089) showing 19% slower completion on mature OSS tasks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/research.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Customers start on a free plan and upgrade to paid monthly subscriptions from eight to two hundred dollars. Big costs come from cloud model fees and training internal models.",
+          "technical": "Freemium subscription + usage tiers ($0 Free, $8 Plus, $30 Premium, $100 Super, $200 Ultra); cost drivers include frontier API inference, custom model training, and 300+ staff.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Individual engineers adopt the editor first, and internal champions pull in enterprise contracts. No Anysphere job openings appear in our hiring database.",
+          "technical": "Bottom-up developer adoption converts via internal AI champions into enterprise seat contracts; 0 postings recorded in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/anysphere/CANVAS.md",
+            "expansion.sqlite#postings[company='Anysphere']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian checks every AI-written code patch in an isolated copy using ten ordered safety and hidden-test gates. Bad edits roll back automatically with tamper-proof proof logs.",
+          "technical": "Downstream verification gate via `meridian` (`adaptive_holdout.py` `ThresholdoutOracle`, `adversarial_gauntlet.py`, `canary_rollback.py`), preventing test gaming and unreviewed merge regressions.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "meridian/README.md",
+            "meridian/src/meridian/adaptive_holdout.py",
+            "meridian/src/meridian/canary_rollback.py"
+          ],
+          "flagship_repo": "meridian",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "meridian 10-check pipeline + ThresholdoutOracle reusable holdout & canary_rollback.py 10% auto-undo gate"
+        }
+      },
+      "what_this_does_not_show": "Public records do not confirm formal SpaceX merger closing terms, current Grok Build retention rates, or independent enterprise defect rates."
+    },
+    {
+      "entity_id": "d16-factory",
+      "name": "Factory",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-factory",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "coding-capacity-agents",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 20,
+        "themes": [
+          "T03",
+          "T11",
+          "T14"
+        ]
+      },
+      "layman_summary_plain": "Factory provides autonomous coding workers called Droids that plan, write, review, and ship software updates. Companies keep control over which AI model runs and where code executes.",
+      "technical_summary_code": "Model-agnostic Droid coding agents (CLI/IDE/web/SDK), Missions multi-agent orchestration, Model Router, Code Review, AutoWiki, and persistent Droid Computers under enterprise governance.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Engineers lose weeks to software migrations, incident fixes, and constant context switching. Buyers also fear locking into one model vendor and cannot tie AI spending to business results.",
+          "technical": "Migrations, incident response, and code reviews consume engineering capacity while single-vendor model lock-in and unmeasured AI ROI stall enterprise agent adoption.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Passing initial unit tests does not prove a software change is safe once deployed. Agents can misread stale branches or leak secrets when touching live repositories.",
+          "technical": "Requires binding agent actions to exact repository states, isolating untrusted repo text against prompt injection, and tracking post-release regressions against total engineering hours.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Factory runs teams of coding agents across terminal, web, and code editors through a shared model router. Built-in governance, code review, and dedicated compute keep everything inside company rules.",
+          "technical": "Pairs Droid agents and Missions orchestration with a multi-vendor Model Router, persistent Droid Computers, AutoWiki context, and enterprise RBAC/analytics.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Large tech firms and consultancies like NVIDIA, Adyen, and Wipro use Factory to speed up migrations. Twenty open jobs show strong demand across federal, security, and deployed teams.",
+          "technical": "Named enterprise and GSI accounts (NVIDIA, Adyen, Palo Alto Networks, EY, Wipro) plus 20 SQLite postings spanning AI, Federal, Security, and Deployed Staff roles.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/canvas.json",
+            "expansion.sqlite#postings[company='Factory']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Individuals can bring their own model keys for free or pay twenty to two hundred dollars monthly. Enterprises pay custom usage rates for hosted compute and governance.",
+          "technical": "Freemium subscription + usage ($0 BYO inference, $20 Pro, $100 Plus, $200 Max, custom Enterprise); cost drivers are multi-vendor inference, persistent VMs, and R&D staff.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve developer plans combine with direct enterprise sales and global consulting partners. Recent job listings also target defense and federal software teams.",
+          "technical": "Self-serve, direct enterprise sales, and GSI co-delivery; 20 expansion.sqlite postings (T03, T11, T14) include Federal SWEs and Aerospace/Defense Account Executives.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Factory']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/factory/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian adds an independent pre-release gate that verifies every Droid change against hidden checks, speed limits, and sealed proof logs before human merge.",
+          "technical": "Complements Factory's Missions pipeline by enforcing `meridian` (`compute_economics_gate.py`, `chaos_resilience_gate.py`, `adaptive_holdout.py`) with SHA-256 chained release receipts.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "meridian/README.md",
+            "meridian/src/meridian/compute_economics_gate.py",
+            "meridian/src/meridian/chaos_resilience_gate.py"
+          ],
+          "flagship_repo": "meridian",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "meridian compute_economics_gate.py + chaos_resilience_gate.py sealing Droid PR evidence before 10% canary rollout"
+        }
+      },
+      "what_this_does_not_show": "Public pricing and customer names omit independent post-release defect rates, net compute margins, and federal contract award amounts."
+    },
+    {
+      "entity_id": "d16-replit",
+      "name": "Replit",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-replit",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "work-without-engineers",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 9,
+        "themes": [
+          "T03",
+          "T04",
+          "T06"
+        ]
+      },
+      "layman_summary_plain": "Replit lets non-programmers and product managers describe an app in plain English, then builds, tests, hosts, and secures the working software automatically.",
+      "technical_summary_code": "Browser-based Replit Agent with self-testing, hosted cloud workspaces, serverless SQL storage, isolated per-customer GCP projects/WAF, and enterprise SSO/SCIM controls.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Building custom internal tools through engineering queues or outside agencies is slow and costly. Product managers cannot turn ideas into live apps without database and hosting help.",
+          "technical": "Engineering backlogs block internal operational apps while non-developers face prohibitive friction across cloud provisioning, SQL schema management, authentication, and web security.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Quick prototypes easily look finished while hiding weak login checks or broken data rules. Someone still has to maintain the app after launch.",
+          "technical": "Generated apps risk auth bypasses, leaked tenant data, and unmaintainable spaghetti code unless isolated sandboxes, pre-deploy security scans, and clear ownership gates exist.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Replit combines an AI builder agent, cloud hosting, and a built-in database in one browser tab. Each customer app runs in its own isolated cloud sandbox with security scanning.",
+          "technical": "Bundles Replit Agent browser self-testing with serverless SQL, one-click cloud hosting, isolated per-tenant GCP sandboxes/WAF, pre-deploy scanning, and SSO/SCIM audit logs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Operations teams ship working tools without waiting months for spare engineering hours. Nine open jobs focus heavily on agent security, platform reliability, and field deployment.",
+          "technical": "Replaces point SaaS licenses and agency prototypes with hosted apps; 9 postings in expansion.sqlite target AI Agent Security Architects, Compute Platform, SRE, and FDEs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/canvas.json",
+            "expansion.sqlite#postings[company='Replit']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Users pay monthly subscriptions starting at eighteen dollars billed annually, scaling up to two thousand dollars for heavy usage. Custom enterprise deals cover larger organizations.",
+          "technical": "Subscription + usage tiers ($18/mo Core annual, $90/mo Pro annual, up to $2,000/mo, custom Enterprise); main costs are third-party model inference and free/paid cloud workspace hosting.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve builders and founders adopt online first, followed by enterprise direct sales and cloud marketplaces. Consulting partners also build client workflows on the platform.",
+          "technical": "Self-serve PLG funnel feeds direct enterprise sales, cloud marketplaces, and agency partners; 9 SQLite postings (T03, T04, T06) emphasize agent security and FDE onboarding.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Replit']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/replit/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian runs automated attack, crash, and hidden-test checks on Replit-built apps before business teams promote a quick prototype into daily company use.",
+          "technical": "Upstream/downstream quality gate via `meridian` (`adversarial_gauntlet.py`, `ast_mutator.py`, `canary_rollback.py`), catching fragile generated auth logic and unverified database mutations.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "meridian/README.md",
+            "meridian/src/meridian/adversarial_gauntlet.py",
+            "meridian/src/meridian/ast_mutator.py"
+          ],
+          "flagship_repo": "meridian",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "meridian adversarial_gauntlet.py + ast_mutator.py pre-production promotion gate for Replit Agent apps"
+        }
+      },
+      "what_this_does_not_show": "Published plans omit exact paid enterprise retention, third-party inference gross margins, and long-term security incident rates for agent-generated apps."
+    },
+    {
+      "entity_id": "d16-magic",
+      "name": "Magic",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-magic",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 3,
+        "themes": [
+          "T03",
+          "T11"
+        ]
+      },
+      "layman_summary_plain": "Magic is training ultra-long-memory coding models meant to hold an entire private codebase in mind at once. Its goal is turning full software issues into finished code changes.",
+      "technical_summary_code": "In-house Long-Term Memory (LTM) pretraining up to 100M-token context, coding reinforcement learning, HashHop long-context evaluation, and large GB200/H100 Google Cloud clusters.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Standard coding models only see small snippets of a private codebase at once. Without the full picture of libraries and documentation, feature-level automation breaks.",
+          "technical": "Context-window limits prevent LLMs from holding full private repositories, internal APIs, and docs simultaneously, stalling end-to-end feature-level pull-request automation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Claiming a hundred-million-token memory window is easier than proving the model truly finds every key file. Training giant custom models also burns massive chip budgets.",
+          "technical": "Nominal context length often outpaces effective multi-hop retrieval accuracy while custom pretraining on thousands of H100/GB200 GPUs creates intense inference and capital costs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Magic builds its own long-memory architecture and trains models with reinforcement learning inside real coding sandboxes. It also created a custom test called HashHop to verify recall.",
+          "technical": "Combines LTM ultra-long-context pretraining (up to 100M tokens), domain-specific RL on coding environments, inference-time compute scaling, and the HashHop multi-hop eval.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Engineering teams hope to delegate whole feature tasks at predictable cost instead of babysitting short chat turns. Magic states an aim of roughly one hundred dollars per complete pull request.",
+          "technical": "Targets full feature-level PR delivery (~$100/PR stated target) with three open database roles signaling early commercial field-deployment and infrastructure hiring.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json",
+            "expansion.sqlite#postings[company='Magic']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Magic has not publicly released product pricing or revenue figures yet. Heavy spending goes to Google Cloud graphics chip clusters, safety testing, and specialized research staff.",
+          "technical": "Commercial pricing and revenue model not stated; cost structure is dominated by GB200/H100 compute clusters on Google Cloud, specialized research staff, and eval infrastructure.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Magic targets large software engineering teams with private repositories through direct field outreach. Three open jobs cover deployed strategists, market rollout engineers, and infrastructure.",
+          "technical": "Direct enterprise outreach hypothesis; 3 postings in expansion.sqlite (T03, T11) for Forward Deployed Strategist, Founding GTM Engineer, and Senior Infra SWE.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Magic']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/magic/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian keeps Magic honest on cost and correctness by tracking exact compute spend per task and holding back secret tests the model never saw.",
+          "technical": "Pairs with `meridian` (`compute_economics_gate.py`, `adaptive_holdout.py`, `adversarial_gauntlet.py`) to measure true cost-per-accepted-PR and verify 100M-token recall against unseen holdout checks.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "meridian/README.md",
+            "meridian/src/meridian/compute_economics_gate.py",
+            "meridian/src/meridian/adaptive_holdout.py"
+          ],
+          "flagship_repo": "meridian",
+          "integration_mode": "complement",
+          "concrete_hook": "meridian compute_economics_gate.py + adaptive_holdout.py metering true $/accepted-PR on long-context patches"
+        }
+      },
+      "what_this_does_not_show": "Public sources omit verified production pull-request acceptance rates, published interface pricing, named paying enterprise customers, and per-task inference costs."
+    },
+    {
+      "entity_id": "d16-augment-code",
+      "name": "Augment Code",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-augment-code",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Augment Code builds enterprise coding agents that index huge legacy codebases and run tasks inside isolated virtual machines. It connects code editing, tickets, and pull-request review in one flow.",
+      "technical_summary_code": "Enterprise Code Context Engine, IDE extensions, Auggie CLI, Cosmos isolated-VM agent fleet, tunable Experts, and GitHub/Jira/Slack/MCP integrations (acquired into Harness delivery platform).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Engineers spend months just learning sprawling multi-language legacy codebases before making safe changes. As AI writes more code, reviewing and verifying every change becomes the main slowdown.",
+          "technical": "Multi-language legacy monorepos slow onboarding and migrations while high-volume AI code generation shifts the delivery bottleneck onto verification and PR review.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Missing one hidden dependency across millions of lines can break production systems. Agents also write weak tests that confirm their own mistakes if nobody checks independently.",
+          "technical": "Requires fresh cross-repo dependency tracking, preventing self-confirming agent tests, and guarding isolated VMs against secret leakage and prompt injection.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Augment indexes entire company repositories and dispatches a fleet of cloud workers in isolated virtual machines. Prebuilt specialist agents handle writing, reviewing, and fixing code alongside developer tools.",
+          "technical": "Pairs its Code Context Engine with Cosmos agent fleets in isolated VMs, Auggie CLI, tunable authoring/review/fix Experts, and Jira/Slack/GitHub/MCP connectors.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Large engineering organizations cut onboarding and migration timelines from months to weeks. Joining the Harness delivery platform connects coding agents straight into software release pipelines.",
+          "technical": "Named enterprise case studies cite faster migrations and merged throughput, now backed by Harness software delivery platform distribution budgets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Small teams pay flat monthly rates of twenty or one hundred dollars including usage credits, while large enterprises buy custom contracts. Major costs are cloud inference, virtual machines, and indexing.",
+          "technical": "Flat team subscription + usage tiers ($20 Standard, $100 Business up to 50 seats; custom Enterprise); cost drivers span LLM inference, context indexing, and per-agent VMs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct enterprise sales and self-serve plans combine with Harness platform cross-selling and partners. No Augment Code postings appear in our hiring database.",
+          "technical": "Enterprise direct sales, self-serve team plans, partner channels, and Harness delivery-platform bundling; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/augment-code/canvas.json",
+            "expansion.sqlite#postings[company='Augment Code']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh wraps Augment agent runs in tenant keys and trace logging. Human review checkpoints keep every automated code change auditable across company systems.",
+          "technical": "Integrates with `ai-platform-mesh` (`orchestrator.py`, `glassbox_hop.py`, `finops.py`) to add W3C traceparent lineage, tenant budget enforcement, and pre-merge safety hops.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-platform-mesh/README.md",
+            "ai-platform-mesh/src/platform_mesh/orchestrator.py",
+            "ai-platform-mesh/src/platform_mesh/finops.py"
+          ],
+          "flagship_repo": "ai-platform-mesh",
+          "integration_mode": "complement",
+          "concrete_hook": "ai-platform-mesh orchestrator.py W3C traceparent & finops.py per-tenant budget gate wrapping Cosmos agent runs"
+        }
+      },
+      "what_this_does_not_show": "Published case studies and price lists omit independent legacy-migration defect metrics, virtual-machine isolation overhead, and post-Harness integration renewal rates."
+    },
+    {
+      "entity_id": "d16-sourcegraph",
+      "name": "Sourcegraph",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-sourcegraph",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Sourcegraph gives developers and AI coding agents exact search and a structural code map across thousands of repositories. Teams also use it to run large-scale security fixes cleanly.",
+      "technical_summary_code": "Deterministic multi-repo Code Search and code graph, Deep Search agentic retrieval, MCP server/CLI for external coding agents, and Agentic Batch Changes.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Both engineers and coding agents struggle to locate exact code across hundreds of separate company repositories. Without that map, security patches and cross-repo updates stay slow and risky.",
+          "technical": "Multi-repository sprawl starves coding agents of cross-repo symbol dependencies while manual grepping and spreadsheets slow enterprise-wide vulnerability remediation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Indexes go stale quickly while teams push changes every minute, and central search must never leak restricted code. Dynamic program links also fool simple text searches.",
+          "technical": "Maintaining fresh permission-enforced code graphs across thousands of repos while capturing dynamic dependencies and preventing cross-team ACL leakage is technically demanding.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Sourcegraph builds an exact structural graph of a company's entire code estate and exposes it to any coding agent. Batch change tools then apply and track fixes across repositories.",
+          "technical": "Unifies deterministic Code Search, Deep Search agentic retrieval, an MCP server/CLI plugging into any coding agent, and Agentic Batch Changes in single-tenant cloud or self-hosted deployments.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Platform teams cut wasted search time and help external coding agents produce far more accurate edits. Security leaders also fix widespread software flaws across many teams much faster.",
+          "technical": "Grounds third-party coding agents with deterministic symbol references while accelerating organization-wide security patching and dependency upgrades.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Sourcegraph sells annual enterprise contracts starting at sixteen thousand dollars per year including AI usage credits. Main expenses are search infrastructure, model credits, and engineering staff.",
+          "technical": "Annual enterprise subscriptions ($16K/yr minimum contract with AI credits); cost structure centers on distributed search indexing, LLM credit inference, and enterprise engineering/support.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct enterprise sales, cloud marketplaces, and partner integrations reach large platform and developer-experience groups. No Sourcegraph job postings appear in our database.",
+          "technical": "Enterprise direct sales, marketplace private offers, and ecosystem partnerships targeting platform and AppSec leaders; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/sourcegraph/canvas.json",
+            "expansion.sqlite#postings[company='Sourcegraph']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform adds step-by-step approval controls and tamper-proof audit bundles before automated multi-repository code changes merge across sensitive business systems.",
+          "technical": "Complements Agentic Batch Changes via `agentic-enterprise-platform` (`autonomy_graduation.py` L0-L4 SoD gates and `audit_export/bundle.py` signed SOX/SOC 2 evidence archives).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "agentic-enterprise-platform/README.md",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/autonomy_graduation.py",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/audit_export/bundle.py"
+          ],
+          "flagship_repo": "agentic-enterprise-platform",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "autonomy_graduation.py L0-L4 SoD approval gate + audit_export/bundle.py signed ZIP archive for Batch Changes"
+        }
+      },
+      "what_this_does_not_show": "Public pricing lists minimum annual floors only, omitting independent agent-accuracy lift metrics, enterprise expansion multiples, and churn rates."
+    },
+    {
+      "entity_id": "d17-generate-biomedicines",
+      "name": "Generate Biomedicines",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-generate-biomedicines",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "designed-medicines",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 12,
+        "themes": [
+          "T09"
+        ]
+      },
+      "layman_summary_plain": "Generate Biomedicines designs custom protein medicines on computers and tests them in automated labs. That closed loop aims to build drugs with desired properties from day one.",
+      "technical_summary_code": "Chroma generative protein-complex models paired with high-throughput robotic expression/assays, immune-evasion recoding, and clinical Phase 1/3 pipeline.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Traditional drug teams screen millions of random proteins instead of designing what they need. Slow handoffs between computer teams and physical lab benches waste years.",
+          "technical": "Empirical screening misses hard/multispecific targets while disconnected dry-to-wet handoffs delay developability optimization such as dosing interval and immunogenicity.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/generate-biomedicines/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Small lab tests often fail to predict whether a protein survives concentrated drug manufacturing or human immune responses. Failed experiments also rarely feed back cleanly into models.",
+          "technical": "1 mL transient expression assays poorly predict 50 mg/mL formulation stability and in-vivo immunogenicity, while missing negative-result denominators skew generative model retraining.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/biotech-medical/generate-biomedicines/spec.json",
+            "startups-landscape/products/biotech-medical/generate-biomedicines/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Its generative models propose protein sequences and structures, automated labs build and measure them, and every result retrains the software for the next cycle.",
+          "technical": "Closes the loop between Chroma generative protein design, high-throughput robotic build-and-assay workcells, protein recoding, and internal Phase 1/3 clinical development.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/generate-biomedicines/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Major drug makers like Amgen, Novartis, and Zealand Pharma pay upfront for targets they cannot crack alone. Patients could gain medicines that require fewer clinic doses.",
+          "technical": "Signed multi-hundred-million-dollar pharma deals (Amgen, Novartis, Zealand Pharma $30M upfront / ~$1.2B potential milestones) alongside advancing internal asthma, COPD, and oncology programs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/generate-biomedicines/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Revenue comes from drug research partnerships with upfront payments, development milestones, and future sales royalties. Clinical trials and huge lab facilities drive high expenses.",
+          "technical": "Pharma co-discovery licenses, milestone payments, and tiered royalties ($4.2M Q3 2026 collab revenue); cost structure spans Phase 1-3 trials and ~140,000 sq ft wet-lab operations.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/generate-biomedicines/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct pharma partnerships and open science publications attract collaborators. Twelve open jobs target protein designers, applied AI engineers, and lab automation specialists.",
+          "technical": "Direct BD partnerships + open-source model visibility (Chroma); 12 postings in expansion.sqlite (all T09) spanning Computational Protein Design, Applied AI, and Automation Engineering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Generate Biomedicines']",
+            "startups-landscape/products/biotech-medical/generate-biomedicines/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences packages protein design checks and robotic lab instructions with signed proof records so every failed and passing assay stays auditable.",
+          "technical": "Pairs with `ai-for-sciences` (`01-drug-discovery/backend/main.py`, `03-lab-digital-twin/backend/compiler_bridge.py`, `sdl_common/provenance.py`) for PROV-O assay denominators.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/workbenches/03-lab-digital-twin/backend/compiler_bridge.py",
+            "ai-for-sciences/packages/sdl_common/sdl_common/provenance.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "complement",
+          "concrete_hook": "03-lab-digital-twin compiler_bridge.py compile_protocol() + sdl_common build_prov_bundle() SHA-256 assay ledger"
+        }
+      },
+      "what_this_does_not_show": "Disclosed milestone headlines omit late-stage Phase 3 clinical success probabilities, negative-assay hit-rate denominators, and standalone lab unit economics."
+    },
+    {
+      "entity_id": "d17-insitro",
+      "name": "insitro",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-insitro",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "human-relevant-targets",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 6,
+        "themes": [
+          "T04",
+          "T09"
+        ]
+      },
+      "layman_summary_plain": "insitro grows human disease cells in automated labs and pairs cell images with genetic data to pick drug targets rooted in real human biology.",
+      "technical_summary_code": "Virtual Human multimodal causal engine combining iPSC disease models, pooled optical CRISPR (POSH) with Cell Painting, and TherML multi-modality design.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Many experimental drugs fail in human trials because animal models do not match real human disease. Brain disorders especially lack proven biological targets.",
+          "technical": "High clinical attrition stems from non-causal animal proxies and mismatched drug modalities, particularly in complex neurodegenerative diseases such as ALS and FTD.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/insitro/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Grown human nerve cells vary from donor to donor and batch to batch across lab runs. Computer vision also struggles when dense nerve cells overlap under microscopes.",
+          "technical": "iPSC motor-neuron overlap breaks optical instance segmentation while donor heterogeneity, Cell Painting batch drift, and loss-of-function bias obscure true causal effects.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/biotech-medical/insitro/spec.json",
+            "startups-landscape/products/biotech-medical/insitro/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "insitro creates human stem-cell models, edits genes at scale while photographing cell changes, and links those patterns to patient genetics before designing medicines.",
+          "technical": "Combines patient-derived iPSC models, POSH optical CRISPR screening with Cell Painting, clinical/biobank genetics in Virtual Human, and TherML chemistry/oligo design.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/insitro/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Starting with proven human genetics lowers the chance of spending billions on the wrong target. Bristol Myers Squibb and Eli Lilly have signed major partnerships.",
+          "technical": "BMS ALS/FTD deal ($50M upfront, >$2B potential milestones, $20M extension) and Eli Lilly metabolic collaboration validate external pharma demand for human-causal targets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/insitro/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "insitro earns upfront fees, research funding, milestone payments, and royalties from large pharmaceutical partners while advancing internal drug programs. Stem-cell labs and automation drive high costs.",
+          "technical": "Pharma discovery licenses, milestones, and royalties alongside internal pipeline assets; cost structure spans iPSC/CRISPR imaging wet labs, binding generation, and ML/bio staff.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/insitro/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct pharma partnerships and health-data alliances with Genomics England build reach. Six open jobs recruit cell imaging machine-learning scientists, lab software builders, and automation engineers.",
+          "technical": "Direct pharma alliances and biobank partnerships; 6 postings in expansion.sqlite (T04, T09) for Imaging ML Scientists, LIMS Full-Stack Engineers, and Automation Engineers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='insitro']",
+            "startups-landscape/products/biotech-medical/insitro/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences enforces donor quality checks and genetic variant rules before targets advance, while logging every failed cell batch in a signed record.",
+          "technical": "Connects with `ai-for-sciences` (`02-variant-intelligence/backend/main.py` triage, `01-drug-discovery/backend/main.py` SAR/co-fold, and `sdl_common/provenance.py`) for causal target auditability.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/workbenches/02-variant-intelligence/backend/main.py",
+            "ai-for-sciences/packages/sdl_common/sdl_common/provenance.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "02-variant-intelligence triage_variants() + sdl_common build_prov_bundle() enforcing multi-donor target denominators"
+        }
+      },
+      "what_this_does_not_show": "Partner deal totals omit net clinical-stage target conversion rates, cross-batch differentiation failure rates, and internal cash burn."
+    },
+    {
+      "entity_id": "d17-owkin",
+      "name": "Owkin",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-owkin",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "clinical-development-data",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 4,
+        "themes": [
+          "T09",
+          "T11"
+        ]
+      },
+      "layman_summary_plain": "Owkin connects AI research tools to consented hospital patient data from hundreds of cancer centers without moving raw records out of hospital walls.",
+      "technical_summary_code": "Federated multi-hospital oncology/pathology network, K Pro agentic research assistant, wet-lab hypothesis validation, and digital pathology biomarker diagnostics.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Drug trials often fail because researchers pick the wrong patient groups or study endpoints. Meanwhile, rich hospital patient records sit locked inside individual clinics for privacy reasons.",
+          "technical": "Late-stage clinical failures stem from poorly stratified targets/subgroups while hospital pathology and clinical datasets remain siloed behind strict privacy and governance barriers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/owkin/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Different hospital microscope scanners and image compression shift tissue colors enough to break diagnostic models. Federated software must also block clever attacks that reconstruct patient identities.",
+          "technical": "Cross-scanner JPEG/domain shift breaks locked pathology thresholds while federated model updates remain exposed to sample re-attribution without strict privacy budgets and hardware enclaves.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/biotech-medical/owkin/spec.json",
+            "startups-landscape/products/biotech-medical/owkin/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Owkin runs governed research partnerships across a federated hospital data network, pairing an AI science assistant with an internal lab to verify promising biological findings.",
+          "technical": "Unites federated multi-hospital data agreements, the K Pro agentic research suite, pathology diagnostics, and in-house wet-lab hypothesis validation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/owkin/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Drug makers gain access to diverse cancer patient patterns they could never gather alone. Sanofi and Bristol Myers Squibb signed multi-year deals worth tens of millions upfront.",
+          "technical": "Disclosed Sanofi ($90M 3-year) and BMS ($80M upfront/equity) collaborations plus Servier and Compugen adoption demonstrate commercial appetite for federated clinical data.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/owkin/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Owkin combines large pharma research contracts and software licenses with a free academic tier for its K Pro assistant. Hospital data governance and engineering teams drive costs.",
+          "technical": "Services, platform licenses, and freemium K Pro subscriptions; key costs are hospital data governance agreements, ML/clinical scientists, and cloud infrastructure.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/owkin/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct pharma partnerships sit alongside self-serve biotech licenses and hospital network ties. Four open roles seek field computational biologists and multimodal model researchers.",
+          "technical": "Direct enterprise BD, hospital-network partnerships, and self-serve K Pro onboarding; 4 postings in expansion.sqlite (T09, T11) including Forward Deployed Computational Biologist.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Owkin']",
+            "startups-landscape/products/biotech-medical/owkin/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "NeuroFlow Platform adds cross-site quality checks, patient-trial enrichment math, and zero-patient-identity audit logs for multi-hospital clinical biomarker pipelines.",
+          "technical": "Complements Owkin's federated biomarker stack via `neuro-foundation-platform` (`trial_simulator.py` `simulate_cns_trial_enrichment` and `api/server.py` zero-PHI audit ledger).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "neuro-foundation-platform/README.md",
+            "neuro-foundation-platform/src/neuroflow/api/server.py",
+            "neuro-foundation-platform/src/neuroflow/clinical/trial_simulator.py"
+          ],
+          "flagship_repo": "neuro-foundation-platform",
+          "integration_mode": "complement",
+          "concrete_hook": "neuroflow clinical/trial_simulator.py simulate_cns_trial_enrichment() + api/server.py zero-PHI audit_log.jsonl"
+        }
+      },
+      "what_this_does_not_show": "Published deal figures omit independent cross-scanner biomarker generalization audits, K Pro paid conversion rates, and hospital node uptime metrics."
+    },
+    {
+      "entity_id": "d17-atomic",
+      "name": "ATOMIC",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-atomic",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 1,
+        "themes": [
+          "T09"
+        ]
+      },
+      "layman_summary_plain": "Atomic connects AI experiment planners directly to automated lab instruments that run single-cell biology tests. Each physical readout guides the AI's next experimental step.",
+      "technical_summary_code": "Closed-loop agentic experiment planner coupled to automated wet-lab execution, single-cell perturbation omics readouts, and an A*STAR research collaboration.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Language models struggle with exact lab liquid measurements and safe step-by-step procedures. Without physical re-checking, results from AI-planned robot experiments cannot be trusted.",
+          "technical": "LLMs exhibit weak procedural and quantitative precision on lab protocols while closed-loop drug discovery requires trustworthy single-cell perturbation mechanism and toxicity readouts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/atomic/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Everyday lab variation in pipetting and cell health can drown out real biological signals. AI planners may also optimize metrics to pass checks without true science.",
+          "technical": "Wet-lab variance confounds reproducibility, external calibration lines transfer poorly across biology, and autonomous sequence design poses dual-use biosecurity screening risks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/scientific-ai/atomic/spec.json",
+            "startups-landscape/products/scientific-ai/atomic/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "A scientist asks a biology question, and Atomic plans the protocol, executes it on lab robots, reads single-cell data, and proposes the next experiment.",
+          "technical": "Pairs agentic AI protocol generation with robotic lab execution, single-cell perturbation omics assays, and an iterative closed-loop learning workflow.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/atomic/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Research teams without huge robotic facilities could run complex single-cell studies faster. Current public records classify Atomic as an early research project rather than a scaled vendor.",
+          "technical": "Partnering with A*STAR institutes for precision-medicine perturbation screens; 1 T09 posting (`Founding Clinical AI Lead`) indicates early translational team formation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/atomic/canvas.json",
+            "expansion.sqlite#postings[company='Atomic']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Atomic has not stated pricing or a commercial business model in public records. Operating costs center on lab robotics, genetic sequencing reagents, and cloud compute.",
+          "technical": "Revenue model and pricing not stated (research project stage); cost structure consists of lab automation hardware, sequencing reagents, and ML compute.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/atomic/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Institutional partnerships with Singapore public research centers serve as the initial wedge. One founding clinical AI role appears in our hiring database.",
+          "technical": "Research institute partnerships (A*STAR) and precision-medicine lab collaborations; 1 T09 posting in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Atomic']",
+            "startups-landscape/products/scientific-ai/atomic/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences checks liquid volumes, temperature bounds, and robot reach in physics simulation before any AI-written lab step touches real samples.",
+          "technical": "Provides pre-execution safety gating via `ai-for-sciences` (`03-lab-digital-twin/backend/main.py` `compiler_bridge.py` + `mujoco_sim.py` T0-T4 gauntlet and PROV-O signed records).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/workbenches/03-lab-digital-twin/backend/main.py",
+            "ai-for-sciences/workbenches/03-lab-digital-twin/backend/compiler_bridge.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "03-lab-digital-twin compiler_bridge.py reach/volume/temp safety gate + mujoco_sim.py run_gauntlet() before wet-lab execution"
+        }
+      },
+      "what_this_does_not_show": "Thin public records lack independent closed-loop replication rates, commercial entity incorporation details, and pricing or contract terms."
+    },
+    {
+      "entity_id": "d17-recursion",
+      "name": "Recursion",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-recursion",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "human-relevant-targets",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Recursion photographs millions of genetically altered human cells each week to build disease maps. Scientists use those maps to uncover drug targets and design synthesizable molecules.",
+      "technical_summary_code": "Industrial automated cell perturbation (millions/week), BioHive-2 supercomputer foundation models (OpenPhenom, Boltz-2), and multi-billion pharma alliances.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Testing one protein target at a time misses hidden biological links across complex diseases. Chemistry teams also waste months designing molecules that cannot easily be made.",
+          "technical": "Single-target biology overlooks non-obvious causal networks while generative chemistry often proposes unsynthesizable leads and slow clinical trial enrollment.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Cell imaging experiments pick up subtle lab batch noise that can look like real biology. Affinity predictions also lose accuracy when drug pockets shift shape.",
+          "technical": "Phenotypic batch artifacts persist in sensitive neurons/microglia, brightfield reconstructions blur rare mechanisms, and co-folding affinity degrades on induced-fit pockets.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/spec.json",
+            "startups-landscape/products/biotech-medical/recursion/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Recursion pairs automated cell factories with its BioHive-2 supercomputer to map disease biology at industrial scale. Synthesis-aware chemistry and trial-site tools carry discoveries forward.",
+          "technical": "Couples millions-per-week automated phenomics/transcriptomics with BioHive-2 foundation models (OpenPhenom), Boltz-2 synthesis-aware chemistry, and Site Finder clinical tools.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Reusable disease maps seed many new drug programs across oncology and neuroscience. Roche, Genentech, Sanofi, Bayer, and Merck have committed hundreds of millions upfront.",
+          "technical": "Disclosed pharma alliances include Roche/Genentech ($150M upfront), Sanofi ($100M upfront / $5.2B potential), Bayer ($80M), and Merck KGaA ($20M) alongside an internal pipeline.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Recursion collects upfront licensing fees, milestone payments, and royalties from pharma partners alongside its own drug pipeline. Robotic labs, supercomputers, and clinical trials require heavy capital.",
+          "technical": "Discovery licenses, milestones, and royalties plus wholly owned clinical assets; cost drivers span robotic wet labs, BioHive-2 compute, and Phase 1/2 trial operations.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct enterprise deals with global drug makers combine with open-source foundation model releases. No Recursion job postings appear in our hiring database.",
+          "technical": "Direct pharma BD, open-source model ecosystem engagement (OpenPhenom), and philanthropic global-health partnerships; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/recursion/canvas.json",
+            "expansion.sqlite#postings[company='Recursion']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences checks molecule quality, three-dimensional binding structures, and public database evidence before phenotypic hits move into costly chemistry work.",
+          "technical": "Complements Recursion's target maps via `ai-for-sciences` (`01-drug-discovery/backend/main.py` RDKit SAR/Boltz-2 co-fold prep + ChEMBL/PubChem clients + PROV-O provenance bundles).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/workbenches/01-drug-discovery/backend/main.py",
+            "ai-for-sciences/packages/sdl_common/sdl_common/provenance.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "complement",
+          "concrete_hook": "01-drug-discovery evaluate_series() + prepare_cofold_inputs() gating Boltz-2 chemistry candidates with PROV-O receipts"
+        }
+      },
+      "what_this_does_not_show": "Headline milestone totals omit Phase 2 clinical survival rates, per-program R&D burn, and independent out-of-distribution Boltz-2 affinity accuracy."
+    },
+    {
+      "entity_id": "d17-emerald-cloud-lab",
+      "name": "Emerald Cloud Lab",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-emerald-cloud-lab",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Emerald Cloud Lab lets scientists run real biology and chemistry experiments remotely from a laptop across more than two hundred automated lab instruments.",
+      "technical_summary_code": "Symbolic Lab Language (SLL) and ECL Command Center orchestrating 200+ automated instrument models with GxP compliance and Constellation ontology logging.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Researchers spend far more time pipetting by hand than designing science. Experiments also break when repeated by different people across labs lacking pricey gear.",
+          "technical": "Manual bench labor, irreproducible prose SOPs, and steep lab equipment capital expenditures slow biotech startups and academic investigators.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Thick liquids, pipette calibration, and vendor-locked machines make exact protocol portability tough. Pharma clients also worry about sending proprietary recipes to outside cloud labs.",
+          "technical": "Physical fluid variability breaks cross-site protocol portability while proprietary cloud APIs, deterministic biosecurity checks, and pharma IP sensitivity limit multi-site routing.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/spec.json",
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Every experiment is written in a structured symbolic lab language and executed in staffed automated facilities. Every measurement and instrument step is recorded automatically for exact replay.",
+          "technical": "Pairs ECL Command Center and symbolic lab language with 200+ automated instrument models, on-site operations staff, GxP support, and the Constellation ontology database.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Lean biotech teams avoid spending millions to build and staff physical labs before testing ideas. Carnegie Mellon University adopted the platform for academic research and teaching.",
+          "technical": "Converts lab capex into operating spend with reproducible instrument telemetry; reported Carnegie Mellon facility partnership validates university-scale deployment.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Emerald Cloud Lab sells subscriptions, automated lab services, and software licenses to biotech, pharma, and universities. Facilities, instruments, and round-the-clock operations staff drive major expenses.",
+          "technical": "Subscription + service + software licensing model without public price tables; heavy cost structure in automated facilities, 200+ instrument maintenance, QC, and ops staff.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to virtual biotech startups, pharma chemistry teams, and university research hubs drive growth. No company job openings appear in our database.",
+          "technical": "Direct enterprise/biotech sales and university/pharma partnerships; 0 postings recorded in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/emerald-cloud-lab/canvas.json",
+            "expansion.sqlite#postings[company='Emerald Cloud Lab']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences checks automated lab protocols for physical bounds, biosecurity risks, and robot collisions before sending instructions to remote automated facilities.",
+          "technical": "Upstream protocol compiler via `ai-for-sciences` (`03-lab-digital-twin/backend/compiler_bridge.py` and `mujoco_sim.py`), emitting PROV-O signed bundles prior to cloud-lab dispatch.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/workbenches/03-lab-digital-twin/backend/compiler_bridge.py",
+            "ai-for-sciences/workbenches/03-lab-digital-twin/backend/mujoco_sim.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "03-lab-digital-twin compiler_bridge.py pre-execution safety & PROV-O compiler gating remote cloud-lab runs"
+        }
+      },
+      "what_this_does_not_show": "Public sources omit per-assay pricing schedules, facility utilization percentages, and turnaround-time distributions across instrument classes."
+    },
+    {
+      "entity_id": "d18-goodfire",
+      "name": "Goodfire",
+      "domain_id": "D18",
+      "entity_kind": "external_startup",
+      "sl_company_id": null,
+      "sl_theme": "ai-safety-interpretability",
+      "sl_subtheme": "mechanistic-interpretability",
+      "problem_type_id": "software-and-ai-security",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Goodfire opens up AI models to see which internal concepts fire while the model thinks. Engineers then steer or edit those concepts directly to cut invented answers and unsafe shortcuts.",
+      "technical_summary_code": "Ember mechanistic interpretability platform: scaled SAEs, linear probes, activation steering, and mechanistic feature-reward shaping for enterprise LLMs and DNA foundation models (Evo 2).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Teams currently test and fix AI models only from the outside by tweaking prompts or grading outputs. They cannot tell whether the model relied on real reasoning or a hidden shortcut.",
+          "technical": "Black-box RLHF and prompt wrappers cannot observe internal concept activations, leaving models vulnerable to reward hacking, memorized PII recall, and obfuscated jailbreaks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "goodfire.com/mechanistic-alignment",
+            "menlovc.com/goodfire-series-a"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Individual neurons inside large models juggle many unrelated ideas at the same time. Mapping millions of internal signals without slowing live traffic takes heavy math and custom tooling.",
+          "technical": "Polysemanticity in dense residual streams requires scaled Sparse Autoencoders (SAEs) and Cross-Layer Transcoders (CLTs) that stay calibrated under quantization and distribution shift.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "transformer-circuits.pub",
+            "gemma-scope-2"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Goodfire turns internal model features into readable dials so engineers can inspect what triggered an answer. Teams can turn down error signals and train models for the right reasons.",
+          "technical": "Combines high-coverage SAE dictionaries (~90% legibility on 32B models), real-time activation steering/monitors (Ember), and feature-reward shaping (~58% hallucination drop vs. LLM-as-a-judge).",
+          "evidence_tag": "Company report",
+          "sources": [
+            "goodfire.com",
+            "latent.space/goodfire"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Regulated industries and science labs cannot trust opaque agents that invent facts or break safety boundaries. They need direct visibility into why a model chose an action.",
+          "technical": "Autonomous agent security incidents, EU AI Act / HIPAA auditability, and scientific discovery (Arc Institute / Mayo Clinic Evo 2) require mechanistic legibility rather than surface evals.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "ai.engineer/goodfire",
+            "goodfire.com"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Goodfire sells enterprise software access to its model-design and monitoring platform alongside deep research partnerships with large enterprises and bio labs.",
+          "technical": "Enterprise platform licensing (Ember) and co-development partnerships (Rakuten, Arc Institute, Mayo Clinic); backed by $50M Series A (2025) and $150M Series B at $1.25B valuation (Feb 2026).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "menlovc.com",
+            "dealroom.co/goodfire"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Goodfire lands with frontier AI builders and enterprise agent teams needing tighter guardrails. It also partners with biology labs trying to extract real science from genetic models.",
+          "technical": "Multi-model independent positioning (declining exclusive lab acquisition), Anthropic Series A backing, and high-signal wedges in enterprise agent monitoring and computational biology.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "aiweekly.co/goodfire",
+            "latent.space/goodfire"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS pairs internal feature monitoring and steering with tamper-evident compliance receipts and automated training gates. That brings glass-box controls into an enterprise control plane.",
+          "technical": "Complements Goodfire's Ember research/steering layer by adding Ed25519/HMAC Merkle MechanisticReceipts, Hop 7 SSE circuit breakers in ai-platform-mesh, and PolicyPassport gates in continual-rl-os.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "mech-trust-os/NORTH_STAR_VISION.md",
+            "mech-trust-os/src/mech_trust_os/kernel/mechanistic_receipt.py",
+            "ai-platform-mesh/src/platform_mesh/glassbox_hop.py"
+          ],
+          "flagship_repo": "mech-trust-os",
+          "integration_mode": "complement",
+          "concrete_hook": "POST /v1/glassbox/govern & MerkleAuditVault MechanisticReceipts + ai-platform-mesh Hop 7 glassbox_hop.py SSE circuit breaker"
+        }
+      },
+      "what_this_does_not_show": "Goodfire sits outside the 670-company startup directory and has zero postings in our job database. Public disclosures omit independent customer error-reduction audits and private contract margins."
+    },
+    {
+      "entity_id": "d18-normal-computing",
+      "name": "Normal Computing",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-normal-computing",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "new-physics-compute",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 2,
+        "themes": [
+          "T08"
+        ]
+      },
+      "layman_summary_plain": "Normal Computing pairs AI-assisted formal chip design tools with compute-in-memory inference servers. Its goal is getting far more AI output per megawatt of data center power.",
+      "technical_summary_code": "Normal EDA (LLMs + formal verification for RTL), Kelvin compute-in-memory inference racks, and roadmap CN101 thermodynamic computing silicon.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Data centers face a severe electricity wall because generating AI tokens wastes energy shuffling data from memory. Meanwhile, chip teams lack enough engineers to verify complex designs without costly delays.",
+          "technical": "Memory-bandwidth bottlenecks cap LLM decoding efficiency under data-center power limits while RTL verification talent shortages drive expensive silicon respins.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/normal-computing/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Delivering real servers built around new compute-in-memory physics requires compiler coverage and full rack integration. Unchecked host bottlenecks can erase chip-level energy gains.",
+          "technical": "Shipping Kelvin racks, compiling arbitrary frontier models onto non-standard memory physics, and proving wall-plug energy under frozen service gates carry major execution risk.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/normal-computing/spec.json",
+            "startups-landscape/products/ai-hardware/normal-computing/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Normal Computing uses formal math and AI to speed up chip verification today. It is also building compute-in-memory servers aiming for eleven times more output per megawatt.",
+          "technical": "Combines Normal EDA (LLM-assisted formal spec-to-RTL verification) with Kelvin compute-in-memory inference servers and a longer-term CN101 thermodynamic chip roadmap.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/normal-computing/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cutting chip redesign cycles saves millions per project while higher tokens per megawatt unlock stalled data center power. The company reports chip-design deployments at over half of top chipmakers.",
+          "technical": "Reported Normal EDA deployments across more than half of top-ten chipmakers (unnamed) plus ARIA government research backing and inference operator pilots.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/normal-computing/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Revenue blends design software subscriptions, future server hardware sales, and government research grants. Specialized chip, memory, and formal-methods engineers plus test silicon drive expenses.",
+          "technical": "SaaS/EDA subscriptions, hardware system sales, and government grants (pricing undisclosed); costs center on formal-methods/chip engineers and CMOS tape-outs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/normal-computing/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to semiconductor design teams build relationships ahead of inference hardware rollout. Two open roles in our database seek compiler backend and runtime engineers.",
+          "technical": "Direct enterprise sales and partners with semiconductor/data-center operators; 2 T08 postings in expansion.sqlite (Compiler Backend Engineer, Runtime Engineer).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Normal Computing']",
+            "startups-landscape/products/ai-hardware/normal-computing/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "ContinualRL OS lets operators safely test and update control policies on non-standard compute hardware without breaking prior calibration or skipping signed human approval.",
+          "technical": "Complements Normal Computing's runtime stack via `continual-rl-os` (`control_plane.py` EditBoundaryEngine, PolicyGraph, and WarmWorkerPool) for safe calibration updates.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "continual-rl-os/README.md",
+            "continual-rl-os/src/rl_os/control_plane.py",
+            "continual-rl-os/src/rl_os/asgi.py"
+          ],
+          "flagship_repo": "continual-rl-os",
+          "integration_mode": "complement",
+          "concrete_hook": "continual-rl-os ControlPlane PolicyGraph + EditBoundaryEngine gating runtime policy updates on non-standard silicon"
+        }
+      },
+      "what_this_does_not_show": "Unnamed top-chipmaker reports omit independent Kelvin rack wall-power measurements, thermodynamic chip tape-out timelines, and Normal chip-design contract values."
+    },
+    {
+      "entity_id": "d18-gray-swan",
+      "name": "Gray Swan",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-gray-swan",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "ai-model-agent-security",
+      "problem_type_id": "software-and-ai-security",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Gray Swan tests AI models against fresh jailbreak attacks discovered by a large global red-team community. It also provides live guardrails to block active agent exploits.",
+      "technical_summary_code": "Arena crowd red-teaming challenges, Shade autonomous multi-turn adversarial testing, Cygnal inline runtime guardrails, and frontier pre-release safety evaluations.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Static safety test lists go stale quickly while attackers invent new tricks every month. Frontier labs and enterprises need fresh proof before releasing capable agents.",
+          "technical": "Public jailbreak benchmarks lag adaptive multi-turn exploits, leaving frontier models and tool-using agents vulnerable to data exfiltration and policy bypasses.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running hundreds of adaptive attack probes on every code update costs compute and slows releases. Automated grading scripts can also misjudge whether an attack truly succeeded.",
+          "technical": "Adaptive multi-turn adversarial swarms add CI/CD latency, verifier defects distort attack success rates, and offensive swarm optimizers carry dual-use misuse risks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/spec.json",
+            "startups-landscape/products/cybersecurity-safety/gray-swan/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Gray Swan crowdsources live attack discovery through public Arena challenges, turns those findings into automated multi-turn testers, and enforces live runtime checks.",
+          "technical": "Connects Arena crowd red-teaming telemetry to Shade autonomous attack swarms, Cygnal inline runtime classification, and citable pre-release safety audits.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Frontier AI labs gain citable evidence for regulators before model launches while enterprises block real agent misuse. Data platforms like Snowflake partner on deployment.",
+          "technical": "Provides audit-ready pre-release safety evaluations for frontier labs alongside Snowflake partner integrations and enterprise AI governance deployments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Gray Swan sells software subscriptions and expert red-teaming services out of model-safety and security budgets. Major expenses include security researchers, Arena contest prizes, and test compute.",
+          "technical": "Enterprise subscriptions plus expert red-team services (pricing undisclosed); cost structure covers research staff, Arena prize pools, and attack/classifier inference.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Public Arena competitions build brand trust with frontier labs while Snowflake partnerships reach enterprise buyers. No Gray Swan job openings appear in our database.",
+          "technical": "Arena community funnel, direct lab/enterprise sales, and Snowflake data-platform co-sell; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/gray-swan/canvas.json",
+            "expansion.sqlite#postings[company='Gray Swan']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS pairs Gray Swan's external attack tests with internal model-activation inspection so teams catch hidden deception before unsafe outputs leave the model.",
+          "technical": "Complements Shade/Cygnal by running `mech-trust-os` (`api.py` `/v1/glassbox/gauntlet`, `governance/compliance.py`, `mechanistic_receipt.py`) for internal SAE circuit checks and Ed25519 receipts.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "mech-trust-os/README.md",
+            "mech-trust-os/src/mech_trust_os/api.py",
+            "mech-trust-os/src/mech_trust_os/governance/compliance.py"
+          ],
+          "flagship_repo": "mech-trust-os",
+          "integration_mode": "complement",
+          "concrete_hook": "POST /v1/glassbox/gauntlet + compliance.py Ed25519 packet pairing Shade black-box attacks with internal SAE probes"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit false-positive rates on benign enterprise agent workflows, Cygnal runtime latency distributions, and contract pricing."
+    },
+    {
+      "entity_id": "d18-perplexity",
+      "name": "Perplexity",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-perplexity",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 12,
+        "themes": [
+          "T06",
+          "T11",
+          "T12"
+        ]
+      },
+      "layman_summary_plain": "Perplexity delivers source-cited answers across web search, company files, and premium datasets using multiple frontier models. It also sells search and sandbox tools for developer agents.",
+      "technical_summary_code": "Cited answer engine, Computer multi-model agent & Comet browser, Enterprise SSO/SCIM/no-training controls, Agent Search API, and Firecracker microVM sandboxes.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Manual research takes hours, and uncited AI summaries cannot be trusted in finance, law, or consulting. Developers also struggle to wire web search, models, and safe sandboxes together.",
+          "technical": "Unverified LLM answers fail regulated research workflows while fragmented enterprise file stacks and multi-tool agent plumbing slow developer builds.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Plausible-looking web citations can still misquote a source or point to deleted pages. Summarizers must also avoid leaking private company documents across employee permission lines.",
+          "technical": "Preventing unsupported citation claims, stale web indexes, and paraphrase leakage across permissioned internal data remains hard at low query latency.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Perplexity combines a live web index, multi-lab model routing, inline citations, and isolated code sandboxes. Enterprise tiers add access controls and a promise not to train on customer files.",
+          "technical": "Pairs inline-cited search retrieval with multi-lab model routing, Computer/Comet agent workflows, Firecracker microVM sandboxes, and Enterprise SSO/SCIM audit controls.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Analysts save research hours with clickable source links while developers rent search and sandbox execution per call. Twelve open jobs highlight rising focus on trust, security, and inference speed.",
+          "technical": "Published consumer/API pricing and enterprise adoption, backed by 12 SQLite postings across Offensive Security, Enterprise Trust & Governance, Inference, and Multimodal.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/canvas.json",
+            "expansion.sqlite#postings[company='Perplexity']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Users pay seventeen or one hundred sixty-seven dollars monthly on annual plans, while developers pay tiny fees per search or sandbox run. Model fees, web indexing, and publisher licenses drive costs.",
+          "technical": "Subscription + usage API ($17/mo Pro, $167/mo Max annual; $0.0025/web_search, $0.03/20m sandbox); costs span third-party model inference, crawling/indexing, and publisher content deals.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve research users pull Perplexity into finance and legal firms where central technology buyers purchase seats. Twelve open jobs span security, governance, and inference engineering.",
+          "technical": "Bottom-up Pro adoption, developer API onboarding, marketplaces, and enterprise sales; 12 postings in expansion.sqlite (T06, T11, T12).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Perplexity']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/perplexity/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "ContinualRL OS helps multi-model routing and search policies adapt to shifting web and user feedback without forgetting prior accuracy or bypassing signed safety checks.",
+          "technical": "Complements Perplexity's multi-model agent loop via `continual-rl-os` (`control_plane.py` ControlPlane, PolicyGraph, and `bt_reward_model.py`) for regression-safe policy updates.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "continual-rl-os/README.md",
+            "continual-rl-os/src/rl_os/control_plane.py",
+            "continual-rl-os/src/rl_os/alignment/bt_reward_model.py"
+          ],
+          "flagship_repo": "continual-rl-os",
+          "integration_mode": "complement",
+          "concrete_hook": "continual-rl-os ControlPlane + bt_reward_model.py gating search-router policy updates against regression"
+        }
+      },
+      "what_this_does_not_show": "Public price tables omit independent claim-by-claim citation error rates, enterprise net retention, and gross margins after third-party model fees."
+    },
+    {
+      "entity_id": "d18-futurehouse",
+      "name": "FutureHouse",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-futurehouse",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "research-agents",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "FutureHouse builds specialized AI science agents and open benchmarks to read, verify, and synthesize biology research papers faster than human literature reviews.",
+      "technical_summary_code": "PaperQA2 scientific retrieval, Robin multi-agent discovery workflow, LAB-Bench & BixBench evaluations, and Edison Scientific commercial agent platform.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Scientists cannot read and cross-check thousands of new biology papers fast enough. General chatbots underperform experts on real lab tasks and cannot be trusted claim by claim.",
+          "technical": "Literature overload slows hypothesis generation while general LLMs underperform expert biologists on LAB-Bench/BixBench tasks and hallucinate unsupported scientific claims.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Key scientific proof often lives inside charts, data tables, or behind paywalls that software agents cannot open. Using another AI model to grade claims can still introduce errors.",
+          "technical": "Claim-level verification struggles with figure/table evidence, publisher paywalls, claim-decomposition gaming, and verifier LLM hallucination.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/spec.json",
+            "startups-landscape/products/scientific-ai/futurehouse/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "FutureHouse pairs open scientific retrieval agents with published expert benchmarks and a commercial spinout platform. Its agents trace claims back to exact literature passages and data.",
+          "technical": "Combines PaperQA2 cited retrieval, Robin multi-agent discovery workflows, LAB-Bench/BixBench benchmarks, DISCO/Oxtal models, and the Edison Scientific platform.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Biotech and academic researchers save days of literature synthesis while gaining testable new hypotheses. Open benchmarks let outside teams compare science agents honestly.",
+          "technical": "Establishes open standardized evaluation baselines (LAB-Bench, BixBench) and accelerates hypothesis triage for academic labs and Edison Scientific biotech users.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "FutureHouse operates mainly on philanthropic research grants while its commercial arm Edison Scientific serves biotech teams. Costs go to scientists, compute, and partner lab validation.",
+          "technical": "Nonprofit philanthropic grants alongside commercial Edison Scientific platform operations (pricing undisclosed); costs span research staff, LLM compute, and wet-lab validation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Open-source releases like PaperQA2 and public benchmarks draw academic and biotech scientists in first. No FutureHouse job openings appear in our hiring database.",
+          "technical": "Open-source-led scientific adoption, self-serve tools, and Edison Scientific commercial outreach; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/futurehouse/canvas.json",
+            "expansion.sqlite#postings[company='FutureHouse']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS audits the internal reasoning signals behind agent-written science summaries and seals verified source-to-claim certificates in a tamper-evident ledger.",
+          "technical": "Downstream audit layer via `mech-trust-os` (`api.py` `/v1/glassbox/govern`, `mechanistic_receipt.py` MerkleAuditVault) verifying internal grounding vs. unsupported claim generation.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "mech-trust-os/README.md",
+            "mech-trust-os/src/mech_trust_os/api.py",
+            "mech-trust-os/src/mech_trust_os/kernel/mechanistic_receipt.py"
+          ],
+          "flagship_repo": "mech-trust-os",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "mech-trust-os /v1/glassbox/govern + MerkleAuditVault sealing PaperQA2/Robin claim-verification receipts"
+        }
+      },
+      "what_this_does_not_show": "Public records omit Edison Scientific commercial pricing, paying customer counts, and independent wet-lab conversion rates of agent-generated hypotheses."
+    },
+    {
+      "entity_id": "d18-cortical-labs",
+      "name": "Cortical Labs",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-cortical-labs",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Cortical Labs grows living human brain cells on silicon microchips so researchers can program biological neural networks through normal software code.",
+      "technical_summary_code": "CL1 silicon-MEA biological compute hardware, Biological Intelligence OS, HIVE multi-unit clusters, and Cortical Cloud Python SDK remote wetware access.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Building and keeping living neuron cultures alive takes specialized wet labs and years of setup. Drug researchers and AI teams also seek more energy-efficient, human-relevant neural testbeds.",
+          "technical": "Biological neural culture labs are costly and hard to reproduce while silicon AI lacks low-energy biological learning substrates and functional human neuron disease models.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Living cell cultures vary widely and eventually die, making results hard to repeat outside the original lab. Smart computer decoders can also mask how much the cells actually learned.",
+          "technical": "Culture mortality, biological yield noise across 60+ cultures, decoder-vs-culture attribution ambiguity, and missing whole-enclosure energy meters challenge wetware benchmarks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/spec.json",
+            "startups-landscape/products/scientific-ai/cortical-labs/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Cortical Labs places stem-cell neurons onto electrode chips inside life-support units and exposes them remotely over cloud software with Python tools.",
+          "technical": "Pairs the CL1 silicon-MEA enclosure and Biological Intelligence OS with HIVE multi-unit racks and remote Cortical Cloud Python SDK access.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Neuroscience labs can test living human neuron responses without building a dedicated wetware facility. Data center and corporate partners like DayOne and Reply are exploring early pilots.",
+          "technical": "Enables remote wetware experimentation for neuroscience and drug labs, with reported pilot interest from DayOne data centers and Reply corporate innovation teams.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Revenue combines hardware-plus-service units, cloud subscriptions, and research grants. Operating costs center on growing stem-cell cultures, electrode chips, and round-the-clock unit care.",
+          "technical": "Hardware-plus-service CL1 sales, Cortical Cloud subscriptions, and grants (pricing undisclosed); costs span stem-cell neuron culture, MEA silicon, and cloud unit operations.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Published research papers draw academic and drug-discovery scientists while self-serve cloud access lowers entry friction. No Cortical Labs roles appear in our database.",
+          "technical": "Direct research sales, Cortical Cloud self-serve SDK, and innovation partnerships; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/scientific-ai/cortical-labs/canvas.json",
+            "expansion.sqlite#postings[company='Cortical Labs']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "WorldAction OS acts as a strict shadow-mode safety referee so experimental biological controllers never command physical hardware without verified safety bounds and human approval.",
+          "technical": "Upstream/shadow safety gate via `worldaction-os` (`glassbox_gate.py`, `wam.py`, `server.py`), keeping `physical_execution_authorized = false` while logging SHA-256 chained evaluation receipts.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "worldaction-os/README.md",
+            "worldaction-os/worldaction/glassbox_gate.py",
+            "worldaction-os/worldaction/server.py"
+          ],
+          "flagship_repo": "worldaction-os",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "worldaction-os glassbox_gate.py evaluate_preactuator_wam_gate() shadow-mode lock with SHA-256 audit chain"
+        }
+      },
+      "what_this_does_not_show": "Thin public evidence omits independent multi-lab wetware replication rates, whole-enclosure energy comparisons vs. silicon, and hardware unit pricing."
+    },
+    {
+      "entity_id": "d19-graphcore",
+      "name": "Graphcore",
+      "domain_id": "D19",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-exhaustive-graphcore",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "sovereign-scientific",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 3,
+        "themes": [
+          "T08"
+        ]
+      },
+      "layman_summary_plain": "Graphcore built custom AI processors and software compilers and was acquired by SoftBank to give the group its own internal chip and compiler team.",
+      "technical_summary_code": "SoftBank-owned AI silicon, systems, and Poplar compiler/runtime engineering organization, building on legacy IPU/Bow-2000 systems and Arm numerics collaboration.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Large technology groups building huge data centers face steep reliance on outside graphics chip suppliers. Power limits and huge model memory demands require tighter chip-and-software design.",
+          "technical": "SoftBank AI-infrastructure ambitions face external GPU supply dependence, cluster power ceilings, and memory-bandwidth constraints on large model workloads.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Designing new silicon and mature compilers across six global engineering hubs takes years and vast budgets. Proving software speed gains stay fair across model versions is also difficult.",
+          "technical": "Next-step chip tape-outs, post-silicon validation, and compiler maturity across an undisclosed post-acquisition roadmap carry heavy multi-year execution risk.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/graphcore/spec.json",
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Graphcore pairs experienced processor architects, firmware builders, and compiler engineers inside SoftBank alongside sister chip designer Arm to build an in-house compute stack.",
+          "technical": "Combines legacy IPU/Poplar SDK systems know-how with an undisclosed follow-on silicon and software roadmap plus model compression/numerics research alongside Arm.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "An owned chip and compiler organization lowers long-term reliance on external hardware vendors for SoftBank projects. Three open jobs focus on post-silicon validation, performance, and firmware.",
+          "technical": "Provides SoftBank Group captive silicon/compiler capacity; 3 T08 postings in expansion.sqlite (Director Post-Silicon Validation, Principal AI Performance Engineer, Principal UEFI Firmware).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json",
+            "expansion.sqlite#postings[company='Graphcore']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "As an acquired subsidiary, Graphcore does not publish external pricing or revenue figures. SoftBank Group funds engineering centers, new chip designs, and legacy system support.",
+          "technical": "Captive subsidiary inside SoftBank Group (external revenue model not stated); costs cover multi-site engineering (expanding in Bengaluru), tape-outs, and Poplar support.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Internal deployment feeds SoftBank data center projects rather than open commercial sales. Hiring in our database centers on chip validation, performance tuning, and low-level firmware.",
+          "technical": "Captive SoftBank infrastructure and Arm co-design pipeline; 3 T08 postings in expansion.sqlite confirm active post-silicon and AI performance engineering hiring.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Graphcore']",
+            "startups-landscape/products/ai-hardware/graphcore/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference provides a neutral testbench that measures real cluster training output, checkpoint recovery, and serving speed before hardware choices lock in.",
+          "technical": "Pairs with `llm-training-inference` (`elastic_ckpt/goodput.py`, `control_plane/server.py`, `adapters/pytorch_fsdp_adapter.py`) to benchmark accelerator compiler/runtime goodput cleanly.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "llm-training-inference/README.md",
+            "llm-training-inference/elastic_ckpt/goodput.py",
+            "llm-training-inference/control_plane/server.py"
+          ],
+          "flagship_repo": "llm-training-inference",
+          "integration_mode": "complement",
+          "concrete_hook": "llm-training-inference elastic_ckpt/goodput.py ClusterSpec + control_plane/server.py FSDP/serving qualification gate"
+        }
+      },
+      "what_this_does_not_show": "Thin post-acquisition public records disclose neither future chip specs, tape-out schedules, nor internal SoftBank hardware delivery commitments."
+    },
+    {
+      "entity_id": "d19-quadric",
+      "name": "Quadric",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-quadric",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "edge-ai",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 1,
+        "themes": [
+          "T08"
+        ]
+      },
+      "layman_summary_plain": "Quadric licenses programmable AI processor designs and compilers to chipmakers. Cars, printers, and edge devices can then run new AI models via software updates.",
+      "technical_summary_code": "Chimera GPNPU programmable processor IP cores (ASIL-ready), chiplet scaling, C++ model-lowering compiler, and DevStudio online evaluation.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Physical chips take years to design and lock down, while AI models change every few months. Device makers also struggle with separate math blocks and mismatched software toolchains.",
+          "technical": "Fixed-function NPUs go obsolete across multi-year SoC tape-out cycles while fragmented NPU/DSP/CPU blocks and toolchains delay edge AI products.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/quadric/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Supporting any future AI model in software costs extra chip area and power compared to single-purpose circuits. Compilers can also silently push unsupported math back onto slow host processors.",
+          "technical": "Balancing GPNPU programmability overhead (die area/watts) against fixed-function NPUs while preventing silent compiler fallback to host CPUs across model churn is hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/quadric/spec.json",
+            "startups-landscape/products/ai-hardware/quadric/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Quadric builds one unified processor core whose compiler turns AI graphs directly into fast native code. Chipmakers license the design and ship future models through software updates.",
+          "technical": "Licenses Chimera GPNPU processor IP (with automotive ASIL-ready options), multicore scaling, a compiler lowering models to C++, and DevStudio evaluation tools.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/quadric/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Automotive and office-equipment chipmakers avoid billion-dollar chip redesigns when new AI models arrive. Named customers include Denso, Kyocera, and Tier Four.",
+          "technical": "Reported intellectual-property licensees across automotive and edge SoCs (DENSO, TIER IV, Kyocera) avoid silicon respins and unify NPU/DSP programming.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/quadric/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Quadric charges upfront chip-design license fees plus per-chip royalties when partners ship products. Expenses go to processor architects, compiler engineers, and test chips.",
+          "technical": "IP licensing plus per-unit silicon royalties (contract rates undisclosed); costs center on architecture/verification staff, compiler porting, and FPGA/test silicon.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/quadric/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to automotive and edge chipmakers pair with self-serve online model testing. One open job in our database seeks a chip logic design engineer.",
+          "technical": "Direct semiconductor licensing sales plus DevStudio online evaluation; 1 T08 posting (`SoC RTL Design Engineer`) in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Quadric']",
+            "startups-landscape/products/ai-hardware/quadric/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference verifies that updated AI models still hit speed and output-accuracy targets after compilation before edge chipmakers freeze software updates.",
+          "technical": "Complements Chimera compiler porting via `llm-training-inference` (`eval_router/rollback.py`, `control_plane/server.py`, `adapters/github_ci_gate.py`) for regression-safe model lowering.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "llm-training-inference/README.md",
+            "llm-training-inference/eval_router/rollback.py",
+            "llm-training-inference/adapters/github_ci_gate.py"
+          ],
+          "flagship_repo": "llm-training-inference",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "llm-training-inference adapters/github_ci_gate.py + eval_router/rollback.py checking post-compile model accuracy"
+        }
+      },
+      "what_this_does_not_show": "Published licensee logos omit per-chip royalty schedules, real-world compiler fallback rates on newer transformers, and customer production volume timelines."
+    },
+    {
+      "entity_id": "d19-cornelis-networks",
+      "name": "Cornelis Networks",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-cornelis-networks",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "cluster-fabric",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Cornelis Networks builds high-speed network adapters, switches, and software fabrics so big AI and science clusters stop sitting idle waiting on data.",
+      "technical_summary_code": "CN5000 400G and CN6000 800G Omni-Path SuperNICs/switches, OPX software stack, and announced Active Compute Fabric with in-network collective acceleration.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Slow network traffic leaves expensive graphics chips and processors sitting idle across large clusters. Buyers also want an alternative to single-vendor InfiniBand networking.",
+          "technical": "Network congestion stalls distributed training and HPC codes while single-vendor InfiniBand lock-in constrains data-center procurement and collective communication scaling.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Small lab tests often hide severe traffic jams that only appear across thousands of linked servers. Live measurement probes can also disturb the very workloads they monitor.",
+          "technical": "Proving congestion-free tail performance at full cluster scale requires synchronized counters, non-intrusive telemetry, and broad OEM/collective-library qualification.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/spec.json",
+            "startups-landscape/products/ai-hardware/cornelis-networks/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Cornelis pairs custom four-hundred-gigabit and eight-hundred-gigabit network chips with an open software stack. Its newer fabric aims to perform collective math directly inside network switches.",
+          "technical": "Combines CN5000 400G / CN6000 800G Omni-Path SuperNICs and switches with the OPX stack and announced in-network collective compute acceleration.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "National labs and university supercomputing centers gain higher cluster utilization and a second network supplier. Server makers like Dell, Lenovo, and Supermicro integrate the hardware.",
+          "technical": "Deployed at HPC centers (LLNL, GWDG) with server OEM integration (Dell, Lenovo, Supermicro) offering an InfiniBand alternative for AI and science clusters.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Cornelis earns revenue selling network cards, switches, and cables through server makers and direct cluster bids. Design tape-outs, hardware manufacturing, and partner testing drive costs.",
+          "technical": "Hardware sales (CN5000/CN6000 adapters, switches, cabling; pricing undisclosed); cost drivers include NIC/switch ASIC tape-outs, supply chain, and OEM qualification.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Server maker partnerships and government procurement deals drive cluster sales alongside direct outreach. No Cornelis Networks openings appear in our hiring database.",
+          "technical": "OEM partner channels (Dell, Lenovo, Supermicro), public HPC procurement, and direct enterprise sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/cornelis-networks/canvas.json",
+            "expansion.sqlite#postings[company='Cornelis Networks']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference models how network slowdowns and server failures cut useful cluster training time before operators commit to a fabric design.",
+          "technical": "Complements OPX/CN5000 fabric sizing via `llm-training-inference` (`elastic_ckpt/goodput.py`, `arena/run_chaos.py`, `benchmarks/run_benchmarks.py`) linking collective comms to cluster goodput.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "llm-training-inference/README.md",
+            "llm-training-inference/elastic_ckpt/goodput.py",
+            "llm-training-inference/arena/run_chaos.py"
+          ],
+          "flagship_repo": "llm-training-inference",
+          "integration_mode": "complement",
+          "concrete_hook": "llm-training-inference elastic_ckpt/goodput.py + arena/run_chaos.py modeling fabric congestion impact on training goodput"
+        }
+      },
+      "what_this_does_not_show": "Public deployments omit head-to-head multi-thousand-node language-model training benchmarks vs. InfiniBand, component pricing, and eight-hundred-gigabit volume ship dates."
+    },
+    {
+      "entity_id": "d19-upscale-ai",
+      "name": "Upscale AI",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-upscale-ai",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "cluster-fabric",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Upscale AI is building open network switches and control software so data centers can link mixed AI chips into one unified cluster without vendor lock-in.",
+      "technical_summary_code": "SkyFabriX 115.2 Tbps scale-up switch ASIC, scale-up trays, Spectrum-X scale-out systems, and SkyOS/SkyCMD open-SAI network operating software.",
+      "questions": {
+        "q1_problem": {
+          "plain": "General office networks choke AI clusters, while proprietary chip-to-chip links trap buyers with one silicon vendor. Operators also struggle to stitch separate scale-up and cluster switches together.",
+          "technical": "Proprietary scale-up interconnects lock AI factories to single GPU vendors while operators must manually integrate disparate scale-up and scale-out network layers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Mixing different chip brands on one open fabric risks rare protocol bugs that corrupt model training state. Peak bandwidth claims also hide slowdowns on tiny sync messages.",
+          "technical": "Cross-protocol edge cases, small-message tail latency, shared-cluster congestion, and missing device telemetry complicate heterogeneous scale-up fabric qualification.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/spec.json",
+            "startups-landscape/products/ai-hardware/upscale-ai/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Upscale AI pairs a high-capacity scale-up switch chip with open network operating software. Operators manage both rack-level chip links and cluster-wide traffic as one system.",
+          "technical": "Integrates the SkyFabriX 115.2 Tbps scale-up switch ASIC and trays with Spectrum-X scale-out and SkyOS/SkyCMD software exposing open SAI interfaces.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cloud builders gain freedom to mix different accelerators inside one cluster with smaller networking teams. General availability is currently targeted for early twenty-twenty-seven.",
+          "technical": "Targets higher accelerator utilization and multi-vendor silicon optionality for neoclouds and hyperscalers, currently in early-access joint validation ahead of early-2027 GA.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Planned revenue blends switch hardware, service support, and software licenses. Switch chip development, manufacturing, and systems engineering drive heavy upfront spending.",
+          "technical": "Planned hardware sales, hardware-plus-service, and software licensing (no signed pricing/payment disclosed yet); costs center on switch ASIC tape-outs, manufacturing, and silicon/NOS teams.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales and partner programs engage cloud builders and accelerator makers during early validation trials. No Upscale AI postings appear in our hiring database.",
+          "technical": "Direct neocloud/hyperscaler engineering engagements and accelerator ecosystem partnerships; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/upscale-ai/canvas.json",
+            "expansion.sqlite#postings[company='Upscale AI']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Inference North Star provides a neutral traffic router and hardware probe that checks mixed-chip workloads while clearly separating live server metrics from modeled silicon estimates.",
+          "technical": "Pairs with `inference-north-star` (`gateway_proxy.py`, `hardware_probe.py`, `federation_contract.py`) to test disaggregated mixed-chip routing under explicit silicon-verification flags.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "inference-north-star/README.md",
+            "inference-north-star/gateway_proxy.py",
+            "inference-north-star/hardware_probe.py"
+          ],
+          "flagship_repo": "inference-north-star",
+          "integration_mode": "complement",
+          "concrete_hook": "inference-north-star gateway_proxy.py + hardware_probe.py qualifying mixed-chip traffic across open scale-up fabrics"
+        }
+      },
+      "what_this_does_not_show": "Early-access materials provide no signed customer orders, independent SkyFabriX multi-vendor collective latency benchmarks, or unit pricing."
+    },
+    {
+      "entity_id": "d19-rebellions",
+      "name": "Rebellions",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-rebellions",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Rebellions builds complete AI serving chips, servers, and open-source-compatible compiler software to run production models at lower power inside customer data centers.",
+      "technical_summary_code": "ATOM and chiplet Rebel100 inference NPUs packaged in RebelCard/Server/POD systems with Kubernetes, vLLM, and Triton compiler integration.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Graphics chip servers cost too much and consume too much electricity for steady AI serving. Many telecoms and sovereign buyers also need private on-site chips outside tight supply queues.",
+          "technical": "GPU inference capex/power budgets strain production economics while data-sovereign enterprises and telcos face long GPU waitlists and steep integration costs for alternative NPUs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Compiler updates can quietly alter model answers, and splitting tasks across chips creates tricky cache transfer delays. Private customer data also limits open apples-to-apples benchmarking.",
+          "technical": "Compiler lowering changes risk output drift, disaggregated prefill/decode adds KV-transfer failure modes, and synthetic replays miss bursty production cache traffic.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/spec.json",
+            "startups-landscape/products/ai-hardware/rebellions/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Rebellions ships a full stack from custom inference chips up to server racks, wired directly into popular serving tools like Kubernetes and Triton.",
+          "technical": "Delivers ATOM and chiplet Rebel100 NPUs across RebelCard/Server/Rack/POD systems paired with its compiler/runtime integrating vLLM, Triton, Kubernetes, and OpenShift.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Telecom carriers and national AI programs gain lower-power serving hardware that fits standard software tools. Named deployments include South Korea's largest wireless carrier.",
+          "technical": "Named telco, cloud, and enterprise customers (SK Telecom, ai& Tokyo, L&F) validate commercial non-GPU inference adoption for on-premises and sovereign workloads.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Rebellions sells inference accelerator hardware and full rack systems alongside support services. Advanced chip design, stacked memory, chiplet packaging, and rack assembly drive costs.",
+          "technical": "Hardware sales and hardware-plus-service contracts (pricing undisclosed); cost structure centers on advanced-node foundry runs, HBM/chiplet packaging, and rack integration.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct telecom and government sales pair with open-source serving tool compatibility to ease software migration. No Rebellions postings appear in our hiring database.",
+          "technical": "Direct enterprise/telco sales, government AI procurement, partners, and open-source vLLM/Triton compatibility; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/rebellions/canvas.json",
+            "expansion.sqlite#postings[company='Rebellions']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "InferLens Bench tests Rebellions servers side by side against existing graphics chip clusters for first-word delay, steady token speed, and automatic failover.",
+          "technical": "Complements Rebellions migration via `inferlens-bench` (`profiler.py` TTFT/ITL SSE profiler, `router.py` 3-state circuit breaker, `kv_model.py`) under matched OpenAI workloads.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "inferlens-bench/README.md",
+            "inferlens-bench/src/inferlens_bench/router.py",
+            "inferlens-bench/src/inferlens_bench/profiler.py"
+          ],
+          "flagship_repo": "inferlens-bench",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "inferlens-bench profiler.py TTFT/ITL p95/p99 comparison + router.py CircuitBreaker failover across NPU vs. GPU pools"
+        }
+      },
+      "what_this_does_not_show": "Public customer announcements omit independent Rebel100 vs. graphics-chip token-per-watt benchmarks, card/rack pricing, and compiler coverage across long-context models."
+    },
+    {
+      "entity_id": "d19-positron",
+      "name": "Positron",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-positron",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Positron builds memory-heavy AI inference servers designed to deliver far more language tokens per dollar and per watt than NVIDIA systems, with drop-in software endpoints.",
+      "technical_summary_code": "Atlas 8-accelerator server with OpenAI-compatible Model Manager plus 2027 roadmap Asimov LPDDR chip and Titan 18.4 TB memory systems.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Serving large language models on standard graphics chips costs too much per answer and hits facility power caps. Giant models also need massive memory pools.",
+          "technical": "Memory-bandwidth and capacity limits on standard GPUs cap tokens per dollar and per megawatt in power-constrained data centers running long-context models.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Claiming higher speed per watt means little unless real customer models run cleanly and power meters measure the whole rack. Scaling custom chips and massive memory systems is also risky.",
+          "technical": "Requires proving model compatibility across Hugging Face releases, optimizing prefill/decode placement, and delivering upcoming Asimov/Titan memory silicon on schedule.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/spec.json",
+            "startups-landscape/products/ai-hardware/positron/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Positron pairs US-assembled inference servers with a drop-in software layer so teams keep using standard model endpoints without rewriting code.",
+          "technical": "Ships Atlas 8-accelerator servers with an OpenAI-compatible Model Manager today while developing LPDDR-based Asimov silicon and multi-terabyte Titan racks for 2027.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Power-limited data centers can serve more paying AI users inside the exact same building electricity budget. Oracle cloud and General Compute are reported customers.",
+          "technical": "Named deployments with Oracle OCI and neocloud General Compute validate early commercial interest in memory-centric alternatives to GPU inference racks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Positron sells inference servers, full rack integrations, and twenty-four-hour hardware support. Chip tape-outs, memory components, US assembly, and field support drive costs.",
+          "technical": "Hardware sales and hardware-plus-service support (pricing undisclosed); cost structure covers custom silicon tape-out, memory/boards, US system assembly, and field deployment.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct sales to major clouds and neocloud providers pair with partner cloud consumption for developers. No Positron job openings appear in our database.",
+          "technical": "Direct hyperscaler/neocloud sales and partner cloud marketplaces (OCI, General Compute); 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/positron/canvas.json",
+            "expansion.sqlite#postings[company='Positron']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference checks whether Positron's serving endpoints match reference accuracy, latency limits, and rollback rules before live traffic switches over.",
+          "technical": "Complements Atlas/Titan qualification via `llm-training-inference` (`control_plane/server.py` OpenAI proxy guardrails, `eval_router/slo.py`, `eval_router/rollback.py`).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "llm-training-inference/README.md",
+            "llm-training-inference/control_plane/server.py",
+            "llm-training-inference/eval_router/slo.py"
+          ],
+          "flagship_repo": "llm-training-inference",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "llm-training-inference eval_router/slo.py + rollback.py validating OpenAI-compatible Atlas serving endpoints"
+        }
+      },
+      "what_this_does_not_show": "Public claims omit independent rack-level power measurements, Atlas unit pricing, and verification of 2027 Asimov/Titan chip delivery milestones."
+    },
+    {
+      "entity_id": "d20-decagon",
+      "name": "Decagon",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-decagon",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "customer-service-resolution",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 20,
+        "themes": [
+          "T03",
+          "T10",
+          "T11",
+          "T12"
+        ]
+      },
+      "layman_summary_plain": "Decagon builds customer-support AI agents across chat, email, and voice where support managers write operating rules in plain English. It deploys dedicated engineers to wire agents into company backends.",
+      "technical_summary_code": "Natural-language Agent Operating Procedures (AOPs), in-house Arcus/Alto post-trained models for omnichannel chat/email/duplex-voice resolution, plus governed backend actions.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Human support queues are expensive and slow, while older chatbots merely route tickets instead of solving them. Changing bot rules usually waits on engineering sprints.",
+          "technical": "High-volume support teams face high cost-per-contact and slow rule iteration when every CX policy update requires engineering sprints across fragmented chat, email, and voice bots.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "An agent can sound polite while closing a ticket without actually fixing the customer's account. Policy changes and duplicate actions also create silent billing or support errors.",
+          "technical": "Preventing false resolutions, duplicate/wrong-account mutations, cherry-picked easy-ticket metrics, and policy drift across omnichannel voice/chat backends is operationally hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Support leaders write plain-language operating procedures that Decagon turns into live actions across company tools. Specialized internal models handle voice turn-taking and strict policy adherence.",
+          "technical": "Pairs natural-language Agent Operating Procedures with enterprise API actions, human escalation, testing/analytics, and specialized in-house Arcus and Alto post-trained models.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Consumer brands like Duolingo, Notion, and Block cut wait times while gaining round-the-clock issue resolution. Twenty open jobs center heavily on deployment engineers and agent product managers.",
+          "technical": "Named enterprise customers (Duolingo, Notion, Substack, Block, Deutsche Telekom, Avis) and 20 SQLite postings led by Agent Deployment Engineers and Agent Product Managers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/canvas.json",
+            "expansion.sqlite#postings[company='Decagon']"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Decagon sells custom enterprise contracts priced either per incoming conversation or higher per fully resolved issue. Conversation compute, model training, and deployment staff drive expenses.",
+          "technical": "Custom usage-based or per-resolution pricing (no charge on escalations; exact rates private); cost structure spans inference, 500B+ RL model training, and deployment engineers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct enterprise sales target customer-experience heads replacing outsourcing budgets, backed by embedded deployment teams. Twenty open roles span multilingual deployment and orchestration.",
+          "technical": "Direct enterprise CX sales supported by forward-deployed Agent Deployment Engineers; 20 postings in expansion.sqlite across T03, T10, T11, and T12.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Decagon']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/decagon/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh monitors live support agent runs with trace logs and spend caps. Automated evaluation loops keep policy drift from silently slipping into customer accounts.",
+          "technical": "Complements Decagon's AOP runtime via `ai-platform-mesh` (`orchestrator.py` W3C traceparent, `eval_suite.py`, `finops.py` tenant caps) for independent resolution auditing.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-platform-mesh/README.md",
+            "ai-platform-mesh/src/platform_mesh/orchestrator.py",
+            "ai-platform-mesh/src/platform_mesh/eval_suite.py"
+          ],
+          "flagship_repo": "ai-platform-mesh",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "ai-platform-mesh orchestrator.py W3C traceparent + eval_suite.py auditing AOP ticket-resolution outcomes"
+        }
+      },
+      "what_this_does_not_show": "Public customer stories omit independent repeat-contact rates after AI ticket closure, custom per-resolution fee levels, and gross margins."
+    },
+    {
+      "entity_id": "d20-glean",
+      "name": "Glean",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-glean",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 4,
+        "themes": [
+          "T11"
+        ]
+      },
+      "layman_summary_plain": "Glean connects over two hundred workplace apps into one permission-checked search and agent platform. Employees get answers grounded strictly in files they are already allowed to see.",
+      "technical_summary_code": "275+ permission-aware SaaS connectors, Enterprise Graph of people/content/activity, workplace search/Assistant, and multi-model enterprise agents.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Workers waste hours hunting for answers across hundreds of workplace tools. Generic AI chatbots lack company context and risk exposing restricted documents to the wrong staff.",
+          "technical": "Knowledge sprawl across 200+ SaaS apps starves enterprise AI of context while strict source-system ACL enforcement is mandatory on every read and agent action.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Derived summaries can accidentally leak private salary or deal details if access rules lag behind source tools. Outdated or conflicting internal docs also mislead confident answers.",
+          "technical": "Preventing derived-content ACL leakage, connector permission drift, and plausible citations from stale or contradictory corporate files across 275+ integrations is hard.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Glean builds an enterprise graph linking documents, people, and daily work across connected apps. Search, assistants, and coworkers obey source permissions and let buyers choose models.",
+          "technical": "Maintains 275+ permission-aware connectors feeding an Enterprise Graph that powers search, Assistant, and cross-app AI coworkers with model choice and usage controls.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Large organizations save employee hours across every department while replacing scattered point AI tools. Glean reports three hundred million dollars in annual recurring revenue.",
+          "technical": "Reported $300M ARR and named enterprise accounts (Booking.com, SafetyCulture) validate central CIO adoption of permission-checked workplace search and agents.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Glean sells annual platform subscriptions directly to corporate technology and AI budgets without public price lists. Building connectors, search ranking, and inference compute drive expenses.",
+          "technical": "Enterprise platform subscriptions (custom pricing); cost structure centers on 275+ connector maintenance, search/graph indexing compute, and model inference.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct enterprise sales and partners sell centrally to technology chiefs. Four open jobs in our database target field engineers, evaluation builders, solutions engineers, and enablement leads.",
+          "technical": "Direct CIO enterprise sales and partner channels; 4 T11 postings in expansion.sqlite (Forward Deployed Engineer, Data/Evals Engineer, Enterprise Solutions, Product Enablement).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Glean']",
+            "startups-landscape/products/ai-agents-developer-infrastructure/glean/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform adds strict graduation gates and signed compliance archives before workplace agents move from reading company files to taking real business actions.",
+          "technical": "Complements Glean's workplace actions via `agentic-enterprise-platform` (`autonomy_graduation.py` L0-L4 SoD/kill-switch checks and `audit_export/bundle.py` signed SOX/SOC 2 evidence packs).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "agentic-enterprise-platform/README.md",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/autonomy_graduation.py",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/audit_export/bundle.py"
+          ],
+          "flagship_repo": "agentic-enterprise-platform",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "autonomy_graduation.py L0-L4 SoD gate + audit_export/bundle.py signed ZIP archive for enterprise Glean agents"
+        }
+      },
+      "what_this_does_not_show": "Reported revenue totals omit independent permission-leak audit logs, per-seat enterprise discounts, and agent-action vs. search usage splits."
+    },
+    {
+      "entity_id": "d20-dust",
+      "name": "Dust",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-dust",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Dust creates shared workspaces where sales, support, and operations teams build custom AI agents together from the same company knowledge under central permissions.",
+      "technical_summary_code": "Multiplayer AI workspaces (Pods/Spaces), no-code agent builder with MCP and data connectors, scheduled multi-agent workflows, and SCIM/audit/cost controls.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Personal chat windows lock useful prompts inside one employee's history so teammates start over from scratch. Meanwhile, company context stays scattered while technology teams demand spending and data controls.",
+          "technical": "Single-player AI chats prevent cross-team workflow handoffs across Slack/CRM/docs while shadow individual subscriptions create governance and spend blind spots.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Shared agent spaces can expose restricted customer notes through summaries or mix up two client records. Teammates also stop using shared bots if correcting mistakes takes too long.",
+          "technical": "Preventing restricted-source summary leakage, entity-identity mixups, stale context, and high receiver correction overhead across team handoffs is challenging.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Dust gives non-technical operators a no-code builder connected to company apps and shared team spaces. Everyone works from one governed tool with model choice and usage tracking.",
+          "technical": "Unites shared Pods/Spaces, a no-code skill/tool agent builder with MCP connectors, scheduled multi-agent workflows, and enterprise SCIM/audit/cost analytics.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Sales, support, and operations staff automate repeatable handoffs in one place instead of buying separate personal chatbots. Fast-growing software firms like Clay and Vanta publish customer stories.",
+          "technical": "Consolidates team AI workflows and spend across GTM-heavy accounts (Clay, Profound, Vanta) with clear public pricing and enterprise data residency.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Teams start free and upgrade to monthly plans at twenty-four or one hundred twenty euros per seat, plus pay-per-credit usage. Third-party model costs and connector engineering drive expenses.",
+          "technical": "Subscription + credit usage (0 EUR Free, 24 EUR Pro, 120 EUR Max per seat/mo yearly; $0.01/credit programmatic); costs stem from pass-through inference, connectors, and security residency.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Team operators adopt self-serve online first, then expand into company-wide enterprise deals and partners. No Dust job openings appear in our hiring database.",
+          "technical": "Self-serve GTM/ops team wedge expanding to central IT contracts and partner channels; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/dust/canvas.json",
+            "expansion.sqlite#postings[company='Dust']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform separates safe draft recommendations from high-stakes actions and logs every cross-team agent handoff inside a tamper-proof audit bundle.",
+          "technical": "Complements Dust's Pods/Spaces via `agentic-enterprise-platform` (`autonomy_graduation.py` L1-L4 promotion checks and `audit_export/bundle.py` deterministic CASE/PERIOD archives).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "agentic-enterprise-platform/README.md",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/autonomy_graduation.py",
+            "agentic-enterprise-platform/agentic-businesses/agentic_domain_sdk/audit_export/bundle.py"
+          ],
+          "flagship_repo": "agentic-enterprise-platform",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "autonomy_graduation.py L1->L4 gate + audit_export/bundle.py sealing multiplayer Dust workflow handoffs"
+        }
+      },
+      "what_this_does_not_show": "Published Euro price tiers and customer stories omit cross-team handoff error rates, annual recurring revenue, and net credit gross margins."
+    },
+    {
+      "entity_id": "d20-crewai",
+      "name": "CrewAI",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-crewai",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "agent-builder-infrastructure",
+      "problem_type_id": "data-and-ai-plumbing",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "CrewAI offers a popular open-source framework for building multi-agent teams plus a governed enterprise runtime that runs safely inside customer cloud environments.",
+      "technical_summary_code": "MIT-licensed Crews/Flows Python framework, Studio visual editor, and AMP enterprise control plane (RBAC, PII redaction, tracing, VPC deployment, and FDE onboarding).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Many company agent pilots stall before production because every team has to rebuild hosting, logging, and security checks by hand. Compliance teams block agents lacking strict access controls.",
+          "technical": "Agent prototypes stall on missing runtime orchestration, tracing, SSO/RBAC, PII redaction, and continuous post-launch evaluation loops.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Multi-step agent workflows can report success even when an automated final check missed a real mistake. Malicious text inside external tools can also hijack agent behavior.",
+          "technical": "Unverified final-state judges, brittle task contracts, indirect prompt injection via tools, and agent/policy version drift undermine production reliability.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/spec.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Developers prototype quickly in open-source code or a visual builder. Teams then deploy into CrewAI's managed control plane inside their private cloud with guardrails and tracing.",
+          "technical": "Bridges its MIT-licensed Crews/Flows framework and Studio visual editor to the AMP platform (deployment, tracing, guardrails, private tool registries, RBAC, VPC/on-prem hosting).",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Platform teams avoid building custom agent infrastructure from scratch while keeping models and data inside company walls. Global consultancies like PwC and IBM build client solutions on top.",
+          "technical": "Accelerates pilot-to-production timelines with model-neutral private hosting and consulting ecosystem reach (PwC, IBM).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "CrewAI provides a free basic cloud tier alongside custom enterprise contracts and paid onboarding by deployed engineers. Maintainers, field engineers, and cloud hosting drive expenses.",
+          "technical": "Freemium cloud execution (50 runs/mo Free, custom Enterprise overages) plus a-la-carte FDE onboarding and training; costs span framework/FDE engineers and tracing compute.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Open-source developer adoption feeds enterprise platform upgrades, consulting partners, and marketplaces. No CrewAI job postings appear in our database.",
+          "technical": "Open-source-led developer funnel, self-serve cloud, direct enterprise sales with 45-day FDE onboardings, and GSI partners; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/crewai/canvas.json",
+            "expansion.sqlite#postings[company='CrewAI']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh connects CrewAI workflows to an end-to-end safety, budget, and trace control plane with independent evaluation checks across every hop.",
+          "technical": "Pairs with `ai-platform-mesh` (`orchestrator.py`, `auth.py`, `replay.py`, `eval_suite.py`) to supply multi-hop W3C tracing, tenant rate limits, and regression replay for CrewAI flows.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-platform-mesh/README.md",
+            "ai-platform-mesh/src/platform_mesh/orchestrator.py",
+            "ai-platform-mesh/src/platform_mesh/replay.py"
+          ],
+          "flagship_repo": "ai-platform-mesh",
+          "integration_mode": "complement",
+          "concrete_hook": "ai-platform-mesh orchestrator.py + replay.py adding multi-hop W3C tracing and regression replay to CrewAI Flows"
+        }
+      },
+      "what_this_does_not_show": "Logo partnerships and open-source adoption omit paid enterprise runtime contract values, field-engineering service margins, and verified enterprise production success rates."
+    },
+    {
+      "entity_id": "d20-calypsoai",
+      "name": "CalypsoAI",
+      "domain_id": "D20",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-calypsoai",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "ai-model-agent-security",
+      "problem_type_id": "software-and-ai-security",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "CalypsoAI provides model-neutral guardrails, automated red-teaming, and explainable policy logs so banks and government agencies deploy AI safely across vendors.",
+      "technical_summary_code": "Model-agnostic runtime prompt/data guardrails, automated agent-swarm red-teaming, explainable block audits for GDPR/EU AI Act, acquired by F5.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Traditional network firewalls miss AI prompt attacks and data leaks, while keyword filters fail without explaining why they blocked text. Banning AI simply pushes staff to unapproved tools.",
+          "technical": "Enterprise AI introduces prompt-injection, jailbreak, and data-egress attack surfaces that legacy firewalls and brittle keyword proxies fail to contain or explain.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Attackers can use the exact same legitimate tool calls as normal workers, making simple traffic checks ineffective. Adaptive attack swarms also outpace static filter rules.",
+          "technical": "Shared benign/malicious tool schemas, adaptive red-team swarms bypassing static classifiers, and semantic auditor latency challenge deterministic low-overhead enforcement.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/spec.json",
+            "startups-landscape/products/cybersecurity-safety/calypsoai/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "CalypsoAI sits across any AI model to test weaknesses automatically, block live leaks, and record plain reasons behind every policy decision for compliance auditors.",
+          "technical": "Combines model-agnostic runtime guardrails, automated agent-swarm red-teaming with risk scores, centralized audit logs, and explainable block-decision rationales.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Banks and public-sector teams gain audit evidence needed for European AI and privacy rules without vendor lock-in. Acquisition by a major application-security vendor expands distribution into large enterprise fleets.",
+          "technical": "Delivers GDPR and EU AI Act audit readiness for financial and government buyers while integrating into F5's enterprise application-delivery security footprint.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "CalypsoAI sells enterprise security subscriptions funded by cybersecurity and AI-governance budgets. Attack research, multi-model connectors, and detection compute drive operating costs.",
+          "technical": "Enterprise subscription licensing (pricing undisclosed); cost structure centers on adversarial attack research, model-agnostic integrations, and inline detection compute.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Direct financial and government sales now pair with its acquirer's global security customer base and cloud marketplaces. No CalypsoAI job openings appear in our database.",
+          "technical": "Direct regulated enterprise sales, F5 channel cross-sell, and marketplaces; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/calypsoai/canvas.json",
+            "expansion.sqlite#postings[company='CalypsoAI']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Verifiable Rules Platform replaces fuzzy text rules with strict, dated math and policy checks that print a step-by-step receipt anyone can verify later.",
+          "technical": "Complements CalypsoAI's runtime guardrails via `verifiable-rules-platform` (`engine/dsl.py` deterministic Lean-compilable rule DSL and `engine/auditor.py` temporal/mutation checks).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "verifiable-rules-platform/README.md",
+            "verifiable-rules-platform/engine/dsl.py",
+            "verifiable-rules-platform/engine/auditor.py"
+          ],
+          "flagship_repo": "verifiable-rules-platform",
+          "integration_mode": "complement",
+          "concrete_hook": "verifiable-rules-platform engine/dsl.py + engine/auditor.py adding deterministic dated rule receipts to guardrails"
+        }
+      },
+      "what_this_does_not_show": "Public disclosures omit independent runtime latency overhead, benign-task false-block rates on shared tool schemas, and post-acquisition pricing."
+    },
+    {
+      "entity_id": "d20-opaque-systems",
+      "name": "Opaque Systems",
+      "domain_id": "D20",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-opaque-systems",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Opaque Systems runs AI workflows inside hardware-sealed cloud enclaves so regulated companies verify with math that private data and policy rules stayed protected.",
+      "technical_summary_code": "Hardware TEE Confidential Runtime with remote attestation, agent governance policies, and open specs (Confidential MCP/A2A/TRACE), acquired into ServiceNow.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Banks, hospitals, and insurers cannot verify what outside AI servers actually do with confidential records. Software-only text filters cost too much and still leak.",
+          "technical": "Regulated organizations lack verifiable proof of data custody during non-deterministic agent execution while software-only guardrails remain bypassable and costly.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running AI inside hardware security enclaves often cuts speed sharply and breaks fast multi-chip links. Shared host memory patterns can also hint at secret prompts.",
+          "technical": "Stock inference in cloud TEEs suffers steep throughput overhead and disabled GPUDirect RDMA while physical bus attacks and KV-cache reuse leak metadata.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/spec.json",
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/VISION.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Opaque locks AI models and policy rules inside attested hardware enclaves and produces cryptographic audit records. It also publishes open protocols for confidential agent tool calls.",
+          "technical": "Combines hardware TEE attested Confidential Runtime, agent policy enforcement, regulatory audit receipts, and open Confidential MCP/A2A/Weight Custody specs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/canvas.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Multi-party data groups and enterprise software vendors like ServiceNow can run AI over sensitive records with hardware proof rather than vendor promises.",
+          "technical": "Unlocks multi-party insurance/consortium workflows (RiskStream) and enterprise platform confidential AI (ServiceNow integration/acquisition) with attestation receipts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Opaque Systems sells enterprise subscriptions to regulated organizations and platform software vendors. Security cryptography research and confidential cloud hardware drive operating costs.",
+          "technical": "Enterprise platform subscriptions (pricing undisclosed); cost structure centers on confidential-computing security researchers and cloud TEE infrastructure.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Open-source confidential agent specs, partner consortia, and direct enterprise software deals drive adoption. No Opaque Systems job openings appear in our database.",
+          "technical": "Direct enterprise sales, ServiceNow/consortium partner distribution, and open-source spec leadership; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/opaque-systems/canvas.json",
+            "expansion.sqlite#postings[company='Opaque Systems']"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Verifiable Rules Platform runs strict dated business policies alongside hardware-attested execution so every compliance step produces a deterministic proof bundle.",
+          "technical": "Complements Confidential Runtime via `verifiable-rules-platform` (`engine/bundle.py` `export_audit_bundle`, `engine/dsl.py` Lean-compilable rules, `app.py` approval queue).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "verifiable-rules-platform/README.md",
+            "verifiable-rules-platform/app.py",
+            "verifiable-rules-platform/engine/dsl.py"
+          ],
+          "flagship_repo": "verifiable-rules-platform",
+          "integration_mode": "complement",
+          "concrete_hook": "verifiable-rules-platform engine/bundle.py export_audit_bundle() + engine/dsl.py deterministic policy proofs inside TEE"
+        }
+      },
+      "what_this_does_not_show": "Thin public records omit independent hardware-enclave vs. plaintext serving throughput benchmarks, rollback-protection audit results, and standalone pricing."
     }
   ]
 }

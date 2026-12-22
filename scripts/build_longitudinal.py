@@ -139,33 +139,33 @@ def query_supply_chain_rows(db_path: Path) -> list[dict[str, Any]]:
 def build_domain_delta_note_plain(
     dom_id: str,
     wave: str,
-    post_w2: int,
     post_w3: int,
-    delta_w2_w3: int,
-    pat_w2: int,
-    pat_w3: int,
-    score_w2: float | None,
-    score_w3: float,
+    post_w4: int,
+    delta_w3_w4: int,
+    pat_w4: int,
+    score_w3: float | None,
+    score_w4: float,
 ) -> str:
-    if wave == "wave-3":
+    if wave == "wave-4":
         return (
-            f"New in Wave 3 with {post_w3} matched job postings and {pat_w3} verified patents. "
-            f"Scores {score_w3:.2f} out of 100 on the public opportunity rubric."
+            f"New in Wave 4 with {post_w4} matched job postings and {pat_w4} verified patents. "
+            f"Scores {score_w4:.2f} out of 100 on the public opportunity rubric."
         )
-    if delta_w2_w3 < 0:
-        moved = abs(delta_w2_w3)
+    if delta_w3_w4 < 0:
+        moved = abs(delta_w3_w4)
+        s3_str = f"{score_w3:.2f}" if score_w3 is not None else "n/a"
         return (
-            f"Moved {moved} postings into focused Wave 3 vertical areas, leaving {post_w3} postings here. "
-            f"Verified patents stayed at {pat_w3} while score moved from {score_w2:.2f} to {score_w3:.2f}."
+            f"Moved {moved} postings into focused Wave 4 areas, leaving {post_w4} postings here. "
+            f"Verified patents stayed at {pat_w4} while score moved from {s3_str} to {score_w4:.2f}."
         )
-    if score_w2 is not None and abs(score_w3 - score_w2) >= 0.01:
+    if score_w3 is not None and abs(score_w4 - score_w3) >= 0.01:
         return (
-            f"Posting count held steady at {post_w3} with {pat_w3} verified patents. "
-            f"Relative demand score shifted slightly from {score_w2:.2f} to {score_w3:.2f}."
+            f"Posting count held steady at {post_w4} with {pat_w4} verified patents. "
+            f"Relative demand score shifted slightly from {score_w3:.2f} to {score_w4:.2f}."
         )
     return (
-        f"Posting count held steady at {post_w3} with {pat_w3} verified patents. "
-        f"Opportunity score stayed unchanged at {score_w3:.2f}."
+        f"Posting count held steady at {post_w4} with {pat_w4} verified patents. "
+        f"Opportunity score stayed unchanged at {score_w4:.2f}."
     )
 
 
@@ -175,23 +175,27 @@ def build_domain_delta_note_technical(
     post_w1: int,
     post_w2: int,
     post_w3: int,
+    post_w4: int,
     delta_w1_w2: int,
     delta_w2_w3: int,
+    delta_w3_w4: int,
     pat_w2: int,
     pat_w3: int,
-    score_w2: float | None,
-    score_w3: float,
+    pat_w4: int,
+    score_w3: float | None,
+    score_w4: float,
 ) -> str:
-    if wave == "wave-3":
+    if wave == "wave-4":
         return (
-            f"{dom_id} introduced in wave-3 via disjoint sub-cohort split (+{post_w3} postings vs W2; "
-            f"{pat_w3} verified filings; W3 composite={score_w3:.2f})."
+            f"{dom_id} introduced in wave-4 via disjoint sub-cohort split (+{post_w4} postings vs W3; "
+            f"{pat_w4} verified filings; W4 composite={score_w4:.2f})."
         )
-    score_delta = (score_w3 - score_w2) if score_w2 is not None else 0.0
+    score_delta = (score_w4 - score_w3) if score_w3 is not None else 0.0
+    s3_txt = f"{score_w3:.2f}" if score_w3 is not None else "n/a"
     return (
-        f"{dom_id} postings W1={post_w1} -> W2={post_w2} ({delta_w1_w2:+d}) -> W3={post_w3} ({delta_w2_w3:+d}); "
-        f"verified patents W2={pat_w2} -> W3={pat_w3} ({pat_w3 - pat_w2:+d}); "
-        f"composite {score_w2:.2f} -> {score_w3:.2f} ({score_delta:+.2f})."
+        f"{dom_id} postings W1={post_w1} -> W2={post_w2} ({delta_w1_w2:+d}) -> W3={post_w3} ({delta_w2_w3:+d}) "
+        f"-> W4={post_w4} ({delta_w3_w4:+d}); verified patents W2={pat_w2} -> W3={pat_w3} -> W4={pat_w4} "
+        f"({pat_w4 - pat_w3:+d}); composite {s3_txt} -> {score_w4:.2f} ({score_delta:+.2f})."
     )
 
 
@@ -209,14 +213,15 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
 
     w1 = baseline["wave_1"]
     w2 = baseline["wave_2"]
+    w3 = baseline["wave_3"]
 
     now_utc = datetime.now(UTC)
     now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     today_date = now_utc.strftime("%Y-%m-%d")
 
     pat_entries = patents_doc["entries"]
-    w3_verified = sum(1 for p in pat_entries if p["status"] == "verified_filing")
-    w3_negative = sum(1 for p in pat_entries if p["status"] == "negative_evidence")
+    w4_verified = sum(1 for p in pat_entries if p["status"] == "verified_filing")
+    w4_negative = sum(1 for p in pat_entries if p["status"] == "negative_evidence")
 
     snapshot_summaries: list[dict[str, Any]] = [
         {
@@ -263,31 +268,54 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
         },
         {
             "wave": "wave-3",
+            "snapshot_date": w3["snapshot_date"],
+            "domains_count": w3["domains_count"],
+            "total_postings": w3["total_postings"],
+            "total_companies": w3["total_companies"],
+            "dossiers_count": w3["dossiers_count"],
+            "patent_entries_count": w3["patent_entries_count"],
+            "verified_patents_count": w3["verified_patents_count"],
+            "negative_evidence_count": w3["negative_evidence_count"],
+            "literature_papers_count": w3["literature_papers_count"],
+            "opportunities_count": w3["opportunities_count"],
+            "summary_plain": (
+                "Wave 3 added finance, legal, education, and farm areas for 15 total areas. "
+                "Coverage reached 90 startups, 120 patent checks, and 30 ranked opportunities."
+            ),
+            "summary_technical": (
+                "Wave 3 completed D1-D15 disjoint partition (3,341 postings, 389 companies): 90 R2 dossiers, "
+                f"120 R3 patent entries ({w3['verified_patents_count']} verified / {w3['negative_evidence_count']} negative), "
+                "90 R4 papers, 30 ranked synthesis pockets, and T08/T04 supply-chain deltas."
+            ),
+        },
+        {
+            "wave": "wave-4",
             "snapshot_date": today_date,
             "domains_count": len(crosswalk["domains"]),
             "total_postings": crosswalk["totals"]["unique_postings"],
             "total_companies": crosswalk["totals"]["unique_companies"],
             "dossiers_count": len(dossiers_doc["dossiers"]),
             "patent_entries_count": len(pat_entries),
-            "verified_patents_count": w3_verified,
-            "negative_evidence_count": w3_negative,
+            "verified_patents_count": w4_verified,
+            "negative_evidence_count": w4_negative,
             "literature_papers_count": len(literature_doc["papers"]),
             "opportunities_count": len(synthesis["opportunities"]),
             "summary_plain": (
-                "Wave 3 added finance, legal, education, and farm areas for 15 total areas. "
-                "Coverage reached 90 startups, 120 patent checks, and 30 ranked opportunities."
+                "Wave 4 added coding, biotech, frontier, kernel, and field-ops areas for 20 total areas. "
+                "Coverage reached 120 startups, 160 patent checks, and 40 ranked opportunities."
             ),
             "summary_technical": (
-                "Wave 3 completes D1-D15 disjoint partition (3,341 postings, 389 companies): 90 R2 dossiers, "
-                f"120 R3 patent entries ({w3_verified} verified / {w3_negative} negative), 90 R4 papers, "
-                "30 ranked synthesis pockets, and T08/T04 supply-chain deltas."
+                "Wave 4 completes D1-D20 disjoint partition (3,341 postings, 389 companies): 120 R2 dossiers, "
+                f"160 R3 patent entries ({w4_verified} verified / {w4_negative} negative), 120 R4 papers, "
+                "40 ranked synthesis pockets, 12x20 role matrix, and 670/670 startup universe."
             ),
         },
     ]
 
-    # Domain deltas (D1..D15)
+    # Domain deltas (D1..D20)
     cw_by_id = {d["domain_id"]: d for d in crosswalk["domains"]}
     w2_domains = w2["domains"]
+    w3_domains = w3["domains"]
     w1_postings = w1["postings_by_domain"]
 
     domain_deltas: list[dict[str, Any]] = []
@@ -296,15 +324,23 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
         cw_dom = cw_by_id[did]
         p_w1 = int(w1_postings.get(did, 0))
         w2_dom = w2_domains.get(did)
+        w3_dom = w3_domains.get(did)
         p_w2 = int(w2_dom["postings_w2"]) if w2_dom else 0
-        p_w3 = int(cw_dom["primary_postings_count"])
+        p_w3 = int(w3_dom["postings_w3"]) if w3_dom else 0
+        p_w4 = int(cw_dom["primary_postings_count"])
         pat_w2 = int(w2_dom["verified_patents_w2"]) if w2_dom else 0
-        pat_w3 = int(ds["verified_patents_count"])
+        pat_w3 = int(w3_dom["verified_patents_w3"]) if w3_dom else 0
+        pat_w4 = int(ds["verified_patents_count"])
         neg_w2 = int(w2_dom["negative_evidence_w2"]) if w2_dom else 0
-        neg_w3 = int(ds["negative_evidence_count"])
+        neg_w3 = int(w3_dom["negative_evidence_w3"]) if w3_dom else 0
+        neg_w4 = int(ds["negative_evidence_count"])
         score_w2 = float(w2_dom["composite_score_w2"]) if w2_dom else None
-        score_w3 = float(ds["composite_score"])
-        score_delta = round(score_w3 - score_w2, 2) if score_w2 is not None else None
+        score_w3 = float(w3_dom["composite_score_w3"]) if w3_dom else None
+        score_w4 = float(ds["composite_score"])
+        score_delta_w2_w3 = (
+            round(score_w3 - score_w2, 2) if (score_w2 is not None and score_w3 is not None) else None
+        )
+        score_delta_w3_w4 = round(score_w4 - score_w3, 2) if score_w3 is not None else None
 
         domain_deltas.append(
             {
@@ -315,26 +351,32 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
                 "postings_w1": p_w1,
                 "postings_w2": p_w2,
                 "postings_w3": p_w3,
+                "postings_w4": p_w4,
                 "posting_delta_w1_w2": p_w2 - p_w1,
                 "posting_delta_w2_w3": p_w3 - p_w2,
+                "posting_delta_w3_w4": p_w4 - p_w3,
                 "verified_patents_w2": pat_w2,
                 "verified_patents_w3": pat_w3,
+                "verified_patents_w4": pat_w4,
                 "patent_delta_w2_w3": pat_w3 - pat_w2,
+                "patent_delta_w3_w4": pat_w4 - pat_w3,
                 "negative_evidence_w2": neg_w2,
                 "negative_evidence_w3": neg_w3,
+                "negative_evidence_w4": neg_w4,
                 "composite_score_w2": score_w2,
                 "composite_score_w3": score_w3,
-                "score_delta_w2_w3": score_delta,
+                "composite_score_w4": score_w4,
+                "score_delta_w2_w3": score_delta_w2_w3,
+                "score_delta_w3_w4": score_delta_w3_w4,
                 "delta_note_plain": build_domain_delta_note_plain(
                     dom_id=did,
                     wave=ds["wave"],
-                    post_w2=p_w2,
                     post_w3=p_w3,
-                    delta_w2_w3=p_w3 - p_w2,
-                    pat_w2=pat_w2,
-                    pat_w3=pat_w3,
-                    score_w2=score_w2,
+                    post_w4=p_w4,
+                    delta_w3_w4=p_w4 - p_w3,
+                    pat_w4=pat_w4,
                     score_w3=score_w3,
+                    score_w4=score_w4,
                 ),
                 "delta_note_technical": build_domain_delta_note_technical(
                     dom_id=did,
@@ -342,26 +384,33 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
                     post_w1=p_w1,
                     post_w2=p_w2,
                     post_w3=p_w3,
+                    post_w4=p_w4,
                     delta_w1_w2=p_w2 - p_w1,
                     delta_w2_w3=p_w3 - p_w2,
+                    delta_w3_w4=p_w4 - p_w3,
                     pat_w2=pat_w2,
                     pat_w3=pat_w3,
-                    score_w2=score_w2,
+                    pat_w4=pat_w4,
                     score_w3=score_w3,
+                    score_w4=score_w4,
                 ),
             }
         )
 
-    # Opportunity deltas (30 opportunities in Wave 3 rank order)
+    # Opportunity deltas (40 opportunities in Wave 4 rank order)
     w2_opp_by_id = {o["opportunity_id"]: o for o in w2["opportunities"]}
+    w3_opp_by_id = {o["opportunity_id"]: o for o in w3["opportunities"]}
     opportunity_deltas: list[dict[str, Any]] = []
     for o in synthesis["opportunities"]:
         oid = o["opportunity_id"]
-        prev = w2_opp_by_id.get(oid)
-        rank_w2 = int(prev["rank_w2"]) if prev else None
-        rank_w3 = int(o["rank"])
-        score_w2 = float(prev["score_w2"]) if prev else None
-        score_w3 = float(o["composite_score"])
+        prev_w2 = w2_opp_by_id.get(oid)
+        prev_w3 = w3_opp_by_id.get(oid)
+        rank_w2 = int(prev_w2["rank_w2"]) if prev_w2 else None
+        rank_w3 = int(prev_w3["rank_w3"]) if prev_w3 else None
+        rank_w4 = int(o["rank"])
+        score_w2 = float(prev_w2["score_w2"]) if prev_w2 else None
+        score_w3 = float(prev_w3["score_w3"]) if prev_w3 else None
+        score_w4 = float(o["composite_score"])
         opportunity_deltas.append(
             {
                 "opportunity_id": oid,
@@ -371,10 +420,20 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
                 "title_technical": o["title_technical"],
                 "rank_w2": rank_w2,
                 "rank_w3": rank_w3,
-                "rank_delta_w2_w3": (rank_w2 - rank_w3) if rank_w2 is not None else None,
+                "rank_w4": rank_w4,
+                "rank_delta_w2_w3": (
+                    (rank_w2 - rank_w3) if (rank_w2 is not None and rank_w3 is not None) else None
+                ),
+                "rank_delta_w3_w4": (rank_w3 - rank_w4) if rank_w3 is not None else None,
                 "score_w2": score_w2,
                 "score_w3": score_w3,
-                "score_delta_w2_w3": round(score_w3 - score_w2, 2) if score_w2 is not None else None,
+                "score_w4": score_w4,
+                "score_delta_w2_w3": (
+                    round(score_w3 - score_w2, 2)
+                    if (score_w2 is not None and score_w3 is not None)
+                    else None
+                ),
+                "score_delta_w3_w4": round(score_w4 - score_w3, 2) if score_w3 is not None else None,
             }
         )
 
@@ -465,15 +524,15 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
     longitudinal: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": now_iso,
-        "wave": "wave-3",
-        "hook_id": "w3-compute-supply-chain-longitudinal-deltas",
+        "wave": "wave-4",
+        "hook_id": "w4-compute-supply-chain-longitudinal-deltas",
         "sqlite_sha256": EXPECTED_SQLITE_SHA256,
         "snapshot_summaries": snapshot_summaries,
         "domain_deltas": domain_deltas,
         "opportunity_deltas": opportunity_deltas,
         "supply_chain_signals": supply_chain_signals,
         "what_this_does_not_show": (
-            "Deltas track how our fixed job database was grouped across Wave 1, Wave 2, and Wave 3. "
+            "Deltas track how our fixed job database was grouped across Wave 1 through Wave 4. "
             "They do not measure live monthly hiring changes, foundry wafer counts, or unannounced regional fabs."
         ),
     }
@@ -490,18 +549,19 @@ def build_longitudinal(db_path: Path = DEFAULT_DB_PATH) -> dict[str, Any]:
     if post_sha != EXPECTED_SQLITE_SHA256:
         raise RuntimeError(f"Post-check SQLite SHA-256 mismatch: {post_sha} != {EXPECTED_SQLITE_SHA256}")
 
-    # Double-check all domain_deltas postings sum cleanly across W1, W2, W3
+    # Double-check all domain_deltas postings sum cleanly across W1, W2, W3, W4
     assert sum(d["postings_w1"] for d in domain_deltas) == 3341
     assert sum(d["postings_w2"] for d in domain_deltas) == 3341
     assert sum(d["postings_w3"] for d in domain_deltas) == 3341
-    assert sum(patent_jurisdiction_mix.values()) == w3_verified
+    assert sum(d["postings_w4"] for d in domain_deltas) == 3341
+    assert sum(patent_jurisdiction_mix.values()) == w4_verified
 
     return longitudinal
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build Wave 1->3 longitudinal deltas and T08/T04 supply-chain ledger (data/longitudinal.json)"
+        description="Build Wave 1->4 longitudinal deltas and T08/T04 supply-chain ledger (data/longitudinal.json)"
     )
     parser.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH)
     args = parser.parse_args()

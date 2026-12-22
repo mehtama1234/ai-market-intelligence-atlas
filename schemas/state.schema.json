@@ -47,25 +47,31 @@
   },
   "properties": {
     "project": { "type": "string", "const": "ai-market-intelligence-atlas" },
-    "current_wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "current_wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
     "wave_status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["wave-1", "wave-2", "wave-3"],
+      "required": ["wave-1", "wave-2", "wave-3", "wave-4"],
       "properties": {
         "wave-1": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
         "wave-2": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
-        "wave-3": { "type": "string", "enum": ["queued", "in_progress", "completed"] }
+        "wave-3": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
+        "wave-4": { "type": "string", "enum": ["queued", "in_progress", "completed"] }
       }
     },
     "completed_domains": {
       "type": "array",
       "minItems": 6,
-      "maxItems": 15,
+      "maxItems": 20,
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
+        "enum": [
+          "D1", "D2", "D3", "D4", "D5",
+          "D6", "D7", "D8", "D9", "D10",
+          "D11", "D12", "D13", "D14", "D15",
+          "D16", "D17", "D18", "D19", "D20"
+        ]
       }
     },
     "metrics": {
@@ -77,7 +83,9 @@
         "dossiers_count",
         "patent_entries_count",
         "literature_papers_count",
-        "synthesis_opportunities_count"
+        "synthesis_opportunities_count",
+        "role_matrix_postings_count",
+        "startup_universe_count"
       ],
       "properties": {
         "postings_accounted": { "type": "integer", "const": 3341 },
@@ -85,7 +93,9 @@
         "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
         "patent_entries_count": { "type": "integer", "minimum": 48 },
         "literature_papers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
-        "synthesis_opportunities_count": { "type": "integer", "minimum": 11 }
+        "synthesis_opportunities_count": { "type": "integer", "minimum": 11 },
+        "role_matrix_postings_count": { "type": "integer", "const": 3341 },
+        "startup_universe_count": { "type": "integer", "const": 670 }
       }
     },
     "reference_integrity": {
@@ -106,6 +116,16 @@
       "items": { "$ref": "#/$defs/continuationHook" }
     },
     "wave_3_continuation_hooks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/continuationHook" }
+    },
+    "wave_4_continuation_hooks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/continuationHook" }
+    },
+    "wave_5_continuation_hooks": {
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/continuationHook" }

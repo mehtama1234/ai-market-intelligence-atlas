@@ -8,16 +8,21 @@
   "$defs": {
     "domainId": {
       "type": "string",
-      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
     }
   },
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
     "entries": {
       "type": "array",
-      "minItems": 120,
+      "minItems": 160,
       "items": {
         "oneOf": [
           {
@@ -48,7 +53,7 @@
               "entity_name": { "type": "string", "minLength": 1 },
               "entity_kind": {
                 "type": "string",
-                "enum": ["startup", "cluster", "acquired_startup", "incumbent"]
+                "enum": ["startup", "cluster", "acquired_startup", "external_startup", "incumbent"]
               },
               "domain_id": { "$ref": "#/$defs/domainId" },
               "status": { "type": "string", "const": "verified_filing" },
@@ -96,7 +101,7 @@
               "entity_name": { "type": "string", "minLength": 1 },
               "entity_kind": {
                 "type": "string",
-                "enum": ["startup", "cluster", "acquired_startup", "incumbent"]
+                "enum": ["startup", "cluster", "acquired_startup", "external_startup", "incumbent"]
               },
               "domain_id": { "$ref": "#/$defs/domainId" },
               "status": { "type": "string", "const": "negative_evidence" },

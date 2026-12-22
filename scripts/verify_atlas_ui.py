@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import hashlib
 import http.server
 import pathlib
 import re
@@ -16,6 +17,10 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST_DIR = ROOT / "dist"
 SRC_DIR = ROOT / "src"
+SQLITE_PATH = pathlib.Path(
+    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+)
+EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
 
 BANNED_CLICHES = [
     "game-changer",
@@ -62,12 +67,22 @@ VIEW_SPECS = [
     ("overview", "nav-overview", "mobile-nav-overview", "overview-headline"),
     ("domains", "nav-domains", "mobile-nav-domains", "domain-detail-panel"),
     ("crosswalk", "nav-crosswalk", "mobile-nav-crosswalk", "crosswalk-cluster-table"),
+    ("matrix", "nav-matrix", "mobile-nav-matrix", "matrix-headline"),
+    ("universe", "nav-universe", "mobile-nav-universe", "universe-headline"),
     ("dossiers", "nav-dossiers", "mobile-nav-dossiers", "dossier-summary"),
     ("patents", "nav-patents", "mobile-nav-patents", "patent-mechanism-text"),
     ("literature", "nav-literature", "mobile-nav-literature", "literature-q1"),
     ("synthesis", "nav-synthesis", "mobile-nav-synthesis", "synthesis-headline"),
     ("longitudinal", "nav-longitudinal", "mobile-nav-longitudinal", "longitudinal-headline"),
 ]
+
+
+def compute_sha256(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest().upper()
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -217,6 +232,25 @@ DOM_AUDIT_JS = r"""
     if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 6) {
       issues.push(`Desktop topbar controls wrapped across rows (tops=${JSON.stringify(tops)})`);
     }
+  } else if (window.innerWidth <= 1060) {
+    const mobileNav = document.querySelector('.mobile-nav');
+    if (!mobileNav || !isVisible(mobileNav)) {
+      issues.push('Missing visible .mobile-nav on mobile viewport');
+    } else {
+      const mBtns = Array.from(mobileNav.querySelectorAll('.mobile-nav__btn')).filter(isVisible);
+      if (mBtns.length !== 10) {
+        issues.push(`Expected 10 mobile nav tabs, got ${mBtns.length}`);
+      } else {
+        const rowTops = [];
+        for (const b of mBtns) {
+          const top = Math.round(b.getBoundingClientRect().top);
+          if (!rowTops.some((t) => Math.abs(t - top) <= 4)) rowTops.push(top);
+        }
+        if (rowTops.length !== 2) {
+          issues.push(`Expected mobile nav in 2 rows x 5 tabs, found ${rowTops.length} rows`);
+        }
+      }
+    }
   }
 
   // 5. All visible elements: zero green, <= 1 rust element, >= 14px text, contrast >= 4.5:1
@@ -349,7 +383,7 @@ def main() -> int:
             if not loaded_fonts:
                 raise AssertionError("Expected bundled @font-face fonts to load in document.fonts")
 
-            # Verify all combinations: (1440x900, 1200x800, 390x844) x (light, dark) x 8 views
+            # Verify all combinations: (1440x900, 1200x800, 390x844) x (light, dark) x 10 views
             for width, height, is_mobile in [(1440, 900, False), (1200, 800, False), (390, 844, True)]:
                 page.set_viewport_size({"width": width, "height": height})
                 for theme in ("research-light", "research-dark"):
@@ -390,7 +424,7 @@ def main() -> int:
             if page.evaluate("() => document.documentElement.getAttribute('data-theme')") != "research-light":
                 page.get_by_test_id("theme-toggle-btn").click()
 
-            # Check Plain <-> Technical toggle morphing across all 8 views
+            # Check Plain <-> Technical toggle morphing across all 10 views
             for view_name, desk_tid, _, morph_tid in VIEW_SPECS:
                 page.get_by_test_id(desk_tid).click()
                 page.wait_for_timeout(30)
@@ -405,23 +439,26 @@ def main() -> int:
                 # Toggle back to Plain mode
                 page.get_by_test_id("tech-mode-toggle").click()
 
-            # Check 1200x800 single-line topbar also holds in Technical codes mode
+            # Check 1200x800 single-line topbar also holds in Technical codes mode across all 10 views
             page.set_viewport_size({"width": 1200, "height": 800})
             page.get_by_test_id("tech-mode-toggle").click()
             page.wait_for_timeout(40)
-            tech_1200_res = page.evaluate(
-                DOM_AUDIT_JS,
-                {"expectedBg": light_bg, "rustRgb": light_rust},
-            )
-            if tech_1200_res["issues"]:
-                joined = "\n  - ".join(tech_1200_res["issues"])
-                raise AssertionError(f"1200x800 tech-mode check failed:\n  - {joined}")
+            for view_name, desk_tid, _, _ in VIEW_SPECS:
+                page.get_by_test_id(desk_tid).click()
+                page.wait_for_timeout(25)
+                tech_1200_res = page.evaluate(
+                    DOM_AUDIT_JS,
+                    {"expectedBg": light_bg, "rustRgb": light_rust},
+                )
+                if tech_1200_res["issues"]:
+                    joined = "\n  - ".join(tech_1200_res["issues"])
+                    raise AssertionError(f"1200x800 tech-mode check failed on view={view_name}:\n  - {joined}")
             page.get_by_test_id("tech-mode-toggle").click()
             page.set_viewport_size({"width": 1440, "height": 900})
 
-            # Check 15-domain cutaway pins (D1-D15) and pin clicks update detail panel
+            # Check 20-domain cutaway pins (D1-D20) and pin clicks update detail panel
             page.get_by_test_id("nav-domains").click()
-            for idx in range(1, 16):
+            for idx in range(1, 21):
                 pin = page.get_by_test_id(f"domain-pin-D{idx}")
                 pin.wait_for(state="visible")
             before_panel = page.get_by_test_id("domain-detail-panel").inner_text()
@@ -430,17 +467,93 @@ def main() -> int:
             if before_panel == after_panel or "Speed & Reliability Router" not in after_panel:
                 raise AssertionError("Clicking domain-pin-D3 did not update domain-detail-panel")
             page.get_by_test_id("domain-pin-D7").click()
-            d7_panel = page.get_by_test_id("domain-detail-panel").inner_text()
-            if "Physical Robots & Safety Limits" not in d7_panel:
+            if "Physical Robots & Safety Limits" not in page.get_by_test_id("domain-detail-panel").inner_text():
                 raise AssertionError("Clicking domain-pin-D7 did not show Wave 2 D7 detail panel")
             page.get_by_test_id("domain-pin-D12").click()
-            d12_panel = page.get_by_test_id("domain-detail-panel").inner_text()
-            if "Finance Risk & Fraud Audits" not in d12_panel:
+            if "Finance Risk & Fraud Audits" not in page.get_by_test_id("domain-detail-panel").inner_text():
                 raise AssertionError("Clicking domain-pin-D12 did not show Wave 3 D12 detail panel")
+            page.get_by_test_id("domain-pin-D16").click()
+            if "Coding Agents & Proof Checks" not in page.get_by_test_id("domain-detail-panel").inner_text():
+                raise AssertionError("Clicking domain-pin-D16 did not show Wave 4 D16 detail panel")
+            page.get_by_test_id("domain-pin-D19").click()
+            if "Chip Kernels & Cluster Training" not in page.get_by_test_id("domain-detail-panel").inner_text():
+                raise AssertionError("Clicking domain-pin-D19 did not show Wave 4 D19 detail panel")
 
-            # Check Provenance Drawer on Patent Ledger
+            # Check View 4: 12 x 20 Role-Function Matrix & Cell Inspector
+            page.get_by_test_id("nav-matrix").click()
+            page.wait_for_timeout(40)
+            page.get_by_test_id("matrix-domain-ALL").click()
+            page.wait_for_timeout(30)
+            if "view 4 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("Expected View 4 of 10 counter on Role-Function Matrix view")
+            page.get_by_test_id("role-matrix-table-wrap").wait_for(state="visible")
+            matrix_rows = page.locator('[data-testid="role-matrix-table"] tbody tr')
+            matrix_cols = page.locator('[data-testid="role-matrix-table"] thead th.matrix-col-head')
+            matrix_cells = page.locator('[data-testid^="matrix-cell-JF"]')
+            if matrix_rows.count() != 12 or matrix_cols.count() != 20 or matrix_cells.count() != 240:
+                raise AssertionError(
+                    f"Expected 12x20=240 matrix, got rows={matrix_rows.count()} cols={matrix_cols.count()} cells={matrix_cells.count()}"
+                )
+            page.get_by_test_id("matrix-cell-JF06-D19").click()
+            page.wait_for_timeout(30)
+            inspector_txt = page.get_by_test_id("matrix-cell-inspector").inner_text()
+            if "Chip Kernels & Compilers" not in inspector_txt or "Chip Kernels & Cluster Training" not in inspector_txt:
+                raise AssertionError("Clicking matrix-cell-JF06-D19 did not update matrix-cell-inspector")
+            page.get_by_test_id("matrix-family-select").select_option("JF06")
+            page.wait_for_timeout(30)
+            if matrix_rows.count() != 1:
+                raise AssertionError(f"Expected 1 row after family filter JF06, got {matrix_rows.count()}")
+            page.get_by_test_id("matrix-family-select").select_option("ALL")
+            page.get_by_test_id("matrix-domain-ALL").click()
+
+            # Check View 5: 670/670 Startup Universe Directory & Conditional Dossier Gating
+            page.get_by_test_id("nav-universe").click()
+            page.wait_for_timeout(40)
+            if "view 5 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("Expected View 5 of 10 counter on Startup Universe view")
+            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "670":
+                raise AssertionError("Expected initial Startup Universe count = 670")
+            page.get_by_test_id("universe-tier-select").select_option("tier_a")
+            page.wait_for_timeout(30)
+            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "120":
+                raise AssertionError("Expected Tier-A count = 120")
+            page.get_by_test_id("universe-open-dossier-btn").wait_for(state="visible")
+            page.get_by_test_id("universe-four-pillar-preview").wait_for(state="visible")
+            page.get_by_test_id("universe-tier-select").select_option("tier_b")
+            page.wait_for_timeout(30)
+            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "550":
+                raise AssertionError("Expected Tier-B count = 550")
+            page.get_by_test_id("universe-tier-b-preview").wait_for(state="visible")
+            page.get_by_test_id("universe-reset-filters").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("universe-search-input").fill("Nuro")
+            page.wait_for_timeout(30)
+            page.get_by_test_id("universe-inspect-nuro").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("universe-four-pillar-preview").wait_for(state="visible")
+            page.get_by_test_id("universe-no-dossier-note").wait_for(state="visible")
+            if page.get_by_test_id("universe-open-dossier-btn").count() != 0:
+                raise AssertionError("Nuro (tier_a_dossier_id=null) must not render universe-open-dossier-btn")
+            page.get_by_test_id("universe-reset-filters").click()
+
+            # Check View 6: 120 Dossiers including d18-goodfire (external_startup)
+            page.get_by_test_id("nav-dossiers").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("dossiers-filter-ALL").click()
+            if page.locator('[data-testid^="dossier-pick-"]').count() != 120:
+                raise AssertionError("Expected 120 dossiers in DossiersView")
+            page.get_by_test_id("dossiers-filter-D18").click()
+            page.get_by_test_id("dossier-pick-d18-goodfire").click()
+            if "external startup" not in page.locator("main").inner_text().lower():
+                raise AssertionError("Expected external startup label on d18-goodfire dossier")
+            page.get_by_test_id("dossiers-filter-ALL").click()
+
+            # Check View 7: 160 Patent Ledger & Provenance Drawer
             page.get_by_test_id("nav-patents").click()
             page.get_by_test_id("patents-filter-ALL").click()
+            page.get_by_test_id("patents-status-ALL").click()
+            if page.locator('[data-testid^="patent-card-"]').count() != 160:
+                raise AssertionError("Expected 160 patent entries in PatentsView")
             page.get_by_test_id("patents-status-negative").click()
             first_inspect = page.locator('[data-testid^="inspect-provenance-"]').first
             first_inspect.click()
@@ -452,11 +565,17 @@ def main() -> int:
                 raise AssertionError("Provenance drawer missing queries_run or sources_checked")
             page.get_by_test_id("close-provenance-drawer").click()
 
-            # Check View 7: White-Space Radar interactive wave filters, sort metrics, boundary & drill-down
+            # Check View 8: 120 Anchor Papers
+            page.get_by_test_id("nav-literature").click()
+            page.get_by_test_id("literature-filter-ALL").click()
+            if "120" not in page.get_by_test_id("literature-filter-ALL").inner_text():
+                raise AssertionError("Expected 120 papers in LiteratureView")
+
+            # Check View 9: White-Space Radar interactive wave filters, sort metrics, boundary & drill-down
             page.get_by_test_id("nav-synthesis").click()
             page.wait_for_timeout(40)
-            if "view 7 of 8" not in page.get_by_test_id("view-counter").inner_text().lower():
-                raise AssertionError("Expected View 7 of 8 counter on synthesis view")
+            if "view 9 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("Expected View 9 of 10 counter on synthesis view")
             boundary = page.get_by_test_id("synthesis-what-this-does-not-show")
             boundary.wait_for(state="visible")
             if "what this does not show" not in boundary.inner_text().lower():
@@ -465,39 +584,22 @@ def main() -> int:
 
             all_cards = page.locator('[data-testid^="synthesis-card-"]')
             total_count = all_cards.count()
-            if total_count < 30:
-                raise AssertionError(f"Expected >= 30 synthesis opportunity cards, got {total_count}")
+            if total_count != 40:
+                raise AssertionError(f"Expected 40 synthesis opportunity cards, got {total_count}")
 
-            page.get_by_test_id("synthesis-wave-wave-3").click()
-            page.wait_for_timeout(30)
-            wave3_count = all_cards.count()
-            if wave3_count == 0 or wave3_count >= total_count:
-                raise AssertionError(
-                    f"Expected synthesis-wave-wave-3 to filter cards (got {wave3_count} of {total_count})"
-                )
-            if "wave 3" not in all_cards.first.inner_text().lower():
-                raise AssertionError("Wave 3 synthesis card did not render Wave 3 label")
-
-            page.get_by_test_id("synthesis-wave-wave-2").click()
-            page.wait_for_timeout(30)
-            wave2_count = all_cards.count()
-            if wave2_count == 0 or wave2_count >= total_count:
-                raise AssertionError(
-                    f"Expected synthesis-wave-wave-2 to filter cards (got {wave2_count} of {total_count})"
-                )
-
-            page.get_by_test_id("synthesis-wave-wave-1").click()
-            page.wait_for_timeout(30)
-            wave1_count = all_cards.count()
-            if wave1_count == 0 or wave1_count >= total_count:
-                raise AssertionError(
-                    f"Expected synthesis-wave-wave-1 to filter cards (got {wave1_count} of {total_count})"
-                )
+            for wave_slug, exp_cnt in (("wave-1", 12), ("wave-2", 10), ("wave-3", 8), ("wave-4", 10)):
+                page.get_by_test_id(f"synthesis-wave-{wave_slug}").click()
+                page.wait_for_timeout(30)
+                w_cnt = all_cards.count()
+                if w_cnt != exp_cnt:
+                    raise AssertionError(
+                        f"Expected synthesis-wave-{wave_slug} to filter to {exp_cnt} cards, got {w_cnt}"
+                    )
 
             page.get_by_test_id("synthesis-wave-ALL").click()
             page.wait_for_timeout(30)
             if all_cards.count() != total_count:
-                raise AssertionError("Expected synthesis-wave-ALL to restore all opportunity cards")
+                raise AssertionError("Expected synthesis-wave-ALL to restore all 40 opportunity cards")
 
             # Verify sort controls update ordering/scores cleanly
             first_composite_id = all_cards.first.get_attribute("data-testid")
@@ -516,50 +618,59 @@ def main() -> int:
             if not changed_sort:
                 raise AssertionError("Synthesis sort toggles did not change top-ranked opportunity order")
 
-            # Verify drill-down CTA from White-Space Radar to Dossiers
-            page.get_by_test_id("synthesis-wave-wave-3").click()
+            # Verify drill-down CTA from White-Space Radar to Dossiers (View 6 of 10)
+            page.get_by_test_id("synthesis-wave-wave-4").click()
             page.wait_for_timeout(30)
             page.locator('[data-testid^="synthesis-open-dossiers-"]').first.click()
             page.get_by_test_id("dossier-summary").wait_for(state="visible")
-            if "view 4 of 8" not in page.get_by_test_id("view-counter").inner_text().lower():
-                raise AssertionError("synthesis-open-dossiers-* did not navigate to Dossiers view")
+            if "view 6 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("synthesis-open-dossiers-* did not navigate to Dossiers view (View 6 of 10)")
 
-            # Check View 8: Longitudinal Deltas & Compute Supply Chain
+            # Check View 10: Longitudinal Deltas & Compute Supply Chain
             page.get_by_test_id("nav-longitudinal").click()
             page.wait_for_timeout(40)
-            if "view 8 of 8" not in page.get_by_test_id("view-counter").inner_text().lower():
-                raise AssertionError("Expected View 8 of 8 counter on longitudinal view")
+            if "view 10 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("Expected View 10 of 10 counter on longitudinal view")
             long_boundary = page.get_by_test_id("longitudinal-what-this-does-not-show")
             long_boundary.wait_for(state="visible")
             if "what this does not show" not in long_boundary.inner_text().lower():
                 raise AssertionError("Longitudinal boundary block missing 'What this does not show'")
             page.get_by_test_id("longitudinal-snapshots").wait_for(state="visible")
+            if page.locator('[data-testid="longitudinal-snapshots"] article').count() != 4:
+                raise AssertionError("Expected 4 snapshot cards (W1->W4) on longitudinal view")
             page.get_by_test_id("longitudinal-barchart").wait_for(state="visible")
             page.get_by_test_id("longitudinal-supply-chain").wait_for(state="visible")
 
             delta_rows = page.locator('[data-testid="longitudinal-domain-deltas-table"] tbody tr')
-            if delta_rows.count() != 15:
-                raise AssertionError(f"Expected 15 domain delta rows, got {delta_rows.count()}")
+            if delta_rows.count() != 20:
+                raise AssertionError(f"Expected 20 domain delta rows, got {delta_rows.count()}")
 
             page.get_by_test_id("longitudinal-filter-supply").click()
             page.wait_for_timeout(30)
-            if delta_rows.count() != 2:
-                raise AssertionError(f"Expected 2 compute supply delta rows (D3, D8), got {delta_rows.count()}")
+            if delta_rows.count() != 3:
+                raise AssertionError(f"Expected 3 compute supply delta rows (D3, D8, D19), got {delta_rows.count()}")
 
             page.get_by_test_id("longitudinal-filter-wave3").click()
             page.wait_for_timeout(30)
             if delta_rows.count() != 4:
                 raise AssertionError(f"Expected 4 Wave 3 delta rows (D12-D15), got {delta_rows.count()}")
 
+            page.get_by_test_id("longitudinal-filter-wave4").click()
+            page.wait_for_timeout(30)
+            if delta_rows.count() != 5:
+                raise AssertionError(f"Expected 5 Wave 4 delta rows (D16-D20), got {delta_rows.count()}")
+
             page.get_by_test_id("longitudinal-filter-ALL").click()
             page.wait_for_timeout(30)
-            if delta_rows.count() != 15:
-                raise AssertionError("Expected longitudinal-filter-ALL to restore 15 domain delta rows")
+            if delta_rows.count() != 20:
+                raise AssertionError("Expected longitudinal-filter-ALL to restore 20 domain delta rows")
 
             for cp_id in ("hbm_memory", "power_cooling", "photonics_optical", "fab_packaging", "sovereign_export"):
                 page.get_by_test_id(f"supply-chokepoint-{cp_id}").wait_for(state="visible")
 
             page.get_by_test_id("longitudinal-chart-postings-w2").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("longitudinal-chart-score-w4").click()
             page.wait_for_timeout(30)
             page.get_by_test_id("longitudinal-chart-score-w3").click()
             page.wait_for_timeout(30)
@@ -577,13 +688,15 @@ def main() -> int:
                 raise AssertionError(
                     f"DOM/Playbook check failed on longitudinal-chart-score-w2 hovered state:\n  - {joined}"
                 )
-            page.get_by_test_id("longitudinal-chart-postings-w3").click()
+            page.get_by_test_id("longitudinal-chart-postings-w4").click()
             page.wait_for_timeout(30)
 
             page.get_by_test_id("longitudinal-primary-cta").click()
             page.get_by_test_id("domain-detail-panel").wait_for(state="visible")
-            if "view 2 of 8" not in page.get_by_test_id("view-counter").inner_text().lower():
-                raise AssertionError("longitudinal-primary-cta did not navigate to Domains view")
+            if "view 2 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
+                raise AssertionError("longitudinal-primary-cta did not navigate to Domains view (View 2 of 10)")
+            if page.get_by_test_id("domain-pin-D19").get_attribute("aria-pressed") != "true":
+                raise AssertionError("longitudinal-primary-cta did not focus D19 in Domains view")
 
             if external_requests:
                 raise AssertionError(f"Unexpected external network requests: {external_requests}")
@@ -597,7 +710,12 @@ def main() -> int:
         server.shutdown()
         server.server_close()
 
-    print("verify_atlas_ui: PASS (all static + 1440/1200/390 light/dark 8-view Playbook checks passed)")
+    if SQLITE_PATH.exists():
+        actual_sha = compute_sha256(SQLITE_PATH)
+        if actual_sha != EXPECTED_SQLITE_SHA256:
+            raise AssertionError(f"expansion.sqlite SHA-256 changed: {actual_sha} != {EXPECTED_SQLITE_SHA256}")
+
+    print("verify_atlas_ui: PASS (all static + 1440/1200/390 light/dark 10-view Playbook checks passed)")
     return 0
 
 

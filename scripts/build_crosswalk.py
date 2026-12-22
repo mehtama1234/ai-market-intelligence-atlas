@@ -19,6 +19,8 @@ DEFAULT_PORTFOLIO_PKGS = Path(
 )
 DEFAULT_MANIFEST_PATH = ROOT_DIR / "data" / "cohort_manifest.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "crosswalk.json"
+DEFAULT_DOMAINS_OUTPUT_PATH = ROOT_DIR / "data" / "domains.json"
+SCHEMAS_DIR = ROOT_DIR / "schemas"
 
 EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
 
@@ -58,6 +60,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "AI Security & Firewalls",
         "plain_name": "Safety Door & Guardrails",
         "flagship_products": ["TrustPlane Firewall"],
+        "flagship_repos": ["trustplane-firewall"],
+        "disjoint_split_rule_plain": "Includes security and guardrail jobs after moving finance risk, frontier model checks, and policy ops to newer areas.",
+        "disjoint_split_rule_technical": "Primary theme T06 excluding D12 fintech-risk companies, D18 frontier/interpretability regex matches, and D20 governance/trust-ops titles.",
         "primary_theme_ids": ["T06"],
         "secondary_theme_ids": ["T03", "T14"],
         "startups_landscape_themes": ["cybersecurity-safety", "privacy-preserving-computation"],
@@ -102,6 +107,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Grounded RAG & Knowledge",
         "plain_name": "Source-Checked Answers",
         "flagship_products": ["VeriCite RAG"],
+        "flagship_repos": ["vericite-rag"],
+        "disjoint_split_rule_plain": "Includes search and answer-checking jobs after moving legal review and customer-facing ops roles to dedicated areas.",
+        "disjoint_split_rule_technical": "Primary theme T02 excluding D13 legal-tech companies and D20 solutions/GTM/governance titles.",
         "primary_theme_ids": ["T02"],
         "secondary_theme_ids": ["T15", "T01"],
         "startups_landscape_themes": ["data-knowledge-infrastructure"],
@@ -145,6 +153,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Inference & Serving",
         "plain_name": "Speed & Reliability Router",
         "flagship_products": ["InferLens Bench"],
+        "flagship_repos": ["inferlens-bench"],
+        "disjoint_split_rule_plain": "Includes model serving and speed routing jobs after moving chip kernel and compiler work into the kernel area.",
+        "disjoint_split_rule_technical": "Primary theme T04 excluding D19 kernel, compiler, and collective-comms matches.",
         "primary_theme_ids": ["T04"],
         "secondary_theme_ids": ["T05", "T08", "T12"],
         "startups_landscape_themes": ["ai-hardware", "semiconductors-packaging", "speech-voice"],
@@ -188,6 +199,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Post-Training & Alignment",
         "plain_name": "Training Data Hygiene & Tuning",
         "flagship_products": ["DataForge Align"],
+        "flagship_repos": ["dataforge-align"],
+        "disjoint_split_rule_plain": "Includes model tuning, evaluation, and training data jobs after moving pre-training and policy ops into Wave 4 areas.",
+        "disjoint_split_rule_technical": "Primary themes T05 and T01 excluding D18 pre-training/interpretability matches and D20 product/GTM/governance titles.",
         "primary_theme_ids": ["T05", "T01"],
         "secondary_theme_ids": ["T09", "T02"],
         "startups_landscape_themes": ["data-knowledge-infrastructure", "scientific-ai"],
@@ -231,8 +245,11 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Clinical & Regulated AI",
         "plain_name": "Medical Safety & Human Sign-Off",
         "flagship_products": ["Clinical Audit Workbench"],
-        "primary_theme_ids": ["T10", "T09"],
-        "secondary_theme_ids": ["T06", "T12"],
+        "flagship_repos": ["clinical-audit-workbench"],
+        "disjoint_split_rule_plain": "Includes clinical care and hospital compliance jobs while wet-lab drug discovery moved to the new biotech area.",
+        "disjoint_split_rule_technical": "Primary theme T10 (with T09 scientific/biomedical AI broken out cleanly to D17).",
+        "primary_theme_ids": ["T10"],
+        "secondary_theme_ids": ["T06", "T12", "T09"],
         "startups_landscape_themes": ["biotech-medical", "medical-devices-diagnostics"],
         "problem_type_briefs": [
             "late-diagnosis-care-gaps",
@@ -275,6 +292,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Multi-Agent Systems",
         "plain_name": "Multi-Step Work & Control Plane",
         "flagship_products": ["AtlasMEP", "Agentic Enterprise Platform", "AI Platform Mesh"],
+        "flagship_repos": ["agentic-enterprise-platform", "ai-platform-mesh", "atlas-mep"],
+        "disjoint_split_rule_plain": "Includes general agent workflow jobs after moving vertical fields, coding agents, pre-training, and field ops to newer areas.",
+        "disjoint_split_rule_technical": "Primary themes T03, T11, and T15 excluding D12-D15 verticals, D16 coding agents, D18 frontier/world models, and D20 FDE/GTM/ops.",
         "primary_theme_ids": ["T03", "T11", "T15"],
         "secondary_theme_ids": ["T01", "T06", "T07", "T13", "T14"],
         "startups_landscape_themes": [
@@ -340,6 +360,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Robotics, Humanoids & Sim-to-Real",
         "plain_name": "Physical Robots & Safety Limits",
         "flagship_products": ["Sim2Real Envelope", "Gauntlet Sim2Real", "AtlasMEP"],
+        "flagship_repos": ["sim2real-envelope", "gauntlet-sim2real", "atlas-mep"],
+        "disjoint_split_rule_plain": "Includes robotics and physical control jobs while spatial world-model roles moved to the frontier area.",
+        "disjoint_split_rule_technical": "Primary theme T07 excluding World Labs spatial world-model postings assigned to D18.",
         "primary_theme_ids": ["T07"],
         "secondary_theme_ids": ["T13"],
         "startups_landscape_themes": ["robotics-autonomy"],
@@ -383,6 +406,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "AI Hardware, Custom Silicon & Optical Fabrics",
         "plain_name": "Custom Chips & Light Links",
         "flagship_products": ["AI Hardware Analysis", "Accel Roofline Calc", "Edge Thermal Budget"],
+        "flagship_repos": ["ai-hardware-analysis"],
+        "disjoint_split_rule_plain": "Includes custom chip design, optics, and silicon test jobs after moving kernel and compiler work to its own area.",
+        "disjoint_split_rule_technical": "Primary theme T08 excluding D19 kernel, compiler, and collective-comms matches.",
         "primary_theme_ids": ["T08"],
         "secondary_theme_ids": ["T04"],
         "startups_landscape_themes": ["ai-hardware", "semiconductors-packaging"],
@@ -426,6 +452,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Energy, Grid Dispatch & Industrial Automation",
         "plain_name": "Power Grids & Factory Control",
         "flagship_products": ["Grid Forecast Dispatch", "GridCompute OS", "VoltDispatch"],
+        "flagship_repos": ["grid-forecast-dispatch", "gridcompute-os", "voltdispatch"],
+        "disjoint_split_rule_plain": "Includes power grid, cooling, and factory jobs after moving farm and earth sensor companies to the agriculture area.",
+        "disjoint_split_rule_technical": "Primary theme T13 excluding D15 precision-agriculture and earth-observation companies.",
         "primary_theme_ids": ["T13"],
         "secondary_theme_ids": ["T07"],
         "startups_landscape_themes": [
@@ -475,6 +504,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Real-Time Voice & Multimodal Turn Control",
         "plain_name": "Live Voice & Turn Timing",
         "flagship_products": ["Auralis Voice OS", "Voice Turn Latency"],
+        "flagship_repos": ["auralis-voice-os", "voice-turn-latency"],
+        "disjoint_split_rule_plain": "Includes live voice and audio timing jobs after moving foundation model pre-training work to the frontier area.",
+        "disjoint_split_rule_technical": "Primary theme T12 excluding D18 pre-training and frontier foundation-model matches.",
         "primary_theme_ids": ["T12"],
         "secondary_theme_ids": ["T04", "T05"],
         "startups_landscape_themes": ["speech-voice"],
@@ -519,6 +551,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Aerospace, Contested Autonomy & Mission Assurance",
         "plain_name": "Defense Autonomy & Flight Checks",
         "flagship_products": ["SilentGrid C2", "Agentic Enterprise Platform", "AI Platform Mesh"],
+        "flagship_repos": ["silentgrid-c2", "agentic-enterprise-platform", "ai-platform-mesh"],
+        "disjoint_split_rule_plain": "Includes all aerospace, flight software, and defense autonomy jobs from the defense theme.",
+        "disjoint_split_rule_technical": "Exact 1:1 disjoint partition of canonical theme T14 (aerospace-defense-autonomy).",
         "primary_theme_ids": ["T14"],
         "secondary_theme_ids": ["T06", "T07"],
         "startups_landscape_themes": ["defense-autonomy"],
@@ -562,6 +597,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
         "plain_name": "Finance Risk & Fraud Audits",
         "flagship_products": ["Semantic Trust Plane", "Agentic Commerce OS", "GPU-SPV Credit", "TrustPlane Firewall"],
+        "flagship_repos": ["trustplane-firewall", "dataforge-align", "agentic-commerce-os", "gpuspv-credit", "semantic-trust-plane"],
+        "disjoint_split_rule_plain": "Includes banking, credit, and fraud-check companies and finance job titles split out from general security and enterprise themes.",
+        "disjoint_split_rule_technical": "T15 and T06 postings matching D12_COMPANIES or T15 finance/underwriting titles (after D17-D19 precedence).",
         "primary_theme_ids": ["T15", "T06"],
         "secondary_theme_ids": ["T02"],
         "startups_landscape_themes": [
@@ -610,6 +648,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
         "plain_name": "Legal Contracts & Rule Proof",
         "flagship_products": ["VeriCite RAG", "Semantic Trust Plane", "Si-RMF-2 PAC"],
+        "flagship_repos": ["vericite-rag", "semantic-trust-plane", "si-rmf-2-pac"],
+        "disjoint_split_rule_plain": "Includes legal contract, litigation, and compliance companies and legal job titles split out from search and enterprise themes.",
+        "disjoint_split_rule_technical": "T15 and T02 postings matching D13_COMPANIES or T15 legal/counsel/litigation titles (after D17-D19 precedence).",
         "primary_theme_ids": ["T15", "T02"],
         "secondary_theme_ids": ["T06"],
         "startups_landscape_themes": [
@@ -658,6 +699,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Adaptive Education, Creative Tooling & Content Provenance",
         "plain_name": "Learning Tools & Media Proof",
         "flagship_products": ["Auralis Voice OS", "Voice Turn Latency", "VeriCite RAG", "DataForge Align"],
+        "flagship_repos": ["auralis-voice-os", "voice-turn-latency", "dataforge-align", "vericite-rag"],
+        "disjoint_split_rule_plain": "Includes learning, tutoring, and media tool companies after moving World Labs into the frontier world-model area.",
+        "disjoint_split_rule_technical": "T15 and T11 postings matching (D14_COMPANIES - {'World Labs'}) or T15 education titles.",
         "primary_theme_ids": ["T15", "T11"],
         "secondary_theme_ids": ["T12"],
         "startups_landscape_themes": [
@@ -704,6 +748,9 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "name": "Precision Agriculture, Water Infrastructure & Earth Observation",
         "plain_name": "Farms, Water & Earth Sensors",
         "flagship_products": ["FleetCarbon dMRV", "Sim2Real Envelope", "Gauntlet Sim2Real", "Grid Forecast Dispatch"],
+        "flagship_repos": ["gauntlet-sim2real", "fleetcarbon-dmrv", "sim2real-envelope", "grid-forecast-dispatch"],
+        "disjoint_split_rule_plain": "Includes farm robotics, weather, and satellite companies split out from energy and enterprise themes.",
+        "disjoint_split_rule_technical": "T13 and T15 postings matching D15_COMPANIES (Orchard Robotics, Jua.ai, Planet, Burro, Agtonomy, Jupiter Intelligence).",
         "primary_theme_ids": ["T13", "T15"],
         "secondary_theme_ids": ["T07"],
         "startups_landscape_themes": [
@@ -746,13 +793,249 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
             },
         ],
     },
+    {
+        "domain_id": "D16",
+        "wave": "wave-4",
+        "name": "Autonomous Coding Agents, DevTools & Formal Verification",
+        "plain_name": "Coding Agents & Proof Checks",
+        "flagship_products": ["Meridian", "AI Platform Mesh", "Agentic Enterprise Platform"],
+        "flagship_repos": ["meridian", "ai-platform-mesh", "agentic-enterprise-platform"],
+        "disjoint_split_rule_plain": "Splits software coding agent companies and developer tool, sandbox, and proof-checking titles out of the agent pool.",
+        "disjoint_split_rule_technical": "T03, T11, and T15 postings matching D16_COMPANIES or RX_D16_TITLE (evaluated after D12-D15 and D20).",
+        "primary_theme_ids": ["T03"],
+        "secondary_theme_ids": ["T11", "T15"],
+        "startups_landscape_themes": ["ai-agents-developer-infrastructure"],
+        "problem_type_briefs": [
+            "expert-time-and-throughput",
+            "software-and-ai-security",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d16-01",
+                "skill_plain": "Running coding agents inside safe isolated developer sandboxes",
+                "skill_technical": "Sandboxed container execution, repo-scale AST context retrieval, and bounded coding-agent harnesses",
+                "demand_signals": "D16 coding-agent companies hire sandboxed compute, agent harness, and codebase-indexing engineers.",
+                "supply_bottleneck": "Few systems engineers combine fast ephemeral sandboxes with multi-file code context indexing.",
+                "linked_packages": ["agent-policy-box", "tool-contract-lint", "idempotent-runner"],
+                "span_keywords": ["coding", "codebase", "sandbox", "agent", "developer"],
+            },
+            {
+                "gap_id": "gap-d16-02",
+                "skill_plain": "Checking code patches with formal proofs and honest test graders",
+                "skill_technical": "Formal verification (Lean 4/static analysis), reward-hacking prevention, and adversarial coding red-team evals",
+                "demand_signals": "Frontier coding labs emphasize RL grader design, specification-gaming defense, and red-team safety programs.",
+                "supply_bottleneck": "Formal methods practitioners and reinforcement-learning evaluator builders rarely work inside one verification pipeline.",
+                "linked_packages": ["eval-gate", "redteam-harness", "policy-as-tests"],
+                "span_keywords": ["evaluation", "red-team", "reward", "grader", "safety"],
+            },
+            {
+                "gap_id": "gap-d16-03",
+                "skill_plain": "Keeping code training feeds, repository lineage and test pipelines fresh",
+                "skill_technical": "Crawl data lineage, code-corpus contamination filtering, and reproducible developer CI/CD release gates",
+                "demand_signals": "Coding model builders ask for pretraining data lineage, freshness signals, and automated trial-task scoring.",
+                "supply_bottleneck": "Large-scale repository deduplication and license/contamination provenance remain custom internal scripts.",
+                "linked_packages": ["lineage-guard", "leakage-detector", "trace-replay-diff"],
+                "span_keywords": ["data", "lineage", "freshness", "pipeline", "infrastructure"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D17",
+        "wave": "wave-4",
+        "name": "Biotech, Drug Discovery, Genomics & Wet-Lab AI",
+        "plain_name": "Biotech & Automated Lab AI",
+        "flagship_products": ["AI for Sciences", "NeuroFlow Platform"],
+        "flagship_repos": ["ai-for-sciences", "neuro-foundation-platform"],
+        "disjoint_split_rule_plain": "Moves all biology, drug discovery, protein design, and lab automation jobs out of the medical care area.",
+        "disjoint_split_rule_technical": "Exact 1:1 disjoint breakout of canonical theme T09 (scientific-biomedical-ai) from D5.",
+        "primary_theme_ids": ["T09"],
+        "secondary_theme_ids": ["T10"],
+        "startups_landscape_themes": ["biotech-medical", "scientific-ai"],
+        "problem_type_briefs": [
+            "slow-discovery-cycles",
+            "late-diagnosis-care-gaps",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d17-01",
+                "skill_plain": "Modeling protein shapes and drug molecules at atomic detail",
+                "skill_technical": "All-atom biomolecular structure prediction, generative biologics design, and molecular property modeling",
+                "demand_signals": "T09 biotech firms recruit scientists for all-atom structure prediction and generative drug candidate design.",
+                "supply_bottleneck": "Researchers fluent in both structural biophysics and distributed generative model training remain scarce.",
+                "linked_packages": ["bio-assay-loop"],
+                "span_keywords": ["protein", "structure", "drug", "molecule", "biological"],
+            },
+            {
+                "gap_id": "gap-d17-02",
+                "skill_plain": "Linking computer designs straight to automated lab experiments",
+                "skill_technical": "Closed-loop wet-lab assay feedback, protein purification characterization, and translational pharmacology pipelines",
+                "demand_signals": "Leading biotech AI teams integrate computational design, expression/purification assays, and clinical translation in one loop.",
+                "supply_bottleneck": "Wet-lab automation logs and ML retraining cycles rarely share standardized root-cause assay schemas.",
+                "linked_packages": ["bio-assay-loop", "ablation-ledger"],
+                "span_keywords": ["assay", "experimental", "lab", "purification", "translational"],
+            },
+            {
+                "gap_id": "gap-d17-03",
+                "skill_plain": "Managing massive lab datasets with error checks and clean governance",
+                "skill_technical": "Multi-terabyte biomedical data pipelines, specimen governance, and distributed agentic research infrastructure",
+                "demand_signals": "Biotech infrastructure postings prioritize parallel multi-terabyte pipelines, data quality metrics, and governance.",
+                "supply_bottleneck": "High-throughput screening teams lack incremental error-catching tools that avoid full dataset reprocessing.",
+                "linked_packages": ["regulated-audit-pack", "lineage-guard"],
+                "span_keywords": ["pipeline", "data", "platform", "distributed", "quality"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D18",
+        "wave": "wave-4",
+        "name": "Frontier Pre-Training, World Models & Mechanistic Interpretability",
+        "plain_name": "Frontier Models & Glass-Box Checks",
+        "flagship_products": ["MechTrust OS", "ContinualRL OS", "WorldAction OS"],
+        "flagship_repos": ["mech-trust-os", "continual-rl-os", "worldaction-os"],
+        "disjoint_split_rule_plain": "Pulls pre-training, scaling laws, glass-box model inspection, and spatial world-model jobs into one frontier area.",
+        "disjoint_split_rule_technical": "World Labs postings plus T05, T01, T06, T11, T12, and T15 postings matching RX_D18 (after D19).",
+        "primary_theme_ids": ["T05", "T01"],
+        "secondary_theme_ids": ["T06", "T11", "T12", "T15"],
+        "startups_landscape_themes": ["ai-hardware", "scientific-ai", "cybersecurity-safety"],
+        "problem_type_briefs": [
+            "software-and-ai-security",
+            "ai-compute-cost-power",
+            "slow-discovery-cycles",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d18-01",
+                "skill_plain": "Shaping pre-training data mixes and checking scaling runs",
+                "skill_technical": "Pre-training data-mixture ablations, scaling-law diagnostics, and multi-node foundation model training stability",
+                "demand_signals": "Frontier training listings highlight training objectives, data mixtures, verifier design, and run scaling.",
+                "supply_bottleneck": "Only 3 primary companies in D18 concentrate deep pre-training mixture and scaling-law engineering expertise.",
+                "linked_packages": ["ablation-ledger", "leakage-detector", "synth-data-filter"],
+                "span_keywords": ["pretraining", "pre-training", "foundation model", "scaling", "training"],
+            },
+            {
+                "gap_id": "gap-d18-02",
+                "skill_plain": "Opening up model weights to verify safety and stop shortcuts",
+                "skill_technical": "Mechanistic interpretability, Sparse Autoencoder feature steering, and verifiable feature-reward shaping",
+                "demand_signals": "Safety training and post-training roles ask for reward-signal debugging, verifier harnesses, and model inspection.",
+                "supply_bottleneck": "Translating Sparse Autoencoder research probes into low-latency production compliance receipts remains rare.",
+                "linked_packages": ["redteam-harness", "model-card-auditor", "dpo-rlhf-sim"],
+                "span_keywords": ["interpretability", "alignment", "safety", "reward", "verifier"],
+            },
+            {
+                "gap_id": "gap-d18-03",
+                "skill_plain": "Evaluating spatial world models and token speed trade-offs",
+                "skill_technical": "3D spatial intelligence world models, behavior prediction, and token-level throughput vs. latency benchmarking",
+                "demand_signals": "Frontier eval and world-model teams measure tokens per second, spatial behavior planning, and provider baselines.",
+                "supply_bottleneck": "Cross-provider frontier evals and 3D world-model rollout benchmarks lack shared deterministic test harnesses.",
+                "linked_packages": ["eval-gate", "trajectory-scorer", "inferlens-bench" if False else "drift-sentinel"],
+                "span_keywords": ["world model", "spatial", "tokens", "throughput", "eval"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D19",
+        "wave": "wave-4",
+        "name": "GPU Kernels, Compilers & Distributed Training Systems",
+        "plain_name": "Chip Kernels & Cluster Training",
+        "flagship_products": ["LLM Training & Inference", "Inference North Star", "InferLens Bench"],
+        "flagship_repos": ["llm-training-inference", "inference-north-star", "inferlens-bench"],
+        "disjoint_split_rule_plain": "Separates low-level chip kernels, model compilers, and cluster communication jobs from serving and chip design areas.",
+        "disjoint_split_rule_technical": "Highest-precedence split: T04 and T08 postings matching RX_D19 (kernel, Triton/CUDA/MLIR, NCCL/RDMA, distributed training).",
+        "primary_theme_ids": ["T04", "T08"],
+        "secondary_theme_ids": [],
+        "startups_landscape_themes": ["ai-hardware", "semiconductors-packaging", "eda-design-automation"],
+        "problem_type_briefs": [
+            "ai-compute-cost-power",
+            "chip-design-and-fab-access",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d19-01",
+                "skill_plain": "Writing fast custom math kernels across different AI chips",
+                "skill_technical": "Triton, CUDA, CUTLASS, and ROCm fused-attention kernels tuned to accelerator memory hierarchies",
+                "demand_signals": "Kernel engineering roles demand peak utilization across NVIDIA GPUs and emerging custom accelerator architectures.",
+                "supply_bottleneck": "Engineers who can write portable high-throughput kernels across competing chip instruction sets remain scarce.",
+                "linked_packages": ["accel-roofline-calc", "quant-tradeoff-lab"],
+                "span_keywords": ["kernel", "triton", "cuda", "gpu", "accelerator"],
+            },
+            {
+                "gap_id": "gap-d19-02",
+                "skill_plain": "Compiling model graphs cleanly onto chip instruction sets",
+                "skill_technical": "MLIR/XLA/TVM graph lowering stacks, instruction-set execution modeling, and multi-hardware compiler runtimes",
+                "demand_signals": "Hardware and runtime startups recruit ML compiler architects to map models onto memory-centric silicon.",
+                "supply_bottleneck": "Compiler lowering stacks lag behind fast-changing transformer attention and state-space architectures.",
+                "linked_packages": ["kv-cache-planner", "serving-cost-model"],
+                "span_keywords": ["compiler", "mlir", "instruction", "lowering", "runtime"],
+            },
+            {
+                "gap_id": "gap-d19-03",
+                "skill_plain": "Keeping multi-chip training networks fast and fault-tolerant",
+                "skill_technical": "NCCL/RCCL collective communications, RDMA/InfiniBand fabrics, and distributed training runtime recovery",
+                "demand_signals": "Compute clouds and AI networking postings stress that networking and compute are converging at cluster scale.",
+                "supply_bottleneck": "Collective communication tuning and large-scale container restore diagnostics remain isolated across vendors.",
+                "linked_packages": ["routing-fallback-sim", "batch-slo-sim"],
+                "span_keywords": ["networking", "distributed", "memory", "throughput", "cluster"],
+            },
+        ],
+    },
+    {
+        "domain_id": "D20",
+        "wave": "wave-4",
+        "name": "Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops",
+        "plain_name": "Field Engineers, Product & Policy Ops",
+        "flagship_products": ["AI Platform Mesh", "Agentic Enterprise Platform", "Verifiable Rules Platform"],
+        "flagship_repos": ["ai-platform-mesh", "agentic-enterprise-platform", "verifiable-rules-platform"],
+        "disjoint_split_rule_plain": "Groups customer-embedded field engineers, AI product managers, technical sales, and policy operations into one clear area.",
+        "disjoint_split_rule_technical": "T11, T15, T06, T03, T01, and T02 postings matching RX_D20_TITLE (FDE, Solutions, PM/Design, GTM, Trust/Policy Ops).",
+        "primary_theme_ids": ["T11", "T15"],
+        "secondary_theme_ids": ["T06", "T03", "T01", "T02"],
+        "startups_landscape_themes": [
+            "ai-agents-developer-infrastructure",
+            "cybersecurity-safety",
+            "privacy-preserving-computation",
+        ],
+        "problem_type_briefs": [
+            "expert-time-and-throughput",
+            "provable-compliance-outcomes",
+            "data-that-cannot-move",
+        ],
+        "skill_gaps": [
+            {
+                "gap_id": "gap-d20-01",
+                "skill_plain": "Guiding enterprise customers from first test to live rollout",
+                "skill_technical": "Forward-deployed AI integration, customer solutions architecture, and production rollout gatekeeping",
+                "demand_signals": "D20 holds 371 postings across 120 companies led by Forward Deployed Engineers and Solutions Architects.",
+                "supply_bottleneck": "Embedded customer engineers rebuild evaluation and permission scaffolds manually at every enterprise account.",
+                "linked_packages": ["workflow-roi-calc", "rollout-gatekeeper", "tco-build-vs-buy"],
+                "span_keywords": ["deployment", "customer", "forward", "solutions", "integration"],
+            },
+            {
+                "gap_id": "gap-d20-02",
+                "skill_plain": "Measuring product adoption, human feedback and workflow value",
+                "skill_technical": "AI product management, agent UX evaluation lifecycles, and human-feedback rework telemetry",
+                "demand_signals": "AI product and GTM roles emphasize end-to-end evaluation scaling and measurable workflow resolution.",
+                "supply_bottleneck": "Product managers and technical sales teams lack standardized ROI and rework telemetry across pilot deployments.",
+                "linked_packages": ["ai-prd-scorer", "adoption-rework-sim", "ats-skill-mapper"],
+                "span_keywords": ["evaluation", "feedback", "workflow", "product", "strategy"],
+            },
+            {
+                "gap_id": "gap-d20-03",
+                "skill_plain": "Running trust checks, policy rules and customer compliance reviews",
+                "skill_technical": "Operational AI governance, GRC trust-layer workflows, and auditable policy-ops sign-off",
+                "demand_signals": "Trust, policy ops, and commercial compliance leads bridge technical guardrails with enterprise procurement gates.",
+                "supply_bottleneck": "Governance teams rely on static questionnaires instead of continuous code-backed compliance evidence.",
+                "linked_packages": ["policy-as-tests", "portfolio-proof-cli", "pii-redaction-gate"],
+                "span_keywords": ["governance", "trust", "compliance", "policy", "safety"],
+            },
+        ],
+    },
 ]
 
 # Exact 15 themes mapped to primary/secondary domains, wave scope, tracks, and all 50 packages
 THEME_MAPPING: dict[str, dict[str, Any]] = {
     "T01": {
         "primary_domain_id": "D4",
-        "secondary_domain_ids": ["D2", "D6"],
+        "secondary_domain_ids": ["D2", "D6", "D18", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR01"],
         "portfolio_packages": [
@@ -765,7 +1048,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T02": {
         "primary_domain_id": "D2",
-        "secondary_domain_ids": ["D4", "D13"],
+        "secondary_domain_ids": ["D4", "D13", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR02"],
         "portfolio_packages": [
@@ -778,7 +1061,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T03": {
         "primary_domain_id": "D6",
-        "secondary_domain_ids": ["D1"],
+        "secondary_domain_ids": ["D1", "D16", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR03"],
         "portfolio_packages": [
@@ -791,7 +1074,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T04": {
         "primary_domain_id": "D3",
-        "secondary_domain_ids": [],
+        "secondary_domain_ids": ["D19"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR04"],
         "portfolio_packages": [
@@ -804,7 +1087,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T05": {
         "primary_domain_id": "D4",
-        "secondary_domain_ids": ["D3"],
+        "secondary_domain_ids": ["D3", "D18"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR05"],
         "portfolio_packages": [
@@ -817,7 +1100,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T06": {
         "primary_domain_id": "D1",
-        "secondary_domain_ids": ["D5", "D6", "D12"],
+        "secondary_domain_ids": ["D5", "D6", "D12", "D18", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR06"],
         "portfolio_packages": [
@@ -841,7 +1124,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T08": {
         "primary_domain_id": "D8",
-        "secondary_domain_ids": ["D3"],
+        "secondary_domain_ids": ["D3", "D19"],
         "wave_scope": "wave_2_core",
         "portfolio_track_ids": ["TR09"],
         "portfolio_packages": [
@@ -850,9 +1133,9 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
         ],
     },
     "T09": {
-        "primary_domain_id": "D5",
-        "secondary_domain_ids": ["D4"],
-        "wave_scope": "wave_1_core",
+        "primary_domain_id": "D17",
+        "secondary_domain_ids": ["D5", "D4"],
+        "wave_scope": "wave_4_core",
         "portfolio_track_ids": ["TR10"],
         "portfolio_packages": [
             "bio-assay-loop",
@@ -873,7 +1156,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T11": {
         "primary_domain_id": "D6",
-        "secondary_domain_ids": ["D14"],
+        "secondary_domain_ids": ["D14", "D16", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR07"],
         "portfolio_packages": [
@@ -886,7 +1169,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T12": {
         "primary_domain_id": "D10",
-        "secondary_domain_ids": ["D3", "D5"],
+        "secondary_domain_ids": ["D3", "D5", "D18"],
         "wave_scope": "wave_2_core",
         "portfolio_track_ids": ["TR10"],
         "portfolio_packages": [
@@ -915,7 +1198,7 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
     },
     "T15": {
         "primary_domain_id": "D6",
-        "secondary_domain_ids": ["D2", "D12", "D13", "D14", "D15"],
+        "secondary_domain_ids": ["D2", "D12", "D13", "D14", "D15", "D16", "D18", "D20"],
         "wave_scope": "wave_1_core",
         "portfolio_track_ids": ["TR10"],
         "portfolio_packages": [
@@ -924,6 +1207,47 @@ THEME_MAPPING: dict[str, dict[str, Any]] = {
         ],
     },
 }
+
+RX_D19 = re.compile(
+    r"\b(kernel|triton|cuda|mlir|xla|tvm|llvm|nccl|rccl|rdma|infiniband|collective|all[\s-]?reduce|distributed\s+training|ml\s+performance|lowering\s+stack|training\s+runtime|training\s+performance|training\s+infra|ml\s+framework|compiler|cutlass|ptx|rocm|tensorrt|gpu\s+programming|accelerator\s+compiler)\b",
+    re.I,
+)
+RX_D18 = re.compile(
+    r"\b(pre[\s-]?train|pretraining|pre-training|frontier\s+model|foundation\s+model|world\s+model|mechanistic|interpretability|sparse\s+autoencoder|activation\s+steering|scaling\s+law|tokens\b|generative\s+modeling|3d\s+tech\s+lead|spatial\s+intelligence|base\s+model|superalignment)\b",
+    re.I,
+)
+RX_D20_TITLE = re.compile(
+    r"\b(forward[\s-]?deployed|fde\b|deployment\s+(engineer|manager|strategist)|solutions?\s+(architect|engineer)|sales\s+engineer|account\s+executive|sales\s+development|technical\s+account|customer\s+(engineer|solutions|success)|gtm\b|go[\s-]?to[\s-]?market|product\s+manager|product\s+design|ux\s+design|trust\s*(&|and)\s*safety|policy\s+ops|ai\s+policy|governance|grc\b|compliance\s+lead|enablement|engagement\s+manager|partner\s+development|head\s+of\s+sales|vice\s+president\s+of\s+sales|field\s+engineer|transformation\s+lead)\b",
+    re.I,
+)
+D16_COMPANIES: frozenset[str] = frozenset(
+    {
+        "Cognition",
+        "Factory",
+        "Replit",
+        "Cursor",
+        "Coder",
+        "Warp",
+        "Lovable",
+        "Poolside",
+        "Augment Code",
+        "Sourcegraph",
+        "Tabnine",
+        "Continue",
+        "Magic",
+        "Codeium",
+        "Windsurf",
+        "Qodo",
+        "CodeRabbit",
+        "Greptile",
+        "Graphite",
+        "Harmonic",
+    }
+)
+RX_D16_TITLE = re.compile(
+    r"\b(coding|code\s+gen|codebase|devtools|dev\s*tools|developer\s+tools|ci/cd|cicd|formal\s+verif|theorem|lean4?|static\s+analysis|agent\s+harness|developer\s+experience|developer\s+community|ide\b)\b",
+    re.I,
+)
 
 D12_COMPANIES: frozenset[str] = frozenset(
     {
@@ -988,6 +1312,15 @@ def assign_posting_primary_domain(posting: dict[str, Any]) -> str:
     tid = posting["canonical_theme_id"]
     company = posting["company"]
     title = posting["title"]
+    hay = f"{title} {posting.get('raw_subthemes_json', '[]')} {posting.get('evidence_spans_json', '[]')}"
+    if tid in {"T04", "T08"} and RX_D19.search(hay):
+        return "D19"
+    if company == "World Labs" or (
+        tid in {"T05", "T01", "T06", "T11", "T12", "T15"} and RX_D18.search(hay)
+    ):
+        return "D18"
+    if tid == "T09":
+        return "D17"
     if tid in {"T15", "T06"} and (
         company in D12_COMPANIES
         or (
@@ -1005,7 +1338,7 @@ def assign_posting_primary_domain(posting: dict[str, Any]) -> str:
     ):
         return "D13"
     if tid in {"T15", "T11"} and (
-        company in D14_COMPANIES
+        company in (D14_COMPANIES - {"World Labs"})
         or (
             tid == "T15"
             and bool(re.search(r"\b(education|chatgpt education)\b", title, re.I))
@@ -1014,6 +1347,12 @@ def assign_posting_primary_domain(posting: dict[str, Any]) -> str:
         return "D14"
     if tid in {"T13", "T15"} and company in D15_COMPANIES:
         return "D15"
+    if tid in {"T11", "T15", "T06", "T03", "T01", "T02"} and RX_D20_TITLE.search(title):
+        return "D20"
+    if tid in {"T03", "T11", "T15"} and (
+        company in D16_COMPANIES or RX_D16_TITLE.search(title)
+    ):
+        return "D16"
     return str(THEME_MAPPING[tid]["primary_domain_id"])
 
 
@@ -1123,6 +1462,8 @@ def build_crosswalk(
             "canonical_theme_id": r["canonical_theme_id"],
             "secondary_theme_ids": sec_ids,
             "evidence_spans": spans,
+            "raw_subthemes_json": r["raw_subthemes_json"] or "[]",
+            "evidence_spans_json": r["evidence_spans_json"] or "[]",
         }
         item["assigned_domain_id"] = assign_posting_primary_domain(item)
         all_postings.append(item)
@@ -1195,18 +1536,22 @@ def build_crosswalk(
         manifest["wave1_entities"]
         + manifest.get("wave2_entities", [])
         + manifest.get("wave3_entities", [])
+        + manifest.get("wave4_entities", [])
     ):
         entities_by_domain[ent["domain_id"]].append(ent)
 
-    # Build domains array (D1-D15)
+    primary_comp_counts = Counter(c["primary_domain_id"] for c in company_index)
+
+    # Build domains array (D1-D20)
     domains_out: list[dict[str, Any]] = []
+    domains_index_out: list[dict[str, Any]] = []
     for dcfg in DOMAIN_CONFIG:
         dom_id = dcfg["domain_id"]
         pri_tids = set(dcfg["primary_theme_ids"])
         sec_tids = set(dcfg["secondary_theme_ids"])
 
         primary_posts = [p for p in all_postings if p["assigned_domain_id"] == dom_id]
-        if dom_id in {"D12", "D13", "D14", "D15"}:
+        if dom_id in {"D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20"}:
             sec_inclusive_posts = primary_posts
         else:
             sec_inclusive_posts = [
@@ -1369,6 +1714,27 @@ def build_crosswalk(
                 "startup_hiring_mappings": startup_mappings_out,
             }
         )
+        domains_index_out.append(
+            {
+                "domain_id": dom_id,
+                "wave": dcfg["wave"],
+                "name": dcfg["name"],
+                "plain_name": dcfg["plain_name"],
+                "flagship_repos": dcfg["flagship_repos"],
+                "primary_theme_ids": dcfg["primary_theme_ids"],
+                "secondary_theme_ids": dcfg["secondary_theme_ids"],
+                "disjoint_split_rule_plain": dcfg["disjoint_split_rule_plain"],
+                "disjoint_split_rule_technical": dcfg["disjoint_split_rule_technical"],
+                "primary_postings_count": len(primary_posts),
+                "unique_companies_count": len(unique_dom_companies),
+                "primary_companies_count": int(primary_comp_counts[dom_id]),
+                "startups_landscape_themes": dcfg["startups_landscape_themes"],
+                "human_boundary_note": (
+                    f"Primary posting count ({len(primary_posts)}) reflects disjoint assignment across the fixed 3,341-posting snapshot; "
+                    "does not measure live job-board openings or unposted team headcount."
+                ),
+            }
+        )
 
     post_sha = compute_sha256(db_path)
     if post_sha != EXPECTED_SQLITE_SHA256:
@@ -1376,7 +1742,7 @@ def build_crosswalk(
             f"SQLite SHA-256 changed after build: {post_sha} != {EXPECTED_SQLITE_SHA256}"
         )
 
-    return {
+    crosswalk_payload = {
         "schema_version": "1.0.0",
         "generated_at": manifest["generated_at"],
         "provenance": {
@@ -1394,24 +1760,36 @@ def build_crosswalk(
             "wave1_domains": sum(1 for d in domains_out if d["wave"] == "wave-1"),
             "wave2_domains": sum(1 for d in domains_out if d["wave"] == "wave-2"),
             "wave3_domains": sum(1 for d in domains_out if d["wave"] == "wave-3"),
+            "wave4_domains": sum(1 for d in domains_out if d["wave"] == "wave-4"),
             "total_domains": len(domains_out),
         },
         "theme_to_domain_map": theme_to_domain_map,
         "domains": domains_out,
         "company_index": company_index,
     }
+    domains_payload = {
+        "schema_version": "1.0.0",
+        "generated_at": manifest["generated_at"],
+        "wave": "wave-4",
+        "total_domains": len(domains_index_out),
+        "total_postings": len(all_postings),
+        "total_companies": len(company_index),
+        "domains": domains_index_out,
+    }
+    return crosswalk_payload, domains_payload
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build deterministic R1 crosswalk.json")
+    parser = argparse.ArgumentParser(description="Build deterministic R1 crosswalk.json and domains.json")
     parser.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH)
     parser.add_argument("--sl-root", type=Path, default=DEFAULT_SL_ROOT)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST_PATH)
     parser.add_argument("--packages-dir", type=Path, default=DEFAULT_PORTFOLIO_PKGS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
+    parser.add_argument("--domains-output", type=Path, default=DEFAULT_DOMAINS_OUTPUT_PATH)
     args = parser.parse_args()
 
-    payload = build_crosswalk(
+    payload, domains_payload = build_crosswalk(
         db_path=args.db_path,
         sl_root=args.sl_root,
         manifest_path=args.manifest,
@@ -1419,8 +1797,11 @@ def main() -> int:
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.domains_output.parent.mkdir(parents=True, exist_ok=True)
+    args.domains_output.write_text(json.dumps(domains_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
-        f"Wrote {args.output} | postings={payload['totals']['unique_postings']} "
+        f"Wrote {args.output} & {args.domains_output} | domains={payload['totals']['total_domains']} "
+        f"| postings={payload['totals']['unique_postings']} "
         f"| companies={payload['totals']['unique_companies']} "
         f"| overlaps={payload['totals']['company_exact_overlaps']} "
         f"| packages={payload['totals']['portfolio_packages']}"

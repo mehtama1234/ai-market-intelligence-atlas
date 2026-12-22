@@ -116,7 +116,7 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
             {techMode ? `Entities (${filteredDossiers.length})` : `Pick a Profile (${filteredDossiers.length})`}
           </h2>
           <p className="plate__sub">
-            {techMode ? 'Click any Wave 1–3 startup or cluster.' : 'Select a company or group.'}
+            {techMode ? 'Click any Wave 1–4 startup or cluster.' : 'Select a company or group.'}
           </p>
           <div className="entity-list wipe-section">
             {filteredDossiers.map((item) => {
@@ -155,6 +155,8 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
                           ? 'Group of similar startups'
                           : activeDossier.entity_kind === 'acquired_startup'
                           ? 'Acquired startup'
+                          : activeDossier.entity_kind === 'external_startup'
+                          ? 'External startup (outside main landscape set)'
                           : 'Independent startup'
                       }`}
                 </p>

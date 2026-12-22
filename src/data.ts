@@ -1,28 +1,37 @@
 import crosswalkRaw from '../data/crosswalk.json';
+import domainsRaw from '../data/domains.json';
 import dossiersRaw from '../data/dossiers.json';
 import patentsRaw from '../data/patents.json';
 import literatureRaw from '../data/literature.json';
+import roleMatrixRaw from '../data/role_matrix.json';
+import startupUniverseRaw from '../data/startup_universe.json';
 import synthesisRaw from '../data/synthesis.json';
 import longitudinalRaw from '../data/longitudinal.json';
 import stateRaw from '../STATE.json';
 import type {
   CrosswalkData,
   DomainId,
+  DomainsCatalogData,
   DomainSpecMeta,
   DossiersData,
   EvidenceTag,
   LiteratureData,
   LongitudinalData,
   PatentsData,
+  RoleMatrixData,
   SignalDeskStatusKind,
+  StartupUniverseData,
   StateData,
   SynthesisData,
 } from './types';
 
 export const crosswalk = crosswalkRaw as unknown as CrosswalkData;
+export const domainsCatalog = domainsRaw as unknown as DomainsCatalogData;
 export const dossiers = dossiersRaw as unknown as DossiersData;
 export const patents = patentsRaw as unknown as PatentsData;
 export const literature = literatureRaw as unknown as LiteratureData;
+export const roleMatrix = roleMatrixRaw as unknown as RoleMatrixData;
+export const startupUniverse = startupUniverseRaw as unknown as StartupUniverseData;
 export const synthesis = synthesisRaw as unknown as SynthesisData;
 export const longitudinal = longitudinalRaw as unknown as LongitudinalData;
 export const atlasState = stateRaw as unknown as StateData;
@@ -43,6 +52,11 @@ export const DOMAIN_ORDER: DomainId[] = [
   'D13',
   'D14',
   'D15',
+  'D16',
+  'D17',
+  'D18',
+  'D19',
+  'D20',
 ];
 
 export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
@@ -314,6 +328,96 @@ export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
     integrationHook: 'FleetCarbon dMRV telemetry ledger + gauntlet_sim2real sensor-fault abort',
     humanBoundaryNote:
       'Field telemetry and simulation checks assist agronomists and operators; water rights and physical field safety remain on-site duties.',
+  },
+  D16: {
+    domainId: 'D16',
+    wave: 'wave-4',
+    plainTitle: 'Coding Agents & Proof Checks',
+    techTitle: 'Autonomous Coding Agents, DevTools & Formal Verification',
+    meshHopLabelPlain: 'Station 16 · Coding & Proof Gate',
+    meshHopLabelTech: 'W4-D16 · meridian + ai-platform-mesh + agentic-enterprise-platform',
+    flagshipSummaryPlain:
+      'Meridian, AI Platform Mesh, and Agentic Enterprise Platform isolate coding agents inside tested sandboxes, enforce proof checks, and require review before merging.',
+    flagshipSummaryTech:
+      'Meridian (sandboxed patch-verification & Lean/SMT proof harness) + AI Platform Mesh (W3C traceparent release gate) + Agentic Enterprise Platform (L0/L1/L2 pull-request merge controls).',
+    verifiedMetricPlain: 'Isolated patch sandboxes · Automated test and proof gates before merge',
+    verifiedMetricTech:
+      'Meridian sandboxed PR verification + deterministic eval-gate + L0/L1/L2 merge policy',
+    integrationHook: 'Meridian PR verification harness + AI Platform Mesh release gate',
+    humanBoundaryNote:
+      'Sandboxes and proof checks verify automated edits against test suites; repository owners still approve production merges and security releases.',
+  },
+  D17: {
+    domainId: 'D17',
+    wave: 'wave-4',
+    plainTitle: 'Biotech & Automated Lab AI',
+    techTitle: 'Biotech, Drug Discovery, Genomics & Wet-Lab AI',
+    meshHopLabelPlain: 'Station 17 · Wet-Lab & Assay Loop',
+    meshHopLabelTech: 'W4-D17 · ai-for-sciences + neuro-foundation-platform',
+    flagshipSummaryPlain:
+      'AI for Sciences and NeuroFlow Platform record wet-lab protocol runs, track assay measurements, and flag safety limits before compounds move forward.',
+    flagshipSummaryTech:
+      'AI for Sciences / SDL-OS (closed-loop wet-lab protocol scheduler + assay provenance ledger) + NeuroFlow Platform (multi-omics & neural assay reproducible pipeline + QC abstention gates).',
+    verifiedMetricPlain: 'Signed assay receipts · Lab protocol safety limits checked before runs',
+    verifiedMetricTech:
+      'SDL-OS assay provenance ledger + NeuroFlow multi-omics QC gates + wet-lab biosafety holds',
+    integrationHook: 'SDL-OS assay ledger + NeuroFlow reproducible multi-omics pipeline',
+    humanBoundaryNote:
+      'Lab software logs experimental runs and assay checks; wet-lab biologists, biosafety officers, and regulators govern physical testing and clinical trials.',
+  },
+  D18: {
+    domainId: 'D18',
+    wave: 'wave-4',
+    plainTitle: 'Frontier Models & Glass-Box Checks',
+    techTitle: 'Frontier Pre-Training, World Models & Mechanistic Interpretability',
+    meshHopLabelPlain: 'Station 18 · Glass-Box Model Checks',
+    meshHopLabelTech: 'W4-D18 · mech-trust-os + continual-rl-os + worldaction-os',
+    flagshipSummaryPlain:
+      'MechTrust OS, ContinualRL OS, and WorldAction OS inspect internal model concepts, test world-model rollouts, and catch hidden shortcuts before release.',
+    flagshipSummaryTech:
+      'MechTrust OS (sparse autoencoder concept probes & activation steering audit) + ContinualRL OS (non-forgetting policy checkpoints) + WorldAction OS (spatial rollout consistency & physics grounding checks).',
+    verifiedMetricPlain: 'Internal concept probes · Spatial rollout checks on world models',
+    verifiedMetricTech:
+      'SAE feature-audit probes + ContinualRL OS stability gates + WorldAction OS spatial consistency checks',
+    integrationHook: 'MechTrust OS SAE probe pipeline + WorldAction OS rollout verifier',
+    humanBoundaryNote:
+      'Interpretability probes surface internal feature activations; they do not prove full safety across every unseen prompt or physical environment.',
+  },
+  D19: {
+    domainId: 'D19',
+    wave: 'wave-4',
+    plainTitle: 'Chip Kernels & Cluster Training',
+    techTitle: 'GPU Kernels, Compilers & Distributed Training Systems',
+    meshHopLabelPlain: 'Station 19 · Chip Kernel & Cluster Tuning',
+    meshHopLabelTech: 'W4-D19 · llm-training-inference + inference-north-star + inferlens-bench',
+    flagshipSummaryPlain:
+      'LLM Training & Inference, Inference North Star, and InferLens Bench measure GPU kernel speed, compiler memory layouts, and multi-chip cluster links.',
+    flagshipSummaryTech:
+      'LLM Training & Inference (Triton/CUDA fused kernel profiler & NCCL/RDMA collective planner) + Inference North Star (MLIR/XLA lowering benchmarks) + InferLens Bench (KV-cache & roofline utilization telemetry).',
+    verifiedMetricPlain: 'Kernel roofline checks · Multi-chip cluster communication profiles',
+    verifiedMetricTech:
+      'Triton/CUDA kernel occupancy + NCCL/RDMA all-reduce telemetry + HBM bandwidth roofline',
+    integrationHook: 'LLM Training & Inference kernel profiler + Inference North Star compiler bench',
+    humanBoundaryNote:
+      'Kernel and cluster profilers benchmark compute utilization and memory bandwidth; they do not guarantee driver stability on unverified hardware.',
+  },
+  D20: {
+    domainId: 'D20',
+    wave: 'wave-4',
+    plainTitle: 'Field Engineers, Product & Policy Ops',
+    techTitle: 'Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops',
+    meshHopLabelPlain: 'Station 20 · Field & Policy Operations',
+    meshHopLabelTech: 'W4-D20 · ai-platform-mesh + agentic-enterprise-platform + verifiable-rules-platform',
+    flagshipSummaryPlain:
+      'AI Platform Mesh, Agentic Enterprise Platform, and Verifiable Rules Platform give field engineers, product managers, and policy teams clear rollout rules and audit trails.',
+    flagshipSummaryTech:
+      'AI Platform Mesh (tenant rollout governance & FinOps caps) + Agentic Enterprise Platform (FDE deployment playbooks & L0/L1/L2 approval gates) + Verifiable Rules Platform (deterministic policy-as-code compliance checks).',
+    verifiedMetricPlain: 'Versioned rollout rules · Customer deployment and policy audit trails',
+    verifiedMetricTech:
+      'Verifiable Rules Platform policy-as-code + L0/L1/L2 customer rollout ledger + FinOps tenant caps',
+    integrationHook: 'Verifiable Rules Platform policy gate + AI Platform Mesh tenant governance',
+    humanBoundaryNote:
+      'Rollout controls and policy logs support customer engineers and governance leads; commercial contracts and trust rulings stay human-owned.',
   },
 };
 

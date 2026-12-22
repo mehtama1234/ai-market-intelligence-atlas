@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T21:00:00Z",
-  "wave": "wave-3",
+  "generated_at": "2026-12-22T04:15:00Z",
+  "wave": "wave-4",
   "papers": [
     {
       "paper_id": "lit-d1-01",
@@ -1180,7 +1180,7 @@
         "Zhuohan Li",
         "Siyuan Zhuang",
         "Ying Sheng",
-        "L Zheng",
+        "Lizhen Zheng",
         "Cody Hao Yu",
         "Joseph E. Gonzalez",
         "Hao Zhang",
@@ -1871,7 +1871,7 @@
         "Tim Dettmers",
         "Artidoro Pagnoni",
         "Ari Holtzman",
-        "Luke Zettlemoyer"
+        "Luke S. Zettlemoyer"
       ],
       "year": 2023,
       "venue": "NeurIPS 2023",
@@ -2846,7 +2846,7 @@
         "David A. Evans",
         "Chia-Chun Hung",
         "Michael O\u2019Neill",
-        "David Reiman",
+        "David M. Reiman",
         "Kathryn Tunyasuvunakool",
         "Zachary Wu",
         "Akvil\u0117 \u017demgulyt\u0117",
@@ -3078,7 +3078,7 @@
         "Dian Yu",
         "Nan Du",
         "Izhak Shafran",
-        "Karthik Narasimhan",
+        "Karthik R Narasimhan",
         "Yuan Cao"
       ],
       "year": 2023,
@@ -3175,7 +3175,7 @@
         "Shunyu Yao",
         "Kexin Pei",
         "Ofir Press",
-        "Karthik Narasimhan"
+        "Karthik R Narasimhan"
       ],
       "year": 2024,
       "venue": "ICLR 2024",
@@ -3272,7 +3272,7 @@
         "Roberta R\u0103ileanu",
         "Mar\u00eda Lomel\u00ed",
         "Eric Hambro",
-        "Luke Zettlemoyer",
+        "Luke S. Zettlemoyer",
         "Nicola Cancedda",
         "Thomas Scialom"
       ],
@@ -3367,9 +3367,9 @@
         "John Yang",
         "Carlos Jimenez",
         "Alexander Wettig",
-        "K. Lieret",
+        "Kilian Lieret",
         "Shunyu Yao",
-        "Karthik Narasimhan",
+        "Karthik R Narasimhan",
         "Ofir Press"
       ],
       "year": 2024,
@@ -9237,6 +9237,3207 @@
         {
           "patent_entry_id": "pat-inc-d15-trimble",
           "opportunity_summary": "Validate degraded satellite-plus-camera positioning transitions outside Trimble blade-grade slope control patents."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-01",
+      "domain_id": "D16",
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "authors": [
+        "Xingyao Wang",
+        "Boxuan Li",
+        "Yufan Song",
+        "Frank F. Xu",
+        "Xiangru Tang",
+        "Mingchen Zhuge",
+        "Jiayi Pan",
+        "Yueqi Song",
+        "Bowen Li",
+        "Jaskirat Singh",
+        "Tran, Hoang H.",
+        "Fuqiang Li",
+        "Ren Ma",
+        "Mingqian Zheng",
+        "Bill Qian",
+        "Yanjun Shao",
+        "Niklas Muennighoff",
+        "Yizhe Zhang",
+        "Binyuan Hui",
+        "Lin, Junyang",
+        "Brennan, Robert",
+        "Hao Peng",
+        "Heng Ji",
+        "Graham Neubig"
+      ],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "identifiers": {
+        "openalex_id": "W4403885061",
+        "arxiv_id": "2407.16741",
+        "doi": "10.48550/arXiv.2407.16741",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2407.16741",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Coding assistants need safe sandboxes, terminals, and browsers to test real software changes instead of only guessing text snippets.",
+          "technical": "Addresses fragmented tooling and unsafe host execution in generalist software engineering agents requiring shell, editor, and browser interaction.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running agent-written commands directly on company machines risks broken environments, deleted files, and leaked credentials.",
+          "technical": "Requires isolated container sandboxes, typed action-observation event streams, and deterministic state recovery across multi-turn coding sessions.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Builds a standard event stream connecting language models to isolated containers, code editors, terminals, and web browsers.",
+          "technical": "OpenHands implements an event-stream architecture decoupling agent policies from Dockerized runtime sandboxes and exposing unified evaluation harnesses.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gives engineering teams an open testbed to measure which coding agents fix real issues safely across many programming languages.",
+          "technical": "Standardized multi-benchmark evaluation across 15+ coding, web, and command-line suites with reproducible sandbox trajectories.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Shared sandbox layers let startups spend money on better workflows instead of rebuilding container isolation from scratch.",
+          "technical": "Amortizes container orchestration and trajectory logging costs across coding-agent products, shifting differentiation toward verification and codebase indexing.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Developer tool teams adopt open sandbox protocols inside cloud workspaces and automated code-review pipelines.",
+          "technical": "Integrated via containerized runtime APIs and CI/CD issue-resolution benchmarks by agent builders and enterprise DevTools teams.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian pairs sandboxed agent trajectories with strict deterministic checks so code patches never pass without real proof.",
+          "technical": "Meridian extends sandboxed coding execution with deterministic proof-gate checks, specification verification, and tamper-evident trajectory audits.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.16741",
+            "repo://meridian"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Long-running coding agents still stall or loop inside sandboxed shells when build environments drift.",
+        "Comparing coding agent harnesses remains hard without reproducible event-stream logs and resettable container snapshots."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-01",
+        "rc-d16-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d16-replit",
+          "opportunity_summary": "Combine deterministic event-stream replay sandboxes with proof-checked code patch verification gates."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-02",
+      "domain_id": "D16",
+      "title": "Demystifying LLM-Based Software Engineering Agents",
+      "authors": [
+        "Chunqiu Steven Xia",
+        "Yinlin Deng",
+        "Soren Dunn",
+        "Lingming Zhang"
+      ],
+      "year": 2025,
+      "venue": "FSE 2025",
+      "identifiers": {
+        "openalex_id": "W4411449940",
+        "arxiv_id": "2407.01489",
+        "doi": "10.48550/arXiv.2407.01489",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2407.01489",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Autonomous coding agents often wander through files and burn tokens without clear gains over simpler structured pipelines.",
+          "technical": "Questions whether complex autonomous ReAct/tool-loop coding agents are necessary for automated software issue resolution.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Finding the right broken function inside thousands of files and picking the cleanest patch requires disciplined search.",
+          "technical": "Unconstrained agent tool loops suffer from context drift, redundant shell commands, and brittle failure recovery.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Replaces free-form agent loops with three clear steps: locate files, edit code, and filter patches by tests.",
+          "technical": "Agentless runs hierarchical AST-guided fault localization, targeted search/replace patch sampling, and majority-voting regression test filtering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved simple structured workflows beat heavier agents on issue-fixing scores at a fraction of the compute cost.",
+          "technical": "Achieved 32.0% resolved rate on SWE-bench Lite at $0.70 per issue, outperforming contemporary autonomous agent harnesses.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Predictable three-step pipelines cut token bills sharply and make automated bug fixing easier to price.",
+          "technical": "Bounded multi-stage inference reduces per-PR token spend and makes enterprise CI/CD patch automation economically predictable.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Engineering teams wire structured localize-edit-verify steps directly into pull-request bots and night-build fixers.",
+          "technical": "Adopted inside deterministic CI/CD triage pipelines and hybrid coding-agent routers reserving open loops for ambiguous tasks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian builds on structured localize-and-verify stages by enforcing hard proof gates before any code patch merges.",
+          "technical": "Meridian combines structured fault localization with deterministic verification gates and test-tampering prevention.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.01489",
+            "repo://meridian"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Open-ended tool-calling agents burn excessive tokens exploring repositories compared to structured localization-plus-repair pipelines.",
+        "Regression test selection misses subtle semantic bugs when repositories lack strong existing test suites."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-01",
+        "rc-d16-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d16-factory",
+          "opportunity_summary": "Pair deterministic three-stage localization and patch filtering with formal specification checks."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-03",
+      "domain_id": "D16",
+      "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+      "authors": [
+        "Fengji Zhang",
+        "Bei Chen",
+        "Yue Zhang",
+        "Jacky Wai Keung",
+        "Jin Liu",
+        "Daoguang Zan",
+        "Yi Mao",
+        "Jian\u2013Guang Lou",
+        "Weizhu Chen"
+      ],
+      "year": 2023,
+      "venue": "EMNLP 2023",
+      "identifiers": {
+        "openalex_id": "W4389519225",
+        "arxiv_id": "2303.12570",
+        "doi": "10.48550/arXiv.2303.12570",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2303.12570",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Code assistants break when the function or helper class they need lives in another file across the project.",
+          "technical": "Single-file code completion fails on repository-level tasks requiring cross-file APIs, utilities, and domain types.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "A single keyword search often cannot guess which helper file matters until the model drafts part of the answer.",
+          "technical": "Static prompt-only retrieval lacks awareness of tokens the model intends to emit, missing key cross-file dependencies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Alternates code search and draft writing in rounds, using each new code draft to pull better matching files.",
+          "technical": "RepoCoder performs iterative retrieval-generation where prior generated code augments subsequent repository queries across sliding code windows.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Showed that feeding project-wide context loops boosts real codebase completion far beyond single-file prompts.",
+          "technical": "Improved repository-level code completion accuracy by over 10% across Python and multi-file benchmark suites.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Fast code indexing lets smaller models write accurate multi-file changes without paying for huge prompt windows.",
+          "technical": "Trades lightweight iterative repository retrieval latency for steep reductions in brute-force long-context input token costs.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Code search vendors and editor plugins embed iterative file lookup behind every autocomplete and refactor call.",
+          "technical": "Adopted across enterprise code-search engines and IDE context assemblers serving multi-million-line monorepos.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform coordinates repository search and policy checks so coding helpers stay inside authorized workspaces.",
+          "technical": "Agentic Enterprise Platform enforces tenant-scoped repository retrieval and policy-gated code edits across enterprise toolplanes.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2303.12570",
+            "repo://agentic-enterprise-platform"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Iterative similarity retrieval misses cross-file type definitions and build-graph dependencies in polyglot monorepos.",
+        "Repo-level code indexes drift rapidly during active branch merges unless updated incrementally."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-01",
+        "rc-d16-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d16-sourcegraph",
+          "opportunity_summary": "Combine incremental repository symbol graphs with iterative retrieval-generation verification loops."
+        },
+        {
+          "patent_entry_id": "pat-d16-augment-code",
+          "opportunity_summary": "Index permission-scoped monorepo AST contexts outside static single-pass retrieval claims."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-04",
+      "domain_id": "D16",
+      "title": "StarCoder 2 and The Stack v2: The Next Generation",
+      "authors": [
+        "Anton Lozhkov",
+        "Raymond Li",
+        "Loubna Ben Allal",
+        "Federico Cassano",
+        "Jo\u00ebl Lamy-Poirier",
+        "Nouamane Tazi",
+        "Ao Tang",
+        "Dmytro Pykhtar",
+        "Jiawei Liu",
+        "Yuxiang Wei",
+        "Tianyang Liu",
+        "Max Tian",
+        "Denis Kocetkov",
+        "Arthur Zucker",
+        "Younes Belkada",
+        "Zijian Wang",
+        "Qian Liu",
+        "Dmitry Abulkhanov",
+        "Indraneil Paul",
+        "Zhuang Li",
+        "Wen-Ding Li",
+        "Megan Risdal",
+        "Jia Li",
+        "Jian Zhu",
+        "Terry Yue Zhuo",
+        "Evgenii Zheltonozhskii",
+        "Nii Osae Osae Dade",
+        "Wenhao Yu",
+        "Lucas Krau\u00df",
+        "Naman Jain",
+        "Yixuan Su",
+        "Xuanli He",
+        "Manan Dey",
+        "Edoardo Abati",
+        "Yekun Chai",
+        "Niklas Muennighoff",
+        "Xiangru Tang",
+        "Muhtasham Oblokulov",
+        "Christopher Akiki",
+        "Marc Marone",
+        "Chenghao Mou",
+        "Mayank Mishra",
+        "Alex Gu",
+        "Binyuan Hui",
+        "Tri Dao",
+        "Armel Randy Zebaze",
+        "Olivier Dehaene",
+        "Nicolas Patry",
+        "Canwen Xu",
+        "Julian John McAuley",
+        "Han Hu",
+        "Torsten Scholak",
+        "S\u00e9bastien Paquet",
+        "Jennifer Robinson",
+        "Carolyn Jane Anderson",
+        "Nicolas Chapados",
+        "Mostofa Ali Patwary",
+        "Nima Tajbakhsh",
+        "Yacine Jernite",
+        "Carlos Mu\u00f1oz Ferrandis",
+        "Lingming Zhang",
+        "Sean Hughes",
+        "Thomas Wolf",
+        "Arjun Guha",
+        "Leandro von Werra",
+        "Harm de Vries"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint (BigCode 2024)",
+      "identifiers": {
+        "openalex_id": "W6967084484",
+        "arxiv_id": "2402.19173",
+        "doi": "10.48550/arXiv.2402.19173",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2402.19173",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Building strong open coding models requires huge, clean code datasets without tangled licenses or copied junk.",
+          "technical": "Addresses lack of transparent, permissively curated, repository-structured pretraining datasets for open-weight code LLMs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Raw public code dumps mix duplicate copies, private keys, non-permissive licenses, and broken fragments across hundreds of languages.",
+          "technical": "Requires cross-repository deduplication, PII/secret scrubbing, license filtering, and repository-level grouping across 600+ languages.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Curates 67 terabytes of filtered code, issues, and documentation with full license tracking and trains open coding models.",
+          "technical": "The Stack v2 assembles 900B+ deduplicated tokens from Software Heritage with repository context packing and trains StarCoder2 (3B/7B/15B).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave enterprises an open, auditable code training baseline instead of relying blindly on closed vendor models.",
+          "technical": "Established transparent code-corpus provenance and open-weight baselines competitive with larger proprietary coding models.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Clean code-lineage pipelines lower legal risk and let companies train smaller private models on their own repositories.",
+          "technical": "Reduces IP indemnification exposure and lets DevTool vendors fine-tune compact domain-specific code models at low serving cost.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "AI platform teams pull open-weight code models and data-cleaning recipes into private internal cloud clusters.",
+          "technical": "Adopted by enterprise DevTool teams for self-hosted code completion and custom repository-level fine-tuning.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian verifies code lineage and test provenance before any model-generated patch enters production software branches.",
+          "technical": "Meridian pairs reproducible code-corpus evaluation harnesses with deterministic verification gates across self-hosted coding agents.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.19173",
+            "repo://meridian"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Open code corpora still require careful license provenance and opt-out tracking for commercial enterprise adoption.",
+        "Pull-request and issue metadata linkages remain noisy across rare programming languages."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d16-magic",
+          "opportunity_summary": "Combine repository-level code corpus lineage tracking with opt-out and license provenance verification."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-05",
+      "domain_id": "D16",
+      "title": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+      "authors": [
+        "Kaiyu Yang",
+        "Aidan Swope",
+        "Alex Gu",
+        "Rahul Chalamala",
+        "Peiyang Song",
+        "\u4f59\u4e16\u661f Yu Shixing",
+        "Saad Godil",
+        "Ryan J. Prenger",
+        "Animashree Anandkumar"
+      ],
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "identifiers": {
+        "openalex_id": "W7133195287",
+        "arxiv_id": "2306.15626",
+        "doi": "10.48550/arXiv.2306.15626",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2306.15626",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Unit tests only check sample cases, while formal math proofs need structured software tools that AI models can drive directly.",
+          "technical": "Lacks open interactive environments, premise-retrieval benchmarks, and programmatic proof-state interfaces for Lean theorem proving.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Even one tiny typo or wrong assumption breaks a formal proof, and huge math libraries contain tens of thousands of rules.",
+          "technical": "Models must select relevant premises across 100k+ lemmas and interact step-by-step with the Lean compiler kernel.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Turns Lean proofs into an interactive playground where models look up supporting rules and check each proof step live.",
+          "technical": "LeanDojo extracts 98k+ Lean theorems/tactics, builds a Python proof-interaction gym, and trains ReProver with retrieval-augmented premise selection.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved AI models can co-pilot machine-checked proofs, eliminating silent math errors and catching software specification bugs.",
+          "technical": "Catalyzed formal verification coding agents by unifying Lean compiler feedback with neural retrieval and tactic search.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Machine-checked proofs cut expensive security audits and bug recalls in finance, hardware, and safety software.",
+          "technical": "Lowers formal verification engineering cost where deterministic proof-checker certificates command high assurance value.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Verification engineers wire interactive proof assistants into automated build pipelines for high-assurance modules.",
+          "technical": "Adopted by formal-methods startups and verification teams linking Lean/Coq proof checkers into AI coding workflows.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian enforces machine-checked proof gates so coding agents prove key properties instead of gaming weak tests.",
+          "technical": "Meridian integrates formal verifier feedback and deterministic contract gates to stop specification gaming in coding agents.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2306.15626",
+            "repo://meridian"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Formalizing real-world software specifications into Lean lemmas still requires expert human translation.",
+        "Theorem search trees blow up in latency on multi-module industrial verification proofs."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d16-jetbrains",
+          "opportunity_summary": "Couple premise-retrieval formal proof environments with automated CI/CD software invariant checks."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d16-06",
+      "domain_id": "D16",
+      "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+      "authors": [
+        "Naman Jain",
+        "King Han",
+        "Alex Gu",
+        "Wen-Ding Li",
+        "Fanjia Yan",
+        "Tianjun Zhang",
+        "Sida I. Wang",
+        "Armando Solar-Lezama",
+        "Koushik Sen",
+        "Ion Gabriel Stoica"
+      ],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "identifiers": {
+        "openalex_id": "W4392822190",
+        "arxiv_id": "2403.07974",
+        "doi": "10.48550/arXiv.2403.07974",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2403.07974",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Static coding tests lose trust once models accidentally memorize public answers during training.",
+          "technical": "Static coding benchmarks suffer from training-data contamination, inflating reported pass@k scores on unseen coding tasks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Teams need fresh, time-stamped coding tasks covering code repair, execution tracing, and test-output prediction.",
+          "technical": "Requires continuous ingestion of post-cutoff problems plus multi-capability evaluators beyond single-shot code generation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Collects newly published programming problems with release dates and tests models across generation, repair, and execution.",
+          "technical": "LiveCodeBench continuously curates time-stamped tasks from LeetCode, AtCoder, and Codeforces across four code-reasoning scenarios.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Revealed steep score drops on fresh post-training problems, separating genuine coding skill from memorization.",
+          "technical": "Exposed contamination gaps across leading LLMs and became the standard contamination-free code reasoning benchmark.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Buyers of coding tools demand clean, unmemorized benchmarks before signing multi-year developer license deals.",
+          "technical": "Drives enterprise procurement toward live holdout evaluation harnesses rather than stale public leaderboard claims.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Model evaluation teams run timestamped coding checks in automated release gates before shipping new agent versions.",
+          "technical": "Adopted by frontier labs and DevTool buyers for contamination-audited coding agent release gating.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian runs time-stamped verification suites and execution checks to catch memorized or brittle agent patches.",
+          "technical": "Meridian enforces contamination-free evaluation splits, execution-output verification, and deterministic release gates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07974",
+            "repo://meridian"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Competitive-programming problems still under-represent multi-file architectural refactoring and stateful database migrations.",
+        "Dynamic contamination checks must continually ingest fresh problems without leaking hidden test suites."
+      ],
+      "downstream_job_roles": [
+        "rc-d16-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d16-anysphere",
+          "opportunity_summary": "Pair timestamped contamination-free code evaluation with runtime test-tampering detection."
+        },
+        {
+          "patent_entry_id": "pat-inc-d16-github",
+          "opportunity_summary": "Gate pull-request merge approvals with live non-memorized code execution and repair benchmarks."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-01",
+      "domain_id": "D17",
+      "title": "De novo design of protein structure and function with RFdiffusion",
+      "authors": [
+        "Joseph L. Watson",
+        "David Juergens",
+        "Nathaniel R. Bennett",
+        "Brian L. Trippe",
+        "Jason Yim",
+        "Helen E. Eisenach",
+        "Woody Ahern",
+        "Andrew J. Borst",
+        "Robert J. Ragotte",
+        "Lukas F. Milles",
+        "Basile I. M. Wicky",
+        "Nikita Hanikel",
+        "Samuel J. Pellock",
+        "Alexis Courbet",
+        "William Sheffler",
+        "Jue Wang",
+        "Preetham Venkatesh",
+        "Isaac Sappington",
+        "Susana V\u00e1zquez Torres",
+        "Anna Lauko",
+        "Valentin De Bortoli",
+        "\u00c9mile Mathieu",
+        "Sergey Ovchinnikov",
+        "Regina Barzilay",
+        "Tommi S. Jaakkola",
+        "Frank DiMaio",
+        "Minkyung Baek",
+        "David A. Baker"
+      ],
+      "year": 2023,
+      "venue": "Nature 2023",
+      "identifiers": {
+        "openalex_id": "W4383957026",
+        "arxiv_id": null,
+        "doi": "10.1038/s41586-023-06415-8",
+        "pmcid": "PMC10468394"
+      },
+      "source_url": "https://doi.org/10.1038/s41586-023-06415-8",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Designing brand-new proteins that bind disease targets by hand or random screening takes years of slow lab trial and error.",
+          "technical": "De novo design of functional protein backbones, symmetric assemblies, and target-binding motifs suffered low experimental success rates.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "A protein must fold cleanly into a precise shape while holding exact atomic pockets for chemical binding.",
+          "technical": "Requires SE(3)-equivariant generative modeling over 3D residue frames conditioned on structural motifs and target interfaces.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Fine-tunes a structure-prediction network into a diffusion denoiser that builds custom protein shapes step by step.",
+          "technical": "RFdiffusion adapts RoseTTAFold weights for 3D frame denoising, designing binders, symmetric oligomers, and scaffolded enzyme active sites.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Experimental tests showed high success rates for brand-new protein binders, turning generative design into practical lab medicine.",
+          "technical": "Demonstrated cryo-EM and wet-lab validated picomolar binders and symmetric assemblies at orders-of-magnitude higher hit rates.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Higher computational hit rates cut wet-lab screening library sizes and speed up early drug candidate discovery.",
+          "technical": "Compresses preclinical binder discovery from millions of random variants to hundreds of lab-tested generative candidates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Biotech teams run generative protein models inside automated sequence-to-lab synthesis workflows.",
+          "technical": "Adopted across biologics startups and pharma discovery teams pairing diffusion backbones with ProteinMPNN and high-throughput assays.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences links generative molecule proposals directly to automated lab checks and verified assay records.",
+          "technical": "AI for Sciences orchestrates closed-loop candidate generation, wet-lab assay execution, and provenance-tracked experimental feedback.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06415-8",
+            "repo://ai-for-sciences"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Designed protein binders still require wet-lab expression and binding-affinity screens to filter false-positive folds.",
+        "Incorporating flexible small-molecule pockets and conformational ensembles remains harder than rigid backbone scaffolds."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-01",
+        "rc-d17-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d17-generate-biomedicines",
+          "opportunity_summary": "Pair wet-lab assay feedback loops with de novo protein diffusion design outside specific therapeutic sequences."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-02",
+      "domain_id": "D17",
+      "title": "Illuminating protein space with a programmable generative model",
+      "authors": [
+        "John Ingraham",
+        "Max Baranov",
+        "Zak Costello",
+        "Karl W. Barber",
+        "Wujie Wang",
+        "Ahmed Ismail",
+        "Vincent Frappier",
+        "Dana M. Lord",
+        "Christopher Ng\u2010Thow\u2010Hing",
+        "Erik R. Van Vlack",
+        "Shan Tie",
+        "Vincent Xue",
+        "Sarah C. Cowles",
+        "Alan Leung",
+        "Jo\u00e3o V. Rodrigues",
+        "Claudio L. Morales-P\u00e9rez",
+        "Alex Ayoub",
+        "Robin Green",
+        "Katherine Puentes",
+        "Frank Oplinger",
+        "Nishant V. Panwar",
+        "Fritz H. Obermeyer",
+        "Adam R. Root",
+        "Andrew L. Beam",
+        "Frank J. Poelwijk",
+        "Gevorg Grigoryan"
+      ],
+      "year": 2023,
+      "venue": "Nature 2023",
+      "identifiers": {
+        "openalex_id": "W4388694364",
+        "arxiv_id": null,
+        "doi": "10.1038/s41586-023-06728-8",
+        "pmcid": "PMC10686827"
+      },
+      "source_url": "https://doi.org/10.1038/s41586-023-06728-8",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Drug makers want to specify protein symmetry, size, and shape rules directly, like programming a blueprint.",
+          "technical": "Prior protein generators lacked composable conditioning mechanisms for arbitrary symmetry, secondary-structure, and sub-structure constraints.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Sampling full protein chains scales poorly with length and often breaks when mixing several structural rules at once.",
+          "technical": "Standard quadratic attention bottlenecks long-chain polymer diffusion while uncalibrated constraints distort natural fold geometry.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Uses a linear-scaling polymer diffusion model with plug-in energy rules for symmetry, shape, and natural-language prompts.",
+          "technical": "Chroma combines sub-quadratic equivariant graph neural networks, correlated polymer noise, and programmable conditioner potentials.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Confirmed via crystal structures that programmed AI designs fold as intended in real laboratory experiments.",
+          "technical": "Delivered X-ray crystallography validation of de novo Chroma proteins alongside open code from Generate Biomedicines.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Linear-scaling design software lets biotech firms explore large multi-chain biologics without massive compute clusters.",
+          "technical": "Sub-quadratic backbone sampling lowers compute per candidate, directing R&D capital toward high-value wet-lab characterization.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Computational biologists combine programmable structure samplers with automated wet-lab synthesis queues.",
+          "technical": "Integrated into generative biologics pipelines via open weights and proprietary pharma co-development platforms.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences manages experimental tracking and lab handoffs for programmable protein design campaigns.",
+          "technical": "AI for Sciences tracks constraint specs, synthetic construct orders, and wet-lab validation outcomes in an auditable scientific loop.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06728-8",
+            "repo://ai-for-sciences"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Programmable structural constraints still require careful weighting against sequence developability and immunogenicity.",
+        "Scaling wet-lab validation across diverse multi-domain complexes remains slower than in-silico sampling."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d17-generate-biomedicines",
+          "opportunity_summary": "Combine programmable protein-diffusion constraints with closed-loop experimental assay calibration."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-03",
+      "domain_id": "D17",
+      "title": "Sequence modeling and design from molecular to genome scale with Evo",
+      "authors": [
+        "Eric Nguyen",
+        "Michael Poli",
+        "Matthew G. Durrant",
+        "Brian Kang",
+        "Dhruva Katrekar",
+        "David B. Li",
+        "Liam J. Bartie",
+        "Armin W. Thomas",
+        "Samuel H. King",
+        "Garyk Brixi",
+        "Jeremy Sullivan",
+        "Madelena Y. Ng",
+        "Ashley Adanna Lewis",
+        "Aaron Lou",
+        "Stefano Ermon",
+        "Stephen A. Baccus",
+        "Tina Hernandez\u2010Boussard",
+        "Christopher R\u00e9",
+        "Patrick D. Hsu",
+        "Brian L. Hie"
+      ],
+      "year": 2024,
+      "venue": "Science 2024",
+      "identifiers": {
+        "openalex_id": "W4404349982",
+        "arxiv_id": null,
+        "doi": "10.1126/science.ado9336",
+        "pmcid": "PMC12057570"
+      },
+      "source_url": "https://doi.org/10.1126/science.ado9336",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Most biology models only read short protein pieces and miss how distant genes and switches interact across whole genomes.",
+          "technical": "Prior biological language models lacked single-nucleotide resolution across long genomic contexts spanning coding and regulatory regions.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Reading hundreds of thousands of genetic letters at once overwhelms standard transformer memory.",
+          "technical": "Modeling 131k-base-pair contexts at single-nucleotide resolution requires sub-quadratic architectures trained across trillions of microbial bases.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Uses a fast striped-signal network trained on millions of genomes to score mutations and design multi-gene systems.",
+          "technical": "Evo trains a 7B-parameter StripedHyena model at single-nucleotide resolution on 300B prokaryotic and phage tokens over 131kb context.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Demonstrated zero-shot prediction of gene mutation effects and designed working gene-editing complexes verified in the lab.",
+          "technical": "Predicted fitness across DNA, RNA, and proteins zero-shot and generated functional CRISPR-Cas and transposon systems.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Unified genome models replace fragmented single-task predictors for target discovery and enzyme engineering.",
+          "technical": "Consolidates variant effect scoring and genetic circuit design onto shared foundation weights backed by biosecurity screening.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Genomics and biotech teams pair genome foundation models with mechanistic interpretability tools and wet-lab validation.",
+          "technical": "Adopted by computational genomics labs and mechanistic interpretability platforms (including Arc Institute and Goodfire Evo 2 collaborations).",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "NeuroFlow Platform provides governed scientific data pipelines and model-provenance tracking for large-scale bio models.",
+          "technical": "NeuroFlow Platform enforces bio-data lineage, assay governance, and reproducible checkpoint evaluation for foundation biology workflows.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1126/science.ado9336",
+            "repo://neuro-foundation-platform"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Mammalian and human-scale genome context windows still demand heavy sparse attention and multimodal assay grounding.",
+        "Biosecurity screening for generated viral or toxin sequences remains an active governance requirement."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-01",
+        "rc-d17-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d17-illumina",
+          "opportunity_summary": "Pair genome-scale foundation models with lineage-tracked variant and cell-assay governance."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-04",
+      "domain_id": "D17",
+      "title": "Autonomous chemical research with large language models",
+      "authors": [
+        "Daniil A. Boiko",
+        "Robert MacKnight",
+        "Ben Kline",
+        "Gabe Gomes"
+      ],
+      "year": 2023,
+      "venue": "Nature 2023",
+      "identifiers": {
+        "openalex_id": "W4389991792",
+        "arxiv_id": null,
+        "doi": "10.1038/s41586-023-06792-0",
+        "pmcid": "PMC10733136"
+      },
+      "source_url": "https://doi.org/10.1038/s41586-023-06792-0",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Turning an AI-written chemistry recipe into real bench experiments still forces scientists to read manuals and program robots manually.",
+          "technical": "Autonomous chemical synthesis lacks end-to-end systems bridging literature planning, liquid-handler scripting, and analytical feedback.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Real lab instruments speak incompatible hardware protocols and dangerous reactions cannot be guessed blindly.",
+          "technical": "Requires translating natural-language hypotheses into verified robot-hardware APIs while checking stoichiometry, safety, and spectrum data.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Connects a language model planner to web search, code execution, and automated liquid-handling lab robots.",
+          "technical": "Coscientist orchestrates GPT-4 with literature search, Python optimization, and Opentrons/cloud-lab hardware to execute palladium cross-couplings.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved an AI system can plan, code, and run multi-step chemistry experiments on real lab hardware.",
+          "technical": "Demonstrated autonomous synthesis optimization on physical liquid-handling hardware while highlighting urgent dual-use bio/chem guardrails.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Automated wet-lab loops shrink discovery turnaround time when paired with strict safety and reagent controls.",
+          "technical": "Increases robotic workcell utilization across cloud labs and biotech assay facilities while requiring certified safety middleware.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Lab automation teams wrap hardware controllers in strict safety rules before letting AI planners submit runs.",
+          "technical": "Adopted inside cloud-lab execution stacks with deterministic schema validation and human safety sign-off.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences enforces hard hardware bounds and human approval gates before autonomous lab protocols execute.",
+          "technical": "AI for Sciences implements deterministic lab-protocol validation, dual-use safety gates, and instrument telemetry logging.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41586-023-06792-0",
+            "repo://ai-for-sciences"
+          ]
+        }
+      },
+      "commercialization_status": "academic_only",
+      "unsolved_bottlenecks": [
+        "Closed-loop lab robots still need strict reagent-safety interlocks and dual-use chemical screening.",
+        "Hardware errors such as clogged pipettes or crystallization require real-time vision recovery loops."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d17-emerald-cloud-lab",
+          "opportunity_summary": "Pair cloud-lab robotic execution scripts with deterministic safety interlocks and reagent audit logs."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-05",
+      "domain_id": "D17",
+      "title": "Large language models generate functional protein sequences across diverse families",
+      "authors": [
+        "Ali Madani",
+        "Ben Krause",
+        "Eric R. Greene",
+        "Subu Subramanian",
+        "Benjamin P. Mohr",
+        "James M. Holton",
+        "Jose Luis Olmos Jr.",
+        "Caiming Xiong",
+        "Zachary Z. Sun",
+        "Richard Socher",
+        "James S. Fraser",
+        "Nikhil Naik"
+      ],
+      "year": 2023,
+      "venue": "Nature Biotechnology 2023",
+      "identifiers": {
+        "openalex_id": "W4318071656",
+        "arxiv_id": null,
+        "doi": "10.1038/s41587-022-01618-2",
+        "pmcid": "PMC10400306"
+      },
+      "source_url": "https://doi.org/10.1038/s41587-022-01618-2",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Finding enzymes or antibodies with new functions by mutating natural proteins gets stuck when big jumps are needed.",
+          "technical": "Directed evolution explores narrow local sequence neighborhoods and struggles to traverse low-fitness valleys across protein families.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Even changing a small fraction of amino acids usually breaks a protein's fold unless global rules are learned.",
+          "technical": "Requires learning long-range epistatic sequence constraints conditioned on functional control tags across 280M+ diverse proteins.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains an autoregressive language model with function tags so researchers can generate brand-new active protein sequences.",
+          "technical": "ProGen trains a 1.2B-parameter conditional Transformer on 280M protein sequences tagged with ontology labels for controllable generation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Lab tests showed AI-written proteins with low natural similarity still worked as real antibacterial enzymes.",
+          "technical": "Generated artificial lysozymes sharing as little as 31.4% identity with natural sequences while matching native catalytic activity.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Designing sequences outside crowded natural templates opens fresh intellectual property and cuts screening cycles.",
+          "technical": "Expands patentable sequence diversity for industrial enzymes and biologics while reducing rounds of wet-lab directed evolution.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Biotech platform teams connect conditional sequence generators to automated gene synthesis and assay scoring.",
+          "technical": "Adopted across protein engineering startups and pharma biologics teams for controllable sequence library generation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "NeuroFlow Platform tracks sequence datasets, assay measurements, and model governance across regulated biotech teams.",
+          "technical": "NeuroFlow Platform provides lineage-checked sequence corpora, experimental assay ingestion, and auditable model release controls.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1038/s41587-022-01618-2",
+            "repo://neuro-foundation-platform"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Sequence-only language models struggle with multi-objective therapeutic developability constraints like aggregation and viscosity.",
+        "Validating generated enzyme families across diverse expression hosts remains experimentally bottlenecked."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-01",
+        "rc-d17-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d17-insitro",
+          "opportunity_summary": "Couple controllable protein sequence generation with high-content phenotypic assay provenance."
+        },
+        {
+          "patent_entry_id": "pat-d17-owkin",
+          "opportunity_summary": "Link generative molecular sequence embeddings with federated clinical biomarker discovery."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d17-06",
+      "domain_id": "D17",
+      "title": "DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking",
+      "authors": [
+        "Gabriele Corso",
+        "Hannes Stark",
+        "Bowen Jing",
+        "Regina Barzilay",
+        "Tommi S. Jaakkola"
+      ],
+      "year": 2023,
+      "venue": "ICLR 2023",
+      "identifiers": {
+        "openalex_id": "W4302307901",
+        "arxiv_id": "2210.01776",
+        "doi": "10.48550/arXiv.2210.01776",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2210.01776",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Predicting exactly how a small drug molecule fits into a target protein takes slow physics searches that often miss.",
+          "technical": "Classical molecular docking searches rugged scoring landscapes slowly and struggles with blind pocket-free binding pose prediction.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "A drug molecule can translate, spin, and twist its internal bonds in countless combinations inside a tight pocket.",
+          "technical": "Requires modeling non-Euclidean product manifolds of ligand translations, rotations, and torsion angles simultaneously.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Treats drug docking as a diffusion process over position, rotation, and bond twists, plus a confidence scorer.",
+          "technical": "DiffDock runs a diffusion generative model over SE(3) x T^m ligand pose manifolds paired with an affinity-free confidence model.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Doubled blind docking accuracy over classic physics tools while running fast enough for virtual drug screening.",
+          "technical": "Reached 38.2% top-1 RMSD < 2A on PDBBind blind docking, outperforming classical search and regression baselines.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Fast pose prediction lets drug teams screen massive virtual compound libraries before ordering costly synthesis.",
+          "technical": "Lowers virtual-screening compute per ligand and feeds higher-quality 3D poses into downstream assay and crystallography pipelines.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Medicinal chemistry platforms run generative docking as a first-pass filter ahead of wet-lab potency assays.",
+          "technical": "Adopted across small-molecule AI discovery teams and open-source CADD toolchains.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences records docked poses, confidence thresholds, and wet-lab assay results inside one reproducible research loop.",
+          "technical": "AI for Sciences couples generative docking candidate selection with calibrated confidence gating and assay feedback logging.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2210.01776",
+            "repo://ai-for-sciences"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Rigid-receptor docking assumptions fail when protein pockets undergo large induced-fit conformational shifts.",
+        "Generative docking poses still need physics-based binding free-energy scoring to rank true drug potency."
+      ],
+      "downstream_job_roles": [
+        "rc-d17-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d17-atomic",
+          "opportunity_summary": "Combine generative pose diffusion with cryo-EM/assay-calibrated binding affinity scoring."
+        },
+        {
+          "patent_entry_id": "pat-d17-recursion",
+          "opportunity_summary": "Scale high-throughput generative docking pipelines across proteome-wide virtual screening."
+        },
+        {
+          "patent_entry_id": "pat-inc-d17-roche",
+          "opportunity_summary": "Integrate confidence-calibrated ligand pose ensembles into regulated preclinical screening."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-01",
+      "domain_id": "D18",
+      "title": "Training Compute-Optimal Large Language Models",
+      "authors": [
+        "Jordan Hoffmann",
+        "Sebastian Borgeaud",
+        "Arthur Mensch",
+        "Elena Buchatskaya",
+        "Trevor Cai",
+        "Eliza Rutherford",
+        "Diego de Las Casas",
+        "Lisa Anne Hendricks",
+        "Johannes Welbl",
+        "Aidan Clark",
+        "Thomas Anthony Hennigan",
+        "Eric Noland",
+        "Katherine Millican",
+        "George van den Driessche",
+        "Bogdan Damoc",
+        "Aurelia Guy",
+        "Simon Osindero",
+        "Karen Simonyan",
+        "Erich Elsen",
+        "Oriol Vinyals",
+        "Jack W. Rae",
+        "Laurent Sifre"
+      ],
+      "year": 2022,
+      "venue": "NeurIPS 2022",
+      "identifiers": {
+        "openalex_id": "W7133225605",
+        "arxiv_id": "2203.15556",
+        "doi": "10.48550/arXiv.2203.15556",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2203.15556",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Frontier labs spend tens of millions on model training runs without knowing the best balance of size and data.",
+          "technical": "Determines optimal allocation between parameter count and pre-training token volume under a fixed FLOP compute budget.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Full training runs are too expensive to repeat by trial and error, so small mistakes waste huge cluster budgets.",
+          "technical": "Measuring scaling exponents accurately requires fitting learning-rate schedules across orders of magnitude in model scale.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains hundreds of models across sizes and shows parameters and training tokens should scale together equally.",
+          "technical": "Fits three independent IsoFLOP and parametric loss analyses across 400+ models, proving Chinchilla (70B, 1.4T tokens) beats Gopher (280B).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Reset how every frontier lab plans pre-training, proving smaller models trained on far more data outperform bloated ones.",
+          "technical": "Established compute-optimal scaling laws and catalyzed the industry shift toward multi-trillion-token pre-training corpora.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Smaller, data-rich models cost much less to serve to millions of users after training finishes.",
+          "technical": "Shifted frontier capex from oversized parameter counts toward high-quality data curation and inference-amortized over-training.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Pre-training teams run small IsoFLOP sweep experiments before committing full cluster capacity to a frontier run.",
+          "technical": "Standardized in frontier pre-training playbooks for data-mixture and learning-rate schedule validation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "ContinualRL OS tracks training runs, scaling checkpoints, and policy readiness before updated models reach live users.",
+          "technical": "ContinualRL OS pairs continual pre-training/post-training checkpoint tracking with PolicyPassport release gates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2203.15556",
+            "repo://continual-rl-os"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Compute-optimal pre-training curves ignore downstream inference costs, pushing labs to over-train smaller models.",
+        "Scaling laws break down when synthetic or low-quality web tokens dominate late-stage training runs."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-perplexity",
+          "opportunity_summary": "Balance inference-optimal token budgets with real-time retrieval grounding."
+        },
+        {
+          "patent_entry_id": "pat-inc-d18-deepmind",
+          "opportunity_summary": "Build continual pre-training diagnostics beyond fixed compute-optimal token ratios."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-02",
+      "domain_id": "D18",
+      "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+      "authors": [
+        "Hoagy Cunningham",
+        "Aidan Ewart",
+        "Logan Riggs",
+        "Huben, Robert",
+        "Lee Sharkey"
+      ],
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "identifiers": {
+        "openalex_id": "W4386839891",
+        "arxiv_id": "2309.08600",
+        "doi": "10.48550/arXiv.2309.08600",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2309.08600",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Individual neurons inside language models fire for many unrelated ideas at once, hiding why a model chose an answer.",
+          "technical": "Polysemanticity in dense transformer residual streams prevents direct human inspection and causal editing of internal model concepts.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Models pack far more concepts than they have neuron dimensions, mixing features into tangled combinations.",
+          "technical": "Superposition compresses more features than basis dimensions, defeating naive neuron-level probing or PCA decomposition.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains a wide dictionary encoder with a sparsity penalty to split tangled activations into clean, single-idea features.",
+          "technical": "Applies L1-regularized Sparse Autoencoders (SAEs) over transformer activations to recover sparse, monosemantic, causally steerable features.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Showed engineers can read and dial internal concepts directly, launching glass-box safety monitoring startups.",
+          "technical": "Demonstrated scalable dictionary learning recovers cleaner monosemantic features than PCA/ICA baselines for causal model steering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Glass-box feature monitors let regulated buyers inspect and steer internal model risks instead of relying on blind prompt patches.",
+          "technical": "Enables feature-level safety auditing, hallucination reduction, and concept steering in commercial platforms like Goodfire Ember.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Interpretability and safety teams attach dictionary monitors onto model layers during alignment checks and enterprise rollouts.",
+          "technical": "Deployed via offline feature-atlas audits and real-time activation steering hooks in safety-critical AI pipelines.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS wraps internal feature monitors in signed compliance receipts and circuit breakers for enterprise governance.",
+          "technical": "MechTrust OS emits Ed25519/HMAC Merkle MechanisticReceipts and SSE circuit breakers when monitored SAE features cross policy bounds.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2309.08600",
+            "repo://mech-trust-os"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Reconstruction error from sparse autoencoders still degrades downstream model perplexity on complex reasoning tasks.",
+        "Auto-interpreting millions of latent features remains noisy and expensive to verify causally."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-goodfire",
+          "opportunity_summary": "Pair sparse autoencoder concept dictionaries with tamper-evident runtime steering receipts."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-03",
+      "domain_id": "D18",
+      "title": "Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2",
+      "authors": [
+        "Tom Lieberum",
+        "Senthooran Rajamanoharan",
+        "Arthur Conmy",
+        "Lewis Smith",
+        "Nicolas Sonnerat",
+        "Vikrant Varma",
+        "J\u00e1nos Kram\u00e1r",
+        "Anca D. Dragan",
+        "Rohin Shah",
+        "Neel Nanda"
+      ],
+      "year": 2024,
+      "venue": "BlackboxNLP / arXiv 2024",
+      "identifiers": {
+        "openalex_id": "W4404783416",
+        "arxiv_id": "2408.05147",
+        "doi": "10.48550/arXiv.2408.05147",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2408.05147",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Most researchers cannot afford to train interpretability dictionaries across every layer of large open models.",
+          "technical": "Training comprehensive Sparse Autoencoders across all layers and sublayers of 2B-27B models requires prohibitive compute for most labs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Sparse dictionaries often miss rare concepts or distort model behavior unless trained with carefully tuned thresholds.",
+          "technical": "Standard ReLU SAEs suffer shrinkage bias and dead latents across 400+ residual, MLP, and attention hook points.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains gated jump-threshold dictionaries across every layer of Gemma 2 models and releases them openly.",
+          "technical": "Gemma Scope trains 400+ JumpReLU Sparse Autoencoders across all layers of Gemma 2 2B, 9B, and 27B with open weights and benchmarks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave the whole field an open glass-box microscope across full production-grade models, speeding up safety research.",
+          "technical": "Established JumpReLU SAEs as the open standard for full-depth mechanistic circuit tracing and activation steering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Open dictionary checkpoints eliminate training bottlenecks so startups can focus on live steering and audit tooling.",
+          "technical": "Lowers entry cost for interpretability startups building production monitoring, hallucination reduction, and compliance products.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Safety engineers attach prebuilt layer dictionaries during model evaluations and red-team stress tests.",
+          "technical": "Adopted via open Hugging Face / SAELens pipelines and enterprise mechanistic interpretability workbenches.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS consumes layer-wise concept signals and creates signed audit proof when safety monitors trip.",
+          "technical": "MechTrust OS integrates JumpReLU SAE feature telemetry with Merkle-chained MechanisticReceipts and circuit-breaker policies.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2408.05147",
+            "repo://mech-trust-os"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Open transcoder and sparse-autoencoder suites still incur memory overhead when attached across every transformer layer simultaneously.",
+        "Feature stability across fine-tuning updates and quantized weights remains under-measured."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-goodfire",
+          "opportunity_summary": "Combine open layer-wise sparse dictionaries with cryptographic audit receipts for regulated model inspection."
+        },
+        {
+          "patent_entry_id": "pat-inc-d18-deepmind",
+          "opportunity_summary": "Benchmark feature stability across quantized and continual fine-tuned checkpoints."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-04",
+      "domain_id": "D18",
+      "title": "Genie: Generative Interactive Environments",
+      "authors": [
+        "Jake Bruce",
+        "Michael Dennis",
+        "Edwards, Ashley",
+        "Jack Parker-Holder",
+        "Yuge Shi",
+        "Edward Hughes",
+        "Matthew Lai",
+        "Aditi Mavalankar",
+        "Richie Steigerwald",
+        "Chris Apps",
+        "Yusuf Aytar",
+        "Sarah Bechtle",
+        "Feryal Behbahani",
+        "Stephanie Chan",
+        "Nicolas Heess",
+        "Lucy Gonz\u00e1lez",
+        "Simon Osindero",
+        "Sherjil Ozair",
+        "Scott Reed",
+        "Jingwei Zhang",
+        "Konrad \u017bo\u0142na",
+        "Jeff Clune",
+        "Nando de Freitas",
+        "Satinder Pal Singh",
+        "Tim Rockt\u00e4schel"
+      ],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "identifiers": {
+        "openalex_id": "W4392182423",
+        "arxiv_id": "2402.15391",
+        "doi": "10.48550/arXiv.2402.15391",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2402.15391",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Standard video generators make pretty clips but cannot respond frame by frame to user or robot actions.",
+          "technical": "Generative video models lack unsupervised latent action spaces needed for interactive, controllable environment simulation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Massive unlabeled web videos have no keyboard or controller logs showing what action caused each frame change.",
+          "technical": "Requires inferring discrete latent actions purely from raw video transitions without ground-truth action labels.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains a spatiotemporal video tokenizer, latent action learner, and dynamics predictor on unlabeled internet gameplay videos.",
+          "technical": "Genie trains an 11B foundation world model using ST-Transformer dynamics, VQ latent action models, and MaskGIT frame generation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved interactive virtual worlds can be learned straight from raw video, sparking spatial world-model startups.",
+          "technical": "Opened foundation world modeling for interactive simulation, synthetic agent training, and spatial intelligence.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Learned virtual worlds cut manual three-dimensional scene building for simulation, gaming, and agent training.",
+          "technical": "Reduces hand-authored 3D environment creation cost while creating demand for physical consistency and action verification.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Simulation and robotics researchers test learned world models alongside physics engines for rare edge-case scenarios.",
+          "technical": "Adopted by world-model and embodied-AI teams as synthetic rollout generators gated by physical sanity checks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "WorldAction OS pairs learned world-model rollouts with hard boundary checks before policies touch physical hardware.",
+          "technical": "WorldAction OS validates world-model predictions against deterministic safety envelopes and kinematic constraints.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.15391",
+            "repo://worldaction-os"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Interactive video world models still drift over multi-minute horizons and lack physically verified contact dynamics.",
+        "Frame-generation latency remains too high for closed-loop real-time robot safety certification."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-cortical-labs",
+          "opportunity_summary": "Bridge learned interactive world-model rollouts with biologically or physically grounded closed-loop verification."
+        },
+        {
+          "patent_entry_id": "pat-inc-d18-meta",
+          "opportunity_summary": "Combine latent world-model prediction with deterministic physical invariant checks."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-05",
+      "domain_id": "D18",
+      "title": "Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research",
+      "authors": [
+        "Luca Soldaini",
+        "Rodney Kinney",
+        "Akshita Bhagia",
+        "Dustin Schwenk",
+        "David Atkinson",
+        "Russell Authur",
+        "Ben Bogin",
+        "Khyathi Raghavi Chandu",
+        "Jennifer Dumas",
+        "Yanai Elazar",
+        "Valentin Hofmann",
+        "Ananya Jha",
+        "Sachin Kumar",
+        "Li Lucy",
+        "Xinxi Lyu",
+        "Nathan O. Lambert",
+        "Ian Magnusson",
+        "Jacob Morrison",
+        "Niklas Muennighoff",
+        "Aakanksha Naik",
+        "Crystal Nam",
+        "Matthew E. Peters",
+        "Abhilasha Ravichander",
+        "Kyle Richardson",
+        "Zejiang Shen",
+        "Emma Strubell",
+        "Nishant Subramani",
+        "Oyvind Tafjord",
+        "Evan Walsh",
+        "Luke S. Zettlemoyer",
+        "Noah A. Smith",
+        "Hannaneh Hajishirzi",
+        "Iz Beltagy",
+        "Dirk Groeneveld",
+        "Jesse Dodge",
+        "Kyle Lo"
+      ],
+      "year": 2024,
+      "venue": "ACL 2024",
+      "identifiers": {
+        "openalex_id": "W4402671286",
+        "arxiv_id": "2402.00159",
+        "doi": "10.48550/arXiv.2402.00159",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2402.00159",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Frontier labs keep their massive pre-training data recipes secret, blocking outside scientists from testing what makes models work.",
+          "technical": "Pre-training data curation, filtering, deduplication, and domain-mixing pipelines remained proprietary across frontier LLM releases.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Cleaning trillions of web, code, and paper words at high speed breaks naive filters and hides subtle duplicate leaks.",
+          "technical": "Requires distributed Bloom-filter/MinHash deduplication, toxicity/PII scrubbing, and multi-source quality ablation at 3T-token scale.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Releases an open three-trillion-token dataset plus high-speed Rust tools showing how each cleaning step helps.",
+          "technical": "Dolma curates 3T tokens across Common Crawl, GitHub, Reddit, Semantic Scholar, and Wikipedia with open Rust curation tooling.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave researchers full visibility into pre-training recipes, setting new standards for open data lineage.",
+          "technical": "Enabled reproducible pre-training science (OLMo) and documented measurable gains from deduplication and mixture tuning.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Open curation recipes save sovereign and enterprise model builders months of wasted cluster experiments.",
+          "technical": "Reduces pre-training experimentation spend for custom domain foundation models and data-foundry startups.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Pre-training data engineers run open deduplication and filtering toolkits before kicking off large training jobs.",
+          "technical": "Adopted across open-weight foundation model initiatives and regulated enterprise pre-training data pipelines.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "ContinualRL OS tracks pre-training data lineage and contamination audits alongside ongoing model tuning runs.",
+          "technical": "ContinualRL OS enforces dataset provenance, holdout contamination checks, and repeatable training-mix verification.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2402.00159",
+            "repo://continual-rl-os"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Automated pretraining data curation pipelines still struggle to balance domain weights without costly ablation runs.",
+        "Benchmark contamination and copyright provenance across multi-trillion-token mixes remain hard to audit."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-futurehouse",
+          "opportunity_summary": "Build scientific-literature pretraining data curation with verified citation and contamination lineage."
+        },
+        {
+          "patent_entry_id": "pat-d18-normal-computing",
+          "opportunity_summary": "Pair reproducible pre-training data mixtures with deterministic training-run diagnostics."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d18-06",
+      "domain_id": "D18",
+      "title": "Improving Alignment and Robustness with Circuit Breakers",
+      "authors": [
+        "Andy Zou",
+        "Long Phan",
+        "Justin Wang",
+        "Derek Duenas",
+        "Maxwell Lin",
+        "Maksym Andriushchenko",
+        "Rowan Wang",
+        "J. Zico Kolter",
+        "Matt Fredrikson",
+        "Dan Hendrycks"
+      ],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "identifiers": {
+        "openalex_id": "W4415796496",
+        "arxiv_id": "2406.04313",
+        "doi": "10.48550/arXiv.2406.04313",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2406.04313",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Surface refusal training teaches models polite excuses that clever jailbreaks and hidden encodings can easily bypass.",
+          "technical": "Standard RLHF refusal tuning fails against unforeseen adversarial prompts, multimodal perturbations, and embedding attacks.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Models still know how to answer dangerous questions internally, so attackers only need to steer around surface refusals.",
+          "technical": "Adversarial training cannot enumerate all future attack distributions without collapsing benign utility.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Trains internal model layers to short-circuit and redirect harmful thought patterns before dangerous words form.",
+          "technical": "Representation Rerouting (circuit breakers) orthogonalizes harmful internal representations relative to a frozen reference model while preserving benign states.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cut attack success rates sharply across unseen jailbreaks while keeping normal model skills intact.",
+          "technical": "Reduced unseen adversarial and multimodal attack success by over an order of magnitude with <1% benign capability drop.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Internal circuit breakers protect models from brand-new attacks without constant emergency safety patches.",
+          "technical": "Powers Gray Swan's commercial robustness offering by shifting defense from brittle prompt lists to internal representation control.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Model safety teams apply representation tuning after normal alignment and verify resistance with automated red-team suites.",
+          "technical": "Adopted in post-training safety pipelines for open-weight and frontier models alongside continuous adversarial evaluations.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "MechTrust OS pairs internal safety monitors with signed audit receipts so blocked internal states leave verifiable proof.",
+          "technical": "MechTrust OS complements representation circuit breakers with runtime Hop 7 SSE circuit breakers and tamper-evident MechanisticReceipts.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.04313",
+            "repo://mech-trust-os"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Representation rerouting can still face adaptive white-box weight-space perturbations on open-weight deployments.",
+        "Separating benign technical discussions from harmful intent requires careful refusal-boundary calibration."
+      ],
+      "downstream_job_roles": [
+        "rc-d18-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d18-gray-swan",
+          "opportunity_summary": "Combine representation-level circuit breaking with cryptographic safety attestation receipts."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-01",
+      "domain_id": "D19",
+      "title": "Triton: an intermediate language and compiler for tiled neural network computations",
+      "authors": [
+        "Philippe Tillet",
+        "H. T. Kung",
+        "David Daniel Cox"
+      ],
+      "year": 2019,
+      "venue": "ACM MAPL 2019",
+      "identifiers": {
+        "openalex_id": "W2954698171",
+        "arxiv_id": null,
+        "doi": "10.1145/3315508.3329973",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1145/3315508.3329973",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Writing fast low-level graphics-chip math kernels requires managing tiny threads and memory banks by hand.",
+          "technical": "CUDA kernel authoring forces manual thread-level indexing, shared-memory bank conflict avoidance, and explicit warp synchronization.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "High-level libraries miss custom operation fusions, while hand-written chip code takes months and breaks on new hardware.",
+          "technical": "Bridging Python productivity and hand-tuned SASS/PTX performance requires tile-level abstractions with automated memory coalescing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Introduces a block-based programming language and compiler that automatically handles memory layout and thread scheduling.",
+          "technical": "Triton introduces tile-level Python/C++ IR and an LLVM-based compiler automating shared-memory allocation, coalescing, and tensor-core lowering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became the standard open kernel language powering modern compiler toolchains and custom attention layers.",
+          "technical": "Underpins PyTorch 2 Inductor, vLLM, and cross-vendor kernel backends across NVIDIA and AMD accelerators.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Tile compilers let small kernel teams fuse custom model math in days instead of hiring rare assembly experts.",
+          "technical": "Lowers custom kernel engineering cost and enables faster portability across competing accelerator architectures.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Performance engineers write Python tile kernels and ship them inside training and serving engines.",
+          "technical": "Adopted across PyTorch, OpenAI, AMD ROCm, and custom AI chip compiler stacks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference benchmarks fused tile kernels and memory layouts across training and serving workloads.",
+          "technical": "LLM Training & Inference profiles Triton-style fused attention and quantization kernels against hardware roofline bounds.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3315508.3329973",
+            "repo://llm-training-inference"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Writing near-hardware-peak attention kernels on brand-new tensor cores still demands manual warp and shared-memory tuning.",
+        "Porting Triton kernels cleanly across non-NVIDIA accelerators requires vendor-maintained lowering backends."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-01",
+        "rc-d19-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d19-amd-rocm",
+          "opportunity_summary": "Develop portable tile-level kernel autotuning and cross-vendor lowering benchmarks."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-02",
+      "domain_id": "D19",
+      "title": "MLIR: Scaling Compiler Infrastructure for Domain Specific Computation",
+      "authors": [
+        "Chris Lattner",
+        "Mehdi Amini",
+        "Uday Kumar Reddy Bondhugula",
+        "Albert Cohen",
+        "Andy Davis",
+        "Jacques A. Pienaar",
+        "River Riddle",
+        "Tatiana Shpeisman",
+        "Nicolas Vasilache",
+        "Oleksandr Zinenko"
+      ],
+      "year": 2021,
+      "venue": "IEEE/ACM CGO 2021",
+      "identifiers": {
+        "openalex_id": "W3122286897",
+        "arxiv_id": "2002.11054",
+        "doi": "10.1109/CGO51591.2021.9370308",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1109/CGO51591.2021.9370308",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Every new AI chip or framework used to build its own compiler from scratch, repeating decades of fragile compiler bugs.",
+          "technical": "Traditional single-abstraction IRs like LLVM cannot cleanly represent domain-specific tensor, loop, and accelerator semantics.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Translating high-level math graphs down to chip instructions requires preserving structure across many intermediate steps.",
+          "technical": "Dropping directly from tensor graphs to scalar SSA loses layout, tiling, and memory-hierarchy optimization opportunities.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Provides a shared compiler framework where teams define custom high-level dialects and lower them step by step.",
+          "technical": "MLIR introduces extensible dialects, regions, and progressive lowering passes integrated into LLVM for heterogeneous ML and hardware compilation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became the shared backbone for nearly every modern AI compiler and custom accelerator software stack.",
+          "technical": "Unified XLA, Triton, Torch-MLIR, IREE, and custom ASIC lowering pipelines under reusable LLVM compiler infrastructure.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Reusable compiler building blocks cut software bring-up time for custom AI chip startups from years to months.",
+          "technical": "Reduces custom ASIC software stack engineering cost while letting teams differentiate on hardware-specific lowering passes.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Compiler teams at chip and cloud companies build custom dialects on top of shared open compiler passes.",
+          "technical": "Adopted across custom silicon startups, cloud TPU/XLA stacks, and Triton/IREE compiler toolchains.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference models compiler lowering passes and verifies numerical parity across target hardware.",
+          "technical": "LLM Training & Inference benchmarks graph-lowering passes, operator fusion efficiency, and cross-backend numeric tolerances.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/CGO51591.2021.9370308",
+            "repo://llm-training-inference"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Dialects across dozens of AI chip vendors still fragment lowering passes and complicate cross-hardware debugging.",
+        "Autotuning polyhedral schedules for dynamic batch and sequence shapes remains slow at compile time."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d19-quadric",
+          "opportunity_summary": "Build multi-level dialect lowering targeting edge neural-DSP instruction sets cleanly."
+        },
+        {
+          "patent_entry_id": "pat-d19-rebellions",
+          "opportunity_summary": "Pair progressive compiler lowering with cross-silicon roofline verification suites."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-03",
+      "domain_id": "D19",
+      "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+      "authors": [
+        "Jay Shah",
+        "Ganesh Bikshandi",
+        "Ying Zhang",
+        "Vijay Thakkar",
+        "Pradeep Ramani",
+        "Tri Dao"
+      ],
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "identifiers": {
+        "openalex_id": "W4415797154",
+        "arxiv_id": "2407.08608",
+        "doi": "10.48550/arXiv.2407.08608",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2407.08608",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Newer graphics chips added faster matrix units and async data movers, leaving older attention kernels at half speed.",
+          "technical": "FlashAttention-2 underutilizes Hopper H100 asynchronous WGMMA, TMA hardware, and FP8 tensor cores due to synchronous warp barriers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Overlapping memory copies, matrix math, and softmax scaling without stalling requires delicate warp scheduling.",
+          "technical": "Requires producer-consumer warp specialization, asynchronous ping-pong overlap of GEMM and softmax, and block quantization for FP8.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Splits warps into async data loaders and math workers, overlapping matrix multiplies with softmax and low-precision scaling.",
+          "technical": "FlashAttention-3 uses TMA/WGMMA warp specialization, intra-warpgroup GEMM-softmax pipelining, and incoherent-processing FP8 quantization.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Pushed attention hardware utilization near peak limits, cutting long-context training and serving costs noticeably.",
+          "technical": "Achieved 1.5-2.0x speedups on H100 (up to 740 TFLOPs/s BF16 and 1.2 PFLOPs/s FP8) across long sequences.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Doubling attention kernel speed directly lowers cluster bills without buying a single extra chip.",
+          "technical": "Unlocks substantial effective FLOP capacity per H100 node, sharpening competitive pressure on low-precision kernel portability.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Training and serving teams drop the updated kernel package directly into model runners.",
+          "technical": "Integrated into PyTorch, Megatron-LM, vLLM, and SGLang as default Hopper attention kernels.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Inference North Star measures real kernel throughput and numerical drift across low-precision attention configurations.",
+          "technical": "Inference North Star profiles warp-specialized FP8/BF16 attention utilization and tail-latency SLAs across cluster tiers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2407.08608",
+            "repo://inference-north-star"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Warp-specialized asynchronous kernels are tightly tied to specific hardware generations and break easily on new microarchitectures.",
+        "Low-precision FP8 attention still risks accuracy loss on long-context outliers without block-wise scaling."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-01"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d19-nvidia-cuda",
+          "opportunity_summary": "Develop portable asynchronous attention kernels and automated FP8 numeric-drift checks."
+        },
+        {
+          "patent_entry_id": "pat-d19-positron",
+          "opportunity_summary": "Benchmark memory-bound vs compute-bound attention schedules across custom inference chips."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-04",
+      "domain_id": "D19",
+      "title": "ZeRO: Memory optimizations Toward Training Trillion Parameter Models",
+      "authors": [
+        "Samyam Rajbhandari",
+        "Jeff Rasley",
+        "Olatunji Ruwase",
+        "Yuxiong He"
+      ],
+      "year": 2020,
+      "venue": "SC 2020",
+      "identifiers": {
+        "openalex_id": "W3129831491",
+        "arxiv_id": "1910.02054",
+        "doi": "10.1109/SC41405.2020.00024",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1109/SC41405.2020.00024",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Standard data-parallel training copies every weight and optimizer state onto every chip, blowing past memory limits.",
+          "technical": "Data parallelism replicates optimizer states, gradients, and parameters redundantly across devices, capping trainable model size.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Splitting states across chips adds constant network traffic that stalls compute unless scheduled carefully.",
+          "technical": "Sharding model states requires overlapping all-gather and reduce-scatter collectives with forward/backward passes without stalling.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Partitions optimizer states, gradients, and weights evenly across chips and streams pieces over the network on demand.",
+          "technical": "ZeRO stages 1-3 partition optimizer states, gradients, and parameters across data-parallel ranks while preserving communication volume parity.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Unlocked multi-hundred-billion-parameter training on standard clusters and shaped every modern distributed trainer.",
+          "technical": "Enabled 100B+ parameter training with linear memory scaling, inspiring DeepSpeed ZeRO and PyTorch FSDP.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Sharding cuts memory waste so teams train larger models on fewer expensive high-memory nodes.",
+          "technical": "Shifts cluster bottlenecks from per-device HBM capacity toward collective network bisection bandwidth and fabric health.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Distributed training teams turn on sharded data-parallel wrappers in standard training frameworks.",
+          "technical": "Adopted ubiquitously via PyTorch FSDP, DeepSpeed ZeRO, and custom collective communication runtimes.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference simulates collective network traffic and memory sharding budgets before launching cluster jobs.",
+          "technical": "LLM Training & Inference models ZeRO/FSDP communication overlap, HBM pressure, and collective fabric bottlenecks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1109/SC41405.2020.00024",
+            "repo://llm-training-inference"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "All-gather and reduce-scatter collectives still saturate cluster fabric bandwidth when parameter sharding crosses rack switches.",
+        "Dynamic communication overlap tuning remains fragile across heterogeneous network topologies."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d19-cornelis-networks",
+          "opportunity_summary": "Optimize collective reduce-scatter/all-gather fabrics for sharded optimizer state traffic."
+        },
+        {
+          "patent_entry_id": "pat-d19-upscale-ai",
+          "opportunity_summary": "Build deterministic collective communication telemetry and straggler detection across scale-up switches."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-05",
+      "domain_id": "D19",
+      "title": "Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning",
+      "authors": [
+        "Lianmin Zheng",
+        "Zhuohan Li",
+        "Zhang, Hao",
+        "Yonghao Zhuang",
+        "Zhifeng Chen",
+        "Yanping Huang",
+        "Yida Wang",
+        "Yuanzhong Xu",
+        "Danyang Zhuo",
+        "Eric P. Xing",
+        "Joseph E. Gonzalez",
+        "Ion Gabriel Stoica"
+      ],
+      "year": 2022,
+      "venue": "OSDI 2022",
+      "identifiers": {
+        "openalex_id": "W4226479682",
+        "arxiv_id": "2201.12023",
+        "doi": "10.48550/arXiv.2201.12023",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2201.12023",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Splitting a huge model across hundreds of chips by hand requires fragile, error-prone guesses for every model shape.",
+          "technical": "Manual 3D parallelism (data, tensor, pipeline) requires deep systems expertise and breaks across non-uniform architectures or clusters.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Choosing how to slice every layer and stage across fast local links and slower network links explodes into millions of options.",
+          "technical": "Jointly optimizing intra-operator tensor sharding and inter-operator pipeline stages across hierarchical cluster bandwidths is NP-hard.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Builds a two-level compiler solver that automatically chooses tensor splits inside nodes and pipeline stages across racks.",
+          "technical": "Alpa formulates intra-operator sharding via Integer Linear Programming and inter-operator pipeline placement via dynamic programming over XLA graphs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved compilers can match hand-tuned distributed plans while adapting automatically to unusual model layouts.",
+          "technical": "Matched or beat hand-tuned Megatron-LM 3D plans while generalizing to Mixture-of-Experts and wide-ResNet topologies.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Automated parallel planners cut engineering months when teams move models onto new cluster shapes or accelerators.",
+          "technical": "Reduces manual distributed-systems tuning overhead for teams adopting heterogeneous compute clouds or novel model architectures.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Compiler engineers use hierarchical sharding solvers inside framework planners to map graphs onto multi-node hardware.",
+          "technical": "Influenced JAX GSPMD, PyTorch DTensor, and automated distributed compiler toolchains.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "LLM Training & Inference checks parallel split plans and compares estimated network stalls against cluster limits.",
+          "technical": "LLM Training & Inference evaluates tensor, pipeline, and data-parallel sharding plans across intra-node and inter-node interconnects.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2201.12023",
+            "repo://llm-training-inference"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Automated ILP/DP parallelization planners still assume static cluster health and struggle with dynamic node preemption.",
+        "Manual Megatron-style 3D heuristics often outperform automated planners on tightly tuned homogeneous clusters."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-02",
+        "rc-d19-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d19-graphcore",
+          "opportunity_summary": "Automate hierarchical compiler partitioning across heterogeneous cluster fabrics and chiplet topologies."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d19-06",
+      "domain_id": "D19",
+      "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+      "authors": [
+        "Jason Ansel",
+        "Edward Z. Yang",
+        "Horace He",
+        "Natalia E. Gimelshein",
+        "Animesh Jain",
+        "Michael Voznesensky",
+        "Bin Bao",
+        "Peter Bell",
+        "David Berard",
+        "Evgeni Burovski",
+        "Geeta Chauhan",
+        "Anjali Chourdia",
+        "Will Constable",
+        "Alban Desmaison",
+        "Zachary DeVito",
+        "E. F. D. Ellison",
+        "Will Feng",
+        "J. Gong",
+        "Michael K. Gschwind",
+        "Brian Hirsh",
+        "Sherlock Huang",
+        "Kshiteej Kalambarkar",
+        "Laurent Kirsch",
+        "Michael Lazos",
+        "Mario Lezcano-Casado",
+        "Yanbo Liang",
+        "Jason Liang",
+        "Yinghai Lu",
+        "C.K. Luk",
+        "Bert Maher",
+        "Yunjie Pan",
+        "Christian Puhrsch",
+        "Matthias Reso",
+        "Mark Saroufim",
+        "Marcos Yukio Siraichi",
+        "Helen Suk",
+        "Shunting Zhang",
+        "Michael Suo",
+        "Phil Tillet",
+        "Xu Zhao",
+        "Eikan Wang",
+        "Keren Zhou",
+        "Richard Zou",
+        "Xiaodong Wang",
+        "Ajit Mathews",
+        "William Wen",
+        "Gregory Chanan",
+        "Peng Wu",
+        "Soumith Chintala"
+      ],
+      "year": 2024,
+      "venue": "ASPLOS 2024",
+      "identifiers": {
+        "openalex_id": "W4394998532",
+        "arxiv_id": null,
+        "doi": "10.1145/3620665.3640366",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1145/3620665.3640366",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Dynamic Python AI code is easy to write, yet running thousands of tiny eager operations wastes chip speed.",
+          "technical": "Eager Python execution incurs heavy kernel-launch and memory-bandwidth overhead, while prior graph-capture tools broke on dynamic Python.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Real models mix Python loops, branches, and third-party libraries that static graph tracers reject.",
+          "technical": "Requires sound partial graph capture, dynamic shape symbolic guards, and fused Triton codegen without breaking arbitrary Python semantics.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Intercepts Python bytecode at runtime to capture clean compute graphs and compile fused chip kernels automatically.",
+          "technical": "PyTorch 2 pairs TorchDynamo CPython frame evaluation, AOTAutograd, and TorchInductor Python-native Triton kernel generation.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Delivered huge compiler speedups on ordinary model code with a single line change, bringing kernel fusion to everyone.",
+          "technical": "Achieved 1.5-2.3x training and inference speedups across 160+ real models while maintaining 99%+ graph compatibility.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Automatic Python compilation lets teams capture hardware efficiency gains without rewriting models in custom systems languages.",
+          "technical": "Lowers performance-engineering friction across cloud and chip ecosystems by standardizing compiler hooks at the framework boundary.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Platform teams enable compiler flags in training and serving pipelines and monitor graph-break logs in testing.",
+          "technical": "Adopted across PyTorch 2 production workloads, inference engines, and custom accelerator backend plugins.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "InferLens Bench tracks compiled versus eager tail latency and memory savings across real serving hardware.",
+          "technical": "InferLens Bench profiles compiled vs eager P95/P99 latency, throughput, and warm-up overhead in production serving pipelines.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3620665.3640366",
+            "repo://inferlens-bench"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Graph breaks from dynamic Python control flow still fall back to eager mode and add compilation warm-up latency.",
+        "Cross-vendor inductor codegen requires continuous parity testing against eager numerics."
+      ],
+      "downstream_job_roles": [
+        "rc-d19-01",
+        "rc-d19-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-inc-d19-amd-rocm",
+          "opportunity_summary": "Automate compiler graph-break diagnostics and Triton codegen parity across multi-vendor GPUs."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-01",
+      "domain_id": "D20",
+      "title": "$\u03c4$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "authors": [
+        "Shunyu Yao",
+        "Noah Shinn",
+        "Pedram Razavi",
+        "Karthik R Narasimhan"
+      ],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "identifiers": {
+        "openalex_id": "W4399836817",
+        "arxiv_id": "2406.12045",
+        "doi": "10.48550/arXiv.2406.12045",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2406.12045",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Customer-facing agents look strong in single-turn demos yet fail company refund rules when real users push back.",
+          "technical": "Static tool-use benchmarks fail to evaluate multi-turn user interaction, database side effects, and domain-specific policy adherence.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "A customer agent must follow strict legal and billing policies consistently across ten consecutive runs, not just once.",
+          "technical": "Stochastic policies exhibit steep pass^k consistency decay across multi-turn retail and airline database state transitions.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Simulates realistic customer conversations against live mock databases and grades whether the final state obeys every policy.",
+          "technical": "Tau-bench pairs LLM-simulated users with stateful retail/airline APIs and measures pass^k consistency via final database state comparison.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Showed top models fail policy rules over half the time on repeated runs, proving why customer rollouts need guardrails.",
+          "technical": "Revealed pass^8 consistency below 25% on leading models, shifting enterprise deployment teams toward deterministic policy gates.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Catching bad refunds and policy slips before launch protects margins and builds buyer trust in support automation.",
+          "technical": "Drives customer-support startups (Decagon) and FDE teams to bundle policy-compliance grading and deterministic escalation checks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Forward-deployed engineers run simulated customer conversations as sign-off tests before turning support bots live.",
+          "technical": "Adopted by enterprise deployment and trust-ops teams as pre-production policy regression harnesses.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh enforces deterministic policy checks and approval gates so customer agents cannot break company rules.",
+          "technical": "AI Platform Mesh pairs policy-checked tool execution with non-destructive PolicyReplay and 24-probe CI release gates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2406.12045",
+            "repo://ai-platform-mesh"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Agents still break customer refund and booking rules across multi-turn edge cases, scoring low pass^k consistency.",
+        "Evaluating simulated user personas misses subtle tone and escalation expectations in live enterprise support."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-01",
+        "rc-d20-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-decagon",
+          "opportunity_summary": "Pair multi-turn support policy compliance evaluators with deterministic tool-execution guardrails."
+        },
+        {
+          "patent_entry_id": "pat-inc-d20-salesforce",
+          "opportunity_summary": "Measure multi-run pass^k policy reliability across customer-service workflows."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-02",
+      "domain_id": "D20",
+      "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+      "authors": [
+        "Alexandre Drouin",
+        "Maxime Gasse",
+        "Massimo Caccia",
+        "Issam Hadj Laradji",
+        "Manuel Del Verme",
+        "Tom Marty",
+        "L\u00e9o Boisvert",
+        "Megh Thakkar",
+        "Quentin Cappart",
+        "David V\u00e1zquez",
+        "Nicolas Chapados",
+        "Alexandre Lacoste"
+      ],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "identifiers": {
+        "openalex_id": "W4392781346",
+        "arxiv_id": "2403.07718",
+        "doi": "10.48550/arXiv.2403.07718",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/2403.07718",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Consumer web tests do not show whether AI agents can actually handle complex office software like ticketing and dashboards.",
+          "technical": "Consumer web-agent benchmarks fail to capture enterprise SaaS complexity, dynamic forms, and knowledge-work state transitions.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Enterprise screens pack nested tables, strict form validation, and multi-user permissions that break brittle screen-scraping scripts.",
+          "technical": "Requires multi-step DOM/accessibility-tree reasoning, knowledge-base lookup, and exact ServiceNow-style workflow completion.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Creates a realistic enterprise web test suite inside live ServiceNow instances to grade office task completion.",
+          "technical": "WorkArena provides 33 reproducible knowledge-work task templates (~19.9k instances) inside BrowserGym on real ServiceNow instances.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Exposed wide gaps between chatbot demos and real office software work, guiding realistic enterprise product scoping.",
+          "technical": "Showed leading web agents achieved ~55% success on realistic enterprise workflows, clarifying why FDEs scope narrow tool connectors.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Clear task-success benchmarks keep enterprise software teams from over-promising full automation where human review is still needed.",
+          "technical": "Helps AI PMs and solutions architects price ROI realistically and choose structured APIs over brittle browser automation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Solutions architects and product teams benchmark agent workflows inside test sandboxes before customer rollouts.",
+          "technical": "Adopted by enterprise agent builders and FDE teams evaluating SaaS workflow reliability prior to customer deployment.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform manages structured connectors, tenant isolation, and human approval steps across office workflows.",
+          "technical": "Agentic Enterprise Platform replaces brittle UI scraping with tenant-isolated Postgres RLS workflows and L0-L2 autonomy tiers.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/2403.07718",
+            "repo://agentic-enterprise-platform"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Browser agents struggle with multi-step permission forms, dynamic DOM tables, and enterprise SSO workflows.",
+        "Latency and UI fragility make pure browser clicking slower and riskier than structured API connectors."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-01",
+        "rc-d20-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-glean",
+          "opportunity_summary": "Combine permission-aware enterprise workflow indexing with deterministic task execution verification."
+        },
+        {
+          "patent_entry_id": "pat-d20-dust",
+          "opportunity_summary": "Build reproducible multi-step knowledge-worker workflow harnesses across enterprise SaaS connectors."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-03",
+      "domain_id": "D20",
+      "title": "Guidelines for Human-AI Interaction",
+      "authors": [
+        "Saleema Amershi",
+        "Daniel S. Weld",
+        "Mihaela Vorvoreanu",
+        "Adam Fourney",
+        "Besmira Nushi",
+        "Penny Collisson",
+        "Jina Suh",
+        "Shamsi T. Iqbal",
+        "Paul N. Bennett",
+        "Kori M. Inkpen",
+        "Jaime B. Teevan",
+        "Ruth Kikin-Gil",
+        "Eric J. Horvitz"
+      ],
+      "year": 2019,
+      "venue": "ACM CHI 2019",
+      "identifiers": {
+        "openalex_id": "W2916904544",
+        "arxiv_id": null,
+        "doi": "10.1145/3290605.3300233",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1145/3290605.3300233",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Probabilistic AI products make mistakes in unpredictable ways, breaking classic software interface design rules.",
+          "technical": "Deterministic UI patterns fail when probabilistic AI outputs vary across contexts, confidence levels, and user intent.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Product designers must show what an AI can do, when it is unsure, and how users can undo or correct errors easily.",
+          "technical": "Designing trust-calibrated AI UX requires balancing expectation setting, graceful correction, and transparent uncertainty without clutter.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Tests and distills eighteen clear design guidelines covering startup clarity, mistake recovery, and ongoing feedback.",
+          "technical": "Validates 18 Human-AI Interaction guidelines across four lifecycle phases (Initially, During Interaction, When Wrong, Over Time) with 49 designers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Became the standard product-design playbook for building AI features users actually trust and keep using.",
+          "technical": "Widely adopted across enterprise AI product management and UX design systems to reduce abandonment from uncalibrated errors.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Clear error recovery and expectation setting cut churn when enterprise teams deploy imperfect models into real workflows.",
+          "technical": "Improves enterprise seat retention and net dollar expansion by turning silent model errors into fast human-corrected feedback loops.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Product managers and designers use these eighteen rules as design review checklists before shipping AI features.",
+          "technical": "Integrated into enterprise AI PM design reviews, onboarding flows, and human-in-the-loop escalation patterns.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Agentic Enterprise Platform builds clear boundaries and human sign-off controls directly into multi-step business workflows.",
+          "technical": "Agentic Enterprise Platform operationalizes graceful deferral, confidence boundaries, and L0-L2 human-override controls.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3290605.3300233",
+            "repo://agentic-enterprise-platform"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Multi-step autonomous agents introduce delayed side effects not fully covered by classic single-turn interface guidelines.",
+        "Teams still lack automated telemetry linking user-override rates directly back to model calibration."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-crewai",
+          "opportunity_summary": "Embed human-override, confidence-disclosure, and correction hooks directly into multi-agent workflows."
+        },
+        {
+          "patent_entry_id": "pat-inc-d20-palantir",
+          "opportunity_summary": "Audit human-in-the-loop override telemetry across deployed enterprise decision interfaces."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-04",
+      "domain_id": "D20",
+      "title": "Visibility into AI Agents",
+      "authors": [
+        "Alan Chan",
+        "Carson Ezell",
+        "Max Kaufmann",
+        "Kevin Wei",
+        "Lewis Hammond",
+        "Herbie Bradley",
+        "Emma Bluemke",
+        "Nitarshan Rajkumar",
+        "David Krueger",
+        "Noam Kolt",
+        "Lennart Heim",
+        "Markus Anderljung"
+      ],
+      "year": 2024,
+      "venue": "ACM FAccT 2024",
+      "identifiers": {
+        "openalex_id": "W4399364360",
+        "arxiv_id": "2401.13138",
+        "doi": "10.1145/3630106.3658948",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1145/3630106.3658948",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "When autonomous agents act across emails, databases, and payments, regulators and operators cannot easily tell who did what.",
+          "technical": "Deployed AI agents lack standardized identifiers, real-time behavioral monitoring, and verifiable incident-reporting infrastructure.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Agent actions look just like normal software traffic unless systems stamp each step with agent identity and intent logs.",
+          "technical": "Distinguishing authorized agent actions from compromised or rogue delegations requires tamper-evident provenance without breaking privacy.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Proposes agent identifiers, activity logging, and real-time monitoring tools so trust teams can audit agent behavior.",
+          "technical": "Defines three visibility pillars: cryptographic agent identifiers (agent IDs), real-time action monitoring, and standardized activity/incident logs.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Gave trust, safety, and policy teams a clear blueprint for auditing autonomous agents in production.",
+          "technical": "Shaped enterprise agent governance frameworks, AI policy operations, and EU AI Act / NIST agent accountability practices.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Built-in agent audit logs unlock regulated enterprise deals that compliance officers would otherwise block.",
+          "technical": "Creates budget for governance and trust-ops platforms translating abstract policy rules into signed runtime evidence.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Trust and policy teams require signed agent logs and kill-switch alerts before clearing new agent rollouts.",
+          "technical": "Adopted by enterprise GRC, trust-and-safety, and policy-ops teams governing multi-agent deployments.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Verifiable Rules Platform turns written compliance rules into signed runtime checks and auditable evidence packs.",
+          "technical": "Verifiable Rules Platform enforces deterministic rule-eval gates and emits signed provenance records for trust-ops audits.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1145/3630106.3658948",
+            "repo://verifiable-rules-platform"
+          ]
+        }
+      },
+      "commercialization_status": "open_source_library",
+      "unsolved_bottlenecks": [
+        "Cryptographic agent-identity and action-attribution standards remain fragmented across model and tool providers.",
+        "Logging rich agent trajectories for compliance must avoid exposing sensitive customer secrets."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-calypsoai",
+          "opportunity_summary": "Combine agent-ID attribution and real-time runtime monitoring with verifiable policy-ops evidence packs."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-05",
+      "domain_id": "D20",
+      "title": "Slalom: Fast, Verifiable and Private Execution of Neural Networks in Trusted Hardware",
+      "authors": [
+        "Florian Tram\u00e8r",
+        "Dan Boneh"
+      ],
+      "year": 2018,
+      "venue": "ICLR 2019",
+      "identifiers": {
+        "openalex_id": "W2805074088",
+        "arxiv_id": "1806.03287",
+        "doi": "10.48550/arXiv.1806.03287",
+        "pmcid": null
+      },
+      "source_url": "https://arxiv.org/abs/1806.03287",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Trusted hardware enclaves keep sensitive data hidden, yet run heavy AI math far too slowly on their own.",
+          "technical": "Trusted Execution Environments (TEEs) provide confidentiality and integrity but suffer severe memory and compute limits on ML inference.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Sending matrix math out to fast graphics chips risks leaking private inputs unless every number is masked first.",
+          "technical": "Offloading linear layers to untrusted GPUs without leaking inputs or compromising output integrity requires lightweight cryptographic blinding.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Scrambles linear math inside a secure enclave, runs the heavy math on fast chips, and verifies answers back inside.",
+          "technical": "Slalom delegates linear operators to untrusted GPUs using precomputed one-time-pad blinding and Freivalds verification inside a TEE.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved confidential AI can achieve both strong privacy guarantees and practical serving speed.",
+          "technical": "Achieved 6-20x inference speedups over CPU-only TEE baselines while preserving cryptographic input privacy and execution integrity.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Fast confidential computing unlocks sensitive healthcare, finance, and government data that would otherwise stay off cloud AI.",
+          "technical": "Powers confidential AI startups (including Opaque Systems) monetizing verifiable multi-party data and model workloads.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Privacy and compliance leads deploy attested enclave services when regulated buyers forbid plaintext cloud access.",
+          "technical": "Adopted by enterprise governance and confidential-compute teams bridging legal data-residency rules and cloud AI.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Verifiable Rules Platform pairs confidential policy enforcement with signed compliance receipts for sensitive enterprise deployments.",
+          "technical": "Verifiable Rules Platform enforces deterministic privacy and governance rules with cryptographic execution attestation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://arxiv.org/abs/1806.03287",
+            "repo://verifiable-rules-platform"
+          ]
+        }
+      },
+      "commercialization_status": "startup_productized",
+      "unsolved_bottlenecks": [
+        "Cryptographic blinding overheads still require careful scheduling on multi-GPU confidential inference workloads.",
+        "Hardware enclave attestation chains must integrate cleanly with customer key-management policies."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-03"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-opaque-systems",
+          "opportunity_summary": "Pair confidential enclave execution with verifiable policy-compliance proofs for sensitive enterprise AI."
+        }
+      ]
+    },
+    {
+      "paper_id": "lit-d20-06",
+      "domain_id": "D20",
+      "title": "Generative AI at Work",
+      "authors": [
+        "Erik Brynjolfsson",
+        "Danielle Li",
+        "Lindsey Raymond"
+      ],
+      "year": 2025,
+      "venue": "Quarterly Journal of Economics 2025",
+      "identifiers": {
+        "openalex_id": "W4407142724",
+        "arxiv_id": "2304.11771",
+        "doi": "10.1093/qje/qjae044",
+        "pmcid": null
+      },
+      "source_url": "https://doi.org/10.1093/qje/qjae044",
+      "lens_7q": {
+        "q1_problem": {
+          "plain": "Many companies buy AI assistants without hard field proof showing whether workers actually finish jobs faster.",
+          "technical": "Lacked large-scale randomized/staggered causal field evidence measuring enterprise productivity effects of deployed generative AI.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Lab benchmarks miss messy customer requests, team habits, and how new tools help junior versus senior staff differently.",
+          "technical": "Separating genuine workflow throughput gains from selection bias requires staggered enterprise rollout data across thousands of workers.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q3_mechanism": {
+          "plain": "Tracks five thousand live support agents as an AI helper rolls out and measures speed, quality, and retention.",
+          "technical": "Studies 5,172 customer-support agents in a Fortune 500 enterprise via staggered AI assistant deployment measuring resolutions per hour.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Proved live field rollouts boost output by fifteen percent overall and help newer staff learn top practices fast.",
+          "technical": "Found 15% average productivity gain (over 30% for novice workers) plus improved customer sentiment and lower attrition.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q5_commercialization_economics": {
+          "plain": "Hard return-on-investment data justifies hiring forward-deployed engineers and product leads to embed AI into daily work.",
+          "technical": "Quantifies enterprise GTM ROI, driving spending on forward-deployed enablement, UX integration, and live outcome telemetry.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q6_adoption_channel": {
+          "plain": "Customer success and field engineering teams use staged rollouts and live outcome metrics to expand company licenses.",
+          "technical": "Adopted by AI GTM, FDE, and enterprise enablement teams structuring phased customer deployments and ROI readouts.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh tracks rollout probes, escalation rates, and policy gates across staged customer deployments.",
+          "technical": "AI Platform Mesh instruments staged enterprise agent rollouts with policy replay, telemetry audits, and deterministic release gates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "https://doi.org/10.1093/qje/qjae044",
+            "repo://ai-platform-mesh"
+          ]
+        }
+      },
+      "commercialization_status": "incumbent_deployed",
+      "unsolved_bottlenecks": [
+        "Real-world productivity gains depend heavily on onboarding playbooks, agent coaching UI, and human escalation design.",
+        "Long-term customer retention and edge-case error rates require continuous field monitoring beyond initial pilot gains."
+      ],
+      "downstream_job_roles": [
+        "rc-d20-01",
+        "rc-d20-02"
+      ],
+      "downstream_patent_opportunities": [
+        {
+          "patent_entry_id": "pat-d20-decagon",
+          "opportunity_summary": "Instrument enterprise support rollouts with verifiable resolution telemetry and human-handoff benchmarks."
+        },
+        {
+          "patent_entry_id": "pat-inc-d20-palantir",
+          "opportunity_summary": "Standardize forward-deployed ROI measurement across live customer-support and field teams."
         }
       ]
     }

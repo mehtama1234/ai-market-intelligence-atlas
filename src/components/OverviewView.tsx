@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
-import { atlasState, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, dossiers, literature, patents } from '../data';
+import { atlasState, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, dossiers, literature, patents, roleMatrix, startupUniverse, synthesis } from '../data';
 import type { DomainId } from '../types';
 
 interface OverviewViewProps {
@@ -16,6 +16,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const dossierCount = dossiers.dossiers?.length ?? atlasState.metrics.dossiers_count;
   const patentCount = patents.entries?.length ?? atlasState.metrics.patent_entries_count;
   const paperCount = literature.papers?.length ?? atlasState.metrics.literature_papers_count;
+  const domainCount = crosswalk.domains?.length ?? 20;
+  const startupCount = startupUniverse.counts?.total_startups ?? atlasState.metrics.startup_universe_count;
+  const oppCount = synthesis.opportunities?.length ?? atlasState.metrics.synthesis_opportunities_count;
 
   return (
     <section aria-labelledby="overview-heading">
@@ -23,7 +26,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div>
           <p className="hero-kicker" data-testid="overview-kicker">
             {techMode
-              ? 'WAVE 1–3 CORPUS · R1–R5 · 3,341 POSTINGS / 389 COMPANIES / 15 DOMAINS'
+              ? `WAVE 1–4 CORPUS · R1–R5 · 3,341 POSTINGS / 389 COMPANIES / ${domainCount} DOMAINS / ${startupCount} STARTUPS`
               : 'WHAT THIS ATLAS DOES, AND WHAT IS VERIFIED'}
           </p>
           <h1
@@ -33,7 +36,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           >
             {techMode ? (
               <>
-                Fifteen-domain AI market intelligence across <em>jobs, dossiers, patents, and papers</em>
+                Twenty-domain AI market intelligence across <em>jobs, {roleMatrix.job_families.length}×{domainCount} matrix, {startupCount} startups, patents, and papers</em>
               </>
             ) : (
               <>
@@ -46,15 +49,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {techMode ? (
               <>
                 <p>
-                  Wave 1–3 reconcile {crosswalk.totals.unique_postings.toLocaleString()} unique job
+                  Wave 1–4 reconcile {crosswalk.totals.unique_postings.toLocaleString()} unique job
                   postings across {crosswalk.totals.unique_companies} companies,{' '}
-                  {crosswalk.totals.controlled_themes} controlled themes (T01–T15), and{' '}
-                  {crosswalk.totals.portfolio_packages} portfolio packages into domains D1–D15.
+                  {crosswalk.totals.controlled_themes} controlled themes (T01–T15),{' '}
+                  {roleMatrix.job_families.length} job families, and{' '}
+                  {crosswalk.totals.portfolio_packages} portfolio packages into domains D1–D20.
                 </p>
                 <p>
-                  Every domain binds {dossierCount} entity 7-Q dossiers, {patentCount} USPTO/EPO/WIPO
-                  patent and negative-evidence records, and {paperCount} OpenAlex-verified anchor
-                  papers into the R5 White-Space Radar.
+                  Every domain binds {dossierCount} 7-Q dossiers, {startupCount} indexed startups
+                  ({startupUniverse.counts.tier_a_count} Tier-A + {startupUniverse.counts.tier_b_count} Tier-B),{' '}
+                  {patentCount} patent and negative-evidence records, {paperCount} verified anchor
+                  papers, and {oppCount} ranked white-space pockets.
                 </p>
               </>
             ) : (
@@ -82,7 +87,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               data-testid="overview-primary-cta"
               onClick={() => onExploreDomains('D1')}
             >
-              {techMode ? 'Inspect D1–D15 Architecture →' : 'Explore 15 Domains →'}
+              {techMode ? 'Inspect D1–D20 Architecture →' : 'Explore 20 Domains →'}
             </button>
             <StatusTag kind="public">
               {techMode
@@ -92,15 +97,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="plate" aria-label="Fifteen Wave 1 to Wave 3 domain readiness">
+        <div className="plate" aria-label="Twenty Wave 1 to Wave 4 domain readiness">
           <div className="plate__head">
             <div>
               <h2 className="plate__title">
-                {techMode ? 'Wave 1–3 Domain Coverage (D1–D15)' : 'Fifteen AI Areas Covered'}
+                {techMode ? 'Wave 1–4 Domain Coverage (D1–D20)' : 'Twenty AI Areas Covered'}
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'All 15 domains (D1–D6 Wave 1, D7–D11 Wave 2, D12–D15 Wave 3) are disjointly reconciled.'
+                  ? 'All 20 domains (D1–D6 W1, D7–D11 W2, D12–D15 W3, D16–D20 W4) are disjointly reconciled.'
                   : 'Click any area to inspect its diagram, startups, and product fit.'}
               </p>
             </div>
@@ -158,7 +163,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </span>
           <span className="kpi-card__val">{dossierCount}</span>
           <span className="kpi-card__sub">
-            {techMode ? '6 entities × 15 domains' : 'Six profiles in each of 15 areas'}
+            {techMode ? `6 entities × ${domainCount} domains · ${startupCount} directory` : `Six profiles in each of ${domainCount} areas`}
           </span>
         </div>
         <div className="kpi-card">
@@ -196,7 +201,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–3 atlas.'
+                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–4 atlas.'
                   : 'Drag the handle to compare guesswork reports with source-checked research.'}
               </p>
             </div>
@@ -205,13 +210,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <RevealPair
             title={
               techMode
-                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–3 Corpus'
+                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–4 Corpus'
                 : 'Pair 1 · Scattered market notes compared with a checked atlas'
             }
             pairName="corpus comparison"
             what={
               techMode
-                ? ['Unreconciled Silos', 'Wave 1–3 Corpus']
+                ? ['Unreconciled Silos', 'Wave 1–4 Corpus']
                 : ['Before: Scattered Notes', 'After: Checked Atlas']
             }
             beforeTag="illustrative"
@@ -254,7 +259,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 <ul>
                   <li>
                     {techMode
-                      ? 'Exact 3,341 posting reconciliation across T01–T15 and D1–D15'
+                      ? 'Exact 3,341 posting reconciliation across T01–T15, D1–D20, and 12×20 matrix'
                       : 'Every job post and company counted without drops'}
                   </li>
                   <li>
@@ -301,7 +306,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </li>
           <li>
             {techMode
-              ? 'Longitudinal snapshot deltas across Wave 1–3 reflect fixed-archive partition splits rather than monthly live hiring series.'
+              ? 'Longitudinal snapshot deltas across Wave 1–4 reflect fixed-archive partition splits rather than monthly live hiring series.'
               : 'Wave comparisons show how our fixed job archive was grouped across waves, not live monthly hiring growth.'}
           </li>
         </ul>

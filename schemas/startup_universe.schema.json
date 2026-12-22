@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/startup_universe.schema.json",
+  "title": "R4 670/670 Tier-A and Tier-B Startup Universe Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "wave",
+    "counts",
+    "facets",
+    "startups",
+    "what_this_does_not_show"
+  ],
+  "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
+    },
+    "fourPillarSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["problem", "mechanism", "business_model", "evidence_boundary"],
+      "properties": {
+        "problem": { "type": "string", "minLength": 1 },
+        "mechanism": { "type": "string", "minLength": 1 },
+        "business_model": { "type": "string", "minLength": 1 },
+        "evidence_boundary": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "const": "wave-4" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_startups",
+        "tier_a_count",
+        "tier_b_count",
+        "themes_count",
+        "problem_types_count"
+      ],
+      "properties": {
+        "total_startups": { "type": "integer", "const": 670 },
+        "tier_a_count": { "type": "integer", "const": 120 },
+        "tier_b_count": { "type": "integer", "const": 550 },
+        "themes_count": { "type": "integer", "const": 24 },
+        "problem_types_count": { "type": "integer", "const": 18 }
+      }
+    },
+    "facets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domains", "themes", "problem_types", "evidence_tiers"],
+      "properties": {
+        "domains": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/domainId" }
+        },
+        "themes": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "problem_types": {
+          "type": "array",
+          "minItems": 18,
+          "maxItems": 18,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence_tiers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string", "enum": ["tier_a", "tier_b"] }
+        }
+      }
+    },
+    "startups": {
+      "type": "array",
+      "minItems": 670,
+      "maxItems": 670,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company_id",
+          "slug",
+          "name",
+          "evidence_tier",
+          "tier_a_dossier_id",
+          "domain_id",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "entity_kind",
+          "evidence_strength",
+          "sources_count",
+          "sqlite_posting_count",
+          "north_star_plain",
+          "problem_summary",
+          "uvp_summary",
+          "four_pillar_summary",
+          "what_this_does_not_show"
+        ],
+        "properties": {
+          "company_id": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "evidence_tier": { "type": "string", "enum": ["tier_a", "tier_b"] },
+          "tier_a_dossier_id": { "type": ["string", "null"] },
+          "domain_id": { "$ref": "#/$defs/domainId" },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "entity_kind": { "type": "string", "minLength": 1 },
+          "evidence_strength": { "type": "string", "enum": ["strong", "moderate", "thin"] },
+          "sources_count": { "type": "integer", "minimum": 0 },
+          "sqlite_posting_count": { "type": "integer", "minimum": 0 },
+          "north_star_plain": { "type": "string", "minLength": 1 },
+          "problem_summary": { "type": "string", "minLength": 1 },
+          "uvp_summary": { "type": "string", "minLength": 1 },
+          "four_pillar_summary": {
+            "oneOf": [
+              { "$ref": "#/$defs/fourPillarSummary" },
+              { "type": "null" }
+            ]
+          },
+          "what_this_does_not_show": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "evidence_tier": { "const": "tier_a" } } },
+            "then": {
+              "properties": {
+                "four_pillar_summary": { "$ref": "#/$defs/fourPillarSummary" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "what_this_does_not_show": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T04:00:00Z",
+  "wave": "wave-4",
+  "total_domains": 20,
+  "total_postings": 3341,
+  "total_companies": 389,
+  "domains": [
+    {
+      "domain_id": "D1",
+      "wave": "wave-1",
+      "name": "AI Security & Firewalls",
+      "plain_name": "Safety Door & Guardrails",
+      "flagship_repos": [
+        "trustplane-firewall"
+      ],
+      "primary_theme_ids": [
+        "T06"
+      ],
+      "secondary_theme_ids": [
+        "T03",
+        "T14"
+      ],
+      "disjoint_split_rule_plain": "Includes security and guardrail jobs after moving finance risk, frontier model checks, and policy ops to newer areas.",
+      "disjoint_split_rule_technical": "Primary theme T06 excluding D12 fintech-risk companies, D18 frontier/interpretability regex matches, and D20 governance/trust-ops titles.",
+      "primary_postings_count": 347,
+      "unique_companies_count": 87,
+      "primary_companies_count": 54,
+      "startups_landscape_themes": [
+        "cybersecurity-safety",
+        "privacy-preserving-computation"
+      ],
+      "human_boundary_note": "Primary posting count (347) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D2",
+      "wave": "wave-1",
+      "name": "Grounded RAG & Knowledge",
+      "plain_name": "Source-Checked Answers",
+      "flagship_repos": [
+        "vericite-rag"
+      ],
+      "primary_theme_ids": [
+        "T02"
+      ],
+      "secondary_theme_ids": [
+        "T15",
+        "T01"
+      ],
+      "disjoint_split_rule_plain": "Includes search and answer-checking jobs after moving legal review and customer-facing ops roles to dedicated areas.",
+      "disjoint_split_rule_technical": "Primary theme T02 excluding D13 legal-tech companies and D20 solutions/GTM/governance titles.",
+      "primary_postings_count": 91,
+      "unique_companies_count": 39,
+      "primary_companies_count": 21,
+      "startups_landscape_themes": [
+        "data-knowledge-infrastructure"
+      ],
+      "human_boundary_note": "Primary posting count (91) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D3",
+      "wave": "wave-1",
+      "name": "Inference & Serving",
+      "plain_name": "Speed & Reliability Router",
+      "flagship_repos": [
+        "inferlens-bench"
+      ],
+      "primary_theme_ids": [
+        "T04"
+      ],
+      "secondary_theme_ids": [
+        "T05",
+        "T08",
+        "T12"
+      ],
+      "disjoint_split_rule_plain": "Includes model serving and speed routing jobs after moving chip kernel and compiler work into the kernel area.",
+      "disjoint_split_rule_technical": "Primary theme T04 excluding D19 kernel, compiler, and collective-comms matches.",
+      "primary_postings_count": 276,
+      "unique_companies_count": 71,
+      "primary_companies_count": 33,
+      "startups_landscape_themes": [
+        "ai-hardware",
+        "semiconductors-packaging",
+        "speech-voice"
+      ],
+      "human_boundary_note": "Primary posting count (276) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D4",
+      "wave": "wave-1",
+      "name": "Post-Training & Alignment",
+      "plain_name": "Training Data Hygiene & Tuning",
+      "flagship_repos": [
+        "dataforge-align"
+      ],
+      "primary_theme_ids": [
+        "T05",
+        "T01"
+      ],
+      "secondary_theme_ids": [
+        "T09",
+        "T02"
+      ],
+      "disjoint_split_rule_plain": "Includes model tuning, evaluation, and training data jobs after moving pre-training and policy ops into Wave 4 areas.",
+      "disjoint_split_rule_technical": "Primary themes T05 and T01 excluding D18 pre-training/interpretability matches and D20 product/GTM/governance titles.",
+      "primary_postings_count": 154,
+      "unique_companies_count": 61,
+      "primary_companies_count": 27,
+      "startups_landscape_themes": [
+        "data-knowledge-infrastructure",
+        "scientific-ai"
+      ],
+      "human_boundary_note": "Primary posting count (154) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D5",
+      "wave": "wave-1",
+      "name": "Clinical & Regulated AI",
+      "plain_name": "Medical Safety & Human Sign-Off",
+      "flagship_repos": [
+        "clinical-audit-workbench"
+      ],
+      "primary_theme_ids": [
+        "T10"
+      ],
+      "secondary_theme_ids": [
+        "T06",
+        "T12",
+        "T09"
+      ],
+      "disjoint_split_rule_plain": "Includes clinical care and hospital compliance jobs while wet-lab drug discovery moved to the new biotech area.",
+      "disjoint_split_rule_technical": "Primary theme T10 (with T09 scientific/biomedical AI broken out cleanly to D17).",
+      "primary_postings_count": 60,
+      "unique_companies_count": 18,
+      "primary_companies_count": 15,
+      "startups_landscape_themes": [
+        "biotech-medical",
+        "medical-devices-diagnostics"
+      ],
+      "human_boundary_note": "Primary posting count (60) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D6",
+      "wave": "wave-1",
+      "name": "Multi-Agent Systems",
+      "plain_name": "Multi-Step Work & Control Plane",
+      "flagship_repos": [
+        "agentic-enterprise-platform",
+        "ai-platform-mesh",
+        "atlas-mep"
+      ],
+      "primary_theme_ids": [
+        "T03",
+        "T11",
+        "T15"
+      ],
+      "secondary_theme_ids": [
+        "T01",
+        "T06",
+        "T07",
+        "T13",
+        "T14"
+      ],
+      "disjoint_split_rule_plain": "Includes general agent workflow jobs after moving vertical fields, coding agents, pre-training, and field ops to newer areas.",
+      "disjoint_split_rule_technical": "Primary themes T03, T11, and T15 excluding D12-D15 verticals, D16 coding agents, D18 frontier/world models, and D20 FDE/GTM/ops.",
+      "primary_postings_count": 578,
+      "unique_companies_count": 104,
+      "primary_companies_count": 54,
+      "startups_landscape_themes": [
+        "ai-agents-developer-infrastructure",
+        "robotics-autonomy",
+        "industrial-automation",
+        "energy-physical-ai",
+        "defense-autonomy",
+        "construction-built-environment"
+      ],
+      "human_boundary_note": "Primary posting count (578) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D7",
+      "wave": "wave-2",
+      "name": "Robotics, Humanoids & Sim-to-Real",
+      "plain_name": "Physical Robots & Safety Limits",
+      "flagship_repos": [
+        "sim2real-envelope",
+        "gauntlet-sim2real",
+        "atlas-mep"
+      ],
+      "primary_theme_ids": [
+        "T07"
+      ],
+      "secondary_theme_ids": [
+        "T13"
+      ],
+      "disjoint_split_rule_plain": "Includes robotics and physical control jobs while spatial world-model roles moved to the frontier area.",
+      "disjoint_split_rule_technical": "Primary theme T07 excluding World Labs spatial world-model postings assigned to D18.",
+      "primary_postings_count": 390,
+      "unique_companies_count": 39,
+      "primary_companies_count": 28,
+      "startups_landscape_themes": [
+        "robotics-autonomy"
+      ],
+      "human_boundary_note": "Primary posting count (390) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D8",
+      "wave": "wave-2",
+      "name": "AI Hardware, Custom Silicon & Optical Fabrics",
+      "plain_name": "Custom Chips & Light Links",
+      "flagship_repos": [
+        "ai-hardware-analysis"
+      ],
+      "primary_theme_ids": [
+        "T08"
+      ],
+      "secondary_theme_ids": [
+        "T04"
+      ],
+      "disjoint_split_rule_plain": "Includes custom chip design, optics, and silicon test jobs after moving kernel and compiler work to its own area.",
+      "disjoint_split_rule_technical": "Primary theme T08 excluding D19 kernel, compiler, and collective-comms matches.",
+      "primary_postings_count": 260,
+      "unique_companies_count": 27,
+      "primary_companies_count": 6,
+      "startups_landscape_themes": [
+        "ai-hardware",
+        "semiconductors-packaging"
+      ],
+      "human_boundary_note": "Primary posting count (260) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D9",
+      "wave": "wave-2",
+      "name": "Energy, Grid Dispatch & Industrial Automation",
+      "plain_name": "Power Grids & Factory Control",
+      "flagship_repos": [
+        "grid-forecast-dispatch",
+        "gridcompute-os",
+        "voltdispatch"
+      ],
+      "primary_theme_ids": [
+        "T13"
+      ],
+      "secondary_theme_ids": [
+        "T07"
+      ],
+      "disjoint_split_rule_plain": "Includes power grid, cooling, and factory jobs after moving farm and earth sensor companies to the agriculture area.",
+      "disjoint_split_rule_technical": "Primary theme T13 excluding D15 precision-agriculture and earth-observation companies.",
+      "primary_postings_count": 129,
+      "unique_companies_count": 41,
+      "primary_companies_count": 30,
+      "startups_landscape_themes": [
+        "energy-physical-ai",
+        "industrial-automation",
+        "climate-adaptation-resilience",
+        "grid-power-systems"
+      ],
+      "human_boundary_note": "Primary posting count (129) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D10",
+      "wave": "wave-2",
+      "name": "Real-Time Voice & Multimodal Turn Control",
+      "plain_name": "Live Voice & Turn Timing",
+      "flagship_repos": [
+        "auralis-voice-os",
+        "voice-turn-latency"
+      ],
+      "primary_theme_ids": [
+        "T12"
+      ],
+      "secondary_theme_ids": [
+        "T04",
+        "T05"
+      ],
+      "disjoint_split_rule_plain": "Includes live voice and audio timing jobs after moving foundation model pre-training work to the frontier area.",
+      "disjoint_split_rule_technical": "Primary theme T12 excluding D18 pre-training and frontier foundation-model matches.",
+      "primary_postings_count": 67,
+      "unique_companies_count": 31,
+      "primary_companies_count": 18,
+      "startups_landscape_themes": [
+        "speech-voice"
+      ],
+      "human_boundary_note": "Primary posting count (67) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D11",
+      "wave": "wave-2",
+      "name": "Aerospace, Contested Autonomy & Mission Assurance",
+      "plain_name": "Defense Autonomy & Flight Checks",
+      "flagship_repos": [
+        "silentgrid-c2",
+        "agentic-enterprise-platform",
+        "ai-platform-mesh"
+      ],
+      "primary_theme_ids": [
+        "T14"
+      ],
+      "secondary_theme_ids": [
+        "T06",
+        "T07"
+      ],
+      "disjoint_split_rule_plain": "Includes all aerospace, flight software, and defense autonomy jobs from the defense theme.",
+      "disjoint_split_rule_technical": "Exact 1:1 disjoint partition of canonical theme T14 (aerospace-defense-autonomy).",
+      "primary_postings_count": 32,
+      "unique_companies_count": 10,
+      "primary_companies_count": 5,
+      "startups_landscape_themes": [
+        "defense-autonomy"
+      ],
+      "human_boundary_note": "Primary posting count (32) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D12",
+      "wave": "wave-3",
+      "name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
+      "plain_name": "Finance Risk & Fraud Audits",
+      "flagship_repos": [
+        "trustplane-firewall",
+        "dataforge-align",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "semantic-trust-plane"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T06"
+      ],
+      "secondary_theme_ids": [
+        "T02"
+      ],
+      "disjoint_split_rule_plain": "Includes banking, credit, and fraud-check companies and finance job titles split out from general security and enterprise themes.",
+      "disjoint_split_rule_technical": "T15 and T06 postings matching D12_COMPANIES or T15 finance/underwriting titles (after D17-D19 precedence).",
+      "primary_postings_count": 93,
+      "unique_companies_count": 18,
+      "primary_companies_count": 12,
+      "startups_landscape_themes": [
+        "privacy-preserving-computation",
+        "climate-adaptation-resilience",
+        "grid-power-systems"
+      ],
+      "human_boundary_note": "Primary posting count (93) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D13",
+      "wave": "wave-3",
+      "name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+      "plain_name": "Legal Contracts & Rule Proof",
+      "flagship_repos": [
+        "vericite-rag",
+        "semantic-trust-plane",
+        "si-rmf-2-pac"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T02"
+      ],
+      "secondary_theme_ids": [
+        "T06"
+      ],
+      "disjoint_split_rule_plain": "Includes legal contract, litigation, and compliance companies and legal job titles split out from search and enterprise themes.",
+      "disjoint_split_rule_technical": "T15 and T02 postings matching D13_COMPANIES or T15 legal/counsel/litigation titles (after D17-D19 precedence).",
+      "primary_postings_count": 44,
+      "unique_companies_count": 14,
+      "primary_companies_count": 4,
+      "startups_landscape_themes": [
+        "privacy-preserving-computation",
+        "construction-built-environment",
+        "ai-agents-developer-infrastructure"
+      ],
+      "human_boundary_note": "Primary posting count (44) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D14",
+      "wave": "wave-3",
+      "name": "Adaptive Education, Creative Tooling & Content Provenance",
+      "plain_name": "Learning Tools & Media Proof",
+      "flagship_repos": [
+        "auralis-voice-os",
+        "voice-turn-latency",
+        "dataforge-align",
+        "vericite-rag"
+      ],
+      "primary_theme_ids": [
+        "T15",
+        "T11"
+      ],
+      "secondary_theme_ids": [
+        "T12"
+      ],
+      "disjoint_split_rule_plain": "Includes learning, tutoring, and media tool companies after moving World Labs into the frontier world-model area.",
+      "disjoint_split_rule_technical": "T15 and T11 postings matching (D14_COMPANIES - {'World Labs'}) or T15 education titles.",
+      "primary_postings_count": 47,
+      "unique_companies_count": 16,
+      "primary_companies_count": 11,
+      "startups_landscape_themes": [
+        "speech-voice",
+        "ai-agents-developer-infrastructure"
+      ],
+      "human_boundary_note": "Primary posting count (47) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D15",
+      "wave": "wave-3",
+      "name": "Precision Agriculture, Water Infrastructure & Earth Observation",
+      "plain_name": "Farms, Water & Earth Sensors",
+      "flagship_repos": [
+        "gauntlet-sim2real",
+        "fleetcarbon-dmrv",
+        "sim2real-envelope",
+        "grid-forecast-dispatch"
+      ],
+      "primary_theme_ids": [
+        "T13",
+        "T15"
+      ],
+      "secondary_theme_ids": [
+        "T07"
+      ],
+      "disjoint_split_rule_plain": "Includes farm robotics, weather, and satellite companies split out from energy and enterprise themes.",
+      "disjoint_split_rule_technical": "T13 and T15 postings matching D15_COMPANIES (Orchard Robotics, Jua.ai, Planet, Burro, Agtonomy, Jupiter Intelligence).",
+      "primary_postings_count": 23,
+      "unique_companies_count": 6,
+      "primary_companies_count": 6,
+      "startups_landscape_themes": [
+        "water-agtech-foodtech",
+        "climate-adaptation-resilience"
+      ],
+      "human_boundary_note": "Primary posting count (23) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D16",
+      "wave": "wave-4",
+      "name": "Autonomous Coding Agents, DevTools & Formal Verification",
+      "plain_name": "Coding Agents & Proof Checks",
+      "flagship_repos": [
+        "meridian",
+        "ai-platform-mesh",
+        "agentic-enterprise-platform"
+      ],
+      "primary_theme_ids": [
+        "T03"
+      ],
+      "secondary_theme_ids": [
+        "T11",
+        "T15"
+      ],
+      "disjoint_split_rule_plain": "Splits software coding agent companies and developer tool, sandbox, and proof-checking titles out of the agent pool.",
+      "disjoint_split_rule_technical": "T03, T11, and T15 postings matching D16_COMPANIES or RX_D16_TITLE (evaluated after D12-D15 and D20).",
+      "primary_postings_count": 63,
+      "unique_companies_count": 16,
+      "primary_companies_count": 8,
+      "startups_landscape_themes": [
+        "ai-agents-developer-infrastructure"
+      ],
+      "human_boundary_note": "Primary posting count (63) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D17",
+      "wave": "wave-4",
+      "name": "Biotech, Drug Discovery, Genomics & Wet-Lab AI",
+      "plain_name": "Biotech & Automated Lab AI",
+      "flagship_repos": [
+        "ai-for-sciences",
+        "neuro-foundation-platform"
+      ],
+      "primary_theme_ids": [
+        "T09"
+      ],
+      "secondary_theme_ids": [
+        "T10"
+      ],
+      "disjoint_split_rule_plain": "Moves all biology, drug discovery, protein design, and lab automation jobs out of the medical care area.",
+      "disjoint_split_rule_technical": "Exact 1:1 disjoint breakout of canonical theme T09 (scientific-biomedical-ai) from D5.",
+      "primary_postings_count": 107,
+      "unique_companies_count": 21,
+      "primary_companies_count": 18,
+      "startups_landscape_themes": [
+        "biotech-medical",
+        "scientific-ai"
+      ],
+      "human_boundary_note": "Primary posting count (107) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D18",
+      "wave": "wave-4",
+      "name": "Frontier Pre-Training, World Models & Mechanistic Interpretability",
+      "plain_name": "Frontier Models & Glass-Box Checks",
+      "flagship_repos": [
+        "mech-trust-os",
+        "continual-rl-os",
+        "worldaction-os"
+      ],
+      "primary_theme_ids": [
+        "T05",
+        "T01"
+      ],
+      "secondary_theme_ids": [
+        "T06",
+        "T11",
+        "T12",
+        "T15"
+      ],
+      "disjoint_split_rule_plain": "Pulls pre-training, scaling laws, glass-box model inspection, and spatial world-model jobs into one frontier area.",
+      "disjoint_split_rule_technical": "World Labs postings plus T05, T01, T06, T11, T12, and T15 postings matching RX_D18 (after D19).",
+      "primary_postings_count": 73,
+      "unique_companies_count": 23,
+      "primary_companies_count": 3,
+      "startups_landscape_themes": [
+        "ai-hardware",
+        "scientific-ai",
+        "cybersecurity-safety"
+      ],
+      "human_boundary_note": "Primary posting count (73) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D19",
+      "wave": "wave-4",
+      "name": "GPU Kernels, Compilers & Distributed Training Systems",
+      "plain_name": "Chip Kernels & Cluster Training",
+      "flagship_repos": [
+        "llm-training-inference",
+        "inference-north-star",
+        "inferlens-bench"
+      ],
+      "primary_theme_ids": [
+        "T04",
+        "T08"
+      ],
+      "secondary_theme_ids": [],
+      "disjoint_split_rule_plain": "Separates low-level chip kernels, model compilers, and cluster communication jobs from serving and chip design areas.",
+      "disjoint_split_rule_technical": "Highest-precedence split: T04 and T08 postings matching RX_D19 (kernel, Triton/CUDA/MLIR, NCCL/RDMA, distributed training).",
+      "primary_postings_count": 136,
+      "unique_companies_count": 32,
+      "primary_companies_count": 14,
+      "startups_landscape_themes": [
+        "ai-hardware",
+        "semiconductors-packaging",
+        "eda-design-automation"
+      ],
+      "human_boundary_note": "Primary posting count (136) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    },
+    {
+      "domain_id": "D20",
+      "wave": "wave-4",
+      "name": "Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops",
+      "plain_name": "Field Engineers, Product & Policy Ops",
+      "flagship_repos": [
+        "ai-platform-mesh",
+        "agentic-enterprise-platform",
+        "verifiable-rules-platform"
+      ],
+      "primary_theme_ids": [
+        "T11",
+        "T15"
+      ],
+      "secondary_theme_ids": [
+        "T06",
+        "T03",
+        "T01",
+        "T02"
+      ],
+      "disjoint_split_rule_plain": "Groups customer-embedded field engineers, AI product managers, technical sales, and policy operations into one clear area.",
+      "disjoint_split_rule_technical": "T11, T15, T06, T03, T01, and T02 postings matching RX_D20_TITLE (FDE, Solutions, PM/Design, GTM, Trust/Policy Ops).",
+      "primary_postings_count": 371,
+      "unique_companies_count": 120,
+      "primary_companies_count": 22,
+      "startups_landscape_themes": [
+        "ai-agents-developer-infrastructure",
+        "cybersecurity-safety",
+        "privacy-preserving-computation"
+      ],
+      "human_boundary_note": "Primary posting count (371) reflects disjoint assignment across the fixed 3,341-posting snapshot; does not measure live job-board openings or unposted team headcount."
+    }
+  ]
+}

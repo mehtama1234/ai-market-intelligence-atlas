@@ -5,7 +5,7 @@ import { DOMAIN_ORDER, DOMAIN_SPECS, literature, synthesis, toStatusTagKind } fr
 import type { DomainId, SynthesisDomainScore, SynthesisOpportunity, SynthesisSubScores } from '../types';
 
 export type RadarSortKey = 'composite' | 'hiring' | 'patent_gap' | 'literature';
-export type WaveFilter = 'ALL' | 'wave-1' | 'wave-2' | 'wave-3';
+export type WaveFilter = 'ALL' | 'wave-1' | 'wave-2' | 'wave-3' | 'wave-4';
 
 interface WhiteSpaceRadarViewProps {
   selectedDomain: DomainId | 'ALL';
@@ -97,6 +97,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
   const wave1OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-1').length;
   const wave2OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-2').length;
   const wave3OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-3').length;
+  const wave4OppCount = synthesis.opportunities.filter((o) => o.wave === 'wave-4').length;
 
   return (
     <section aria-labelledby="synthesis-heading">
@@ -200,7 +201,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           </div>
           <StatusTag kind="public">
             {techMode
-              ? `${wave1OppCount} W1 + ${wave2OppCount} W2 + ${wave3OppCount} W3 POCKETS`
+              ? `${wave1OppCount} W1 + ${wave2OppCount} W2 + ${wave3OppCount} W3 + ${wave4OppCount} W4 POCKETS`
               : `${synthesis.opportunities.length} ranked pockets`}
           </StatusTag>
         </div>
@@ -214,7 +215,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           data-testid="synthesis-wave-ALL"
           onClick={() => setWaveFilter('ALL')}
         >
-          {techMode ? 'All Waves (D1–D15)' : 'All 15 Areas'}
+          {techMode ? 'All Waves (D1–D20)' : 'All 20 Areas'}
         </button>
         <button
           type="button"
@@ -238,7 +239,15 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           data-testid="synthesis-wave-wave-3"
           onClick={() => setWaveFilter('wave-3')}
         >
-          {techMode ? 'Wave 3 (D12–D15)' : 'Wave 3 (4 new areas)'}
+          {techMode ? 'Wave 3 (D12–D15)' : 'Wave 3 (4 areas)'}
+        </button>
+        <button
+          type="button"
+          className={`btn-ink ${waveFilter === 'wave-4' ? 'is-selected' : ''}`}
+          data-testid="synthesis-wave-wave-4"
+          onClick={() => setWaveFilter('wave-4')}
+        >
+          {techMode ? 'Wave 4 (D16–D20)' : 'Wave 4 (5 new areas)'}
         </button>
 
         <button
@@ -298,13 +307,13 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
         ))}
       </div>
 
-      {/* Signal Desk BarChart across D1-D15 */}
+      {/* Signal Desk BarChart across D1-D20 */}
       <div className="plate" data-testid="synthesis-barchart">
         <BarChart
           title={
             techMode
               ? `Domain Ranking by ${getSortLabel(sortBy, true)}`
-              : `15-Area Ranking by ${getSortLabel(sortBy, false)}`
+              : `20-Area Ranking by ${getSortLabel(sortBy, false)}`
           }
           subtitle={
             techMode
@@ -318,8 +327,8 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           axisTitle={getSortLabel(sortBy, techMode)}
           source={
             techMode
-              ? 'data/synthesis.json (Wave 1–3, D1–D15)'
-              : 'Cross-Wave White-Space Synthesis (D1–D15)'
+              ? 'data/synthesis.json (Wave 1–4, D1–D20)'
+              : 'Cross-Wave White-Space Synthesis (D1–D20)'
           }
           bars={sortedDomainScores.map((d) => ({
             label: techMode ? `${d.domain_id} · ${d.domain_name}` : d.domain_plain_name,
@@ -391,7 +400,9 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
                                 ? 'Wave 1'
                                 : opp.wave === 'wave-2'
                                 ? 'Wave 2'
-                                : 'Wave 3'
+                                : opp.wave === 'wave-3'
+                                ? 'Wave 3'
+                                : 'Wave 4'
                             }`}
                       </span>
                       <StatusTag kind={toStatusTagKind(opp.evidence_tag)}>

@@ -4,6 +4,8 @@ import type { DomainId, ViewId } from './types';
 import { OverviewView } from './components/OverviewView';
 import { DomainsView } from './components/DomainsView';
 import { CrosswalkView } from './components/CrosswalkView';
+import { RoleMatrixView } from './components/RoleMatrixView';
+import { StartupUniverseView } from './components/StartupUniverseView';
 import { DossiersView } from './components/DossiersView';
 import { PatentsView } from './components/PatentsView';
 import { LiteratureView } from './components/LiteratureView';
@@ -29,7 +31,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '1. Overview',
     mobileLabel: '1. Overview',
     questionPlain: 'What is covered, and what is checked?',
-    questionTech: 'Wave 1–3 Corpus Reconciliation (3,341 / 389 / D1–D15)',
+    questionTech: 'Wave 1–4 Corpus Reconciliation (3,341 / 389 / D1–D20 / 670)',
     testId: 'nav-overview',
   },
   {
@@ -38,68 +40,88 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '2. Domains',
     labelTech: '2. Domains',
     mobileLabel: '2. Domains',
-    questionPlain: 'How do all fifteen AI areas and our tools connect?',
-    questionTech: 'D1–D15 Cutaway & Flagship Architecture Hooks',
+    questionPlain: 'How do all twenty AI areas and our tools connect?',
+    questionTech: 'D1–D20 Cutaway & Flagship Architecture Hooks',
     testId: 'nav-domains',
   },
   {
     id: 'crosswalk',
     stepNum: 3,
-    labelPlain: '3. Crosswalk',
-    labelTech: '3. Crosswalk',
+    labelPlain: '3. Jobs',
+    labelTech: '3. Jobs',
     mobileLabel: '3. Jobs',
     questionPlain: 'Where are companies hiring, and which skills are scarce?',
     questionTech: 'R1 Crosswalk (15 Themes / 10 Tracks / 50 Packages)',
     testId: 'nav-crosswalk',
   },
   {
-    id: 'dossiers',
+    id: 'matrix',
     stepNum: 4,
-    labelPlain: '4. Dossiers',
-    labelTech: '4. Dossiers',
-    mobileLabel: '4. Dossiers',
+    labelPlain: '4. Matrix',
+    labelTech: '4. Matrix',
+    mobileLabel: '4. Matrix',
+    questionPlain: 'How do job types map across all twenty AI areas?',
+    questionTech: 'R3 Role-Function Matrix (12 Job Families × 20 Domains · 3,341)',
+    testId: 'nav-matrix',
+  },
+  {
+    id: 'universe',
+    stepNum: 5,
+    labelPlain: '5. Startups',
+    labelTech: '5. Startups',
+    mobileLabel: '5. Startups',
+    questionPlain: 'Which 670 startups sit in each area and topic?',
+    questionTech: 'R4 Startup Universe Index (120 Tier-A + 550 Tier-B = 670)',
+    testId: 'nav-universe',
+  },
+  {
+    id: 'dossiers',
+    stepNum: 6,
+    labelPlain: '6. Dossiers',
+    labelTech: '6. Dossiers',
+    mobileLabel: '6. Dossiers',
     questionPlain: 'What problem does each startup solve, and how do we fit?',
-    questionTech: 'R2 7-Question Structured Entity Dossiers (90)',
+    questionTech: 'R2 7-Question Structured Entity Dossiers (120)',
     testId: 'nav-dossiers',
   },
   {
     id: 'patents',
-    stepNum: 5,
-    labelPlain: '5. Patents',
-    labelTech: '5. Patents',
-    mobileLabel: '5. Patents',
+    stepNum: 7,
+    labelPlain: '7. Patents',
+    labelTech: '7. Patents',
+    mobileLabel: '7. Patents',
     questionPlain: 'What is patented, and where did searches find zero filings?',
-    questionTech: 'R3 USPTO / EPO / WIPO Patent & Negative-Evidence Ledger (120)',
+    questionTech: 'R3 USPTO / EPO / WIPO Patent & Negative-Evidence Ledger (160)',
     testId: 'nav-patents',
   },
   {
     id: 'literature',
-    stepNum: 6,
-    labelPlain: '6. Papers',
-    labelTech: '6. Papers',
-    mobileLabel: '6. Papers',
+    stepNum: 8,
+    labelPlain: '8. Papers',
+    labelTech: '8. Papers',
+    mobileLabel: '8. Papers',
     questionPlain: 'Which research papers back this up, and what remains unsolved?',
-    questionTech: 'R4 OpenAlex / arXiv / EPMC Anchor Papers (90)',
+    questionTech: 'R4 OpenAlex / arXiv / EPMC Anchor Papers (120)',
     testId: 'nav-literature',
   },
   {
     id: 'synthesis',
-    stepNum: 7,
-    labelPlain: '7. White-Space',
-    labelTech: '7. Radar',
-    mobileLabel: '7. Radar',
+    stepNum: 9,
+    labelPlain: '9. Radar',
+    labelTech: '9. Radar',
+    mobileLabel: '9. Radar',
     questionPlain: 'Where do job demand, open patent space, and research gaps overlap?',
-    questionTech: 'R5 Cross-Wave White-Space Synthesis (D1–D15 · 30 Pockets)',
+    questionTech: 'R5 Cross-Wave White-Space Synthesis (D1–D20 · 40 Pockets)',
     testId: 'nav-synthesis',
   },
   {
     id: 'longitudinal',
-    stepNum: 8,
-    labelPlain: '8. Deltas',
-    labelTech: '8. Supply',
-    mobileLabel: '8. Deltas',
+    stepNum: 10,
+    labelPlain: '10. Deltas',
+    labelTech: '10. Deltas',
+    mobileLabel: '10. Deltas',
     questionPlain: 'How did coverage change across waves, and where are chip bottlenecks?',
-    questionTech: 'Wave 1–3 Snapshot Deltas & T08/T04 Compute Supply Chain',
+    questionTech: 'Wave 1–4 Snapshot Deltas & T08/T04 Compute Supply Chain',
     testId: 'nav-longitudinal',
   },
 ];
@@ -126,11 +148,13 @@ export const App: React.FC = () => {
       if (e.key === '1') setView('overview');
       else if (e.key === '2') setView('domains');
       else if (e.key === '3') setView('crosswalk');
-      else if (e.key === '4') setView('dossiers');
-      else if (e.key === '5') setView('patents');
-      else if (e.key === '6') setView('literature');
-      else if (e.key === '7') setView('synthesis');
-      else if (e.key === '8') setView('longitudinal');
+      else if (e.key === '4') setView('matrix');
+      else if (e.key === '5') setView('universe');
+      else if (e.key === '6') setView('dossiers');
+      else if (e.key === '7') setView('patents');
+      else if (e.key === '8') setView('literature');
+      else if (e.key === '9') setView('synthesis');
+      else if (e.key === '0') setView('longitudinal');
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -185,7 +209,7 @@ export const App: React.FC = () => {
       <header className="topbar" data-testid="topbar">
         <div className="topbar__brand">
           <span className="topbar__mark" aria-hidden="true" />
-          <span>{techMode ? 'AI Atlas · Wave 1–3' : 'AI Market Atlas'}</span>
+          <span>{techMode ? 'AI Atlas · W1–4' : 'AI Map'}</span>
         </div>
 
         <nav className="topbar__nav" aria-label="Atlas sections">
@@ -227,7 +251,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Whisper-quiet View N of 8 context strip */}
+      {/* Whisper-quiet View N of 10 context strip */}
       <div className="context-strip">
         <div className="context-strip__left">
           <span data-testid="view-counter">
@@ -254,7 +278,7 @@ export const App: React.FC = () => {
             }}
           >
             <option value="ALL">
-              {techMode ? 'All Wave 1–3 (D1–D15)' : 'All 15 Areas'}
+              {techMode ? 'All Wave 1–4 (D1–D20)' : 'All 20 Areas'}
             </option>
             {DOMAIN_ORDER.map((id) => (
               <option key={id} value={id}>
@@ -263,7 +287,7 @@ export const App: React.FC = () => {
             ))}
           </select>
           <span className="code-pill">
-            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1–3'}
+            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1–4'}
           </span>
         </div>
       </div>
@@ -290,6 +314,23 @@ export const App: React.FC = () => {
         )}
         {view === 'crosswalk' && (
           <CrosswalkView
+            selectedDomain={domainFilter}
+            onSelectDomain={setDomainFilter}
+            onOpenDossiers={handleOpenDossiers}
+            techMode={techMode}
+          />
+        )}
+        {view === 'matrix' && (
+          <RoleMatrixView
+            selectedDomain={domainFilter}
+            onSelectDomain={setDomainFilter}
+            onOpenDossiers={handleOpenDossiers}
+            onInspectDomain={handleExploreDomains}
+            techMode={techMode}
+          />
+        )}
+        {view === 'universe' && (
+          <StartupUniverseView
             selectedDomain={domainFilter}
             onSelectDomain={setDomainFilter}
             onOpenDossiers={handleOpenDossiers}
@@ -348,7 +389,7 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Sticky mobile bottom 8-view bar */}
+      {/* Sticky mobile bottom 10-view bar */}
       <nav className="mobile-nav" aria-label="Mobile sections">
         {VIEWS.map((v) => (
           <button

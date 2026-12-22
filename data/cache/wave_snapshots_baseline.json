@@ -633,5 +633,795 @@
         }
       }
     ]
+  },
+  "wave_3": {
+    "wave": "wave-3",
+    "snapshot_date": "2026-12-18",
+    "source_generated_at": {
+      "crosswalk": "2026-12-18T20:40:00Z",
+      "dossiers": "2026-12-18T20:45:00Z",
+      "patents": "2026-12-18T20:45:00Z",
+      "literature": "2026-12-18T21:00:00Z",
+      "synthesis": "2026-12-18T21:07:47Z",
+      "state_last_verified_utc": "2026-12-18T21:10:00Z"
+    },
+    "domains_count": 15,
+    "total_postings": 3341,
+    "total_companies": 389,
+    "dossiers_count": 90,
+    "patent_entries_count": 120,
+    "verified_patents_count": 93,
+    "negative_evidence_count": 27,
+    "literature_papers_count": 90,
+    "opportunities_count": 30,
+    "domains": {
+      "D1": {
+        "domain_id": "D1",
+        "wave": "wave-1",
+        "domain_name": "AI Security & Firewalls",
+        "domain_plain_name": "Safety Door & Guardrails",
+        "postings_w3": 419,
+        "companies_w3": 94,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 5,
+        "negative_evidence_w3": 3,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 89.0,
+          "patent_white_space_score": 54.37,
+          "literature_bottleneck_score": 51.5,
+          "flagship_readiness_score": 90.0
+        },
+        "composite_score_w3": 69.39
+      },
+      "D2": {
+        "domain_id": "D2",
+        "wave": "wave-1",
+        "domain_name": "Grounded RAG & Knowledge",
+        "domain_plain_name": "Source-Checked Answers",
+        "postings_w3": 100,
+        "companies_w3": 40,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 3,
+        "negative_evidence_w3": 5,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 69.62,
+          "patent_white_space_score": 71.88,
+          "literature_bottleneck_score": 53.83,
+          "flagship_readiness_score": 93.33
+        },
+        "composite_score_w3": 69.91
+      },
+      "D3": {
+        "domain_id": "D3",
+        "wave": "wave-1",
+        "domain_name": "Inference & Serving",
+        "domain_plain_name": "Speed & Reliability Router",
+        "postings_w3": 325,
+        "companies_w3": 75,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 8,
+        "negative_evidence_w3": 0,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 85.04,
+          "patent_white_space_score": 22.5,
+          "literature_bottleneck_score": 42.75,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 57.95
+      },
+      "D4": {
+        "domain_id": "D4",
+        "wave": "wave-1",
+        "domain_name": "Post-Training & Alignment",
+        "domain_plain_name": "Training Data Hygiene & Tuning",
+        "postings_w3": 213,
+        "companies_w3": 68,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 5,
+        "negative_evidence_w3": 3,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 80.37,
+          "patent_white_space_score": 58.13,
+          "literature_bottleneck_score": 46.83,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 68.26
+      },
+      "D5": {
+        "domain_id": "D5",
+        "wave": "wave-1",
+        "domain_name": "Clinical & Regulated AI",
+        "domain_plain_name": "Medical Safety & Human Sign-Off",
+        "postings_w3": 167,
+        "companies_w3": 36,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 8,
+        "negative_evidence_w3": 0,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 73.75,
+          "patent_white_space_score": 30.0,
+          "literature_bottleneck_score": 47.42,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 57.98
+      },
+      "D6": {
+        "domain_id": "D6",
+        "wave": "wave-1",
+        "domain_name": "Multi-Agent Systems",
+        "domain_plain_name": "Multi-Step Work & Control Plane",
+        "postings_w3": 934,
+        "companies_w3": 154,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 8,
+        "negative_evidence_w3": 0,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 100.0,
+          "patent_white_space_score": 30.0,
+          "literature_bottleneck_score": 53.83,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 67.46
+      },
+      "D7": {
+        "domain_id": "D7",
+        "wave": "wave-2",
+        "domain_name": "Robotics, Humanoids & Sim-to-Real",
+        "domain_plain_name": "Physical Robots & Safety Limits",
+        "postings_w3": 393,
+        "companies_w3": 40,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 6,
+        "negative_evidence_w3": 2,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 82.56,
+          "patent_white_space_score": 43.75,
+          "literature_bottleneck_score": 58.5,
+          "flagship_readiness_score": 80.0
+        },
+        "composite_score_w3": 64.52
+      },
+      "D8": {
+        "domain_id": "D8",
+        "wave": "wave-2",
+        "domain_name": "AI Hardware, Custom Silicon & Optical Fabrics",
+        "domain_plain_name": "Custom Chips & Light Links",
+        "postings_w3": 348,
+        "companies_w3": 35,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 8,
+        "negative_evidence_w3": 0,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 80.5,
+          "patent_white_space_score": 22.5,
+          "literature_bottleneck_score": 42.17,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 56.44
+      },
+      "D9": {
+        "domain_id": "D9",
+        "wave": "wave-2",
+        "domain_name": "Energy, Grid Dispatch & Industrial Automation",
+        "domain_plain_name": "Power Grids & Factory Control",
+        "postings_w3": 129,
+        "companies_w3": 41,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 6,
+        "negative_evidence_w3": 2,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 72.19,
+          "patent_white_space_score": 43.75,
+          "literature_bottleneck_score": 54.42,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 63.39
+      },
+      "D10": {
+        "domain_id": "D10",
+        "wave": "wave-2",
+        "domain_name": "Real-Time Voice & Multimodal Turn Control",
+        "domain_plain_name": "Live Voice & Turn Timing",
+        "postings_w3": 72,
+        "companies_w3": 33,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 6,
+        "negative_evidence_w3": 2,
+        "narrow_moat_w3": 2,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 65.24,
+          "patent_white_space_score": 61.25,
+          "literature_bottleneck_score": 60.83,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 68.15
+      },
+      "D11": {
+        "domain_id": "D11",
+        "wave": "wave-2",
+        "domain_name": "Aerospace, Contested Autonomy & Mission Assurance",
+        "domain_plain_name": "Defense Autonomy & Flight Checks",
+        "postings_w3": 32,
+        "companies_w3": 10,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 8,
+        "negative_evidence_w3": 0,
+        "narrow_moat_w3": 2,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 49.87,
+          "patent_white_space_score": 40.0,
+          "literature_bottleneck_score": 72.5,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 60.09
+      },
+      "D12": {
+        "domain_id": "D12",
+        "wave": "wave-3",
+        "domain_name": "Financial Services, Risk Underwriting & Fraud Audit Trails",
+        "domain_plain_name": "Finance Risk & Fraud Audits",
+        "postings_w3": 93,
+        "companies_w3": 18,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 5,
+        "negative_evidence_w3": 3,
+        "narrow_moat_w3": 2,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 63.6,
+          "patent_white_space_score": 68.13,
+          "literature_bottleneck_score": 42.17,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 65.06
+      },
+      "D13": {
+        "domain_id": "D13",
+        "wave": "wave-3",
+        "domain_name": "Legal Workflows, E-Discovery & Regulatory Citation Provenance",
+        "domain_plain_name": "Legal Contracts & Rule Proof",
+        "postings_w3": 44,
+        "companies_w3": 14,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 6,
+        "negative_evidence_w3": 2,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 54.96,
+          "patent_white_space_score": 43.75,
+          "literature_bottleneck_score": 53.83,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 58.07
+      },
+      "D14": {
+        "domain_id": "D14",
+        "wave": "wave-3",
+        "domain_name": "Adaptive Education, Creative Tooling & Content Provenance",
+        "domain_plain_name": "Learning Tools & Media Proof",
+        "postings_w3": 49,
+        "companies_w3": 17,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 7,
+        "negative_evidence_w3": 1,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 57.23,
+          "patent_white_space_score": 44.38,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 56.61
+      },
+      "D15": {
+        "domain_id": "D15",
+        "wave": "wave-3",
+        "domain_name": "Precision Agriculture, Water Infrastructure & Earth Observation",
+        "domain_plain_name": "Farms, Water & Earth Sensors",
+        "postings_w3": 23,
+        "companies_w3": 6,
+        "dossiers_w3": 6,
+        "verified_patents_w3": 4,
+        "negative_evidence_w3": 4,
+        "narrow_moat_w3": 0,
+        "papers_w3": 6,
+        "open_bottlenecks_w3": 12,
+        "sub_scores_w3": {
+          "hiring_demand_score": 43.7,
+          "patent_white_space_score": 61.25,
+          "literature_bottleneck_score": 42.17,
+          "flagship_readiness_score": 100.0
+        },
+        "composite_score_w3": 57.03
+      }
+    },
+    "opportunities": [
+      {
+        "opportunity_id": "ws-d4-02",
+        "domain_id": "D4",
+        "wave": "wave-1",
+        "title_plain": "Live Trace Drift Checks and Judge Grading Calibration",
+        "title_technical": "Production Trace-to-Preference Replay & Calibrated Grader Drift Monitoring",
+        "rank_w3": 1,
+        "score_w3": 79.13,
+        "sub_scores_w3": {
+          "hiring_demand_score": 93.36,
+          "patent_white_space_score": 71.67,
+          "literature_bottleneck_score": 58.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d2-01",
+        "domain_id": "D2",
+        "wave": "wave-1",
+        "title_plain": "Exact Quote Proof and Safe Abstention Rules",
+        "title_technical": "Sub-Span Citation Verification & Threshold Abstention in Hybrid RAG",
+        "rank_w3": 2,
+        "score_w3": 75.78,
+        "sub_scores_w3": {
+          "hiring_demand_score": 87.7,
+          "patent_white_space_score": 72.0,
+          "literature_bottleneck_score": 51.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d10-01",
+        "domain_id": "D10",
+        "wave": "wave-2",
+        "title_plain": "Natural Voice Interruptions and Speaker Consent Proof",
+        "title_technical": "Sub-300ms Full-Duplex Turn Control & Consent-Signed Acoustic Provenance",
+        "rank_w3": 3,
+        "score_w3": 70.07,
+        "sub_scores_w3": {
+          "hiring_demand_score": 69.67,
+          "patent_white_space_score": 61.25,
+          "literature_bottleneck_score": 63.17,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d6-01",
+        "domain_id": "D6",
+        "wave": "wave-1",
+        "title_plain": "Multi-Tenant Agent Spending Caps and Two-Person Approval",
+        "title_technical": "BYOK Zero-Leak Agent Meshes, FinOps Caps & Maker-Checker Policy Studios",
+        "rank_w3": 4,
+        "score_w3": 69.16,
+        "sub_scores_w3": {
+          "hiring_demand_score": 98.44,
+          "patent_white_space_score": 45.0,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d6-02",
+        "domain_id": "D6",
+        "wave": "wave-1",
+        "title_plain": "Pre-Build Clash Checks and Physical Site Agent Rules",
+        "title_technical": "Deterministic Multi-Agent MEPF Clash Compilers & Sealed Physical Sign-Off",
+        "rank_w3": 5,
+        "score_w3": 67.28,
+        "sub_scores_w3": {
+          "hiring_demand_score": 98.86,
+          "patent_white_space_score": 15.0,
+          "literature_bottleneck_score": 72.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d1-01",
+        "domain_id": "D1",
+        "wave": "wave-1",
+        "title_plain": "Runtime Prompt Checks and Tool Permission Gates",
+        "title_technical": "Inline Prompt Normalization & Signed MCP Capability Firewalls",
+        "rank_w3": 6,
+        "score_w3": 65.95,
+        "sub_scores_w3": {
+          "hiring_demand_score": 73.85,
+          "patent_white_space_score": 65.0,
+          "literature_bottleneck_score": 49.17,
+          "flagship_readiness_score": 80.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d11-01",
+        "domain_id": "D11",
+        "wave": "wave-2",
+        "title_plain": "Safe Autonomy Under Radio Blackouts and Human Sign-Off",
+        "title_technical": "DDIL Tactical Energy/Signature Budgets & Watch-Officer Mission Sign-Off",
+        "rank_w3": 7,
+        "score_w3": 65.06,
+        "sub_scores_w3": {
+          "hiring_demand_score": 64.73,
+          "patent_white_space_score": 49.0,
+          "literature_bottleneck_score": 63.75,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d12-01",
+        "domain_id": "D12",
+        "wave": "wave-3",
+        "title_plain": "Credit Risk Proof and Audited Model Decisions",
+        "title_technical": "Explainable Credit Risk Underwriting & SEC/FINRA Covenant Audit Trails",
+        "rank_w3": 8,
+        "score_w3": 64.99,
+        "sub_scores_w3": {
+          "hiring_demand_score": 60.55,
+          "patent_white_space_score": 69.0,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d10-02",
+        "domain_id": "D10",
+        "wave": "wave-2",
+        "title_plain": "Live Audio Jitter Budgets and Deepfake Latency Checks",
+        "title_technical": "End-of-Speech to First-Audio-Byte Jitter Attribution & Inline Deepfake Budgeting",
+        "rank_w3": 9,
+        "score_w3": 64.58,
+        "sub_scores_w3": {
+          "hiring_demand_score": 55.28,
+          "patent_white_space_score": 61.25,
+          "literature_bottleneck_score": 58.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d2-02",
+        "domain_id": "D2",
+        "wave": "wave-1",
+        "title_plain": "Fresh Document Permissions and Source Change Tracking",
+        "title_technical": "Document-Level ACL Sync & Incremental Ingestion Lineage Guards",
+        "rank_w3": 10,
+        "score_w3": 64.54,
+        "sub_scores_w3": {
+          "hiring_demand_score": 58.04,
+          "patent_white_space_score": 71.67,
+          "literature_bottleneck_score": 58.5,
+          "flagship_readiness_score": 73.33
+        }
+      },
+      {
+        "opportunity_id": "ws-d9-01",
+        "domain_id": "D9",
+        "wave": "wave-2",
+        "title_plain": "Weather-Aware Battery Dispatch and Carbon Ledgers",
+        "title_technical": "Probabilistic Load-Forecast BESS Scheduling & Primary Scope-3 Dispatch Audit",
+        "rank_w3": 11,
+        "score_w3": 63.36,
+        "sub_scores_w3": {
+          "hiring_demand_score": 50.46,
+          "patent_white_space_score": 65.0,
+          "literature_bottleneck_score": 62.88,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d1-02",
+        "domain_id": "D1",
+        "wave": "wave-1",
+        "title_plain": "Reversible Data Vaults and Tamper-Proof Audit Logs",
+        "title_technical": "Reversible PII Tokenization & Hash-Chained Model Supply-Chain Ledgers",
+        "rank_w3": 12,
+        "score_w3": 62.06,
+        "sub_scores_w3": {
+          "hiring_demand_score": 74.91,
+          "patent_white_space_score": 43.75,
+          "literature_bottleneck_score": 53.83,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d15-01",
+        "domain_id": "D15",
+        "wave": "wave-3",
+        "title_plain": "Verified Farm Water Ledgers and Sensor Health Checks",
+        "title_technical": "Anti-Double-Counting Agricultural dMRV Ledgers & Earth Risk Telemetry",
+        "rank_w3": 13,
+        "score_w3": 61.9,
+        "sub_scores_w3": {
+          "hiring_demand_score": 43.42,
+          "patent_white_space_score": 78.75,
+          "literature_bottleneck_score": 41.0,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d5-01",
+        "domain_id": "D5",
+        "wave": "wave-1",
+        "title_plain": "Uncertain Case Holds and Signed Doctor Approvals",
+        "title_technical": "Calibrated Clinical Abstention Gates & 21 CFR Part 11 HITL Sign-Off Queues",
+        "rank_w3": 14,
+        "score_w3": 61.1,
+        "sub_scores_w3": {
+          "hiring_demand_score": 75.44,
+          "patent_white_space_score": 37.5,
+          "literature_bottleneck_score": 48.87,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d4-01",
+        "domain_id": "D4",
+        "wave": "wave-1",
+        "title_plain": "Training Set Leak Checks and Preference Bias Audits",
+        "title_technical": "Holdout N-Gram Contamination Quarantine & DPO Preference-Pair Bias Auditing",
+        "rank_w3": 15,
+        "score_w3": 60.34,
+        "sub_scores_w3": {
+          "hiring_demand_score": 66.98,
+          "patent_white_space_score": 50.0,
+          "literature_bottleneck_score": 41.0,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d7-02",
+        "domain_id": "D7",
+        "wave": "wave-2",
+        "title_plain": "Force Limits, Sensor Fault Stops and Fleet Audits",
+        "title_technical": "ISO 10218 Torque-Zone Gauntlets & Deterministic Sensor-Fault Abort Ledgers",
+        "rank_w3": 16,
+        "score_w3": 58.2,
+        "sub_scores_w3": {
+          "hiring_demand_score": 58.58,
+          "patent_white_space_score": 25.0,
+          "literature_bottleneck_score": 72.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d7-01",
+        "domain_id": "D7",
+        "wave": "wave-2",
+        "title_plain": "Simulator Stress Maps Before Real Factory Floors",
+        "title_technical": "Domain-Randomization Coverage & Mahalanobis Sim-to-Real Shift Envelopes",
+        "rank_w3": 17,
+        "score_w3": 58.02,
+        "sub_scores_w3": {
+          "hiring_demand_score": 58.82,
+          "patent_white_space_score": 55.0,
+          "literature_bottleneck_score": 51.5,
+          "flagship_readiness_score": 73.33
+        }
+      },
+      {
+        "opportunity_id": "ws-d3-01",
+        "domain_id": "D3",
+        "wave": "wave-1",
+        "title_plain": "Multi-Provider Speed Routing and Outage Failover",
+        "title_technical": "Vendor-Neutral EWMA Circuit Breaking & Multi-Upstream Inference Routing",
+        "rank_w3": 18,
+        "score_w3": 57.0,
+        "sub_scores_w3": {
+          "hiring_demand_score": 89.7,
+          "patent_white_space_score": 21.0,
+          "literature_bottleneck_score": 35.17,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d11-02",
+        "domain_id": "D11",
+        "wave": "wave-2",
+        "title_plain": "Multi-Vehicle Mission Replay and Instant Kill Switches",
+        "title_technical": "Cross-Domain Tactical Autonomy Kill Switches & Circular Sign-Off Policy Rollback",
+        "rank_w3": 19,
+        "score_w3": 56.8,
+        "sub_scores_w3": {
+          "hiring_demand_score": 45.99,
+          "patent_white_space_score": 25.0,
+          "literature_bottleneck_score": 90.0,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d3-02",
+        "domain_id": "D3",
+        "wave": "wave-1",
+        "title_plain": "Chip Memory Planning and Compression Trade-Off Checks",
+        "title_technical": "Cross-Accelerator KV-Cache Roofline Modeling & Quantization SLO Sizing",
+        "rank_w3": 20,
+        "score_w3": 56.63,
+        "sub_scores_w3": {
+          "hiring_demand_score": 71.84,
+          "patent_white_space_score": 25.0,
+          "literature_bottleneck_score": 50.33,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d13-01",
+        "domain_id": "D13",
+        "wave": "wave-3",
+        "title_plain": "Exact Contract Quote Proof and Safe Stops",
+        "title_technical": "Sub-Span Legal Citation Verification & E-Discovery Abstention Gates",
+        "rank_w3": 21,
+        "score_w3": 56.29,
+        "sub_scores_w3": {
+          "hiring_demand_score": 53.87,
+          "patent_white_space_score": 35.0,
+          "literature_bottleneck_score": 58.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d8-01",
+        "domain_id": "D8",
+        "wave": "wave-2",
+        "title_plain": "Independent Speed Checks Across Custom AI Chips",
+        "title_technical": "Cross-Accelerator Roofline Sizing & Pre-Tapeout Readiness Verification",
+        "rank_w3": 22,
+        "score_w3": 55.94,
+        "sub_scores_w3": {
+          "hiring_demand_score": 72.37,
+          "patent_white_space_score": 27.0,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d12-02",
+        "domain_id": "D12",
+        "wave": "wave-3",
+        "title_plain": "Signed Payment Limits and Live Fraud Checks",
+        "title_technical": "Ed25519 Agent Mandate Ledgers & Inline Financial Fraud Guardrails",
+        "rank_w3": 23,
+        "score_w3": 55.87,
+        "sub_scores_w3": {
+          "hiring_demand_score": 44.99,
+          "patent_white_space_score": 66.67,
+          "literature_bottleneck_score": 37.5,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d5-02",
+        "domain_id": "D5",
+        "wave": "wave-1",
+        "title_plain": "Locked Lab Assay Records and Medical Image Audits",
+        "title_technical": "Closed-Loop Wet-Lab Assay Provenance & Cross-Modal Pathology Audit Bundles",
+        "rank_w3": 24,
+        "score_w3": 54.22,
+        "sub_scores_w3": {
+          "hiring_demand_score": 84.48,
+          "patent_white_space_score": 22.5,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 73.33
+        }
+      },
+      {
+        "opportunity_id": "ws-d9-02",
+        "domain_id": "D9",
+        "wave": "wave-2",
+        "title_plain": "Flexible Factory Power Shifts and Yard Safety Rules",
+        "title_technical": "Merit-Order Industrial Compute/EV Curtailment & Yard Workcell Safety Ledgers",
+        "rank_w3": 25,
+        "score_w3": 54.17,
+        "sub_scores_w3": {
+          "hiring_demand_score": 76.81,
+          "patent_white_space_score": 22.5,
+          "literature_bottleneck_score": 37.5,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d14-02",
+        "domain_id": "D14",
+        "wave": "wave-3",
+        "title_plain": "Signed Voice Rights and Media Origin Tags",
+        "title_technical": "C2PA Content Provenance, Synthetic Voice Consent & Localization Latency",
+        "rank_w3": 26,
+        "score_w3": 52.39,
+        "sub_scores_w3": {
+          "hiring_demand_score": 34.65,
+          "patent_white_space_score": 50.0,
+          "literature_bottleneck_score": 48.0,
+          "flagship_readiness_score": 100.0
+        }
+      },
+      {
+        "opportunity_id": "ws-d13-02",
+        "domain_id": "D13",
+        "wave": "wave-3",
+        "title_plain": "Private Cross-Firm Queries and Rule Checklists",
+        "title_technical": "Confidential Cross-Org Compliance Proofs & Automated Control Attestation",
+        "rank_w3": 27,
+        "score_w3": 49.7,
+        "sub_scores_w3": {
+          "hiring_demand_score": 36.26,
+          "patent_white_space_score": 49.0,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d8-02",
+        "domain_id": "D8",
+        "wave": "wave-2",
+        "title_plain": "Light Link Scaling and Chip Heat Budget Modeling",
+        "title_technical": "Multi-Chiplet Optical Scale-Out & Analog PVT Thermal-Throttling Budgets",
+        "rank_w3": 28,
+        "score_w3": 47.21,
+        "sub_scores_w3": {
+          "hiring_demand_score": 67.79,
+          "patent_white_space_score": 15.0,
+          "literature_bottleneck_score": 37.5,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d15-02",
+        "domain_id": "D15",
+        "wave": "wave-3",
+        "title_plain": "Farm Robot Safety Limits and Muddy Sensor Stops",
+        "title_technical": "Field-Robot Sim-to-Real Envelopes & Multisensor Fault-Abort Gates",
+        "rank_w3": 29,
+        "score_w3": 47.02,
+        "sub_scores_w3": {
+          "hiring_demand_score": 32.57,
+          "patent_white_space_score": 43.75,
+          "literature_bottleneck_score": 44.5,
+          "flagship_readiness_score": 86.67
+        }
+      },
+      {
+        "opportunity_id": "ws-d14-01",
+        "domain_id": "D14",
+        "wave": "wave-3",
+        "title_plain": "Textbook Grounded Tutoring and Fair Quiz Scoring",
+        "title_technical": "Psychometric Item Calibration & Sub-Span Textbook Grounding Gates",
+        "rank_w3": 30,
+        "score_w3": 46.95,
+        "sub_scores_w3": {
+          "hiring_demand_score": 46.92,
+          "patent_white_space_score": 35.0,
+          "literature_bottleneck_score": 37.5,
+          "flagship_readiness_score": 86.67
+        }
+      }
+    ]
   }
 }

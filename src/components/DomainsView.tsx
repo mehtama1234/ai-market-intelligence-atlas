@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, dossiers, literature, patents } from '../data';
+import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, domainsCatalog, dossiers, literature, patents } from '../data';
 import type { DomainId } from '../types';
 
 interface DomainsViewProps {
@@ -26,11 +26,17 @@ const CHAMBER_LINES: Record<DomainId, { plain: [string, string]; tech: [string, 
   D13: { plain: ['Legal Contracts', '& Rule Proof'], tech: ['Legal Workflows', '& Citation Proof'] },
   D14: { plain: ['Learning Tools', '& Media Proof'], tech: ['Education &', 'Media Provenance'] },
   D15: { plain: ['Farms, Water &', 'Earth Sensors'], tech: ['AgTech, Water &', 'Earth Telemetry'] },
+  D16: { plain: ['Coding Agents &', 'Proof Checks'], tech: ['Coding Agents &', 'Verification'] },
+  D17: { plain: ['Biotech &', 'Automated Lab AI'], tech: ['Biotech, Genomics', '& Wet-Lab AI'] },
+  D18: { plain: ['Frontier Models &', 'Glass-Box Checks'], tech: ['Pre-Training &', 'Interpretability'] },
+  D19: { plain: ['Chip Kernels &', 'Cluster Training'], tech: ['GPU Kernels &', 'Compilers'] },
+  D20: { plain: ['Field Engineers,', 'Product & Policy'], tech: ['FDE, AI GTM &', 'Governance Ops'] },
 };
 
 const WAVE1_DOMAINS: DomainId[] = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
 const WAVE2_DOMAINS: DomainId[] = ['D7', 'D8', 'D9', 'D10', 'D11'];
 const WAVE3_DOMAINS: DomainId[] = ['D12', 'D13', 'D14', 'D15'];
+const WAVE4_DOMAINS: DomainId[] = ['D16', 'D17', 'D18', 'D19', 'D20'];
 
 export const DomainsView: React.FC<DomainsViewProps> = ({
   selectedDomain,
@@ -40,6 +46,8 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
 }) => {
   const domainData =
     crosswalk.domains.find((d) => d.domain_id === selectedDomain) ?? crosswalk.domains[0];
+  const domainCatalogEntry =
+    domainsCatalog.domains.find((d) => d.domain_id === selectedDomain) ?? domainsCatalog.domains[0];
   const spec = DOMAIN_SPECS[selectedDomain];
   const domainDossiers = dossiers.dossiers.filter((d) => d.domain_id === selectedDomain);
   const domainPatents = patents.entries.filter((p) => p.domain_id === selectedDomain);
@@ -189,13 +197,13 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? 'ARCHITECTURAL CUTAWAY · D1–D15 WAVE 1–3 FLAGSHIP PRODUCT MAP'
-              : 'EXPLORE ALL FIFTEEN AI AREAS'}
+              ? 'ARCHITECTURAL CUTAWAY · D1–D20 WAVE 1–4 FLAGSHIP PRODUCT MAP'
+              : 'EXPLORE ALL TWENTY AI AREAS'}
           </p>
           <h1 id="domains-heading" className="hero-title">
             {techMode ? (
               <>
-                Fifteen domain chambers across <em>Wave 1 software, Wave 2 physical, and Wave 3 vertical systems</em>
+                Twenty domain chambers across <em>Wave 1 software, Wave 2 physical, Wave 3 vertical, and Wave 4 frontier/ops systems</em>
               </>
             ) : (
               <>
@@ -205,17 +213,17 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           </h1>
         </div>
         <StatusTag kind="reading">
-          {techMode ? `${selectedDomain} SELECTED · 15 CHAMBERS` : `Viewing ${spec.plainTitle}`}
+          {techMode ? `${selectedDomain} SELECTED · 20 CHAMBERS` : `Viewing ${spec.plainTitle}`}
         </StatusTag>
       </div>
 
-      {/* Hand-crafted 3-row Architectural Mechanism Cutaway SVG + >=14px HTML leader pins */}
-      <div className="cutaway-wrap" aria-label="Fifteen domains mechanism cutaway">
+      {/* Hand-crafted 4-row Architectural Mechanism Cutaway SVG + >=14px HTML leader pins */}
+      <div className="cutaway-wrap" aria-label="Twenty domains mechanism cutaway">
         <svg
           className="cutaway-svg"
-          viewBox="0 0 1200 562"
+          viewBox="0 0 1200 746"
           role="img"
-          aria-label="Three-row architectural cross-section of the fifteen Wave 1, Wave 2, and Wave 3 AI domains"
+          aria-label="Four-row architectural cross-section of the twenty Wave 1, Wave 2, Wave 3, and Wave 4 AI domains"
           data-testid="domains-cutaway"
         >
           <defs>
@@ -324,9 +332,38 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           />
 
           {renderChamberRow(WAVE3_DOMAINS, 222, 406, 530, 552)}
+
+          {/* Row 4 Datum: Wave 4 D16-D20 */}
+          <line x1="20" y1="576" x2="1180" y2="576" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
+          <line x1="20" y1="570" x2="20" y2="582" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <line x1="1180" y1="570" x2="1180" y2="582" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" />
+          <text
+            x="600"
+            y="569"
+            textAnchor="middle"
+            fill="currentColor"
+            className="cutaway-svg__label"
+          >
+            {techMode
+              ? 'ROW 4 · WAVE 4 CHAMBERS (D16–D20: CODING AGENTS, BIOTECH, FRONTIER/INTERP, KERNELS, FDE/GTM)'
+              : 'ROW 4 · CODING, BIOTECH, FRONTIER, KERNEL & FIELD OPS STATIONS (D16–D20)'}
+          </text>
+
+          {/* Row 4 Architectural floor slab */}
+          <rect
+            x="20"
+            y="714"
+            width="1160"
+            height="12"
+            fill="url(#atlasHatch)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+
+          {renderChamberRow(WAVE4_DOMAINS, 125, 590, 714, 736)}
         </svg>
 
-        {/* Clickable >= 14px, >= 44px HTML leader pins (3 rows of 5 on desktop) */}
+        {/* Clickable >= 14px, >= 44px HTML leader pins (4 rows of 5 on desktop) */}
         <div className="leader-pins">
           {DOMAIN_ORDER.map((domainId) => {
             const dom = crosswalk.domains.find((d) => d.domain_id === domainId);
@@ -386,6 +423,12 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           <div className="mono-box">
             {techMode ? spec.verifiedMetricTech : spec.verifiedMetricPlain}
           </div>
+
+          <p className="muted-note wipe-section">
+            {techMode
+              ? domainCatalogEntry.disjoint_split_rule_technical
+              : domainCatalogEntry.disjoint_split_rule_plain}
+          </p>
 
           <div className="hero-actions">
             <button

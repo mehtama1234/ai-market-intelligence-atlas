@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/domains.schema.json",
+  "title": "Wave 4 Canonical 20-Domain Disjoint Partition Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "wave",
+    "total_domains",
+    "total_postings",
+    "total_companies",
+    "domains"
+  ],
+  "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
+    },
+    "flagshipRepo": {
+      "type": "string",
+      "enum": [
+        "trustplane-firewall",
+        "vericite-rag",
+        "inferlens-bench",
+        "dataforge-align",
+        "clinical-audit-workbench",
+        "atlas-mep",
+        "agentic-enterprise-platform",
+        "ai-platform-mesh",
+        "sim2real-envelope",
+        "gauntlet-sim2real",
+        "ai-hardware-analysis",
+        "grid-forecast-dispatch",
+        "gridcompute-os",
+        "voltdispatch",
+        "auralis-voice-os",
+        "voice-turn-latency",
+        "silentgrid-c2",
+        "semantic-trust-plane",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "si-rmf-2-pac",
+        "fleetcarbon-dmrv",
+        "meridian",
+        "ai-for-sciences",
+        "neuro-foundation-platform",
+        "mech-trust-os",
+        "continual-rl-os",
+        "worldaction-os",
+        "llm-training-inference",
+        "inference-north-star",
+        "verifiable-rules-platform"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "const": "wave-4" },
+    "total_domains": { "type": "integer", "const": 20 },
+    "total_postings": { "type": "integer", "const": 3341 },
+    "total_companies": { "type": "integer", "const": 389 },
+    "domains": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "wave",
+          "name",
+          "plain_name",
+          "flagship_repos",
+          "primary_theme_ids",
+          "secondary_theme_ids",
+          "disjoint_split_rule_plain",
+          "disjoint_split_rule_technical",
+          "primary_postings_count",
+          "unique_companies_count",
+          "primary_companies_count",
+          "startups_landscape_themes",
+          "human_boundary_note"
+        ],
+        "properties": {
+          "domain_id": { "$ref": "#/$defs/domainId" },
+          "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
+          "name": { "type": "string", "minLength": 1 },
+          "plain_name": { "type": "string", "minLength": 1 },
+          "flagship_repos": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/flagshipRepo" }
+          },
+          "primary_theme_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+          },
+          "secondary_theme_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^T(0[1-9]|1[0-5])$" }
+          },
+          "disjoint_split_rule_plain": { "type": "string", "minLength": 1 },
+          "disjoint_split_rule_technical": { "type": "string", "minLength": 1 },
+          "primary_postings_count": { "type": "integer", "minimum": 1 },
+          "unique_companies_count": { "type": "integer", "minimum": 1 },
+          "primary_companies_count": { "type": "integer", "minimum": 1 },
+          "startups_landscape_themes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "human_boundary_note": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

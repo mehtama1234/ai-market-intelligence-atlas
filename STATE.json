@@ -1,10 +1,11 @@
 {
   "project": "ai-market-intelligence-atlas",
-  "current_wave": "wave-3",
+  "current_wave": "wave-4",
   "wave_status": {
     "wave-1": "completed",
     "wave-2": "completed",
-    "wave-3": "completed"
+    "wave-3": "completed",
+    "wave-4": "completed"
   },
   "completed_domains": [
     "D1",
@@ -21,19 +22,26 @@
     "D12",
     "D13",
     "D14",
-    "D15"
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20"
   ],
   "metrics": {
     "postings_accounted": 3341,
     "companies_accounted": 389,
-    "dossiers_count": 90,
-    "patent_entries_count": 120,
-    "literature_papers_count": 90,
-    "synthesis_opportunities_count": 30
+    "dossiers_count": 120,
+    "patent_entries_count": 160,
+    "literature_papers_count": 120,
+    "synthesis_opportunities_count": 40,
+    "role_matrix_postings_count": 3341,
+    "startup_universe_count": 670
   },
   "reference_integrity": {
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
-    "last_verified_utc": "2026-12-18T21:10:00Z"
+    "last_verified_utc": "2026-12-22T04:35:00Z"
   },
   "wave_2_continuation_hooks": [
     {
@@ -137,6 +145,110 @@
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Compute time-series posting, patent-grant, and synthesis rank deltas across snapshots while preserving read-only expansion.sqlite SHA-256.",
       "status": "completed"
+    }
+  ],
+  "wave_4_continuation_hooks": [
+    {
+      "hook_id": "w4-coding-agents-devtools",
+      "domain_scope": "Wave 4 Domain D16: Autonomous Coding Agents, DevTools & Formal Verification",
+      "target_themes": ["T03", "T11", "T15"],
+      "dependencies": ["wave-3", "data/crosswalk.json", "data/domains.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Split 63 coding-agent postings across 16 companies cleanly from D6 into D16 with 6 dossiers, 8 patent checks, 6 anchor papers, and 2 ranked white-space pockets.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w4-biotech-wetlab-ai",
+      "domain_scope": "Wave 4 Domain D17: Biotech, Drug Discovery, Genomics & Wet-Lab AI",
+      "target_themes": ["T09"],
+      "dependencies": ["wave-3", "data/crosswalk.json", "data/domains.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out all 107 T09 postings across 21 companies cleanly from D5 into D17 with 6 dossiers, 8 patent checks, 6 anchor papers, and 2 ranked white-space pockets.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w4-frontier-world-interpretability",
+      "domain_scope": "Wave 4 Domain D18: Frontier Pre-Training, World Models & Mechanistic Interpretability",
+      "target_themes": ["T05", "T01", "T06", "T11", "T12", "T15"],
+      "dependencies": ["wave-3", "data/wave4_mechanistic_interpretability_addendum.json", "data/crosswalk.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Break out 73 frontier pre-training, world-model, and interpretability postings across 23 companies into D18, incorporating d18-goodfire (external_startup) and mech-trust-os.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w4-gpu-kernels-compilers",
+      "domain_scope": "Wave 4 Domain D19: GPU Kernels, Compilers & Distributed Training Systems",
+      "target_themes": ["T04", "T08"],
+      "dependencies": ["wave-3", "data/crosswalk.json", "data/longitudinal.json"],
+      "parallel_safe": false,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Split 136 Triton/CUDA/MLIR/NCCL postings across 32 companies from D3/D8 into D19 with 6 dossiers, 8 patent checks, 6 papers, and Wave 1->4 longitudinal deltas.",
+      "status": "completed"
+    },
+    {
+      "hook_id": "w4-forward-deployed-gtm-governance",
+      "domain_scope": "Wave 4 Domain D20: Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops + R3 Matrix & R4 Universe",
+      "target_themes": ["T11", "T15", "T06", "T03", "T01", "T02"],
+      "dependencies": ["wave-3", "data/role_matrix.json", "data/startup_universe.json"],
+      "parallel_safe": false,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Partition 371 non-core-SWE postings across 120 companies into D20 alongside the 12x20 Role-Function Matrix (3,341 postings) and 670/670 Startup Universe Index.",
+      "status": "completed"
+    }
+  ],
+  "wave_5_continuation_hooks": [
+    {
+      "hook_id": "w5-live-ats-delta-refresh",
+      "domain_scope": "Wave 5 Live ATS Refresh: Incremental Posting Ingestion & Churn Attribution",
+      "target_themes": ["T03", "T04", "T06", "T08", "T11"],
+      "dependencies": ["wave-4", "data/role_matrix.json", "data/longitudinal.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Ingest next-cycle ATS job snapshots into a new immutable snapshot while preserving Wave 1-4 expansion.sqlite SHA-256 baseline deltas.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w5-patent-registry-live-sync",
+      "domain_scope": "Wave 5 Patent Registry Sync: Re-Verify Negative-Evidence Entities Across USPTO/EPO/WIPO",
+      "target_themes": ["T01", "T02", "T05", "T07", "T09"],
+      "dependencies": ["wave-4", "data/patents.json", "data/cache/patent_search_snapshots.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Re-query the 39 negative-evidence entities against live patent registries with zero fetch_error masking and update patent_search_snapshots.json.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w5-openalex-citation-velocity",
+      "domain_scope": "Wave 5 Literature Velocity: OpenAlex Citation Velocity & Translation Lag Tracking",
+      "target_themes": ["T05", "T09", "T10", "T12", "T14"],
+      "dependencies": ["wave-4", "data/literature.json", "data/cache/openalex_papers.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Refresh OpenAlex citation counts and commercialization_status transitions across all 120 anchor papers offline-reproducibly.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w5-startup-telemetry-ingestion",
+      "domain_scope": "Wave 5 Startup Universe Telemetry: Upgrade Thin Tier-B Profiles with Verified Public Receipts",
+      "target_themes": ["T11", "T13", "T15"],
+      "dependencies": ["wave-4", "data/startup_universe.json", "data/dossiers.json"],
+      "parallel_safe": true,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Promote selected Tier-B startups into verified 7-question dossiers without breaking the 670/670 Startup Universe accounting invariant.",
+      "status": "queued"
+    },
+    {
+      "hook_id": "w5-flagship-ci-benchmarks",
+      "domain_scope": "Wave 5 Flagship Telemetry: Link Live Sibling Repo CI Receipts to White-Space Pockets",
+      "target_themes": ["T04", "T06", "T07", "T08", "T13"],
+      "dependencies": ["wave-4", "data/synthesis.json", "STATE.json"],
+      "parallel_safe": false,
+      "owner_role": "teamwork_implementer",
+      "acceptance_gate": "Verify flagship_readiness_score receipts across all 31 sibling repositories and publish Wave 5 cross-wave deltas.",
+      "status": "queued"
     }
   ]
 }

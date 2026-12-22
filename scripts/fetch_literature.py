@@ -24,6 +24,42 @@ DEFAULT_EXTRA_CACHE_PATH = CACHE_DIR / "literature_extra_records.json"
 DEFAULT_OUTPUT_PATH = DATA_DIR / "literature.json"
 DEFAULT_SCHEMA_PATH = SCHEMAS_DIR / "literature.schema.json"
 
+EXPECTED_FLAGSHIP_REPOS: frozenset[str] = frozenset(
+    {
+        "trustplane-firewall",
+        "vericite-rag",
+        "inferlens-bench",
+        "dataforge-align",
+        "clinical-audit-workbench",
+        "atlas-mep",
+        "agentic-enterprise-platform",
+        "ai-platform-mesh",
+        "sim2real-envelope",
+        "gauntlet-sim2real",
+        "ai-hardware-analysis",
+        "grid-forecast-dispatch",
+        "gridcompute-os",
+        "voltdispatch",
+        "auralis-voice-os",
+        "voice-turn-latency",
+        "silentgrid-c2",
+        "semantic-trust-plane",
+        "agentic-commerce-os",
+        "gpuspv-credit",
+        "si-rmf-2-pac",
+        "fleetcarbon-dmrv",
+        "meridian",
+        "ai-for-sciences",
+        "neuro-foundation-platform",
+        "mech-trust-os",
+        "continual-rl-os",
+        "worldaction-os",
+        "llm-training-inference",
+        "inference-north-star",
+        "verifiable-rules-platform",
+    }
+)
+
 BANNED_CLICHES: tuple[str, ...] = (
     "game-changer",
     "game changer",
@@ -257,17 +293,24 @@ def build_literature_from_cache(
         }
         papers.append(paper)
 
+    has_wave4 = any(
+        rec.get("domain_id") in ("D16", "D17", "D18", "D19", "D20") for rec in records
+    )
     has_wave3 = any(
         rec.get("domain_id") in ("D12", "D13", "D14", "D15") for rec in records
     )
     has_wave2 = any(
         rec.get("domain_id") in ("D7", "D8", "D9", "D10", "D11") for rec in records
     )
-    wave = "wave-3" if has_wave3 else ("wave-2" if has_wave2 else "wave-1")
+    wave = (
+        "wave-4"
+        if has_wave4
+        else ("wave-3" if has_wave3 else ("wave-2" if has_wave2 else "wave-1"))
+    )
 
     return {
         "schema_version": "1.0.0",
-        "generated_at": extra.get("generated_at_utc", "2026-12-18T16:30:00Z"),
+        "generated_at": extra.get("generated_at_utc", "2026-12-22T04:15:00Z"),
         "wave": wave,
         "papers": papers,
     }
@@ -290,8 +333,10 @@ def validate_literature_payload(
     papers = payload["papers"]
     dom_counts = Counter(p["domain_id"] for p in papers)
     wave = payload.get("wave")
-    if wave == "wave-3":
-        expected_domains: tuple[str, ...] = tuple(f"D{i}" for i in range(1, 16))
+    if wave == "wave-4":
+        expected_domains: tuple[str, ...] = tuple(f"D{i}" for i in range(1, 21))
+    elif wave == "wave-3":
+        expected_domains = tuple(f"D{i}" for i in range(1, 16))
     elif wave == "wave-2":
         expected_domains = tuple(f"D{i}" for i in range(1, 12))
     else:
@@ -304,6 +349,12 @@ def validate_literature_payload(
     valid_rcs = {rc["cluster_id"] for rc in manifest.get("role_clusters", [])}
     patents = json.loads(patents_path.read_text(encoding="utf-8"))
     valid_patents = {e["entry_id"] for e in patents.get("entries", [])}
+    if wave == "wave-4" and patents.get("wave") != "wave-4":
+        for ent in manifest.get("wave4_entities", []):
+            valid_patents.add(f"pat-{ent['entity_id']}")
+        for inc in manifest.get("incumbents", []):
+            if inc.get("domain_id") in ("D16", "D17", "D18", "D19", "D20"):
+                valid_patents.add(f"pat-{inc['entity_id']}")
 
     for p in papers:
         for rc_id in p["downstream_job_roles"]:
@@ -312,6 +363,11 @@ def validate_literature_payload(
         for opp in p["downstream_patent_opportunities"]:
             if opp["patent_entry_id"] not in valid_patents:
                 raise ValueError(f"{p['paper_id']}: unknown patent_entry_id {opp['patent_entry_id']}")
+        for src in p["lens_7q"]["q7_flagship_fit"]["sources"]:
+            if src.startswith("repo://"):
+                repo_slug = src.removeprefix("repo://")
+                if repo_slug not in EXPECTED_FLAGSHIP_REPOS:
+                    raise ValueError(f"{p['paper_id']}: unknown flagship repo {repo_slug!r}")
         for q_key, q_obj in p["lens_7q"].items():
             for idx, sent in enumerate(split_sentences(q_obj["plain"])):
                 wc = len(sent.split())

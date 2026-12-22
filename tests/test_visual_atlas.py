@@ -65,6 +65,8 @@ NAV_SLUGS: tuple[str, ...] = (
     "overview",
     "domains",
     "crosswalk",
+    "matrix",
+    "universe",
     "dossiers",
     "patents",
     "literature",
@@ -122,8 +124,8 @@ def test_dist_bundled_woff2_fonts_and_zero_external_cdns() -> None:
     assert woff2_files, "Expected bundled .woff2 font files in dist/assets/"
 
     index_html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
-    assert "<title>AI Market Intelligence Atlas — Wave 1–3</title>" in index_html, (
-        "dist/index.html must use the Wave 1–3 title"
+    assert "<title>AI Market Intelligence Atlas — Wave 1–4</title>" in index_html, (
+        "dist/index.html must use the Wave 1–4 title"
     )
     assert not re.search(r"https?://", index_html, re.I), (
         "dist/index.html must not reference external http(s):// URLs"
@@ -299,6 +301,25 @@ _DOM_AUDIT_JS = """
         const navRect = navEl.getBoundingClientRect();
         if (navRect.height > 50) {
           issues.push(`Topbar item ${navEl.textContent?.trim()} height ${navRect.height.toFixed(1)}px suggests wrapping`);
+        }
+      }
+    }
+  } else if (window.innerWidth <= 1060) {
+    const mobileNav = document.querySelector(".mobile-nav");
+    if (!mobileNav || !isVisible(mobileNav)) {
+      issues.push("Missing visible .mobile-nav on mobile viewport");
+    } else {
+      const mBtns = Array.from(mobileNav.querySelectorAll(".mobile-nav__btn")).filter(isVisible);
+      if (mBtns.length !== 10) {
+        issues.push(`Expected 10 mobile nav tabs, got ${mBtns.length}`);
+      } else {
+        const rowTops = [];
+        for (const b of mBtns) {
+          const top = Math.round(b.getBoundingClientRect().top);
+          if (!rowTops.some((t) => Math.abs(t - top) <= 4)) rowTops.push(top);
+        }
+        if (rowTops.length !== 2) {
+          issues.push(`Expected mobile nav in 2 rows x 5 tabs, found ${rowTops.length} rows`);
         }
       }
     }
@@ -488,7 +509,7 @@ def test_playwright_visual_atlas_playbook_guards_and_toggles(dist_base_url: str)
                             f"Rendered DOM ({vp_name}, {mode}, {slug}) contains banned cliches: {cliche_hits}"
                         )
 
-                # Verify Plain words <-> Technical codes toggle mutates rendered copy on all 8 views (and stays 1-line at 1200px)
+                # Verify Plain words <-> Technical codes toggle mutates rendered copy on all 10 views (and stays 1-line at 1200px)
                 if is_desktop:
                     _click_visible(page, '[data-testid="theme-toggle-btn"]')
                     page.wait_for_timeout(100)
@@ -562,7 +583,7 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
 
             _click_visible(page, '[data-testid="nav-synthesis"]')
             page.wait_for_timeout(100)
-            assert "view 7 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert "view 9 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
 
             # Plain <-> Technical morphing on synthesis-headline
             headline = page.get_by_test_id("synthesis-headline")
@@ -598,7 +619,7 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
                 return [r["oid"] for r in rows], [float(r["score"]) for r in rows]
 
             all_ids, all_scores = _card_ids_and_scores()
-            assert len(all_ids) == 30
+            assert len(all_ids) == 40
             assert all_scores == sorted(all_scores, reverse=True)
 
             _click_visible(page, '[data-testid="synthesis-wave-wave-1"]')
@@ -621,17 +642,25 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
             first_w3_card_text = page.locator('[data-testid^="synthesis-card-"]').first.inner_text().lower()
             assert "wave 3" in first_w3_card_text and "wave 2" not in first_w3_card_text
 
+            _click_visible(page, '[data-testid="synthesis-wave-wave-4"]')
+            page.wait_for_timeout(60)
+            w4_ids, _ = _card_ids_and_scores()
+            assert len(w4_ids) == 10
+            assert all(oid.startswith(("ws-d16-", "ws-d17-", "ws-d18-", "ws-d19-", "ws-d20-")) for oid in w4_ids)
+            first_w4_card_text = page.locator('[data-testid^="synthesis-card-"]').first.inner_text().lower()
+            assert "wave 4" in first_w4_card_text
+
             _click_visible(page, '[data-testid="synthesis-wave-ALL"]')
             page.wait_for_timeout(60)
             restored_ids, _ = _card_ids_and_scores()
-            assert len(restored_ids) == 30
+            assert len(restored_ids) == 40
 
             # Rubric sort modes
             for sort_slug in ("hiring", "patent_gap", "literature"):
                 _click_visible(page, f'[data-testid="synthesis-sort-{sort_slug}"]')
                 page.wait_for_timeout(60)
                 sorted_ids, sorted_scores = _card_ids_and_scores()
-                assert len(sorted_ids) == 30
+                assert len(sorted_ids) == 40
                 assert sorted_scores == sorted(sorted_scores, reverse=True), (
                     f"Sort {sort_slug} did not produce descending scores: {sorted_scores}"
                 )
@@ -640,10 +669,11 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
             _click_visible(page, '[data-testid="synthesis-sort-composite"]')
             page.wait_for_timeout(60)
 
-            # Drill-down to Dossiers
+            # Drill-down to Dossiers (View 6 of 10)
             _click_visible(page, '[data-testid="synthesis-open-dossiers-ws-d7-01"]')
             page.wait_for_timeout(80)
             assert page.get_by_test_id("nav-dossiers").get_attribute("aria-current") == "page"
+            assert "view 6 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
             assert page.get_by_test_id("dossier-summary").is_visible()
             assert page.get_by_test_id("dossier-pick-d7-apptronik").get_attribute("aria-pressed") == "true"
 
@@ -667,17 +697,22 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
     assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)
 
 
-def test_playwright_domains_wave2_and_wave3_cutaway_pins(dist_base_url: str) -> None:
+def test_playwright_domains_all_twenty_cutaway_pins(dist_base_url: str) -> None:
     expected_domains = (
-        ("D7", "Physical Robots & Safety Limits", "393 primary postings", "40 companies"),
-        ("D8", "Custom Chips & Light Links", "348 primary postings", "35 companies"),
+        ("D7", "Physical Robots & Safety Limits", "390 primary postings", "39 companies"),
+        ("D8", "Custom Chips & Light Links", "260 primary postings", "27 companies"),
         ("D9", "Power Grids & Factory Control", "129 primary postings", "41 companies"),
-        ("D10", "Live Voice & Turn Timing", "72 primary postings", "33 companies"),
+        ("D10", "Live Voice & Turn Timing", "67 primary postings", "31 companies"),
         ("D11", "Defense Autonomy & Flight Checks", "32 primary postings", "10 companies"),
         ("D12", "Finance Risk & Fraud Audits", "93 primary postings", "18 companies"),
         ("D13", "Legal Contracts & Rule Proof", "44 primary postings", "14 companies"),
-        ("D14", "Learning Tools & Media Proof", "49 primary postings", "17 companies"),
+        ("D14", "Learning Tools & Media Proof", "47 primary postings", "16 companies"),
         ("D15", "Farms, Water & Earth Sensors", "23 primary postings", "6 companies"),
+        ("D16", "Coding Agents & Proof Checks", "63 primary postings", "16 companies"),
+        ("D17", "Biotech & Automated Lab AI", "107 primary postings", "21 companies"),
+        ("D18", "Frontier Models & Glass-Box Checks", "73 primary postings", "23 companies"),
+        ("D19", "Chip Kernels & Cluster Training", "136 primary postings", "32 companies"),
+        ("D20", "Field Engineers, Product & Policy Ops", "371 primary postings", "120 companies"),
     )
 
     with sync_playwright() as pw:
@@ -694,9 +729,10 @@ def test_playwright_domains_wave2_and_wave3_cutaway_pins(dist_base_url: str) -> 
             cutaway = page.get_by_test_id("domains-cutaway")
             assert cutaway.is_visible()
             cutaway_text = cutaway.text_content() or ""
-            assert "ROW 1" in cutaway_text and "ROW 2" in cutaway_text and "ROW 3" in cutaway_text
+            for row_lbl in ("ROW 1", "ROW 2", "ROW 3", "ROW 4"):
+                assert row_lbl in cutaway_text
 
-            for i in range(1, 16):
+            for i in range(1, 21):
                 assert page.get_by_test_id(f"domain-pin-D{i}").is_visible()
 
             for dom_id, plain_title, postings_str, companies_str in expected_domains:
@@ -710,6 +746,186 @@ def test_playwright_domains_wave2_and_wave3_cutaway_pins(dist_base_url: str) -> 
                 assert postings_str in panel_text, f"{dom_id}: missing {postings_str!r} in detail panel"
                 assert companies_str in panel_text, f"{dom_id}: missing {companies_str!r} in detail panel"
                 assert "what this does not show" in panel_text.lower()
+
+            context.close()
+        finally:
+            browser.close()
+
+
+def test_playwright_role_matrix_12x20_and_inspector(dist_base_url: str) -> None:
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    external_requests: list[str] = []
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = context.new_page()
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on(
+                "request",
+                lambda req: external_requests.append(req.url)
+                if not req.url.startswith(("http://127.0.0.1:", "data:", "blob:"))
+                else None,
+            )
+
+            page.goto(dist_base_url, wait_until="networkidle")
+            page.evaluate("() => document.fonts.ready")
+
+            page.keyboard.press("4")
+            page.wait_for_timeout(80)
+            assert page.get_by_test_id("nav-matrix").get_attribute("aria-current") == "page"
+            assert "view 4 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
+
+            wrap = page.get_by_test_id("role-matrix-table-wrap")
+            assert wrap.is_visible()
+            assert page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1")
+
+            rows = page.locator('[data-testid="role-matrix-table"] tbody tr')
+            cols = page.locator('[data-testid="role-matrix-table"] thead th.matrix-col-head')
+            cells = page.locator('[data-testid^="matrix-cell-JF"]')
+            assert rows.count() == 12
+            assert cols.count() == 20
+            assert cells.count() == 240
+
+            _click_visible(page, '[data-testid="matrix-cell-JF06-D19"]')
+            page.wait_for_timeout(50)
+            inspector_txt = page.get_by_test_id("matrix-cell-inspector").inner_text()
+            assert "Chip Kernels & Compilers" in inspector_txt
+            assert "Chip Kernels & Cluster Training" in inspector_txt
+
+            page.get_by_test_id("matrix-family-select").select_option("JF06")
+            page.wait_for_timeout(40)
+            assert rows.count() == 1
+
+            _click_visible(page, '[data-testid="matrix-domain-D19"]')
+            page.wait_for_timeout(40)
+            assert cols.count() == 1
+            assert cells.count() == 1
+
+            page.get_by_test_id("matrix-family-select").select_option("ALL")
+            _click_visible(page, '[data-testid="matrix-domain-ALL"]')
+            page.wait_for_timeout(40)
+            assert rows.count() == 12 and cols.count() == 20
+
+            boundary = page.get_by_test_id("matrix-what-this-does-not-show")
+            assert boundary.is_visible()
+            assert "what this does not show" in boundary.inner_text().lower()
+
+            context.close()
+        finally:
+            browser.close()
+
+    assert not console_errors, "Console errors detected:\n" + "\n".join(console_errors)
+    assert not page_errors, "Uncaught page errors detected:\n" + "\n".join(page_errors)
+    assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)
+
+
+def test_playwright_startup_universe_670_filters_and_dossier_gating(dist_base_url: str) -> None:
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    external_requests: list[str] = []
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = context.new_page()
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on(
+                "request",
+                lambda req: external_requests.append(req.url)
+                if not req.url.startswith(("http://127.0.0.1:", "data:", "blob:"))
+                else None,
+            )
+
+            page.goto(dist_base_url, wait_until="networkidle")
+            page.evaluate("() => document.fonts.ready")
+
+            page.keyboard.press("5")
+            page.wait_for_timeout(80)
+            assert page.get_by_test_id("nav-universe").get_attribute("aria-current") == "page"
+            assert "view 5 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "670"
+
+            page.get_by_test_id("universe-tier-select").select_option("tier_a")
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "120"
+            assert page.get_by_test_id("universe-four-pillar-preview").is_visible()
+            assert page.get_by_test_id("universe-open-dossier-btn").is_visible()
+
+            page.get_by_test_id("universe-tier-select").select_option("tier_b")
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "550"
+            assert page.get_by_test_id("universe-tier-b-preview").is_visible()
+            assert page.get_by_test_id("universe-open-dossier-btn").count() == 0
+
+            _click_visible(page, '[data-testid="universe-reset-filters"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "670"
+
+            # Verify Nuro, Skydio, Hadrian show 4-pillar preview without Open 7-Q Dossier CTA
+            for slug in ("nuro", "skydio", "hadrian"):
+                page.get_by_test_id("universe-search-input").fill(slug)
+                page.wait_for_timeout(40)
+                _click_visible(page, f'[data-testid="universe-inspect-{slug}"]')
+                page.wait_for_timeout(40)
+                assert page.get_by_test_id("universe-four-pillar-preview").is_visible()
+                assert page.get_by_test_id("universe-no-dossier-note").is_visible()
+                assert page.get_by_test_id("universe-open-dossier-btn").count() == 0
+
+            # Verify linked Tier-A entity (Akto -> d1-akto) opens Dossiers view
+            page.get_by_test_id("universe-search-input").fill("Akto")
+            page.wait_for_timeout(40)
+            _click_visible(page, '[data-testid="universe-inspect-akto"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("universe-open-dossier-btn").is_visible()
+            _click_visible(page, '[data-testid="universe-open-dossier-btn"]')
+            page.wait_for_timeout(80)
+            assert "view 6 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert page.get_by_test_id("dossier-pick-d1-akto").get_attribute("aria-pressed") == "true"
+
+            context.close()
+        finally:
+            browser.close()
+
+    assert not console_errors, "Console errors detected:\n" + "\n".join(console_errors)
+    assert not page_errors, "Uncaught page errors detected:\n" + "\n".join(page_errors)
+    assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)
+
+
+def test_playwright_dossiers_patents_literature_wave4_counts(dist_base_url: str) -> None:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = context.new_page()
+            page.goto(dist_base_url, wait_until="networkidle")
+            page.evaluate("() => document.fonts.ready")
+
+            # Dossiers: 120 including d18-goodfire (external_startup)
+            _click_visible(page, '[data-testid="nav-dossiers"]')
+            page.wait_for_timeout(50)
+            assert page.locator('[data-testid^="dossier-pick-"]').count() == 120
+            _click_visible(page, '[data-testid="dossiers-filter-D18"]')
+            page.wait_for_timeout(40)
+            _click_visible(page, '[data-testid="dossier-pick-d18-goodfire"]')
+            page.wait_for_timeout(40)
+            assert "external startup" in page.locator("main").inner_text().lower()
+            _click_visible(page, '[data-testid="dossiers-filter-ALL"]')
+
+            # Patents: 160 entries
+            _click_visible(page, '[data-testid="nav-patents"]')
+            page.wait_for_timeout(50)
+            assert page.locator('[data-testid^="patent-card-"]').count() == 160
+
+            # Literature: 120 papers
+            _click_visible(page, '[data-testid="nav-literature"]')
+            page.wait_for_timeout(50)
+            assert "120" in page.get_by_test_id("literature-filter-ALL").inner_text()
 
             context.close()
         finally:
@@ -737,13 +953,13 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
 
             page.goto(dist_base_url, wait_until="networkidle")
             page.evaluate("() => document.fonts.ready")
-            assert page.title() == "AI Market Intelligence Atlas — Wave 1–3"
+            assert page.title() == "AI Market Intelligence Atlas — Wave 1–4"
 
-            # Keyboard shortcut '8' switches to Longitudinal view (View 8 of 8)
-            page.keyboard.press("8")
+            # Keyboard shortcut '0' switches to Longitudinal view (View 10 of 10)
+            page.keyboard.press("0")
             page.wait_for_timeout(80)
             assert page.get_by_test_id("nav-longitudinal").get_attribute("aria-current") == "page"
-            assert "view 8 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert "view 10 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
 
             # Plain <-> Technical morphing on longitudinal-headline
             headline = page.get_by_test_id("longitudinal-headline")
@@ -757,8 +973,9 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
             page.wait_for_timeout(60)
             assert headline.inner_text().strip() == plain_headline
 
-            # Snapshots, BarChart, Supply-Chain panel & explicit boundary visible
+            # Snapshots (W1->W4), BarChart, Supply-Chain panel & explicit boundary visible
             assert page.get_by_test_id("longitudinal-snapshots").is_visible()
+            assert page.locator('[data-testid="longitudinal-snapshots"] article').count() == 4
             assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
             assert page.get_by_test_id("longitudinal-supply-chain").is_visible()
             boundary = page.get_by_test_id("longitudinal-what-this-does-not-show")
@@ -768,27 +985,33 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
             # Domain deltas table & opportunity delta cards filter cleanly
             delta_rows = page.locator('[data-testid="longitudinal-domain-deltas-table"] tbody tr')
             opp_cards = page.locator('[data-testid="longitudinal-opportunity-deltas"] article')
-            assert delta_rows.count() == 15
-            assert opp_cards.count() == 30
+            assert delta_rows.count() == 20
+            assert opp_cards.count() == 40
 
             _click_visible(page, '[data-testid="longitudinal-filter-supply"]')
             page.wait_for_timeout(50)
-            assert delta_rows.count() == 2
-            assert opp_cards.count() == 4
+            assert delta_rows.count() == 3
+            assert opp_cards.count() == 6
 
             _click_visible(page, '[data-testid="longitudinal-filter-wave3"]')
             page.wait_for_timeout(50)
             assert delta_rows.count() == 4
             assert opp_cards.count() == 8
 
+            _click_visible(page, '[data-testid="longitudinal-filter-wave4"]')
+            page.wait_for_timeout(50)
+            assert delta_rows.count() == 5
+            assert opp_cards.count() == 10
+
             _click_visible(page, '[data-testid="longitudinal-filter-ALL"]')
             page.wait_for_timeout(50)
-            assert delta_rows.count() == 15
-            assert opp_cards.count() == 30
+            assert delta_rows.count() == 20
+            assert opp_cards.count() == 40
 
             # Chart modes toggle cleanly, including longitudinal-chart-score-w2 with hovered .btn-ink.is-selected contrast & D12-D15 labels
             for mode_tid in (
                 "longitudinal-chart-postings-w2",
+                "longitudinal-chart-score-w4",
                 "longitudinal-chart-score-w3",
                 "longitudinal-chart-score-w2",
             ):
@@ -818,7 +1041,7 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
                 + "\n".join(hover_issues)
             )
 
-            _click_visible(page, '[data-testid="longitudinal-chart-postings-w3"]')
+            _click_visible(page, '[data-testid="longitudinal-chart-postings-w4"]')
             page.wait_for_timeout(40)
             assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
 
@@ -837,16 +1060,18 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
             for hook in (
                 "ai-hardware-analysis",
                 "inferlens-bench",
+                "llm-training-inference",
+                "inference-north-star",
                 "gridcompute-os",
                 "agentic-commerce-os",
             ):
                 assert hook in hooks_text
 
-            # Primary CTA jumps to D8 in Domains view (View 2 of 8)
+            # Primary CTA jumps to D19 in Domains view (View 2 of 10)
             _click_visible(page, '[data-testid="longitudinal-primary-cta"]')
             page.wait_for_timeout(80)
-            assert "view 2 of 8" in page.get_by_test_id("view-counter").inner_text().lower()
-            assert page.get_by_test_id("domain-pin-D8").get_attribute("aria-pressed") == "true"
+            assert "view 2 of 10" in page.get_by_test_id("view-counter").inner_text().lower()
+            assert page.get_by_test_id("domain-pin-D19").get_attribute("aria-pressed") == "true"
 
             context.close()
         finally:

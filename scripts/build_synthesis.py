@@ -69,7 +69,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Open benchmarks show prompt filters still break under multi-step tool attacks."
         ),
         gap_summary_technical=(
-            "177 cluster postings across 65 firms seek inline prompt-injection and MCP permission controls, "
+            "151 cluster postings across 53 firm mentions seek inline prompt-injection and MCP permission controls, "
             "yet Lakera and Akto show negative patent evidence and AgentDojo highlights severe utility-security tradeoffs."
         ),
         what_this_does_not_show=(
@@ -93,7 +93,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Existing cloud disk scanners miss live message streams and signed audit logs."
         ),
         gap_summary_technical=(
-            "185 postings across 72 firms target privacy and supply-chain auditing while Chainguard lacks patent filings "
+            "129 postings across 58 firms target privacy and supply-chain auditing while Chainguard lacks patent filings "
             "and Wiz/Zama filings omit sub-50ms reversible PII vault proxies with hash-chained SQLite logs."
         ),
         what_this_does_not_show=(
@@ -124,7 +124,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Teams still struggle to tie every answer sentence back to an exact quote."
         ),
         gap_summary_technical=(
-            "434 combined cluster postings contrast with negative patent evidence across Pinecone, Weaviate, LlamaIndex, and Hebbia, "
+            "428 combined cluster postings contrast with negative patent evidence across Pinecone, Weaviate, LlamaIndex, and Hebbia, "
             "leaving sub-span offset verification and calibrated abstention open for VeriCite RAG."
         ),
         what_this_does_not_show=(
@@ -179,7 +179,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Independent software that shifts loads across busy clouds stays wide open."
         ),
         gap_summary_technical=(
-            "432 cluster postings target fast routing and reliability while Tenstorrent, SambaNova, Groq, and NVIDIA patents "
+            "375 cluster postings target fast routing and reliability while Tenstorrent, SambaNova, Groq, and NVIDIA patents "
             "focus on single-vendor execution rather than cross-provider EWMA failover and TTFT/ITL SLO profiling."
         ),
         what_this_does_not_show=(
@@ -254,11 +254,11 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
         flagship_repo="dataforge-align",
         evidence_tag="Our reading",
         gap_summary_plain=(
-            "Over three hundred evaluation roles seek reliable drift tracking and grader checks. "
+            "Over four hundred trace and evaluation roles seek reliable drift tracking and grader checks. "
             "Leading trace and synthetic data firms hold zero patents in this layer."
         ),
         gap_summary_technical=(
-            "516 combined cluster postings across 253 mentions pair with negative patent evidence for LangChain and Gretel, "
+            "489 combined cluster postings across 251 mentions pair with negative patent evidence for LangChain and Gretel, "
             "opening space for hash-chained ablation ledgers and trace-to-DPO calibration gates."
         ),
         what_this_does_not_show=(
@@ -288,7 +288,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Current medical record patents leave portable audit packets and safe stops open."
         ),
         gap_summary_technical=(
-            "179 clinical safety postings seek verifiable human-in-the-loop sign-off while Abridge, Ambience, and Epic filings "
+            "178 clinical safety postings seek verifiable human-in-the-loop sign-off while Abridge, Ambience, and Epic filings "
             "omit temperature-scaled abstention and immutable Merkle-root regulatory inspection exports."
         ),
         what_this_does_not_show=(
@@ -317,7 +317,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Existing imaging patents miss patient privacy scrubbing and tamper-proof export bundles."
         ),
         gap_summary_technical=(
-            "331 postings span assay design and clinical imaging while PathAI, Isomorphic Labs, and Paige patents "
+            "326 postings span assay design and clinical imaging while PathAI, Isomorphic Labs, and Paige patents "
             "leave longitudinal Safe Harbor de-identification and out-of-distribution abstention ledgers unencumbered."
         ),
         what_this_does_not_show=(
@@ -338,11 +338,11 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
         flagship_repo="ai-platform-mesh",
         evidence_tag="Public evidence",
         gap_summary_plain=(
-            "Nearly a thousand job roles focus on deploying customer software agents safely. "
+            "Over eight hundred job roles focus on deploying customer software agents safely. "
             "Competitor patents leave strict tenant spending limits and rollback gates open."
         ),
         gap_summary_technical=(
-            "987 customer-site agent postings across 226 firms highlight demand for guarded autonomy tiers, while Sierra, Harvey, "
+            "843 customer-site agent postings across 210 firm mentions highlight demand for guarded autonomy tiers, while Sierra, Harvey, "
             "Cognition, and ServiceNow filings omit BYOK zero-leak meshes and deterministic 24-probe CI release gates."
         ),
         what_this_does_not_show=(
@@ -371,7 +371,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Existing patents verify jobs after construction rather than before execution."
         ),
         gap_summary_technical=(
-            "1,063 combined cluster postings link physical autonomy and built-world engineering, yet Autodesk and reality-capture "
+            "984 combined cluster postings link physical autonomy and built-world engineering, yet Autodesk and reality-capture "
             "patents verify post-install geometry rather than zero-clash deterministic compilers with explicit engineer seals."
         ),
         what_this_does_not_show=(
@@ -457,7 +457,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Neutral software that compares memory ceilings and cost across chips remains open."
         ),
         gap_summary_technical=(
-            "151 cluster postings seek compiler and bring-up validators while d-Matrix, Cerebras, MatX, FuriosaAI, and Intel "
+            "87 cluster postings seek compiler and bring-up validators while d-Matrix, Cerebras, MatX, FuriosaAI, and Intel "
             "patents cover hardware circuits rather than vendor-neutral roofline and pre-tapeout readiness gates."
         ),
         what_this_does_not_show=(
@@ -481,7 +481,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Physical link patents miss cluster-level thermal budgets and quantization error modeling."
         ),
         gap_summary_technical=(
-            "116 cluster postings across 39 firms target power and link reliability, while Ayar Labs, Mythic, and Broadcom "
+            "102 cluster postings across 37 firms target power and link reliability, while Ayar Labs, Mythic, and Broadcom "
             "patents leave software-level 4-to-256 chiplet collective modeling and DVFS thermal budgets open."
         ),
         what_this_does_not_show=(
@@ -540,7 +540,7 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Equipment patents protect physical hardware rather than hash-chained load sign-off ledgers."
         ),
         gap_summary_technical=(
-            "335 combined cluster postings target industrial automation and cooling, while Path Robotics, Phaidra, Outrider, "
+            "329 combined cluster postings target industrial automation and cooling, while Path Robotics, Phaidra, Outrider, "
             "and Schneider Electric filings omit 60s SLA flexible-load orchestration and signed curtailment audits."
         ),
         what_this_does_not_show=(
@@ -898,6 +898,290 @@ POCKET_SPECS: tuple[PocketSpec, ...] = (
             "Does not cover seasonal crop-damage liability or private field-trial uptime logs."
         ),
     ),
+    # D16 — Autonomous Coding Agents, DevTools & Formal Verification
+    PocketSpec(
+        opportunity_id="ws-d16-01",
+        domain_id="D16",
+        title_plain="Sandboxed Coding Agents and Verified Patch Receipts",
+        title_technical="Isolated Sandbox Coding Harnesses & Lean-Checked Patch Provenance",
+        cluster_ids=("rc-d16-01", "rc-d16-02"),
+        gap_ids=("gap-d16-01", "gap-d16-02"),
+        entity_ids=("d16-anysphere", "d16-factory", "d16-replit", "d16-magic"),
+        patent_entry_ids=(
+            "pat-d16-anysphere",
+            "pat-d16-factory",
+            "pat-d16-replit",
+            "pat-d16-magic",
+            "pat-inc-d16-github",
+        ),
+        paper_ids=("lit-d16-01", "lit-d16-02", "lit-d16-05", "lit-d16-06"),
+        flagship_repo="meridian",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Coding agent startups hold few patents on safe sandboxes and proof-checked edits. "
+            "Teams still struggle to stop agents from gaming software tests."
+        ),
+        gap_summary_technical=(
+            "40 cluster postings seek sandboxed execution and formal verification while Anysphere, Factory, and Magic show "
+            "negative patent evidence and LeanDojo/LiveCodeBench gaps persist."
+        ),
+        what_this_does_not_show=(
+            "Does not reveal private coding benchmark pass rates or internal enterprise sandbox security incidents."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d16-02",
+        domain_id="D16",
+        title_plain="Clean Code Training Data and Multi-Repo Change Gates",
+        title_technical="Repo-Scale AST Context Lineage & Contamination-Free DevTool CI Gates",
+        cluster_ids=("rc-d16-03",),
+        gap_ids=("gap-d16-03",),
+        entity_ids=("d16-augment-code", "d16-sourcegraph"),
+        patent_entry_ids=("pat-d16-augment-code", "pat-d16-sourcegraph", "pat-inc-d16-jetbrains"),
+        paper_ids=("lit-d16-03", "lit-d16-04"),
+        flagship_repo="ai-platform-mesh",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Code tools need clean training repositories and strict release checks before merging changes. "
+            "Current patents leave cross-team leak audits and safe rollout checks open."
+        ),
+        gap_summary_technical=(
+            "19 code-lineage cluster postings pair with negative JetBrains patent evidence and Augment/Sourcegraph filings "
+            "that omit contamination filtering and deterministic release gates."
+        ),
+        what_this_does_not_show=(
+            "Does not measure proprietary repository index sizes or private enterprise pull-request merge rates."
+        ),
+    ),
+    # D17 — Biotech, Drug Discovery, Genomics & Wet-Lab AI
+    PocketSpec(
+        opportunity_id="ws-d17-01",
+        domain_id="D17",
+        title_plain="Closed-Loop Lab Robot Checks and Assay Audit Trails",
+        title_technical="Closed-Loop Wet-Lab Assay Feedback & Verifiable Protein Synthesis Provenance",
+        cluster_ids=("rc-d17-01", "rc-d17-02"),
+        gap_ids=("gap-d17-01", "gap-d17-02"),
+        entity_ids=(
+            "d17-generate-biomedicines",
+            "d17-insitro",
+            "d17-atomic",
+            "d17-emerald-cloud-lab",
+        ),
+        patent_entry_ids=(
+            "pat-d17-generate-biomedicines",
+            "pat-d17-insitro",
+            "pat-d17-atomic",
+            "pat-d17-emerald-cloud-lab",
+            "pat-inc-d17-roche",
+        ),
+        paper_ids=("lit-d17-01", "lit-d17-02", "lit-d17-04", "lit-d17-06"),
+        flagship_repo="ai-for-sciences",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Drug design startups hold patents on specific molecules but miss shared lab audit trails. "
+            "Connecting computer designs safely to real lab robots stays open."
+        ),
+        gap_summary_technical=(
+            "103 combined cluster postings connect structure prediction and wet-lab automation while academic_only "
+            "chemical-agent research and startup patents omit vendor-neutral assay provenance."
+        ),
+        what_this_does_not_show=(
+            "Does not reflect unpublished clinical trial outcomes or proprietary wet-lab assay failure rates."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d17-02",
+        domain_id="D17",
+        title_plain="Portable Specimen Records and Multi-Lab Bio Pipelines",
+        title_technical="Federated Multi-Terabyte Bio Data Governance & Assay-to-Model Lineage",
+        cluster_ids=("rc-d17-03",),
+        gap_ids=("gap-d17-03",),
+        entity_ids=("d17-owkin", "d17-recursion"),
+        patent_entry_ids=("pat-d17-owkin", "pat-d17-recursion", "pat-inc-d17-illumina"),
+        paper_ids=("lit-d17-03", "lit-d17-05"),
+        flagship_repo="neuro-foundation-platform",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Biotech teams hire heavily to govern huge cell and tissue datasets across partner labs. "
+            "Existing sequence patents miss cross-lab specimen lineage and drift checks."
+        ),
+        gap_summary_technical=(
+            "81 bio-data infrastructure postings across 20 firms seek governed pipelines while Owkin, Recursion, and Illumina "
+            "filings omit cross-vendor assay drift and specimen ledgers."
+        ),
+        what_this_does_not_show=(
+            "Does not disclose private biopharma partnership data-sharing agreements or clinical cohort sizes."
+        ),
+    ),
+    # D18 — Frontier Pre-Training, World Models & Mechanistic Interpretability
+    PocketSpec(
+        opportunity_id="ws-d18-01",
+        domain_id="D18",
+        title_plain="Glass-Box Weight Checks and Signed Safety Receipts",
+        title_technical="Mechanistic Sparse-Autoencoder Receipts & Hardware-Signed Circuit Breakers",
+        cluster_ids=("rc-d18-02",),
+        gap_ids=("gap-d18-02",),
+        entity_ids=("d18-goodfire", "d18-gray-swan", "d18-futurehouse"),
+        patent_entry_ids=(
+            "pat-d18-goodfire",
+            "pat-d18-gray-swan",
+            "pat-d18-futurehouse",
+            "pat-inc-d18-meta",
+        ),
+        paper_ids=("lit-d18-02", "lit-d18-03", "lit-d18-06"),
+        flagship_repo="mech-trust-os",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Glass-box model inspection startups hold zero patents blocking auditable safety receipts. "
+            "Teams need clear internal model checks before high-stakes use."
+        ),
+        gap_summary_technical=(
+            "54 interpretability and safety postings pair with negative patent evidence for Goodfire, Gray Swan, and FutureHouse, "
+            "leaving SAE feature receipts and circuit breakers open."
+        ),
+        what_this_does_not_show=(
+            "Does not include proprietary frontier-lab red-team failure logs or closed model weight inspections."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d18-02",
+        domain_id="D18",
+        title_plain="Pre-Training Data Audits and Spatial World-Model Bounds",
+        title_technical="Pre-Training Mixture Ablation Ledgers & 3D World-Model Safety Envelopes",
+        cluster_ids=("rc-d18-01", "rc-d18-03"),
+        gap_ids=("gap-d18-01", "gap-d18-03"),
+        entity_ids=("d18-normal-computing", "d18-perplexity", "d18-cortical-labs"),
+        patent_entry_ids=(
+            "pat-d18-normal-computing",
+            "pat-d18-perplexity",
+            "pat-d18-cortical-labs",
+            "pat-inc-d18-deepmind",
+        ),
+        paper_ids=("lit-d18-01", "lit-d18-04", "lit-d18-05"),
+        flagship_repo="continual-rl-os",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Labs need clean records of training data mixes and safe bounds for 3D world models. "
+            "Existing hardware and model filings leave portable training ledgers open."
+        ),
+        gap_summary_technical=(
+            "70 combined pre-training and world-model postings contrast with negative Perplexity patent evidence and "
+            "DeepMind/Normal filings omitting open ablation and spatial-envelope ledgers."
+        ),
+        what_this_does_not_show=(
+            "Does not reveal private pre-training token budgets or unannounced spatial simulation datasets."
+        ),
+    ),
+    # D19 — GPU Kernels, Compilers & Distributed Training Systems
+    PocketSpec(
+        opportunity_id="ws-d19-01",
+        domain_id="D19",
+        title_plain="Portable Chip Kernels and Cross-Hardware Compiler Checks",
+        title_technical="Cross-Accelerator Kernel Fusion Verification & MLIR/XLA Roofline Lowering",
+        cluster_ids=("rc-d19-01", "rc-d19-02"),
+        gap_ids=("gap-d19-01", "gap-d19-02"),
+        entity_ids=("d19-graphcore", "d19-quadric", "d19-rebellions", "d19-positron"),
+        patent_entry_ids=(
+            "pat-d19-graphcore",
+            "pat-d19-quadric",
+            "pat-d19-rebellions",
+            "pat-d19-positron",
+            "pat-inc-d19-amd-rocm",
+        ),
+        paper_ids=("lit-d19-01", "lit-d19-02", "lit-d19-03", "lit-d19-06"),
+        flagship_repo="llm-training-inference",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Chipmakers patent private hardware instructions while teams hire kernel and compiler builders. "
+            "Neutral software that checks speed and accuracy across different chips remains open."
+        ),
+        gap_summary_technical=(
+            "53 kernel and compiler postings seek portable Triton/MLIR lowering while Positron holds negative patent evidence "
+            "and Graphcore/Quadric/AMD filings omit cross-silicon parity proofs."
+        ),
+        what_this_does_not_show=(
+            "Does not measure unreleased pre-silicon compiler speedups or private vendor kernel libraries."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d19-02",
+        domain_id="D19",
+        title_plain="Cluster Network Bottleneck Models and Training Recovery",
+        title_technical="NCCL/RDMA Collective Straggler Attribution & Distributed Checkpoint Recovery",
+        cluster_ids=("rc-d19-03",),
+        gap_ids=("gap-d19-03",),
+        entity_ids=("d19-cornelis-networks", "d19-upscale-ai"),
+        patent_entry_ids=("pat-d19-cornelis-networks", "pat-d19-upscale-ai", "pat-inc-d19-nvidia-cuda"),
+        paper_ids=("lit-d19-04", "lit-d19-05"),
+        flagship_repo="inference-north-star",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Large training runs stall when network switches slow down or fail. "
+            "Switch patents protect hardware routing rather than neutral cluster stall and recovery models."
+        ),
+        gap_summary_technical=(
+            "35 collective-comms postings across 19 firms highlight distributed training reliability while Cornelis, Upscale, "
+            "and NVIDIA filings omit vendor-neutral straggler and restart simulation."
+        ),
+        what_this_does_not_show=(
+            "Does not reflect confidential hyperscaler network topologies or private cluster failure rates."
+        ),
+    ),
+    # D20 — Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops
+    PocketSpec(
+        opportunity_id="ws-d20-01",
+        domain_id="D20",
+        title_plain="Field Rollout Gates and Measurable Product Value Checks",
+        title_technical="Forward-Deployed Rollout Gatekeepers & Agent UX Rework Telemetry",
+        cluster_ids=("rc-d20-01", "rc-d20-02"),
+        gap_ids=("gap-d20-01", "gap-d20-02"),
+        entity_ids=("d20-decagon", "d20-glean", "d20-dust", "d20-crewai"),
+        patent_entry_ids=(
+            "pat-d20-decagon",
+            "pat-d20-glean",
+            "pat-d20-dust",
+            "pat-d20-crewai",
+            "pat-inc-d20-palantir",
+        ),
+        paper_ids=("lit-d20-01", "lit-d20-02", "lit-d20-03", "lit-d20-06"),
+        flagship_repo="ai-platform-mesh",
+        evidence_tag="Public evidence",
+        gap_summary_plain=(
+            "Companies hire hundreds of field engineers and product leads to make AI tools work on site. "
+            "Leading agent startups hold zero patents on reusable rollout checks."
+        ),
+        gap_summary_technical=(
+            "405 combined field and product postings contrast with negative patent evidence across Decagon, Dust, and CrewAI, "
+            "leaving standardized rollout gatekeepers and rework ROI ledgers open."
+        ),
+        what_this_does_not_show=(
+            "Does not reveal private enterprise customer contract values or internal deployment rework hours."
+        ),
+    ),
+    PocketSpec(
+        opportunity_id="ws-d20-02",
+        domain_id="D20",
+        title_plain="Verifiable Policy Rules and Signed Customer Trust Packs",
+        title_technical="Deterministic Policy-as-Code Trust Packs & Operational GRC Attestation",
+        cluster_ids=("rc-d20-03",),
+        gap_ids=("gap-d20-03",),
+        entity_ids=("d20-calypsoai", "d20-opaque-systems"),
+        patent_entry_ids=("pat-d20-calypsoai", "pat-d20-opaque-systems", "pat-inc-d20-salesforce"),
+        paper_ids=("lit-d20-04", "lit-d20-05"),
+        flagship_repo="verifiable-rules-platform",
+        evidence_tag="Our reading",
+        gap_summary_plain=(
+            "Trust and policy teams need signed proof that live AI follows company rules. "
+            "Vendor platforms lock safety checks inside closed tools instead of portable rule packs."
+        ),
+        gap_summary_technical=(
+            "78 trust-ops and GRC postings across 41 firms seek auditable rule enforcement while CalypsoAI, Opaque, "
+            "and Salesforce filings omit portable deterministic policy-as-code proof packs."
+        ),
+        what_this_does_not_show=(
+            "Does not certify regulatory compliance or reflect private enterprise security audit outcomes."
+        ),
+    ),
 )
 
 
@@ -977,6 +1261,7 @@ def build_synthesis() -> dict[str, Any]:
         manifest["wave1_entities"]
         + manifest.get("wave2_entities", [])
         + manifest.get("wave3_entities", [])
+        + manifest.get("wave4_entities", [])
     )
     entities_by_id = {e["entity_id"]: e for e in all_entities}
 
@@ -1138,7 +1423,7 @@ def build_synthesis() -> dict[str, Any]:
     return {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "wave": "wave-3",
+        "wave": "wave-4",
         "rubric": {
             "weights": WEIGHTS,
             "methodology_plain": (

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-18T20:40:00Z",
-  "wave": "wave-3",
+  "generated_at": "2026-12-22T04:00:00Z",
+  "wave": "wave-4",
   "wave1_entities": [
     {
       "entity_id": "d1-hiddenlayer",
@@ -1313,7 +1313,14 @@
       "title_technical": "Adversarial Red-Team & Safeguard Evaluation Engineers",
       "why_under_explored": "Most hiring boards lump attack testing into generic AppSec, masking specialized jailbreak, obfuscation, and pre-release cyber evaluation work.",
       "startup_gap_note": "Security startups rarely disclose dedicated pre-release red-team eval headcount even while frontier labs hire specialized cyber evaluators.",
-      "match_keywords": ["red team", "adversarial", "jailbreak", "safeguard", "cyber evaluations", "abuse"]
+      "match_keywords": [
+        "red team",
+        "adversarial",
+        "jailbreak",
+        "safeguard",
+        "cyber evaluations",
+        "abuse"
+      ]
     },
     {
       "cluster_id": "rc-d1-02",
@@ -1322,7 +1329,14 @@
       "title_technical": "Runtime AI Governance, IAM & Agent Security Architects",
       "why_under_explored": "Tool-calling agents require per-argument capability tokens and runtime intent gates rather than static perimeter firewalls.",
       "startup_gap_note": "Several runtime guardrail startups were acquired before scaling independent ATS boards, leaving thin direct startup hiring visibility.",
-      "match_keywords": ["runtime governance", "agent security", "guardrail", "identity", "access control", "policy enforcement"]
+      "match_keywords": [
+        "runtime governance",
+        "agent security",
+        "guardrail",
+        "identity",
+        "access control",
+        "policy enforcement"
+      ]
     },
     {
       "cluster_id": "rc-d1-03",
@@ -1331,7 +1345,14 @@
       "title_technical": "Privacy Engineering, Compliance & ML Artifact Provenance Specialists",
       "why_under_explored": "Model-weight provenance, PII token vaults, and signed software supply chains sit between legal, security, and platform engineering.",
       "startup_gap_note": "Compliance tooling vendors hire heavily here, while early privacy-preserving AI startups run lean research teams.",
-      "match_keywords": ["privacy", "compliance", "supply chain", "provenance", "governance", "trust & safety"]
+      "match_keywords": [
+        "privacy",
+        "compliance",
+        "supply chain",
+        "provenance",
+        "governance",
+        "trust & safety"
+      ]
     },
     {
       "cluster_id": "rc-d2-01",
@@ -1340,7 +1361,13 @@
       "title_technical": "Search, Vector Ranking & Hybrid Retrieval Infrastructure Engineers",
       "why_under_explored": "Filter-aware vector recall and BM25 fusion remain specialized database internals roles rather than generic backend positions.",
       "startup_gap_note": "Vector DB startups hire small senior retrieval teams while enterprise data platforms absorb most query-engine headcount.",
-      "match_keywords": ["search", "retrieval", "vector", "ranking", "query engine"]
+      "match_keywords": [
+        "search",
+        "retrieval",
+        "vector",
+        "ranking",
+        "query engine"
+      ]
     },
     {
       "cluster_id": "rc-d2-02",
@@ -1349,7 +1376,13 @@
       "title_technical": "Agentic Context Retrieval, Knowledge Graph & Grounding Engineers",
       "why_under_explored": "Sub-span citation verification and permission-scoped context assembly are often buried inside general applied-AI listings.",
       "startup_gap_note": "Document-agent startups hire context engineers directly, yet standardized citation verification metrics are still rare.",
-      "match_keywords": ["context", "knowledge graph", "agentic context", "rag", "grounding"]
+      "match_keywords": [
+        "context",
+        "knowledge graph",
+        "agentic context",
+        "rag",
+        "grounding"
+      ]
     },
     {
       "cluster_id": "rc-d2-03",
@@ -1358,7 +1391,14 @@
       "title_technical": "Web Crawling, Content Provenance & Polyglot Database Engineers",
       "why_under_explored": "Stale indexes and broken ACL lineage cause silent answer failures before retrieval ranking even runs.",
       "startup_gap_note": "Metadata catalog and crawl startups compete for distributed storage engineers against cloud warehouse incumbents.",
-      "match_keywords": ["crawl", "database", "lineage", "freshness", "indexing", "metadata"]
+      "match_keywords": [
+        "crawl",
+        "database",
+        "lineage",
+        "freshness",
+        "indexing",
+        "metadata"
+      ]
     },
     {
       "cluster_id": "rc-d3-01",
@@ -1367,7 +1407,13 @@
       "title_technical": "Distributed LLM Inference Runtime, Batching & Failover Engineers",
       "why_under_explored": "Tail-latency routing, KV-cache budgeting, and circuit-breaking multi-model serving sit outside classic ML modeling roles.",
       "startup_gap_note": "Inference startups concentrate on runtime and kernel bottlenecks with small, specialized systems teams.",
-      "match_keywords": ["inference", "serving", "runtime", "router", "throughput"]
+      "match_keywords": [
+        "inference",
+        "serving",
+        "runtime",
+        "router",
+        "throughput"
+      ]
     },
     {
       "cluster_id": "rc-d3-02",
@@ -1376,7 +1422,13 @@
       "title_technical": "Custom Silicon RTL, Post-Silicon Validation & Kernel/Compiler Engineers",
       "why_under_explored": "Custom accelerator startups have massive pre- and post-silicon verification demand that standard software job trackers miss.",
       "startup_gap_note": "Hardware-adjacent startups account for over 340 postings in T08, yet software-only inference benchmarks omit compiler and RTL gaps.",
-      "match_keywords": ["compiler", "kernel", "rtl", "silicon", "validation"]
+      "match_keywords": [
+        "compiler",
+        "kernel",
+        "rtl",
+        "silicon",
+        "validation"
+      ]
     },
     {
       "cluster_id": "rc-d3-03",
@@ -1385,7 +1437,15 @@
       "title_technical": "GPU Cluster SRE, Thermal Commissioning & Low-Latency Voice Runtime Engineers",
       "why_under_explored": "Physical rack cooling, GPU cluster failover, and sub-300ms streaming audio pipelines share strict tail-latency constraints.",
       "startup_gap_note": "Voice AI and neocloud startups hire lean streaming SREs while hardware teams scale datacenter commissioning.",
-      "match_keywords": ["reliability", "sre", "cluster", "cooling", "voice", "speech", "audio"]
+      "match_keywords": [
+        "reliability",
+        "sre",
+        "cluster",
+        "cooling",
+        "voice",
+        "speech",
+        "audio"
+      ]
     },
     {
       "cluster_id": "rc-d4-01",
@@ -1394,7 +1454,14 @@
       "title_technical": "Post-Training Preference Optimization, RLHF & Reward Modeling Engineers",
       "why_under_explored": "Reward hacking, preference-pair bias, and KL collapse require targeted post-training diagnostics beyond base pretraining.",
       "startup_gap_note": "Only 17 companies post directly in T05, concentrating post-training talent inside frontier labs and a few data foundries.",
-      "match_keywords": ["post-training", "rlhf", "alignment", "preference", "reward", "reasoning"]
+      "match_keywords": [
+        "post-training",
+        "rlhf",
+        "alignment",
+        "preference",
+        "reward",
+        "reasoning"
+      ]
     },
     {
       "cluster_id": "rc-d4-02",
@@ -1403,7 +1470,13 @@
       "title_technical": "LLM Observability, OpenTelemetry Tracing & Regression Platform Engineers",
       "why_under_explored": "Production trace replay and judge calibration are often treated as basic logging instead of release-gate engineering.",
       "startup_gap_note": "Observability startups hire heavily around OpenTelemetry/OpenInference ingestion and multi-turn trace diffing.",
-      "match_keywords": ["observability", "tracing", "monitoring", "regression", "telemetry"]
+      "match_keywords": [
+        "observability",
+        "tracing",
+        "monitoring",
+        "regression",
+        "telemetry"
+      ]
     },
     {
       "cluster_id": "rc-d4-03",
@@ -1412,7 +1485,14 @@
       "title_technical": "Model Evaluation, Rubric Annotation & Contamination Audit Specialists",
       "why_under_explored": "Holdout contamination checks and calibrated rubric graders sit between research scientists and annotation operations.",
       "startup_gap_note": "Post-training data vendors focus on rubric scale, while open contamination auditing remains thinly staffed.",
-      "match_keywords": ["eval", "annotation", "benchmark", "judge", "contamination", "data quality"]
+      "match_keywords": [
+        "eval",
+        "annotation",
+        "benchmark",
+        "judge",
+        "contamination",
+        "data quality"
+      ]
     },
     {
       "cluster_id": "rc-d5-01",
@@ -1421,7 +1501,15 @@
       "title_technical": "Clinical AI Validation, SaMD QMS & Human-in-the-Loop Governance Leads",
       "why_under_explored": "Dual fluency in 21 CFR Part 11 / HIPAA Safe Harbor controls and machine-learning calibration is scarce.",
       "startup_gap_note": "Regulated healthcare startups show intense QMS and EHR integration demand across a small pool of 18 hiring firms in T10.",
-      "match_keywords": ["clinical", "regulatory", "qms", "samd", "compliance", "governance", "ehr"]
+      "match_keywords": [
+        "clinical",
+        "regulatory",
+        "qms",
+        "samd",
+        "compliance",
+        "governance",
+        "ehr"
+      ]
     },
     {
       "cluster_id": "rc-d5-02",
@@ -1430,7 +1518,14 @@
       "title_technical": "Computational Biologics, Protein Design & Assay-Loop ML Scientists",
       "why_under_explored": "Closing the loop between generative protein proposals and wet-lab assay validation requires bilingual wet/dry expertise.",
       "startup_gap_note": "Biotech AI leaders concentrate hiring in wet-lab-coupled ML roles rather than standalone software teams.",
-      "match_keywords": ["protein", "bio", "drug", "assay", "translational", "molecule"]
+      "match_keywords": [
+        "protein",
+        "bio",
+        "drug",
+        "assay",
+        "translational",
+        "molecule"
+      ]
     },
     {
       "cluster_id": "rc-d5-03",
@@ -1439,7 +1534,13 @@
       "title_technical": "Medical Imaging, Pathology & Biomedical Data Provenance Engineers",
       "why_under_explored": "Whole-slide pathology and de-identified longitudinal EHR pipelines require strict consent and chain-of-custody controls.",
       "startup_gap_note": "Digital pathology startups balance FDA clearance validation with multi-site hospital data engineering.",
-      "match_keywords": ["imaging", "pathology", "biomedical", "medical", "data"]
+      "match_keywords": [
+        "imaging",
+        "pathology",
+        "biomedical",
+        "medical",
+        "data"
+      ]
     },
     {
       "cluster_id": "rc-d6-01",
@@ -1448,7 +1549,13 @@
       "title_technical": "Forward-Deployed Agentic Systems & Enterprise Workflow Engineers",
       "why_under_explored": "Turning brittle agent demos into idempotent, permission-checked enterprise workflows requires embedded forward-deployed builders.",
       "startup_gap_note": "Over 150 postings in T03/T11/T15 target forward-deployed and agent platform roles to bridge customer integration gaps.",
-      "match_keywords": ["forward deployed", "agent", "workflow", "enterprise", "orchestration"]
+      "match_keywords": [
+        "forward deployed",
+        "agent",
+        "workflow",
+        "enterprise",
+        "orchestration"
+      ]
     },
     {
       "cluster_id": "rc-d6-02",
@@ -1457,7 +1564,15 @@
       "title_technical": "Whole-Body Robot Control, Sim-to-Real & Functional Safety Engineers",
       "why_under_explored": "Wave-2 robotics hiring surges around sim-to-real verification and ISO functional safety before field autonomy scales.",
       "startup_gap_note": "Humanoid and manipulation startups drive 393 T07 postings, highlighting a severe shortage of safety-certified control engineers.",
-      "match_keywords": ["robotics", "whole body", "sim-to-real", "simulation", "functional safety", "actuation", "control"]
+      "match_keywords": [
+        "robotics",
+        "whole body",
+        "sim-to-real",
+        "simulation",
+        "functional safety",
+        "actuation",
+        "control"
+      ]
     },
     {
       "cluster_id": "rc-d6-03",
@@ -1466,7 +1581,15 @@
       "title_technical": "Industrial Energy Storage, Contested Autonomy & Built-World Commissioning Engineers",
       "why_under_explored": "Deterministic multi-agent scheduling across buildings, grids, and contested environments remains split across legacy verticals.",
       "startup_gap_note": "Construction reality-capture and grid/defense startups rarely share standard agent tooling, creating high integration rework.",
-      "match_keywords": ["energy", "battery", "grid", "defense", "federal", "construction", "built"]
+      "match_keywords": [
+        "energy",
+        "battery",
+        "grid",
+        "defense",
+        "federal",
+        "construction",
+        "built"
+      ]
     },
     {
       "cluster_id": "rc-d7-01",
@@ -1475,7 +1598,13 @@
       "title_technical": "Sim-to-Real Physics Modeling, MuJoCo & Virtual Environment Engineers",
       "why_under_explored": "Most robot job trackers count generic autonomy roles while missing specialized simulation-platform engineers who build contact-rich virtual worlds.",
       "startup_gap_note": "Humanoid and driving startups recruit simulation engineers heavily to remove real-hardware training bottlenecks, yet shared sim-to-real safety benchmarks remain sparse.",
-      "match_keywords": ["simulation", "sim-to-real", "physics modeling", "mujoco", "virtual environments"]
+      "match_keywords": [
+        "simulation",
+        "sim-to-real",
+        "physics modeling",
+        "mujoco",
+        "virtual environments"
+      ]
     },
     {
       "cluster_id": "rc-d7-02",
@@ -1484,7 +1613,14 @@
       "title_technical": "Whole-Body Control, Visuomotor Policy & Reinforcement Learning Engineers",
       "why_under_explored": "Combining reinforcement learning policies with hard torque, balance, and actuator limits requires both ML research and classical control fluency.",
       "startup_gap_note": "Humanoid leaders concentrate hiring in whole-body control and visuomotor policy teams while generalized safety envelopes stay custom per robot.",
-      "match_keywords": ["whole body", "whole-body", "reinforcement learning", "visuomotor", "locomotion", "actuation"]
+      "match_keywords": [
+        "whole body",
+        "whole-body",
+        "reinforcement learning",
+        "visuomotor",
+        "locomotion",
+        "actuation"
+      ]
     },
     {
       "cluster_id": "rc-d7-03",
@@ -1493,7 +1629,13 @@
       "title_technical": "Robotics Functional Safety, Sensor Calibration & Fleet Diagnostics Engineers",
       "why_under_explored": "Robot diagnostics, sensor FPGA timing, and ISO functional safety sit between hardware bring-up and commercial site deployment.",
       "startup_gap_note": "Commercial robotics deployments require strict abort telemetry and safety certification, yet open verification suites lag hardware rollouts.",
-      "match_keywords": ["functional safety", "diagnostics", "calibration", "sensor fpga", "deployment engineer"]
+      "match_keywords": [
+        "functional safety",
+        "diagnostics",
+        "calibration",
+        "sensor fpga",
+        "deployment engineer"
+      ]
     },
     {
       "cluster_id": "rc-d8-01",
@@ -1502,7 +1644,13 @@
       "title_technical": "AI Accelerator Compiler, Custom Kernel & Runtime Stack Engineers",
       "why_under_explored": "Translating transformer graphs onto custom SRAM or systolic hardware requires compiler and low-level kernel engineers omitted from cloud ML surveys.",
       "startup_gap_note": "Custom silicon startups compete intensely for compiler architects because software usability decides whether hardware speed reaches customers.",
-      "match_keywords": ["compiler", "kernel", "triton", "mlir", "runtime engineer"]
+      "match_keywords": [
+        "compiler",
+        "kernel",
+        "triton",
+        "mlir",
+        "runtime engineer"
+      ]
     },
     {
       "cluster_id": "rc-d8-02",
@@ -1511,7 +1659,15 @@
       "title_technical": "RTL Verification, Design-for-Test & Post-Silicon Bring-Up Engineers",
       "why_under_explored": "First-silicon lab characterization, DFT coverage, and wafer-to-package bring-up rarely appear in standard AI developer job datasets.",
       "startup_gap_note": "Accelerator companies show dense post-silicon validation hiring as chips move from tape-out to high-volume manufacturing.",
-      "match_keywords": ["post-silicon", "silicon validation", "bring-up", "bring up", "rtl", "dft", "design verification"]
+      "match_keywords": [
+        "post-silicon",
+        "silicon validation",
+        "bring-up",
+        "bring up",
+        "rtl",
+        "dft",
+        "design verification"
+      ]
     },
     {
       "cluster_id": "rc-d8-03",
@@ -1520,7 +1676,14 @@
       "title_technical": "Co-Packaged Photonics, Thermal Management & Accelerator Cluster SRE Engineers",
       "why_under_explored": "Optical interconnect testing, rack thermal budgets, and firmware warm-restart sit across electrical engineering and cluster operations.",
       "startup_gap_note": "Optical fabric and chip startups hire specialized photonics test engineers while cluster operators build separate thermal models.",
-      "match_keywords": ["photonics", "optical", "thermal", "firmware", "cluster", "infrastructure operations"]
+      "match_keywords": [
+        "photonics",
+        "optical",
+        "thermal",
+        "firmware",
+        "cluster",
+        "infrastructure operations"
+      ]
     },
     {
       "cluster_id": "rc-d9-01",
@@ -1529,7 +1692,14 @@
       "title_technical": "Energy Storage Modeling, Grid Dispatch & Market Forecasting Engineers",
       "why_under_explored": "Grid dispatch and battery state-of-charge modeling blend power-systems physics with short-horizon price and load forecasting.",
       "startup_gap_note": "Battery and grid software firms hire domain modelers directly while standardized grid-dispatch test harnesses remain scarce.",
-      "match_keywords": ["energy storage", "grid", "battery", "energy market", "forecast", "solar"]
+      "match_keywords": [
+        "energy storage",
+        "grid",
+        "battery",
+        "energy market",
+        "forecast",
+        "solar"
+      ]
     },
     {
       "cluster_id": "rc-d9-02",
@@ -1538,7 +1708,14 @@
       "title_technical": "Industrial Workcell Automation, Robotic Welding & Embedded Controls Engineers",
       "why_under_explored": "Brownfield factory perception, autonomous yard vehicles, and industrial workcell software sit outside consumer AI software pipelines.",
       "startup_gap_note": "Industrial automation startups hire embedded safety and perception engineers to adapt vision systems to noisy factory floors.",
-      "match_keywords": ["factory automation", "welding", "embedded, sensors", "industrial", "manufacturing", "yard"]
+      "match_keywords": [
+        "factory automation",
+        "welding",
+        "embedded, sensors",
+        "industrial",
+        "manufacturing",
+        "yard"
+      ]
     },
     {
       "cluster_id": "rc-d9-03",
@@ -1547,7 +1724,14 @@
       "title_technical": "Liquid Cooling Control, Carbon Accounting & Quantitative Climate Risk Engineers",
       "why_under_explored": "Thermal control for dense compute plants and auditable emissions modeling span mechanical engineering, finance, and ML.",
       "startup_gap_note": "Cooling control and climate-accounting startups build custom physics models with limited shared validation tooling.",
-      "match_keywords": ["liquid cooling", "climate", "carbon", "emissions", "weather", "data center electrical"]
+      "match_keywords": [
+        "liquid cooling",
+        "climate",
+        "carbon",
+        "emissions",
+        "weather",
+        "data center electrical"
+      ]
     },
     {
       "cluster_id": "rc-d10-01",
@@ -1556,7 +1740,14 @@
       "title_technical": "Streaming ASR, Expressive TTS & Conversational Turn-Taking Engineers",
       "why_under_explored": "Handling interruptions, prosody, and acoustic noise in full-duplex voice calls requires specialized audio modeling beyond text chatbots.",
       "startup_gap_note": "Voice startups hire dedicated conversational modeling researchers while cross-vendor turn-latency benchmarks remain thin.",
-      "match_keywords": ["voice", "speech", "audio", "conversational", "tts", "asr"]
+      "match_keywords": [
+        "voice",
+        "speech",
+        "audio",
+        "conversational",
+        "tts",
+        "asr"
+      ]
     },
     {
       "cluster_id": "rc-d10-02",
@@ -1565,7 +1756,14 @@
       "title_technical": "Sub-300ms Streaming Audio Inference, Edge Runtime & WebRTC Engineers",
       "why_under_explored": "Maintaining natural voice pacing under packet loss and GPU batching spikes demands tight streaming runtime engineering.",
       "startup_gap_note": "Real-time speech teams recruit inference engineers for state-space and hybrid audio models with strict tail-latency budgets.",
-      "match_keywords": ["streaming", "low latency", "real-time", "edge devices", "on-device", "inference engineer"]
+      "match_keywords": [
+        "streaming",
+        "low latency",
+        "real-time",
+        "edge devices",
+        "on-device",
+        "inference engineer"
+      ]
     },
     {
       "cluster_id": "rc-d10-03",
@@ -1574,7 +1772,14 @@
       "title_technical": "Audio Evaluation, Voice Provenance & Multimodal Post-Training Researchers",
       "why_under_explored": "Evaluating expressive audio quality, emotion measurement, and synthetic-voice detection lacks the mature tooling of text benchmarks.",
       "startup_gap_note": "Leading voice labs open dedicated evaluation and post-training roles to verify naturalness and fraud resilience.",
-      "match_keywords": ["evals", "evaluations", "multimodal", "post-training", "deepfake", "provenance"]
+      "match_keywords": [
+        "evals",
+        "evaluations",
+        "multimodal",
+        "post-training",
+        "deepfake",
+        "provenance"
+      ]
     },
     {
       "cluster_id": "rc-d11-01",
@@ -1583,7 +1788,14 @@
       "title_technical": "Guidance Navigation & Control, Flight Software & Air-Vehicle Systems Engineers",
       "why_under_explored": "Flight-certified guidance software and contested navigation operate under strict deterministic timing and hardware margins.",
       "startup_gap_note": "Defense and autonomous aircraft startups hire specialized flight and GNC engineers rarely tracked in general AI software cohorts.",
-      "match_keywords": ["flight", "gnc", "guidance", "navigation", "air vehicle", "rotorcraft"]
+      "match_keywords": [
+        "flight",
+        "gnc",
+        "guidance",
+        "navigation",
+        "air vehicle",
+        "rotorcraft"
+      ]
     },
     {
       "cluster_id": "rc-d11-02",
@@ -1592,7 +1804,14 @@
       "title_technical": "Design Verification Testing, Autonomous Flight Test & Hardware Reliability Engineers",
       "why_under_explored": "Environmental qualification, ground-to-flight test campaigns, and electromechanical failure analysis gate every field deployment.",
       "startup_gap_note": "Autonomous defense and drone builders staff dedicated test and evaluation teams to convert prototypes into qualified fleets.",
-      "match_keywords": ["flight test", "validation", "test & evaluation", "dvt", "qualification", "hardware reliability"]
+      "match_keywords": [
+        "flight test",
+        "validation",
+        "test & evaluation",
+        "dvt",
+        "qualification",
+        "hardware reliability"
+      ]
     },
     {
       "cluster_id": "rc-d11-03",
@@ -1601,7 +1820,14 @@
       "title_technical": "Multi-Agent Mission Planning, Tracking Systems & Orbital Vision Engineers",
       "why_under_explored": "Sensor fusion, multi-agent coordination under link denial, and orbital computer vision require specialized simulation and assurance.",
       "startup_gap_note": "Contested-autonomy startups combine mission-planning software with optical and tracking simulation while open assurance harnesses lag.",
-      "match_keywords": ["mission planning", "tracking systems", "multi-agents", "space", "optical payload", "contested"]
+      "match_keywords": [
+        "mission planning",
+        "tracking systems",
+        "multi-agents",
+        "space",
+        "optical payload",
+        "contested"
+      ]
     },
     {
       "cluster_id": "rc-d12-01",
@@ -1610,7 +1836,14 @@
       "title_technical": "Credit & Risk Underwriting ML Engineers",
       "why_under_explored": "Credit, cyber insurance, and parametric risk underwriting demand deterministic feature lineage and adverse-action explanations rather than opaque scores.",
       "startup_gap_note": "Fintech and insurance platforms hire underwriting modelers while standardized benchmark graders for automated credit and cyber scanning remain thin.",
-      "match_keywords": ["underwriting", "credit", "risk", "finance", "scanning", "modeling"]
+      "match_keywords": [
+        "underwriting",
+        "credit",
+        "risk",
+        "finance",
+        "scanning",
+        "modeling"
+      ]
     },
     {
       "cluster_id": "rc-d12-02",
@@ -1619,7 +1852,14 @@
       "title_technical": "Fraud & Transaction Risk Decision Engineers",
       "why_under_explored": "Agentic commerce and real-time payment rails require signed mandate logs, device-signal scoring, and low false-positive fraud guardrails.",
       "startup_gap_note": "Payment and fintech startups staff specialized fraud decision engineers yet lack shared cross-merchant agent mandate evidence bundles.",
-      "match_keywords": ["fraud", "transaction", "payment", "commerce", "mandate", "guardrails"]
+      "match_keywords": [
+        "fraud",
+        "transaction",
+        "payment",
+        "commerce",
+        "mandate",
+        "guardrails"
+      ]
     },
     {
       "cluster_id": "rc-d12-03",
@@ -1628,7 +1868,14 @@
       "title_technical": "Financial Model Governance & SEC/FINRA Audit Leads",
       "why_under_explored": "Model risk management, SEC/FINRA auditability, and encrypted financial data processing bridge compliance officers and ML infrastructure teams.",
       "startup_gap_note": "Fintech leaders build internal compliance benchmark suites while privacy-preserving underwriting startups run lean security engineering teams.",
-      "match_keywords": ["compliance", "model risk", "governance", "audit", "evaluation", "security"]
+      "match_keywords": [
+        "compliance",
+        "model risk",
+        "governance",
+        "audit",
+        "evaluation",
+        "security"
+      ]
     },
     {
       "cluster_id": "rc-d13-01",
@@ -1637,7 +1884,14 @@
       "title_technical": "Legal AI Workflow & Contract Extraction Engineers",
       "why_under_explored": "Clause risk extraction across construction, corporate, and procurement contracts requires domain-tuned schemas beyond generic document summarization.",
       "startup_gap_note": "Legal workflow startups hire product architects to translate messy legal review into deterministic pipelines with thin cross-firm standards.",
-      "match_keywords": ["legal", "contract", "workflow", "document", "product architect", "counsel"]
+      "match_keywords": [
+        "legal",
+        "contract",
+        "workflow",
+        "document",
+        "product architect",
+        "counsel"
+      ]
     },
     {
       "cluster_id": "rc-d13-02",
@@ -1646,7 +1900,14 @@
       "title_technical": "E-Discovery Citation & Sub-Span Grounding Architects",
       "why_under_explored": "Courtroom e-discovery and regulatory filings cannot tolerate ungrounded claims or missing character offsets across multi-thousand-page records.",
       "startup_gap_note": "Legal AI platforms build proprietary grading harnesses internally while open sub-span legal citation verification benchmarks remain scarce.",
-      "match_keywords": ["evaluation", "eval", "grading", "discovery", "retrieval", "agents"]
+      "match_keywords": [
+        "evaluation",
+        "eval",
+        "grading",
+        "discovery",
+        "retrieval",
+        "agents"
+      ]
     },
     {
       "cluster_id": "rc-d13-03",
@@ -1655,7 +1916,14 @@
       "title_technical": "Regulatory Compliance & Privacy Provenance Engineers",
       "why_under_explored": "Confidential computing, zero-knowledge identity verification, and automated compliance evidence collection require cryptographic provenance.",
       "startup_gap_note": "Compliance and encrypted-query vendors bridge legal rules and cryptography with specialized trust and security engineers.",
-      "match_keywords": ["privacy", "trust", "security", "compliance", "policy", "observability"]
+      "match_keywords": [
+        "privacy",
+        "trust",
+        "security",
+        "compliance",
+        "policy",
+        "observability"
+      ]
     },
     {
       "cluster_id": "rc-d14-01",
@@ -1664,7 +1932,14 @@
       "title_technical": "Learning Science, Psychometrics & Assessment AI Engineers",
       "why_under_explored": "Effective tutoring and adaptive assessments require psychometric item calibration and pedagogy guardrails rather than open-ended chat.",
       "startup_gap_note": "Education platforms recruit applied AI and learning research engineers while verifiable retrieval-to-curriculum evaluation remains fragmented.",
-      "match_keywords": ["learning", "education", "retrieval", "evaluation", "tutoring", "learners"]
+      "match_keywords": [
+        "learning",
+        "education",
+        "retrieval",
+        "evaluation",
+        "tutoring",
+        "learners"
+      ]
     },
     {
       "cluster_id": "rc-d14-02",
@@ -1673,7 +1948,14 @@
       "title_technical": "Multimodal Creative Tooling & Creator Workflow Engineers",
       "why_under_explored": "Stem separation, multilingual dubbing, and 3D world generation demand frame-accurate temporal control and creator-in-the-loop editing.",
       "startup_gap_note": "Creative AI startups hire post-training and multimodal systems engineers while cross-modal latency and editability tools stay proprietary.",
-      "match_keywords": ["multimodal", "asr", "tts", "fine-tune", "post-train", "reasoning"]
+      "match_keywords": [
+        "multimodal",
+        "asr",
+        "tts",
+        "fine-tune",
+        "post-train",
+        "reasoning"
+      ]
     },
     {
       "cluster_id": "rc-d14-03",
@@ -1682,7 +1964,14 @@
       "title_technical": "Content Provenance, Watermarking & EdTech Safety Leads",
       "why_under_explored": "Voice-actor consent verification, C2PA media provenance, and WCAG accessibility compliance rarely appear in generic consumer AI postings.",
       "startup_gap_note": "Accessibility and voice-licensing firms enforce strict consent and code-review standards ahead of generalized industry watermarking norms.",
-      "match_keywords": ["accessibility", "responsible ai", "security", "safety", "standards", "compliance"]
+      "match_keywords": [
+        "accessibility",
+        "responsible ai",
+        "security",
+        "safety",
+        "standards",
+        "compliance"
+      ]
     },
     {
       "cluster_id": "rc-d15-01",
@@ -1691,7 +1980,14 @@
       "title_technical": "Rugged Field & Crop Perception Robotics Engineers",
       "why_under_explored": "Orchard canopies, soil weeds, and outdoor dust break indoor warehouse vision models and demand rugged stereo/GNSS localization.",
       "startup_gap_note": "Field robotics startups hire perception, testing, and field operations engineers with limited shared open agricultural fault datasets.",
-      "match_keywords": ["perception", "localization", "robotics", "camera", "field", "stereo"]
+      "match_keywords": [
+        "perception",
+        "localization",
+        "robotics",
+        "camera",
+        "field",
+        "stereo"
+      ]
     },
     {
       "cluster_id": "rc-d15-02",
@@ -1700,7 +1996,14 @@
       "title_technical": "Earth Observation, Weather & Geospatial Modeling Engineers",
       "why_under_explored": "High-resolution weather physics, orbital imagery, and Xarray/Polars geospatial pipelines require scientific computing alongside ML inference.",
       "startup_gap_note": "Earth-observation and climate-hazard firms recruit specialized geospatial engineers while cross-sensor calibration pipelines remain siloed.",
-      "match_keywords": ["geospatial", "weather", "earth", "climate", "satellite", "xarray"]
+      "match_keywords": [
+        "geospatial",
+        "weather",
+        "earth",
+        "climate",
+        "satellite",
+        "xarray"
+      ]
     },
     {
       "cluster_id": "rc-d15-03",
@@ -1709,7 +2012,252 @@
       "title_technical": "Agricultural Telemetry Validation & Water Resilience Leads",
       "why_under_explored": "Verifying irrigation savings, soil telemetry, and satellite firmware updates before rollout demands rigorous system validation and anti-double-counting ledgers.",
       "startup_gap_note": "Satellite and farm-telemetry teams maintain custom validation suites while auditable water and carbon verification schemas remain nascent.",
-      "match_keywords": ["validation", "telemetry", "firmware", "testing", "data", "mission"]
+      "match_keywords": [
+        "validation",
+        "telemetry",
+        "firmware",
+        "testing",
+        "data",
+        "mission"
+      ]
+    },
+    {
+      "cluster_id": "rc-d16-01",
+      "domain_id": "D16",
+      "title_plain": "Code Agent and Sandbox Builders",
+      "title_technical": "Autonomous Coding Agent & Sandboxed Execution Engineers",
+      "why_under_explored": "Most developer hiring surveys treat coding assistants as UI autocomplete, overlooking isolated sandbox execution, repo-scale indexing, and tool-use loops.",
+      "startup_gap_note": "Coding-agent startups hire sandbox and codebase-harness engineers directly while open multi-step verification benchmarks remain thin.",
+      "match_keywords": [
+        "coding",
+        "codebase",
+        "sandbox",
+        "developer experience",
+        "software engineer"
+      ]
+    },
+    {
+      "cluster_id": "rc-d16-02",
+      "domain_id": "D16",
+      "title_plain": "Code Proof, Grader and Safety Checkers",
+      "title_technical": "Formal Verification, RL Grader & Agent Security Evaluators",
+      "why_under_explored": "Preventing specification gaming, test tampering, and unsafe shell edits requires formal verification and adversarial coding evaluations.",
+      "startup_gap_note": "Leading coding labs recruit safety and reward-design engineers while standardized proof-checked patch gates stay sparse.",
+      "match_keywords": [
+        "eval",
+        "red-team",
+        "safety",
+        "verification",
+        "grader",
+        "reward"
+      ]
+    },
+    {
+      "cluster_id": "rc-d16-03",
+      "domain_id": "D16",
+      "title_plain": "Code Data Pipeline and Runtime Engineers",
+      "title_technical": "Code Corpus Lineage, Pretraining Data & DevTool Runtime Engineers",
+      "why_under_explored": "Fresh repository crawling, deduplication, and low-latency container runtimes sit below the coding-agent interface layer.",
+      "startup_gap_note": "Coding-model startups staff dedicated pretraining-data and container-infrastructure teams with limited shared open tooling.",
+      "match_keywords": [
+        "infrastructure",
+        "pretraining",
+        "data pipeline",
+        "lineage",
+        "runtime"
+      ]
+    },
+    {
+      "cluster_id": "rc-d17-01",
+      "domain_id": "D17",
+      "title_plain": "Protein Structure and Drug Design Scientists",
+      "title_technical": "All-Atom Structure Prediction, Generative Biologics & Drug Discovery Scientists",
+      "why_under_explored": "Generative protein and small-molecule modeling sits outside generic ML engineering surveys despite dense biotech hiring.",
+      "startup_gap_note": "Biotech AI leaders recruit structure-prediction and molecular-modeling specialists while shared assay-feedback benchmarks lag.",
+      "match_keywords": [
+        "protein",
+        "structure",
+        "biologic",
+        "drug",
+        "molecule",
+        "genomic"
+      ]
+    },
+    {
+      "cluster_id": "rc-d17-02",
+      "domain_id": "D17",
+      "title_plain": "Wet-Lab Automation and Assay Scientists",
+      "title_technical": "Closed-Loop Wet-Lab Automation, Translational Assay & Pharmacology Engineers",
+      "why_under_explored": "Connecting liquid-handling lab robots, purification assays, and in-vivo characterization back to model updates requires bilingual wet/dry staff.",
+      "startup_gap_note": "Computational biology startups hire automation and translational scientists directly while open lab-execution schemas remain fragmented.",
+      "match_keywords": [
+        "automation",
+        "assay",
+        "wet",
+        "lab",
+        "experimental",
+        "translational"
+      ]
+    },
+    {
+      "cluster_id": "rc-d17-03",
+      "domain_id": "D17",
+      "title_plain": "Bio Data Platform and Governance Engineers",
+      "title_technical": "Multi-Terabyte Bio Data Infrastructure, Governance & Agentic Science Engineers",
+      "why_under_explored": "Multi-terabyte assay pipelines, specimen provenance, and distributed training platforms underpin every AI drug discovery loop.",
+      "startup_gap_note": "Biotech AI companies build internal bio-data governance platforms with minimal cross-company reproducibility tooling.",
+      "match_keywords": [
+        "data",
+        "infrastructure",
+        "governance",
+        "ml",
+        "platform",
+        "pipeline"
+      ]
+    },
+    {
+      "cluster_id": "rc-d18-01",
+      "domain_id": "D18",
+      "title_plain": "Frontier Pre-Training and Scaling Engineers",
+      "title_technical": "Frontier Pre-Training Data Mixture, Scaling Laws & Large-Scale Training Engineers",
+      "why_under_explored": "Base-model pre-training, data mixture ablations, and multi-node checkpoint stability stay concentrated inside a small group of labs.",
+      "startup_gap_note": "Only a handful of companies recruit dedicated pre-training engineers, leaving scaling-law and mixture diagnostics closely held.",
+      "match_keywords": [
+        "pretraining",
+        "pre-training",
+        "foundation model",
+        "frontier",
+        "scaling",
+        "training"
+      ]
+    },
+    {
+      "cluster_id": "rc-d18-02",
+      "domain_id": "D18",
+      "title_plain": "Glass-Box Alignment and Model Inspectors",
+      "title_technical": "Mechanistic Interpretability, Sparse Autoencoder & Safety Alignment Researchers",
+      "why_under_explored": "Opening dense neural weights via sparse autoencoders and activation steering requires specialized interpretability research beyond surface evals.",
+      "startup_gap_note": "Interpretability and safety-alignment hiring outpaces open production receipt tooling for regulated model inspection.",
+      "match_keywords": [
+        "safety",
+        "alignment",
+        "interpretability",
+        "eval",
+        "reward",
+        "rl"
+      ]
+    },
+    {
+      "cluster_id": "rc-d18-03",
+      "domain_id": "D18",
+      "title_plain": "World Model and Spatial Intelligence Builders",
+      "title_technical": "3D Spatial World Models, Behavior Prediction & Frontier Evals Engineers",
+      "why_under_explored": "Spatial 3D world modeling, long-horizon behavior prediction, and token-efficiency benchmarking bridge simulation and frontier pre-training.",
+      "startup_gap_note": "Spatial-intelligence and frontier-eval teams run small specialized research groups with thin shared open benchmarks.",
+      "match_keywords": [
+        "world model",
+        "spatial",
+        "3d",
+        "multimodal",
+        "inference",
+        "tokens"
+      ]
+    },
+    {
+      "cluster_id": "rc-d19-01",
+      "domain_id": "D19",
+      "title_plain": "Chip Kernel and Low-Level Math Tuners",
+      "title_technical": "Triton, CUDA, CUTLASS & ROCm GPU Kernel Performance Engineers",
+      "why_under_explored": "Writing fused attention and matrix kernels at hardware memory limits requires scarce GPU systems fluency missed by standard ML counts.",
+      "startup_gap_note": "Inference clouds and chip builders compete fiercely for kernel authors while cross-accelerator kernel portability lags.",
+      "match_keywords": [
+        "kernel",
+        "triton",
+        "cuda",
+        "cutlass",
+        "ptx",
+        "rocm"
+      ]
+    },
+    {
+      "cluster_id": "rc-d19-02",
+      "domain_id": "D19",
+      "title_plain": "Model Compiler and Graph Lowering Builders",
+      "title_technical": "MLIR, XLA, TVM & Multi-Hardware Lowering Compiler Engineers",
+      "why_under_explored": "Lowering high-level model graphs across diverse accelerators requires compiler IR design rather than Python framework tuning.",
+      "startup_gap_note": "Chip and serving startups staff dedicated MLIR/LLVM compiler teams while open cross-silicon roofline benchmarks stay thin.",
+      "match_keywords": [
+        "compiler",
+        "mlir",
+        "xla",
+        "tvm",
+        "llvm",
+        "lowering"
+      ]
+    },
+    {
+      "cluster_id": "rc-d19-03",
+      "domain_id": "D19",
+      "title_plain": "Cluster Network and Collective Comms Engineers",
+      "title_technical": "NCCL, RDMA, InfiniBand Collective Comms & Distributed Training Runtime Engineers",
+      "why_under_explored": "All-reduce topology, RDMA fabric tuning, and training-runtime fault recovery decide real cluster utilization at scale.",
+      "startup_gap_note": "Networking and AI compute startups hire distributed-systems engineers heavily while cross-fabric collective diagnostics remain proprietary.",
+      "match_keywords": [
+        "nccl",
+        "rdma",
+        "distributed",
+        "networking",
+        "collective",
+        "infiniband",
+        "packaging"
+      ]
+    },
+    {
+      "cluster_id": "rc-d20-01",
+      "domain_id": "D20",
+      "title_plain": "Customer-Embedded Field AI Engineers",
+      "title_technical": "Forward-Deployed AI Engineers, Solutions Architects & Deployment Strategists",
+      "why_under_explored": "Over two hundred customer-facing technical postings bridge brittle model demos and messy enterprise IT integrations.",
+      "startup_gap_note": "AI startups scale forward-deployed and solutions teams rapidly while reusable customer rollout playbooks remain ad hoc.",
+      "match_keywords": [
+        "forward deployed",
+        "deployment",
+        "solutions",
+        "field engineer",
+        "customer"
+      ]
+    },
+    {
+      "cluster_id": "rc-d20-02",
+      "domain_id": "D20",
+      "title_plain": "AI Product, Design and Technical Sales Leads",
+      "title_technical": "AI Product Managers, UX Designers & Technical Go-To-Market Specialists",
+      "why_under_explored": "Non-SWE product managers, agent UX designers, and technical account leads shape real enterprise adoption beyond raw model quality.",
+      "startup_gap_note": "Technical GTM and agent-product hiring surges across enterprise AI startups while shared ROI and workflow design benchmarks stay rare.",
+      "match_keywords": [
+        "product manager",
+        "product design",
+        "ux",
+        "gtm",
+        "account executive",
+        "sales"
+      ]
+    },
+    {
+      "cluster_id": "rc-d20-03",
+      "domain_id": "D20",
+      "title_plain": "Trust, Policy and AI Governance Operators",
+      "title_technical": "Trust & Safety, AI Policy Ops, GRC & Enterprise Enablement Leads",
+      "why_under_explored": "Operational policy enforcement, compliance readiness, and customer enablement sit between legal, security, and field deployment.",
+      "startup_gap_note": "Enterprise AI vendors hire compliance and trust-ops leads directly while verifiable cross-customer policy-ops evidence packs remain thin.",
+      "match_keywords": [
+        "trust & safety",
+        "trust and safety",
+        "policy",
+        "governance",
+        "compliance",
+        "enablement"
+      ]
     }
   ],
   "incumbents": [
@@ -1717,211 +2265,850 @@
       "entity_id": "inc-d1-paloalto",
       "name": "Palo Alto Networks",
       "domain_id": "D1",
-      "assignee_aliases": ["Palo Alto Networks, Inc.", "Palo Alto Networks", "Protect AI"],
+      "assignee_aliases": [
+        "Palo Alto Networks, Inc.",
+        "Palo Alto Networks",
+        "Protect AI"
+      ],
       "rationale": "Major cybersecurity incumbent acquiring Protect AI and filing runtime AI/network inspection patents."
     },
     {
       "entity_id": "inc-d1-cisco",
       "name": "Cisco Systems",
       "domain_id": "D1",
-      "assignee_aliases": ["Cisco Technology, Inc.", "Cisco Systems"],
+      "assignee_aliases": [
+        "Cisco Technology, Inc.",
+        "Cisco Systems"
+      ],
       "rationale": "Network and identity security incumbent filing AI traffic policy, zero-trust, and model guardrail patents."
     },
     {
       "entity_id": "inc-d2-elastic",
       "name": "Elastic",
       "domain_id": "D2",
-      "assignee_aliases": ["Elasticsearch B.V.", "Elastic", "Elasticsearch"],
+      "assignee_aliases": [
+        "Elasticsearch B.V.",
+        "Elastic",
+        "Elasticsearch"
+      ],
       "rationale": "Core hybrid BM25 + dense vector retrieval incumbent with 13 postings in T02."
     },
     {
       "entity_id": "inc-d2-databricks",
       "name": "Databricks",
       "domain_id": "D2",
-      "assignee_aliases": ["Databricks, Inc.", "Databricks"],
+      "assignee_aliases": [
+        "Databricks, Inc.",
+        "Databricks"
+      ],
       "rationale": "Lakehouse, Unity Catalog lineage, and vector/RAG platform incumbent with 12 postings in T02."
     },
     {
       "entity_id": "inc-d3-nvidia",
       "name": "NVIDIA",
       "domain_id": "D3",
-      "assignee_aliases": ["NVIDIA Corporation", "NVIDIA"],
+      "assignee_aliases": [
+        "NVIDIA Corporation",
+        "NVIDIA"
+      ],
       "rationale": "Dominant GPU, NVLink interconnect, TensorRT-LLM, and KV-cache inference serving patent holder."
     },
     {
       "entity_id": "inc-d3-amd",
       "name": "Advanced Micro Devices",
       "domain_id": "D3",
-      "assignee_aliases": ["Advanced Micro Devices, Inc.", "AMD"],
+      "assignee_aliases": [
+        "Advanced Micro Devices, Inc.",
+        "AMD"
+      ],
       "rationale": "Major accelerator and chiplet interconnect patent holder competing in data-center AI inference."
     },
     {
       "entity_id": "inc-d4-google",
       "name": "Google LLC",
       "domain_id": "D4",
-      "assignee_aliases": ["Google LLC", "Alphabet Inc."],
+      "assignee_aliases": [
+        "Google LLC",
+        "Alphabet Inc."
+      ],
       "rationale": "Foundational RLHF, preference alignment, synthetic data filtering, and TPU compiler patent holder."
     },
     {
       "entity_id": "inc-d4-microsoft",
       "name": "Microsoft Corporation",
       "domain_id": "D4",
-      "assignee_aliases": ["Microsoft Technology Licensing, LLC", "Microsoft Corporation"],
+      "assignee_aliases": [
+        "Microsoft Technology Licensing, LLC",
+        "Microsoft Corporation"
+      ],
       "rationale": "Major enterprise alignment, LoRA/DPO tuning, and LLM evaluation pipeline patent holder."
     },
     {
       "entity_id": "inc-d5-epic",
       "name": "Epic Systems",
       "domain_id": "D5",
-      "assignee_aliases": ["Epic Systems Corporation", "Epic Systems"],
+      "assignee_aliases": [
+        "Epic Systems Corporation",
+        "Epic Systems"
+      ],
       "rationale": "Dominant EHR workflow gatekeeper holding clinical documentation and decision-support patents."
     },
     {
       "entity_id": "inc-d5-siemens-healthineers",
       "name": "Siemens Healthineers",
       "domain_id": "D5",
-      "assignee_aliases": ["Siemens Healthineers AG", "Siemens Medical Solutions USA, Inc."],
+      "assignee_aliases": [
+        "Siemens Healthineers AG",
+        "Siemens Medical Solutions USA, Inc."
+      ],
       "rationale": "Regulated diagnostic imaging and digital pathology AI incumbent with deep FDA-cleared IP."
     },
     {
       "entity_id": "inc-d6-autodesk",
       "name": "Autodesk",
       "domain_id": "D6",
-      "assignee_aliases": ["Autodesk, Inc.", "Autodesk"],
+      "assignee_aliases": [
+        "Autodesk, Inc.",
+        "Autodesk"
+      ],
       "rationale": "Incumbent BIM/MEPF clash-detection and CAD constraint solver platform directly adjacent to AtlasMEP."
     },
     {
       "entity_id": "inc-d6-servicenow",
       "name": "ServiceNow",
       "domain_id": "D6",
-      "assignee_aliases": ["ServiceNow, Inc.", "ServiceNow"],
+      "assignee_aliases": [
+        "ServiceNow, Inc.",
+        "ServiceNow"
+      ],
       "rationale": "Enterprise workflow orchestration and IT/security agent control-plane incumbent."
     },
     {
       "entity_id": "inc-d7-boston-dynamics",
       "name": "Boston Dynamics",
       "domain_id": "D7",
-      "assignee_aliases": ["Boston Dynamics, Inc.", "Boston Dynamics"],
+      "assignee_aliases": [
+        "Boston Dynamics, Inc.",
+        "Boston Dynamics"
+      ],
       "rationale": "Legged and warehouse robotics incumbent holding foundational dynamic balance, locomotion, and mobile manipulation patents."
     },
     {
       "entity_id": "inc-d7-fanuc",
       "name": "FANUC",
       "domain_id": "D7",
-      "assignee_aliases": ["FANUC Corporation", "FANUC"],
+      "assignee_aliases": [
+        "FANUC Corporation",
+        "FANUC"
+      ],
       "rationale": "Industrial robotics and factory servo-control incumbent holding extensive force-control, safety-zone, and vision-guided actuation patents."
     },
     {
       "entity_id": "inc-d8-broadcom",
       "name": "Broadcom",
       "domain_id": "D8",
-      "assignee_aliases": ["Broadcom Inc.", "Broadcom Corporation", "Avago Technologies", "Broadcom"],
+      "assignee_aliases": [
+        "Broadcom Inc.",
+        "Broadcom Corporation",
+        "Avago Technologies",
+        "Broadcom"
+      ],
       "rationale": "Custom AI ASIC, SerDes, high-radix switching, and co-packaged optical interconnect patent leader."
     },
     {
       "entity_id": "inc-d8-intel",
       "name": "Intel Corporation",
       "domain_id": "D8",
-      "assignee_aliases": ["Intel Corporation", "Intel"],
+      "assignee_aliases": [
+        "Intel Corporation",
+        "Intel"
+      ],
       "rationale": "Silicon photonics, advanced packaging, systolic matrix accelerator, and compiler toolchain patent incumbent."
     },
     {
       "entity_id": "inc-d9-schneider-electric",
       "name": "Schneider Electric",
       "domain_id": "D9",
-      "assignee_aliases": ["Schneider Electric SE", "Schneider Electric USA, Inc.", "Schneider Electric"],
+      "assignee_aliases": [
+        "Schneider Electric SE",
+        "Schneider Electric USA, Inc.",
+        "Schneider Electric"
+      ],
       "rationale": "Grid distribution, microgrid control, and data-center cooling automation incumbent with broad industrial control patents."
     },
     {
       "entity_id": "inc-d9-siemens-energy",
       "name": "Siemens Energy",
       "domain_id": "D9",
-      "assignee_aliases": ["Siemens Energy AG", "Siemens Energy Global GmbH & Co. KG", "Siemens Aktiengesellschaft", "Siemens Energy"],
+      "assignee_aliases": [
+        "Siemens Energy AG",
+        "Siemens Energy Global GmbH & Co. KG",
+        "Siemens Aktiengesellschaft",
+        "Siemens Energy"
+      ],
       "rationale": "Power grid stabilization, battery storage integration, and industrial turbine telemetry patent incumbent."
     },
     {
       "entity_id": "inc-d10-twilio",
       "name": "Twilio",
       "domain_id": "D10",
-      "assignee_aliases": ["Twilio Inc.", "Twilio"],
+      "assignee_aliases": [
+        "Twilio Inc.",
+        "Twilio"
+      ],
       "rationale": "Programmable voice communications, media streaming gateway, and contact-center routing patent incumbent."
     },
     {
       "entity_id": "inc-d10-genesys",
       "name": "Genesys",
       "domain_id": "D10",
-      "assignee_aliases": ["Genesys Telecommunications Laboratories, Inc.", "Genesys Cloud Services, Inc.", "Genesys"],
+      "assignee_aliases": [
+        "Genesys Telecommunications Laboratories, Inc.",
+        "Genesys Cloud Services, Inc.",
+        "Genesys"
+      ],
       "rationale": "Enterprise voice contact-center orchestration, conversational routing, and speech analytics patent holder."
     },
     {
       "entity_id": "inc-d11-lockheed-martin",
       "name": "Lockheed Martin",
       "domain_id": "D11",
-      "assignee_aliases": ["Lockheed Martin Corporation", "Lockheed Martin"],
+      "assignee_aliases": [
+        "Lockheed Martin Corporation",
+        "Lockheed Martin"
+      ],
       "rationale": "Aerospace, autonomous flight control, sensor fusion, and defense command-and-control patent incumbent."
     },
     {
       "entity_id": "inc-d11-l3harris",
       "name": "L3Harris Technologies",
       "domain_id": "D11",
-      "assignee_aliases": ["L3Harris Technologies, Inc.", "Harris Corporation", "L3Harris Technologies"],
+      "assignee_aliases": [
+        "L3Harris Technologies, Inc.",
+        "Harris Corporation",
+        "L3Harris Technologies"
+      ],
       "rationale": "Tactical resilient communications, electronic warfare, optical payloads, and autonomous maritime/air systems patent holder."
     },
     {
       "entity_id": "inc-d12-visa",
       "name": "Visa Inc.",
       "domain_id": "D12",
-      "assignee_aliases": ["Visa International Service Association", "Visa Inc.", "Visa U.S.A. Inc."],
+      "assignee_aliases": [
+        "Visa International Service Association",
+        "Visa Inc.",
+        "Visa U.S.A. Inc."
+      ],
       "rationale": "Global payment network incumbent holding foundational real-time fraud scoring, tokenization, and risk authorization patents."
     },
     {
       "entity_id": "inc-d12-fico",
       "name": "Fair Isaac Corporation (FICO)",
       "domain_id": "D12",
-      "assignee_aliases": ["Fair Isaac Corporation", "FICO"],
+      "assignee_aliases": [
+        "Fair Isaac Corporation",
+        "FICO"
+      ],
       "rationale": "Credit risk scoring, fraud decision management, and explainable adverse-action underwriting patent incumbent."
     },
     {
       "entity_id": "inc-d13-thomson-reuters",
       "name": "Thomson Reuters",
       "domain_id": "D13",
-      "assignee_aliases": ["Thomson Reuters Enterprise Centre GmbH", "Thomson Reuters", "West Publishing Corporation"],
+      "assignee_aliases": [
+        "Thomson Reuters Enterprise Centre GmbH",
+        "Thomson Reuters",
+        "West Publishing Corporation"
+      ],
       "rationale": "Legal research, Westlaw citation graph, contract review, and regulatory compliance workflow patent incumbent."
     },
     {
       "entity_id": "inc-d13-relx",
       "name": "RELX / LexisNexis",
       "domain_id": "D13",
-      "assignee_aliases": ["LexisNexis", "Reed Elsevier", "RELX Inc.", "LEXISNEXIS RISK SOLUTIONS INC."],
+      "assignee_aliases": [
+        "LexisNexis",
+        "Reed Elsevier",
+        "RELX Inc.",
+        "LEXISNEXIS RISK SOLUTIONS INC."
+      ],
       "rationale": "Legal document retrieval, risk analytics, e-discovery citation indexing, and compliance provenance patent holder."
     },
     {
       "entity_id": "inc-d14-adobe",
       "name": "Adobe Inc.",
       "domain_id": "D14",
-      "assignee_aliases": ["Adobe Inc.", "Adobe Systems Incorporated", "Adobe"],
+      "assignee_aliases": [
+        "Adobe Inc.",
+        "Adobe Systems Incorporated",
+        "Adobe"
+      ],
       "rationale": "Creative tooling, Content Credentials (C2PA) cryptographic provenance, watermarking, and generative media editing patent leader."
     },
     {
       "entity_id": "inc-d14-pearson",
       "name": "Pearson plc",
       "domain_id": "D14",
-      "assignee_aliases": ["Pearson Education, Inc.", "NCS Pearson, Inc.", "Pearson plc"],
+      "assignee_aliases": [
+        "Pearson Education, Inc.",
+        "NCS Pearson, Inc.",
+        "Pearson plc"
+      ],
       "rationale": "Adaptive educational assessment, automated scoring, psychometrics, and digital learning workflow patent incumbent."
     },
     {
       "entity_id": "inc-d15-john-deere",
       "name": "Deere & Company",
       "domain_id": "D15",
-      "assignee_aliases": ["Deere & Company", "John Deere", "Blue River Technology"],
+      "assignee_aliases": [
+        "Deere & Company",
+        "John Deere",
+        "Blue River Technology"
+      ],
       "rationale": "Autonomous agricultural machinery, precision weed spraying, orchard perception, and farm telemetry patent incumbent."
     },
     {
       "entity_id": "inc-d15-trimble",
       "name": "Trimble Inc.",
       "domain_id": "D15",
-      "assignee_aliases": ["Trimble Inc.", "Trimble Navigation Limited", "Trimble"],
+      "assignee_aliases": [
+        "Trimble Inc.",
+        "Trimble Navigation Limited",
+        "Trimble"
+      ],
       "rationale": "GNSS precision positioning, agricultural guidance, water/earth geospatial mapping, and autonomous field control patent incumbent."
+    },
+    {
+      "entity_id": "inc-d16-github",
+      "name": "GitHub",
+      "domain_id": "D16",
+      "assignee_aliases": [
+        "GitHub, Inc.",
+        "GitHub",
+        "Microsoft Corporation"
+      ],
+      "rationale": "Dominant source-hosting and Copilot coding-agent platform holding extensive developer workflow and pull-request automation patents."
+    },
+    {
+      "entity_id": "inc-d16-jetbrains",
+      "name": "JetBrains",
+      "domain_id": "D16",
+      "assignee_aliases": [
+        "JetBrains s.r.o.",
+        "JetBrains N.V.",
+        "JetBrains"
+      ],
+      "rationale": "IDE, static analysis, refactoring AST, and code-intelligence incumbent across polyglot developer toolchains."
+    },
+    {
+      "entity_id": "inc-d17-roche",
+      "name": "Roche",
+      "domain_id": "D17",
+      "assignee_aliases": [
+        "F. Hoffmann-La Roche AG",
+        "Hoffmann-La Roche Inc.",
+        "Genentech, Inc.",
+        "Roche"
+      ],
+      "rationale": "Global biopharma and diagnostics incumbent (with Genentech) holding extensive biologics, assay automation, and computational drug discovery patents."
+    },
+    {
+      "entity_id": "inc-d17-illumina",
+      "name": "Illumina",
+      "domain_id": "D17",
+      "assignee_aliases": [
+        "Illumina, Inc.",
+        "Illumina Cambridge Limited",
+        "Illumina"
+      ],
+      "rationale": "Genomic sequencing, variant-interpretation, and wet-lab bioinformatics incumbent powering foundational biomedical datasets."
+    },
+    {
+      "entity_id": "inc-d18-deepmind",
+      "name": "Google DeepMind",
+      "domain_id": "D18",
+      "assignee_aliases": [
+        "DeepMind Technologies Limited",
+        "Google LLC",
+        "Alphabet Inc."
+      ],
+      "rationale": "Frontier pre-training, RL scaling, AlphaFold/world-model, and mechanistic interpretability research and patent leader."
+    },
+    {
+      "entity_id": "inc-d18-meta",
+      "name": "Meta Platforms",
+      "domain_id": "D18",
+      "assignee_aliases": [
+        "Meta Platforms, Inc.",
+        "Facebook, Inc.",
+        "Meta Platforms"
+      ],
+      "rationale": "Open-weight foundation model pre-training, sparse autoencoder, and world-model (JEPA) research and patent holder."
+    },
+    {
+      "entity_id": "inc-d19-nvidia-cuda",
+      "name": "NVIDIA (CUDA / NCCL)",
+      "domain_id": "D19",
+      "assignee_aliases": [
+        "NVIDIA Corporation",
+        "Mellanox Technologies, Ltd.",
+        "NVIDIA"
+      ],
+      "rationale": "Core CUDA kernel, TensorRT/PTX compiler, NCCL collective communication, and InfiniBand/NVLink distributed training patent holder."
+    },
+    {
+      "entity_id": "inc-d19-amd-rocm",
+      "name": "AMD (ROCm / Triton)",
+      "domain_id": "D19",
+      "assignee_aliases": [
+        "Advanced Micro Devices, Inc.",
+        "Xilinx, Inc.",
+        "AMD"
+      ],
+      "rationale": "ROCm/HIP GPU kernel stack, adaptive compiler lowering, and collective scale-out fabric patent incumbent."
+    },
+    {
+      "entity_id": "inc-d20-palantir",
+      "name": "Palantir",
+      "domain_id": "D20",
+      "assignee_aliases": [
+        "Palantir Technologies Inc.",
+        "Palantir"
+      ],
+      "rationale": "Forward-deployed engineering pioneer holding enterprise ontology, AIP governance, and customer-embedded deployment patents."
+    },
+    {
+      "entity_id": "inc-d20-salesforce",
+      "name": "Salesforce",
+      "domain_id": "D20",
+      "assignee_aliases": [
+        "Salesforce, Inc.",
+        "Salesforce.com, Inc.",
+        "Salesforce"
+      ],
+      "rationale": "Enterprise CRM, Agentforce trust-layer, GTM workflow orchestration, and policy-guarded AI product incumbent."
+    }
+  ],
+  "wave4_entities": [
+    {
+      "entity_id": "d16-anysphere",
+      "name": "Anysphere",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-anysphere",
+      "sl_slug": "anysphere",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "coding-capacity-agents",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "meridian",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d16-factory",
+      "name": "Factory",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-factory",
+      "sl_slug": "factory",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "coding-capacity-agents",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Factory",
+      "flagship_repo": "meridian",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d16-replit",
+      "name": "Replit",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-replit",
+      "sl_slug": "replit",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "work-without-engineers",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Replit",
+      "flagship_repo": "meridian",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d16-magic",
+      "name": "Magic",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-magic",
+      "sl_slug": "magic",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Magic",
+      "flagship_repo": "meridian",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d16-augment-code",
+      "name": "Augment Code",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-augment-code",
+      "sl_slug": "augment-code",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "ai-platform-mesh",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d16-sourcegraph",
+      "name": "Sourcegraph",
+      "domain_id": "D16",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-sourcegraph",
+      "sl_slug": "sourcegraph",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "large-codebase-context",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "agentic-enterprise-platform",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-generate-biomedicines",
+      "name": "Generate Biomedicines",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-generate-biomedicines",
+      "sl_slug": "generate-biomedicines",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "designed-medicines",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": "Generate Biomedicines",
+      "flagship_repo": "ai-for-sciences",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-insitro",
+      "name": "insitro",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-insitro",
+      "sl_slug": "insitro",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "human-relevant-targets",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": "insitro",
+      "flagship_repo": "ai-for-sciences",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-owkin",
+      "name": "Owkin",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-owkin",
+      "sl_slug": "owkin",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "clinical-development-data",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": "Owkin",
+      "flagship_repo": "neuro-foundation-platform",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-atomic",
+      "name": "ATOMIC",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-atomic",
+      "sl_slug": "atomic",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": "Atomic",
+      "flagship_repo": "ai-for-sciences",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-recursion",
+      "name": "Recursion",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-recursion",
+      "sl_slug": "recursion",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "human-relevant-targets",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": null,
+      "flagship_repo": "ai-for-sciences",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d17-emerald-cloud-lab",
+      "name": "Emerald Cloud Lab",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-emerald-cloud-lab",
+      "sl_slug": "emerald-cloud-lab",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": null,
+      "flagship_repo": "ai-for-sciences",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-goodfire",
+      "name": "Goodfire",
+      "domain_id": "D18",
+      "entity_kind": "external_startup",
+      "sl_company_id": null,
+      "sl_slug": null,
+      "sl_theme": "ai-safety-interpretability",
+      "sl_subtheme": "mechanistic-interpretability",
+      "problem_type_id": "software-and-ai-security",
+      "sqlite_company_name": null,
+      "flagship_repo": "mech-trust-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-normal-computing",
+      "name": "Normal Computing",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-normal-computing",
+      "sl_slug": "normal-computing",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "new-physics-compute",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": "Normal Computing",
+      "flagship_repo": "continual-rl-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-gray-swan",
+      "name": "Gray Swan",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-gray-swan",
+      "sl_slug": "gray-swan",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "ai-model-agent-security",
+      "problem_type_id": "software-and-ai-security",
+      "sqlite_company_name": null,
+      "flagship_repo": "mech-trust-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-perplexity",
+      "name": "Perplexity",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-perplexity",
+      "sl_slug": "perplexity",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Perplexity",
+      "flagship_repo": "continual-rl-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-futurehouse",
+      "name": "FutureHouse",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-futurehouse",
+      "sl_slug": "futurehouse",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "research-agents",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": null,
+      "flagship_repo": "mech-trust-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d18-cortical-labs",
+      "name": "Cortical Labs",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-cortical-labs",
+      "sl_slug": "cortical-labs",
+      "sl_theme": "scientific-ai",
+      "sl_subtheme": "lab-execution",
+      "problem_type_id": "slow-discovery-cycles",
+      "sqlite_company_name": null,
+      "flagship_repo": "worldaction-os",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-graphcore",
+      "name": "Graphcore",
+      "domain_id": "D19",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-exhaustive-graphcore",
+      "sl_slug": "graphcore",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "sovereign-scientific",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": "Graphcore",
+      "flagship_repo": "llm-training-inference",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-quadric",
+      "name": "Quadric",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-quadric",
+      "sl_slug": "quadric",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "edge-ai",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": "Quadric",
+      "flagship_repo": "llm-training-inference",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-cornelis-networks",
+      "name": "Cornelis Networks",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-cornelis-networks",
+      "sl_slug": "cornelis-networks",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "cluster-fabric",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": null,
+      "flagship_repo": "llm-training-inference",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-upscale-ai",
+      "name": "Upscale AI",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-upscale-ai",
+      "sl_slug": "upscale-ai",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "cluster-fabric",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": null,
+      "flagship_repo": "inference-north-star",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-rebellions",
+      "name": "Rebellions",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-rebellions",
+      "sl_slug": "rebellions",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": null,
+      "flagship_repo": "inferlens-bench",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d19-positron",
+      "name": "Positron",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-positron",
+      "sl_slug": "positron",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "sqlite_company_name": null,
+      "flagship_repo": "llm-training-inference",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-decagon",
+      "name": "Decagon",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-decagon",
+      "sl_slug": "decagon",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "customer-service-resolution",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Decagon",
+      "flagship_repo": "ai-platform-mesh",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-glean",
+      "name": "Glean",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-glean",
+      "sl_slug": "glean",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": "Glean",
+      "flagship_repo": "agentic-enterprise-platform",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-dust",
+      "name": "Dust",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-dust",
+      "sl_slug": "dust",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "company-knowledge-and-research",
+      "problem_type_id": "expert-time-and-throughput",
+      "sqlite_company_name": null,
+      "flagship_repo": "agentic-enterprise-platform",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-crewai",
+      "name": "CrewAI",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-crewai",
+      "sl_slug": "crewai",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "agent-builder-infrastructure",
+      "problem_type_id": "data-and-ai-plumbing",
+      "sqlite_company_name": null,
+      "flagship_repo": "ai-platform-mesh",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-calypsoai",
+      "name": "CalypsoAI",
+      "domain_id": "D20",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-calypsoai",
+      "sl_slug": "calypsoai",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "ai-model-agent-security",
+      "problem_type_id": "software-and-ai-security",
+      "sqlite_company_name": null,
+      "flagship_repo": "verifiable-rules-platform",
+      "cluster_members": []
+    },
+    {
+      "entity_id": "d20-opaque-systems",
+      "name": "Opaque Systems",
+      "domain_id": "D20",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-opaque-systems",
+      "sl_slug": "opaque-systems",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "sqlite_company_name": null,
+      "flagship_repo": "verifiable-rules-platform",
+      "cluster_members": []
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-market-intelligence-atlas.local/schemas/cohort_manifest.schema.json",
-  "title": "Wave 1, Wave 2 & Wave 3 Cohort Manifest",
+  "title": "Wave 1, Wave 2, Wave 3 & Wave 4 Cohort Manifest",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,10 +11,20 @@
     "wave1_entities",
     "wave2_entities",
     "wave3_entities",
+    "wave4_entities",
     "role_clusters",
     "incumbents"
   ],
   "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
+    },
     "flagshipRepo": {
       "type": "string",
       "enum": [
@@ -39,14 +49,27 @@
         "agentic-commerce-os",
         "gpuspv-credit",
         "si-rmf-2-pac",
-        "fleetcarbon-dmrv"
+        "fleetcarbon-dmrv",
+        "meridian",
+        "ai-for-sciences",
+        "neuro-foundation-platform",
+        "mech-trust-os",
+        "continual-rl-os",
+        "worldaction-os",
+        "llm-training-inference",
+        "inference-north-star",
+        "verifiable-rules-platform"
       ]
+    },
+    "entityKind": {
+      "type": "string",
+      "enum": ["startup", "cluster", "acquired_startup", "external_startup"]
     }
   },
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
     "wave1_entities": {
       "type": "array",
       "minItems": 36,
@@ -72,7 +95,7 @@
           "entity_id": { "type": "string", "pattern": "^d[1-6]-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": { "type": "string", "enum": ["D1", "D2", "D3", "D4", "D5", "D6"] },
-          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "entity_kind": { "$ref": "#/$defs/entityKind" },
           "sl_company_id": { "type": ["string", "null"] },
           "sl_slug": { "type": ["string", "null"] },
           "sl_theme": { "type": "string", "minLength": 1 },
@@ -96,10 +119,20 @@
               }
             },
             "else": {
-              "properties": {
-                "sl_company_id": { "type": "string", "minLength": 1 },
-                "sl_slug": { "type": "string", "minLength": 1 },
-                "cluster_members": { "maxItems": 0 }
+              "if": { "properties": { "entity_kind": { "const": "external_startup" } } },
+              "then": {
+                "properties": {
+                  "sl_company_id": { "type": "null" },
+                  "sl_slug": { "type": "null" },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              },
+              "else": {
+                "properties": {
+                  "sl_company_id": { "type": "string", "minLength": 1 },
+                  "sl_slug": { "type": "string", "minLength": 1 },
+                  "cluster_members": { "maxItems": 0 }
+                }
               }
             }
           }
@@ -131,7 +164,7 @@
           "entity_id": { "type": "string", "pattern": "^d(?:[7-9]|10|11)-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": { "type": "string", "enum": ["D7", "D8", "D9", "D10", "D11"] },
-          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "entity_kind": { "$ref": "#/$defs/entityKind" },
           "sl_company_id": { "type": ["string", "null"] },
           "sl_slug": { "type": ["string", "null"] },
           "sl_theme": { "type": "string", "minLength": 1 },
@@ -155,10 +188,20 @@
               }
             },
             "else": {
-              "properties": {
-                "sl_company_id": { "type": "string", "minLength": 1 },
-                "sl_slug": { "type": "string", "minLength": 1 },
-                "cluster_members": { "maxItems": 0 }
+              "if": { "properties": { "entity_kind": { "const": "external_startup" } } },
+              "then": {
+                "properties": {
+                  "sl_company_id": { "type": "null" },
+                  "sl_slug": { "type": "null" },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              },
+              "else": {
+                "properties": {
+                  "sl_company_id": { "type": "string", "minLength": 1 },
+                  "sl_slug": { "type": "string", "minLength": 1 },
+                  "cluster_members": { "maxItems": 0 }
+                }
               }
             }
           }
@@ -190,7 +233,7 @@
           "entity_id": { "type": "string", "pattern": "^d(?:1[2-5])-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": { "type": "string", "enum": ["D12", "D13", "D14", "D15"] },
-          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "entity_kind": { "$ref": "#/$defs/entityKind" },
           "sl_company_id": { "type": ["string", "null"] },
           "sl_slug": { "type": ["string", "null"] },
           "sl_theme": { "type": "string", "minLength": 1 },
@@ -214,10 +257,89 @@
               }
             },
             "else": {
+              "if": { "properties": { "entity_kind": { "const": "external_startup" } } },
+              "then": {
+                "properties": {
+                  "sl_company_id": { "type": "null" },
+                  "sl_slug": { "type": "null" },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              },
+              "else": {
+                "properties": {
+                  "sl_company_id": { "type": "string", "minLength": 1 },
+                  "sl_slug": { "type": "string", "minLength": 1 },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "wave4_entities": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "entity_kind",
+          "sl_company_id",
+          "sl_slug",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "sqlite_company_name",
+          "flagship_repo",
+          "cluster_members"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^d(?:1[6-9]|20)-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": { "type": "string", "enum": ["D16", "D17", "D18", "D19", "D20"] },
+          "entity_kind": { "$ref": "#/$defs/entityKind" },
+          "sl_company_id": { "type": ["string", "null"] },
+          "sl_slug": { "type": ["string", "null"] },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "sqlite_company_name": { "type": ["string", "null"] },
+          "flagship_repo": { "$ref": "#/$defs/flagshipRepo" },
+          "cluster_members": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "entity_kind": { "const": "cluster" } } },
+            "then": {
               "properties": {
-                "sl_company_id": { "type": "string", "minLength": 1 },
-                "sl_slug": { "type": "string", "minLength": 1 },
-                "cluster_members": { "maxItems": 0 }
+                "sl_company_id": { "type": "null" },
+                "sl_slug": { "type": "null" },
+                "cluster_members": { "minItems": 2 }
+              }
+            },
+            "else": {
+              "if": { "properties": { "entity_kind": { "const": "external_startup" } } },
+              "then": {
+                "properties": {
+                  "sl_company_id": { "type": "null" },
+                  "sl_slug": { "type": "null" },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              },
+              "else": {
+                "properties": {
+                  "sl_company_id": { "type": "string", "minLength": 1 },
+                  "sl_slug": { "type": "string", "minLength": 1 },
+                  "cluster_members": { "maxItems": 0 }
+                }
               }
             }
           }
@@ -226,8 +348,8 @@
     },
     "role_clusters": {
       "type": "array",
-      "minItems": 45,
-      "maxItems": 45,
+      "minItems": 60,
+      "maxItems": 60,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -241,11 +363,8 @@
           "match_keywords"
         ],
         "properties": {
-          "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|1[0-5])-[0-9]{2}$" },
-          "domain_id": {
-            "type": "string",
-            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
-          },
+          "cluster_id": { "type": "string", "pattern": "^rc-d(?:[1-9]|1[0-9]|20)-[0-9]{2}$" },
+          "domain_id": { "$ref": "#/$defs/domainId" },
           "title_plain": { "type": "string", "minLength": 1 },
           "title_technical": { "type": "string", "minLength": 1 },
           "why_under_explored": { "type": "string", "minLength": 1 },
@@ -260,7 +379,7 @@
     },
     "incumbents": {
       "type": "array",
-      "minItems": 30,
+      "minItems": 40,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -272,12 +391,9 @@
           "rationale"
         ],
         "properties": {
-          "entity_id": { "type": "string", "pattern": "^inc-d(?:[1-9]|1[0-5])-[a-z0-9-]+$" },
+          "entity_id": { "type": "string", "pattern": "^inc-d(?:[1-9]|1[0-9]|20)-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
-          "domain_id": {
-            "type": "string",
-            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
-          },
+          "domain_id": { "$ref": "#/$defs/domainId" },
           "assignee_aliases": {
             "type": "array",
             "minItems": 1,

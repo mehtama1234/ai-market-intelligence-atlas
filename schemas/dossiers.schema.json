@@ -70,7 +70,16 @@
             "agentic-commerce-os",
             "gpuspv-credit",
             "si-rmf-2-pac",
-            "fleetcarbon-dmrv"
+            "fleetcarbon-dmrv",
+            "meridian",
+            "ai-for-sciences",
+            "neuro-foundation-platform",
+            "mech-trust-os",
+            "continual-rl-os",
+            "worldaction-os",
+            "llm-training-inference",
+            "inference-north-star",
+            "verifiable-rules-platform"
           ]
         },
         "integration_mode": {
@@ -84,11 +93,11 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
     "dossiers": {
       "type": "array",
-      "minItems": 66,
-      "maxItems": 96,
+      "minItems": 120,
+      "maxItems": 120,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -109,13 +118,18 @@
           "what_this_does_not_show"
         ],
         "properties": {
-          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|1[0-5])-[a-z0-9-]+$" },
+          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|1[0-9]|20)-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": {
             "type": "string",
-            "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
+            "enum": [
+              "D1", "D2", "D3", "D4", "D5",
+              "D6", "D7", "D8", "D9", "D10",
+              "D11", "D12", "D13", "D14", "D15",
+              "D16", "D17", "D18", "D19", "D20"
+            ]
           },
-          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup"] },
+          "entity_kind": { "type": "string", "enum": ["startup", "cluster", "acquired_startup", "external_startup"] },
           "sl_company_id": { "type": ["string", "null"] },
           "sl_theme": { "type": "string", "minLength": 1 },
           "sl_subtheme": { "type": "string", "minLength": 1 },

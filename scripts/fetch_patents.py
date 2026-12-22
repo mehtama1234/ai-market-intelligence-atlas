@@ -56,6 +56,27 @@ LIVE_REGISTRY_PROBES: tuple[tuple[str, str], ...] = (
 )
 
 
+ALLOWED_PLAIN_TOKENS: frozenset[str] = frozenset(
+    {
+        "AI",
+        "US",
+        "USA",
+        "UK",
+        "EU",
+        "PDF",
+        "NVIDIA",
+        "BMW",
+        "IBM",
+        "AG",
+        "MIT",
+        "USPTO",
+        "EPO",
+        "WIPO",
+    }
+)
+PATENT_ID_RE = re.compile(r"^(?:US|EP|WO|CN|JP|KR|GB|DE)[0-9]{4,}[A-Z0-9]*$")
+
+
 def split_sentences(text: str) -> list[str]:
     parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
     return parts
@@ -74,6 +95,26 @@ def check_plain_sentence_lengths(entries: list[dict[str, Any]], max_words: int =
                 errors.append(
                     f"{entry['entry_id']}.{field_name}[{idx}] has {word_count} words (> {max_words}): {sentence!r}"
                 )
+    return errors
+
+
+def check_plain_acronyms(entries: list[dict[str, Any]]) -> list[str]:
+    errors: list[str] = []
+    for entry in entries:
+        field_name = (
+            "claim_mechanism_plain" if entry["status"] == "verified_filing" else "notes"
+        )
+        text = str(entry.get(field_name, ""))
+        tokens = re.findall(r"\b[A-Z]{2,}(?:-[A-Z0-9]+)?\b", text)
+        bad = [
+            tok
+            for tok in tokens
+            if tok not in ALLOWED_PLAIN_TOKENS and not PATENT_ID_RE.match(tok)
+        ]
+        if bad:
+            errors.append(
+                f"{entry['entry_id']}.{field_name} contains unexplained acronyms {bad}: {text!r}"
+            )
     return errors
 
 
@@ -133,6 +174,7 @@ def build_patents_from_cache(
         list(manifest.get("wave1_entities", []))
         + list(manifest.get("wave2_entities", []))
         + list(manifest.get("wave3_entities", []))
+        + list(manifest.get("wave4_entities", []))
     )
     for ent in all_entities:
         expected_entities[ent["entity_id"]] = {
@@ -208,7 +250,9 @@ def build_patents_from_cache(
             raise ValueError(f"Invalid snapshot status {status!r} for {eid}")
         entries.append(entry)
 
-    if manifest.get("wave3_entities"):
+    if manifest.get("wave4_entities"):
+        wave = "wave-4"
+    elif manifest.get("wave3_entities"):
         wave = "wave-3"
     elif manifest.get("wave2_entities"):
         wave = "wave-2"
@@ -239,6 +283,10 @@ def validate_patents_payload(payload: dict[str, Any], schema_path: Path) -> None
     sentence_errs = check_plain_sentence_lengths(payload["entries"], max_words=25)
     if sentence_errs:
         raise ValueError(f"Plain sentence length check failed: {sentence_errs[:5]}")
+
+    acronym_errs = check_plain_acronyms(payload["entries"])
+    if acronym_errs:
+        raise ValueError(f"Plain acronym check failed: {acronym_errs[:5]}")
 
     cliche_hits = scan_cliches(payload, "patents.json")
     if cliche_hits:

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-market-intelligence-atlas.local/schemas/longitudinal.schema.json",
-  "title": "Wave 1 to Wave 3 Longitudinal Deltas and Compute Supply Chain Ledger",
+  "title": "Wave 1 to Wave 4 Longitudinal Deltas and Compute Supply Chain Ledger",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,26 +19,31 @@
   "$defs": {
     "domainId": {
       "type": "string",
-      "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
     },
     "waveId": {
       "type": "string",
-      "enum": ["wave-1", "wave-2", "wave-3"]
+      "enum": ["wave-1", "wave-2", "wave-3", "wave-4"]
     }
   },
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "const": "wave-3" },
-    "hook_id": { "type": "string", "const": "w3-compute-supply-chain-longitudinal-deltas" },
+    "wave": { "type": "string", "const": "wave-4" },
+    "hook_id": { "type": "string", "const": "w4-compute-supply-chain-longitudinal-deltas" },
     "sqlite_sha256": {
       "type": "string",
       "const": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
     },
     "snapshot_summaries": {
       "type": "array",
-      "minItems": 3,
-      "maxItems": 3,
+      "minItems": 4,
+      "maxItems": 4,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -60,7 +65,7 @@
         "properties": {
           "wave": { "$ref": "#/$defs/waveId" },
           "snapshot_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-          "domains_count": { "type": "integer", "enum": [6, 11, 15] },
+          "domains_count": { "type": "integer", "enum": [6, 11, 15, 20] },
           "total_postings": { "type": "integer", "const": 3341 },
           "total_companies": { "type": "integer", "const": 389 },
           "dossiers_count": { "type": "integer", "minimum": 0 },
@@ -76,8 +81,8 @@
     },
     "domain_deltas": {
       "type": "array",
-      "minItems": 15,
-      "maxItems": 15,
+      "minItems": 20,
+      "maxItems": 20,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -89,16 +94,23 @@
           "postings_w1",
           "postings_w2",
           "postings_w3",
+          "postings_w4",
           "posting_delta_w1_w2",
           "posting_delta_w2_w3",
+          "posting_delta_w3_w4",
           "verified_patents_w2",
           "verified_patents_w3",
+          "verified_patents_w4",
           "patent_delta_w2_w3",
+          "patent_delta_w3_w4",
           "negative_evidence_w2",
           "negative_evidence_w3",
+          "negative_evidence_w4",
           "composite_score_w2",
           "composite_score_w3",
+          "composite_score_w4",
           "score_delta_w2_w3",
+          "score_delta_w3_w4",
           "delta_note_plain",
           "delta_note_technical"
         ],
@@ -110,16 +122,23 @@
           "postings_w1": { "type": "integer", "minimum": 0 },
           "postings_w2": { "type": "integer", "minimum": 0 },
           "postings_w3": { "type": "integer", "minimum": 0 },
+          "postings_w4": { "type": "integer", "minimum": 0 },
           "posting_delta_w1_w2": { "type": "integer" },
           "posting_delta_w2_w3": { "type": "integer" },
+          "posting_delta_w3_w4": { "type": "integer" },
           "verified_patents_w2": { "type": "integer", "minimum": 0 },
           "verified_patents_w3": { "type": "integer", "minimum": 0 },
+          "verified_patents_w4": { "type": "integer", "minimum": 0 },
           "patent_delta_w2_w3": { "type": "integer" },
+          "patent_delta_w3_w4": { "type": "integer" },
           "negative_evidence_w2": { "type": "integer", "minimum": 0 },
           "negative_evidence_w3": { "type": "integer", "minimum": 0 },
+          "negative_evidence_w4": { "type": "integer", "minimum": 0 },
           "composite_score_w2": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
-          "composite_score_w3": { "type": "number", "minimum": 0, "maximum": 100 },
+          "composite_score_w3": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "composite_score_w4": { "type": "number", "minimum": 0, "maximum": 100 },
           "score_delta_w2_w3": { "type": ["number", "null"] },
+          "score_delta_w3_w4": { "type": ["number", "null"] },
           "delta_note_plain": { "type": "string", "minLength": 1 },
           "delta_note_technical": { "type": "string", "minLength": 1 }
         }
@@ -127,7 +146,7 @@
     },
     "opportunity_deltas": {
       "type": "array",
-      "minItems": 30,
+      "minItems": 40,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -139,23 +158,31 @@
           "title_technical",
           "rank_w2",
           "rank_w3",
+          "rank_w4",
           "rank_delta_w2_w3",
+          "rank_delta_w3_w4",
           "score_w2",
           "score_w3",
-          "score_delta_w2_w3"
+          "score_w4",
+          "score_delta_w2_w3",
+          "score_delta_w3_w4"
         ],
         "properties": {
-          "opportunity_id": { "type": "string", "pattern": "^ws-d(?:[1-9]|1[0-5])-[0-9]{2}$" },
+          "opportunity_id": { "type": "string", "pattern": "^ws-d(?:[1-9]|1[0-9]|20)-[0-9]{2}$" },
           "domain_id": { "$ref": "#/$defs/domainId" },
           "wave": { "$ref": "#/$defs/waveId" },
           "title_plain": { "type": "string", "minLength": 1 },
           "title_technical": { "type": "string", "minLength": 1 },
           "rank_w2": { "type": ["integer", "null"], "minimum": 1 },
-          "rank_w3": { "type": "integer", "minimum": 1 },
+          "rank_w3": { "type": ["integer", "null"], "minimum": 1 },
+          "rank_w4": { "type": "integer", "minimum": 1 },
           "rank_delta_w2_w3": { "type": ["integer", "null"] },
+          "rank_delta_w3_w4": { "type": ["integer", "null"] },
           "score_w2": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
-          "score_w3": { "type": "number", "minimum": 0, "maximum": 100 },
-          "score_delta_w2_w3": { "type": ["number", "null"] }
+          "score_w3": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "score_w4": { "type": "number", "minimum": 0, "maximum": 100 },
+          "score_delta_w2_w3": { "type": ["number", "null"] },
+          "score_delta_w3_w4": { "type": ["number", "null"] }
         }
       }
     },

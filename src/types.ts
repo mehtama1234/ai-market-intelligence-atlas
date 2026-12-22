@@ -13,7 +13,14 @@ export type DomainId =
   | 'D12'
   | 'D13'
   | 'D14'
-  | 'D15';
+  | 'D15'
+  | 'D16'
+  | 'D17'
+  | 'D18'
+  | 'D19'
+  | 'D20';
+
+export type WaveId = 'wave-1' | 'wave-2' | 'wave-3' | 'wave-4';
 
 export type EvidenceTag =
   | 'Public evidence'
@@ -33,6 +40,8 @@ export type ViewId =
   | 'overview'
   | 'domains'
   | 'crosswalk'
+  | 'matrix'
+  | 'universe'
   | 'dossiers'
   | 'patents'
   | 'literature'
@@ -61,7 +70,43 @@ export type FlagshipRepo =
   | 'agentic-commerce-os'
   | 'gpuspv-credit'
   | 'si-rmf-2-pac'
-  | 'fleetcarbon-dmrv';
+  | 'fleetcarbon-dmrv'
+  | 'meridian'
+  | 'ai-for-sciences'
+  | 'neuro-foundation-platform'
+  | 'mech-trust-os'
+  | 'continual-rl-os'
+  | 'worldaction-os'
+  | 'llm-training-inference'
+  | 'inference-north-star'
+  | 'verifiable-rules-platform';
+
+export interface DomainCatalogEntry {
+  domain_id: DomainId;
+  wave: WaveId;
+  name: string;
+  plain_name: string;
+  flagship_repos: FlagshipRepo[];
+  primary_theme_ids: string[];
+  secondary_theme_ids: string[];
+  disjoint_split_rule_plain: string;
+  disjoint_split_rule_technical: string;
+  primary_postings_count: number;
+  unique_companies_count: number;
+  primary_companies_count: number;
+  startups_landscape_themes: string[];
+  human_boundary_note: string;
+}
+
+export interface DomainsCatalogData {
+  schema_version: string;
+  generated_at: string;
+  wave: WaveId;
+  total_domains: number;
+  total_postings: number;
+  total_companies: number;
+  domains: DomainCatalogEntry[];
+}
 
 export interface ThemeMapping {
   theme_id: string;
@@ -71,7 +116,11 @@ export interface ThemeMapping {
   unique_companies: number;
   primary_domain_id: DomainId;
   secondary_domain_ids: DomainId[];
-  wave_scope: 'wave_1_core' | 'wave_2_core' | 'wave_2_overflow_mapped_to_wave_1';
+  wave_scope:
+    | 'wave_1_core'
+    | 'wave_2_core'
+    | 'wave_2_overflow_mapped_to_wave_1'
+    | 'wave_4_core';
   portfolio_track_ids: string[];
   portfolio_packages: string[];
 }
@@ -120,7 +169,7 @@ export interface StartupHiringMapping {
 
 export interface CrosswalkDomain {
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   name: string;
   plain_name: string;
   flagship_products: string[];
@@ -168,11 +217,106 @@ export interface CrosswalkData {
     wave1_domains: number;
     wave2_domains?: number;
     wave3_domains?: number;
+    wave4_domains?: number;
     total_domains?: number;
   };
   theme_to_domain_map: ThemeMapping[];
   domains: CrosswalkDomain[];
   company_index: CompanyIndexEntry[];
+}
+
+export interface RoleMatrixJobFamily {
+  family_id: string;
+  name: string;
+  plain_name: string;
+  total_postings: number;
+  unique_companies: number;
+  top_domains: DomainId[];
+  flagship_repos: FlagshipRepo[];
+  skill_gaps_plain: string;
+  skill_gaps_technical: string;
+}
+
+export interface RoleMatrixDomainSummary {
+  domain_id: DomainId;
+  name: string;
+  plain_name: string;
+  total_postings: number;
+  unique_companies: number;
+  top_job_families: string[];
+}
+
+export interface RoleMatrixCell {
+  family_id: string;
+  domain_id: DomainId;
+  posting_count: number;
+  company_count: number;
+  share_of_domain_pct: number;
+  sample_titles: string[];
+  sample_companies: string[];
+  linked_skill_gaps: string[];
+  flagship_repos: FlagshipRepo[];
+}
+
+export interface RoleMatrixData {
+  schema_version: string;
+  generated_at: string;
+  wave: WaveId;
+  sqlite_sha256: string;
+  total_postings: number;
+  job_families: RoleMatrixJobFamily[];
+  domains: RoleMatrixDomainSummary[];
+  cells: RoleMatrixCell[];
+  what_this_does_not_show: string;
+}
+
+export interface StartupUniverseFourPillar {
+  problem: string;
+  mechanism: string;
+  business_model: string;
+  evidence_boundary: string;
+}
+
+export interface StartupUniverseEntry {
+  company_id: string;
+  slug: string;
+  name: string;
+  evidence_tier: 'tier_a' | 'tier_b';
+  tier_a_dossier_id: string | null;
+  domain_id: DomainId;
+  sl_theme: string;
+  sl_subtheme: string;
+  problem_type_id: string;
+  entity_kind: string;
+  evidence_strength: 'strong' | 'moderate' | 'thin';
+  sources_count: number;
+  sqlite_posting_count: number;
+  north_star_plain: string;
+  problem_summary: string;
+  uvp_summary: string;
+  four_pillar_summary: StartupUniverseFourPillar | null;
+  what_this_does_not_show: string;
+}
+
+export interface StartupUniverseData {
+  schema_version: string;
+  generated_at: string;
+  wave: WaveId;
+  counts: {
+    total_startups: number;
+    tier_a_count: number;
+    tier_b_count: number;
+    themes_count: number;
+    problem_types_count: number;
+  };
+  facets: {
+    domains: DomainId[];
+    themes: string[];
+    problem_types: string[];
+    evidence_tiers: Array<'tier_a' | 'tier_b'>;
+  };
+  startups: StartupUniverseEntry[];
+  what_this_does_not_show: string;
 }
 
 export interface QuestionAnswer {
@@ -192,7 +336,7 @@ export interface DossierEntry {
   entity_id: string;
   name: string;
   domain_id: DomainId;
-  entity_kind: 'startup' | 'cluster' | 'acquired_startup';
+  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'external_startup';
   sl_company_id: string | null;
   sl_theme: string;
   sl_subtheme: string;
@@ -230,7 +374,7 @@ export interface VerifiedPatentEntry {
   entry_id: string;
   entity_id: string;
   entity_name: string;
-  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'incumbent';
+  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'external_startup' | 'incumbent';
   domain_id: DomainId;
   status: 'verified_filing';
   patent_id: string;
@@ -250,7 +394,7 @@ export interface NegativeEvidencePatentEntry {
   entry_id: string;
   entity_id: string;
   entity_name: string;
-  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'incumbent';
+  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'external_startup' | 'incumbent';
   domain_id: DomainId;
   status: 'negative_evidence';
   patent_id: null;
@@ -315,13 +459,25 @@ export interface LiteratureData {
   papers: LiteraturePaper[];
 }
 
+export interface ContinuationHook {
+  hook_id: string;
+  domain_scope: string;
+  target_themes: string[];
+  dependencies: string[];
+  parallel_safe: boolean;
+  owner_role: string;
+  acceptance_gate: string;
+  status?: 'completed' | 'queued';
+}
+
 export interface StateData {
   project: string;
-  current_wave: 'wave-1' | 'wave-2' | 'wave-3';
+  current_wave: WaveId;
   wave_status: {
     'wave-1': 'pending' | 'in_progress' | 'completed';
     'wave-2': 'queued' | 'in_progress' | 'completed';
     'wave-3': 'queued' | 'in_progress' | 'completed';
+    'wave-4': 'queued' | 'in_progress' | 'completed';
   };
   completed_domains: DomainId[];
   metrics: {
@@ -331,31 +487,17 @@ export interface StateData {
     patent_entries_count: number;
     literature_papers_count: number;
     synthesis_opportunities_count: number;
+    role_matrix_postings_count: number;
+    startup_universe_count: number;
   };
   reference_integrity: {
     expansion_sqlite_sha256: string;
     last_verified_utc: string;
   };
-  wave_2_continuation_hooks: Array<{
-    hook_id: string;
-    domain_scope: string;
-    target_themes: string[];
-    dependencies: string[];
-    parallel_safe: boolean;
-    owner_role: string;
-    acceptance_gate: string;
-    status?: 'completed' | 'queued';
-  }>;
-  wave_3_continuation_hooks?: Array<{
-    hook_id: string;
-    domain_scope: string;
-    target_themes: string[];
-    dependencies: string[];
-    parallel_safe: boolean;
-    owner_role: string;
-    acceptance_gate: string;
-    status?: 'completed' | 'queued';
-  }>;
+  wave_2_continuation_hooks: ContinuationHook[];
+  wave_3_continuation_hooks?: ContinuationHook[];
+  wave_4_continuation_hooks?: ContinuationHook[];
+  wave_5_continuation_hooks?: ContinuationHook[];
 }
 
 export interface SynthesisSubScores {
@@ -367,7 +509,7 @@ export interface SynthesisSubScores {
 
 export interface SynthesisDomainScore {
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   domain_name: string;
   domain_plain_name: string;
   primary_postings_count: number;
@@ -387,7 +529,7 @@ export interface SynthesisOpportunity {
   opportunity_id: string;
   rank: number;
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   title_plain: string;
   title_technical: string;
   composite_score: number;
@@ -407,7 +549,7 @@ export interface SynthesisOpportunity {
 export interface SynthesisData {
   schema_version: string;
   generated_at: string;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   rubric: {
     weights: SynthesisSubScores;
     methodology_plain: string;
@@ -420,7 +562,7 @@ export interface SynthesisData {
 
 export interface DomainSpecMeta {
   domainId: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   plainTitle: string;
   techTitle: string;
   meshHopLabelPlain: string;
@@ -434,7 +576,7 @@ export interface DomainSpecMeta {
 }
 
 export interface SnapshotSummary {
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   snapshot_date: string;
   domains_count: number;
   total_postings: number;
@@ -451,22 +593,29 @@ export interface SnapshotSummary {
 
 export interface DomainDelta {
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   domain_name: string;
   domain_plain_name: string;
   postings_w1: number;
   postings_w2: number;
   postings_w3: number;
+  postings_w4: number;
   posting_delta_w1_w2: number;
   posting_delta_w2_w3: number;
+  posting_delta_w3_w4: number;
   verified_patents_w2: number;
   verified_patents_w3: number;
+  verified_patents_w4: number;
   patent_delta_w2_w3: number;
+  patent_delta_w3_w4: number;
   negative_evidence_w2: number;
   negative_evidence_w3: number;
+  negative_evidence_w4: number;
   composite_score_w2: number | null;
-  composite_score_w3: number;
+  composite_score_w3: number | null;
+  composite_score_w4: number;
   score_delta_w2_w3: number | null;
+  score_delta_w3_w4: number | null;
   delta_note_plain: string;
   delta_note_technical: string;
 }
@@ -474,15 +623,19 @@ export interface DomainDelta {
 export interface OpportunityDelta {
   opportunity_id: string;
   domain_id: DomainId;
-  wave: 'wave-1' | 'wave-2' | 'wave-3';
+  wave: WaveId;
   title_plain: string;
   title_technical: string;
   rank_w2: number | null;
-  rank_w3: number;
+  rank_w3: number | null;
+  rank_w4: number;
   rank_delta_w2_w3: number | null;
+  rank_delta_w3_w4: number | null;
   score_w2: number | null;
-  score_w3: number;
+  score_w3: number | null;
+  score_w4: number;
   score_delta_w2_w3: number | null;
+  score_delta_w3_w4: number | null;
 }
 
 export interface ChokepointCount {
@@ -529,7 +682,7 @@ export interface SupplyChainSignals {
 export interface LongitudinalData {
   schema_version: string;
   generated_at: string;
-  wave: 'wave-3';
+  wave: 'wave-4';
   hook_id: string;
   sqlite_sha256: string;
   snapshot_summaries: SnapshotSummary[];
