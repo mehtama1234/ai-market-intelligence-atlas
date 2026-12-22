@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T04:00:00Z",
-  "wave": "wave-4",
+  "generated_at": "2026-12-22T07:30:00Z",
+  "wave": "wave-5",
   "counts": {
     "total_startups": 670,
-    "tier_a_count": 120,
-    "tier_b_count": 550,
+    "tier_a_count": 140,
+    "tier_b_count": 530,
     "themes_count": 24,
     "problem_types_count": 18
   },
@@ -108,6 +108,31 @@
         "evidence_boundary": "Inside: tool connection protocol/tool discovery schema, out-of-band Intent Contract and signed capability-token gate, low-latency inline classifier integration, human-escalation hooks, immutable security audit ledger. Paired adversarial/golden automated testing and release release harness. Outside: foundation model weights and hosting, employee laptop mdm agents and general endpoint edr, enterprise identity providers (IdP), and downstream SaaS/database business logic."
       },
       "what_this_does_not_show": "Public moderate record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-exhaustive-bishop-fox",
+      "slug": "bishop-fox",
+      "name": "Bishop Fox",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d1-bishop-fox",
+      "domain_id": "D1",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "exploit-proof-remediation",
+      "problem_type_id": "software-and-ai-security",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 37,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "ProofOps: an Opsecsafe, sandbox-isolated, exploit-verified continuous red-teaming and detection compiler that proves web, software interface. AI-agent exposures with non-destructive PoCs inside kernel-confined workers and emits parser- and replay-validated Sigma, Suricata. Zeek rules.",
+      "problem_summary": "Security teams cannot tell which findings are valid, which matter and what to fix first. External attack surfaces, including newly exposed AI endpoints, change faster than teams can test.",
+      "uvp_summary": "Expert human attackers, scaled by a continuous testing platform and frontier AI cyber models. That show which exposures are actually exploitable and how bad they are.",
+      "four_pillar_summary": {
+        "problem": "Security teams cannot tell which findings are valid, which matter and what to fix first. External attack surfaces, including newly exposed AI endpoints, change faster than teams can test.",
+        "mechanism": "Fingerprint external/staging Http, software interface, and tool connection protocol endpoints while strictly separating unproven candidate checks from verified checks. Plan minimum-sufficient-proof, rate-limited, non-destructive probes with destructive payloads structurally excluded from autonomous tool registries.",
+        "business_model": "Sells via services, subscription to enterprise buyers. Validated, prioritised exploitable findings, fewer false positives, assurance for customers and auditors.",
+        "evidence_boundary": "Inside: surface fingerprinting, candidate/verified registry, minimum-sufficient-proof planner, confined worker sandbox, PoC/Opsec verifier, human escalation queue, parser-validated detection compiler. Outside: destructive production exploitation, persistent command and control implants, active industrial control systems industrial controller writes, and consulting management."
+      },
+      "what_this_does_not_show": "Public moderate record across 37 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-chainguard",
@@ -385,6 +410,31 @@
       "what_this_does_not_show": "Public moderate record across 39 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-soniox",
+      "slug": "soniox",
+      "name": "Soniox",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d10-soniox",
+      "domain_id": "D10",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "speech-recognition-apis",
+      "problem_type_id": "data-and-ai-plumbing",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 43,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "When frontline staff and a person who does not share their language talk, every safety-critical fact (dose, time, date, name, number, negation. Condition) reaches the other person intact, in both directions, in real time. The system calls a human interpreter whenever it cannot promise that.",
+      "problem_summary": "Speech recognition fails on many languages, code-switching, names and alphanumerics. Transcription cost per hour at scale.",
+      "uvp_summary": "Accurate real-time speech recognition, translation and voice in 60+ languages at about a tenth of the usual price.",
+      "four_pillar_summary": {
+        "problem": "Speech recognition fails on many languages, code-switching, names and alphanumerics. Transcription cost per hour at scale.",
+        "mechanism": "Set language pair and setting; load item types and local vocabulary. Stream both sides through a two-way speech translation engine with context and agent-text input.",
+        "business_model": "Sells via usage based to developer, enterprise, small business buyers. Lower per-hour cost and better multilingual accuracy improve margins and market reach.",
+        "evidence_boundary": "From a speaker's turn to the listener receiving a confirmed translation. Confirm cards, back-checks and hand-off. Outside are clinical decisions, what staff say, the interpreter service, the health record and the translation engines."
+      },
+      "what_this_does_not_show": "Public moderate record across 43 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-wave4-epirus",
       "slug": "epirus",
       "name": "Epirus",
@@ -508,6 +558,31 @@
         "evidence_boundary": "Inside: pair-aware catalog rpo detector & counterfactual attribution engine, domain-translated conformal pose calibration wrapper, deterministic cbf + contraction-tube safety filter, and rpo verification harness. Outside: spacecraft bus manufacturing, propulsion hardware, launch procurement, ground-station radio frequency dishes, and kinetic interceptors."
       },
       "what_this_does_not_show": "Public moderate record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-varda",
+      "slug": "varda",
+      "name": "Varda Space Industries",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d11-varda",
+      "domain_id": "D11",
+      "sl_theme": "advanced-manufacturing-space",
+      "sl_subtheme": "orbital-processing-and-return",
+      "problem_type_id": "space-access-and-operations",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 23,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Make returned orbital payloads yield customer-accepted research decisions with complete mission-to-result evidence.",
+      "problem_summary": "Poor crystallinity and hard-to-formulate molecules, especially high-concentration biologics, limit drug formulation. Defence and space agency lack affordable, frequent flight tests through real Mach-25 reentry.",
+      "uvp_summary": "Frequent, reliable and economical reentry and orbital processing: an autonomous orbital lab that comes back on a schedule.",
+      "four_pillar_summary": {
+        "problem": "Poor crystallinity and hard-to-formulate molecules, especially high-concentration biologics, limit drug formulation. Defence and space agency lack affordable, frequent flight tests through real Mach-25 reentry.",
+        "mechanism": "Register a class-specific payload objective before results. Link mission events to every affected instrument or sample.",
+        "business_model": "Sells via services, grants to defence, government, enterprise buyers. Real reentry flight data at higher cadence than bespoke tests; crystal forms or formulations improving delivery or stability.",
+        "evidence_boundary": "Customer evidence and acceptance software; no reentry control, flight authorization, heat-shield design, drug approval or clinical advice."
+      },
+      "what_this_does_not_show": "Public strong record across 23 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-climate-x",
@@ -635,6 +710,31 @@
       "what_this_does_not_show": "Public moderate record across 31 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-wave4-roseman-labs",
+      "slug": "roseman-labs",
+      "name": "Roseman Labs",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d12-roseman-labs",
+      "domain_id": "D12",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "cross-org-collaboration",
+      "problem_type_id": "data-that-cannot-move",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 33,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "An auditable, collusion-resistant multi-party analytics and anti-fraud signal engine: any consortium of banks, hospitals, or public agencies runs relational joins, cohort queries. Risk-scoring models across secret-shared datasets on mutually untrusting nodes, receiving only outputs backed by a cryptographic execution receipt and an automated cumulative disclosure-budget check.",
+      "problem_summary": "Data needed for decisions spans organisations that cannot pool it, so they exchange unsafely or do not cooperate. Fraud patterns span banks that cannot share customer data.",
+      "uvp_summary": "Link and analyse sensitive data across organisations as if it were in one database. It stays encrypted and nobody. Us, can see the records.",
+      "four_pillar_summary": {
+        "problem": "Data needed for decisions spans organisations that cannot pool it, so they exchange unsafely or do not cooperate. Fraud patterns span banks that cannot share customer data.",
+        "mechanism": "Edge connectors validate incoming Parquet/database query tables against signed schema contracts and canonicalize join keys locally before secret sharing. Post-quantum machine learning-kem mutual-tls channels stream Shamir/replicated secret shares to three or more independent attested compute nodes.",
+        "business_model": "Sells via subscription, licence to government, enterprise, healthcare provider buyers. Otherwise impossible joint insights, fraud losses avoided, faster threat sharing, lower leak risk.",
+        "evidence_boundary": "Inside: local edge schema/canonicalization connectors, secret-sharing and threshold-Mpsi operators, relational multi-party encrypted compute compiler, malicious execution runtime, verification-receipt ledger, and cumulative (epsilon, delta) disclosure engine. Outside: raw source core-banking/health record databases, cloud/on-prem hardware provisioning, downstream account-blocking or clinical actions, and legal consortium contracts."
+      },
+      "what_this_does_not_show": "Public moderate record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-wave4-blindata",
       "slug": "blindata",
       "name": "Blindata",
@@ -735,6 +835,31 @@
       "what_this_does_not_show": "Public thin record across 28 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-wave4-mithril-security",
+      "slug": "mithril-security",
+      "name": "Mithril Security",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d13-mithril-security",
+      "domain_id": "D13",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "entity_kind": "company",
+      "evidence_strength": "thin",
+      "sources_count": 29,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "An attested model-and-data execution broker for multi-party AI inference and fine-tuning: a cloud-agnostic confidential runtime and bilateral verifier that proves both low-overhead processor+graphics. Chip trusted hardware enclave configuration and exact in-memory binding of base weights. LoRA adapters. Container digests before any prompt or decryption key is released.",
+      "problem_summary": "Using a hosted AI model means exposing prompts and documents to the provider. Deploying a model to a customer exposes the vendor's model design block.",
+      "uvp_summary": "Run or deploy AI where neither the provider nor the host can see the data, proven by hardware attestation rather than promised in a contract.",
+      "four_pillar_summary": {
+        "problem": "Using a hosted AI model means exposing prompts and documents to the provider. Deploying a model to a customer exposes the vendor's model design block.",
+        "mechanism": "Establish independent bilateral tls 1.3 attestation sessions for the data owner (client) and model/adapter owner before any secret release. Verify hardware roots of trust jointly across processor trusted hardware enclave (Intel tdx / chipmaker sev snp) and graphics chip trusted hardware enclave. (NVIDIA cc / Spdm / Nras) plus immutable dm-verity operating system measurements and irreversible privilege-fuse state.",
+        "business_model": "Sells via Not stated, grants to enterprise, developer, healthcare provider buyers. Regulated projects become possible, and model vendors can deploy without surrendering weights.",
+        "evidence_boundary": "Inside: bilateral ra tls verifier, processor+graphics chip trusted hardware enclave admission and privilege-fuse controller, verified-byte in-memory model/LoRA loader, ccpatched inference serving wrapper. Cryptographic execution receipt ledger. Outside: foundational model pretraining, dataset curation, physical silicon manufacturing, and backdoor/poisoning semantic auditing of training code."
+      },
+      "what_this_does_not_show": "Public thin record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-wave4-privado-id",
       "slug": "privado-id",
       "name": "Privado ID",
@@ -783,6 +908,31 @@
         "evidence_boundary": "Inside: source analysis, ensemble separation, bleed detection, disclosed filling, recombination check, judge, editor tooling, qc label store. Outside: the dub itself, rights clearance, distribution."
       },
       "what_this_does_not_show": "Public thin record across 28 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-exhaustive-murf-ai",
+      "slug": "murf-ai",
+      "name": "Murf AI",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d14-murf-ai",
+      "domain_id": "D14",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "voiceover-production",
+      "problem_type_id": "expert-time-and-throughput",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 31,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "The voice of a conversational agent that never makes a caller wait or repeat: real-time speech whose first sound arrives within the natural. Gap between human turns and which says every number. Name, code and amount correctly, proven on live traffic in every language served.",
+      "problem_summary": "Corporate training and marketing voiceovers take hours and studios per language. Voice agents need speech synthesis fast and cheap enough for live calls at scale.",
+      "uvp_summary": "Studio-quality AI voiceovers for training and marketing in minutes, and the same voices fast and cheap enough to run live phone agents.",
+      "four_pillar_summary": {
+        "problem": "Corporate training and marketing voiceovers take hours and studios per language. Voice agents need speech synthesis fast and cheap enough for live calls at scale.",
+        "mechanism": "Stream large language model text in; tag key spans as they arrive and hold only complete key spans briefly. Guarded locale normalisation for key spans.",
+        "business_model": "Sells via subscription, usage based, licence to enterprise, small business, developer buyers. Voiceovers in minutes rather than hours; low-cost low-latency agent speech.",
+        "evidence_boundary": "Key-span tagging, normalisation, streaming synthesis, self-check, edge measurement and reporting; caller speech recognition, dialogue large language model, telephony and agent logic are outside."
+      },
+      "what_this_does_not_show": "Public moderate record across 31 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-papercup",
@@ -883,6 +1033,31 @@
         "evidence_boundary": "Inside: persona generation, practice capture, scoring, real-call linkage and grading workflow, calibration, fairness monitor, report. Outside: roleplay front end, call recorder, lms, human resources decisions, raters' employer."
       },
       "what_this_does_not_show": "Public thin record across 41 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-wave4-biome-makers",
+      "slug": "biome-makers",
+      "name": "Biome Makers",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d15-biome-makers",
+      "domain_id": "D15",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "crop-inputs-and-soil",
+      "problem_type_id": "seeing-physical-assets",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 33,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "An open-protocol paired-trial soil biology verdict service: any grower, ag-retailer, or biological-input maker submits georeferenced soil samples with split-field treatment strips, soil chemistry. Management logs. Gets a calibrated forecast and harvest-verified verdict of whether a microbial input or practice change colonized, shifted soil function. Paid back above test and input cost.",
+      "problem_summary": "Farmers choose inputs without knowing what soil biology is doing, over-applying and mis-targeting. Input makers and distributors cannot prove product performance over time.",
+      "uvp_summary": "A genetic code test that shows what your soil's microbes are doing and which inputs and practices will pay off. For about the price of a lab test.",
+      "four_pillar_summary": {
+        "problem": "Farmers choose inputs without knowing what soil biology is doing, over-applying and mis-targeting. Input makers and distributors cannot prove product performance over time.",
+        "mechanism": "Ingest georeferenced 0-15 cm soil cores paired with standard soil chemistry/texture, 3-year management history, weather data, and split-strip satellite navigation boundaries. Run standardized 16S/its amplicon sequencing through accredited partner labs, adding a pmasplit viability aliquot for within-season inoculant or rapid-response trials to control relic genetic code.",
+        "business_model": "Sells via usage based, subscription to small business, enterprise, government buyers. Lower and better-targeted input spend, efficacy evidence, soil-health proof.",
+        "evidence_boundary": "Inside: sample/metadata schema, cross-lab batch normalization, pmasplit bioinformatic pipeline, soil-chemistry/weather/microbiome feature store, calibrated response and abstention engine, split-strip designer, and harvest-verified provenance ledger. Outside: physical soil sampling, wet-lab genetic code extraction and sequencing hardware, variable-rate application machinery, and microbial product manufacturing."
+      },
+      "what_this_does_not_show": "Public moderate record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-carbon-robotics",
@@ -1160,6 +1335,31 @@
       "what_this_does_not_show": "Public moderate record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-wave4-tabnine",
+      "slug": "tabnine",
+      "name": "Tabnine",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d16-tabnine",
+      "domain_id": "D16",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "private-coding-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "entity_kind": "acquired or closed",
+      "evidence_strength": "moderate",
+      "sources_count": 25,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Help restricted engineering teams ship AI-assisted code changes with provable data boundaries, policy conformance and released outcomes.",
+      "problem_summary": "Enterprises cannot send source code to third-party AI clouds. Licence risk in AI-generated code.",
+      "uvp_summary": "An AI coding assistant and agent you can run privately, even air-gapped, now repurposed to give Tricentis testing agents a live map of enterprise systems.",
+      "four_pillar_summary": {
+        "problem": "Enterprises cannot send source code to third-party AI clouds. Licence risk in AI-generated code.",
+        "mechanism": "Define a versioned data-boundary and policy contract owned by security and engineering. Route authorized context retrieval and generation through isolated adapters with provenance.",
+        "business_model": "Sells via subscription to enterprise, developer buyers. Developer time saved without code leaving the boundary; more accurate testing agents.",
+        "evidence_boundary": "Inside: boundary monitor, policy contract, provenance broker, review packet and released-outcome ledger. Integrated: private models or vendor agents, code hosts, automated testing, identity, service catalog and security tools. Humans own exceptions and release."
+      },
+      "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-atomic",
       "slug": "atomic",
       "name": "ATOMIC",
@@ -1233,6 +1433,31 @@
         "evidence_boundary": "Inside: tpp constraint compiler, physical/liability validator, active-learning batch selector, symbolic mammalian assay protocol infrared, automated qc/gate scorer, and provenance ledger. Outside and integrated: open structure/sequence models (OpenFold, RFdiffusion, Chroma), genetic code synthesis vendors, robotic lab hardware/cloud workcells, and downstream animal/clinical development."
       },
       "what_this_does_not_show": "Public moderate record across 30 sources and 12 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-exhaustive2-neko-health",
+      "slug": "neko-health",
+      "name": "Neko Health",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d17-neko-health",
+      "domain_id": "D17",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "earlier-detection-lower-claims",
+      "problem_type_id": "late-diagnosis-care-gaps",
+      "entity_kind": "company",
+      "evidence_strength": "thin",
+      "sources_count": 25,
+      "sqlite_posting_count": 2,
+      "north_star_plain": "A calibrated multi-modal preventive triage and closed-loop referral platform (ScreenLedger) for risk-stratified clinics that pairs optical skin, vascular. Blood screening with probability recalibration and 90-day referral closure denominators.",
+      "problem_summary": "Health systems are reactive; healthy adults get little measured early warning on skin, heart, vessel and metabolic risk. Comprehensive full-body scans cost $1,000-$5,000 out of pocket.",
+      "uvp_summary": "A one-hour, doctor-reviewed check of skin, heart, vessels and metabolism for a few hundred dollars, with results before you leave.",
+      "four_pillar_summary": {
+        "problem": "Health systems are reactive; healthy adults get little measured early warning on skin, heart, vessel and metabolic risk. Comprehensive full-body scans cost $1,000-$5,000 out of pocket.",
+        "mechanism": "Pre-visit health record and questionnaire risk enrichment (Ascvd, skin-cancer, metabolic baselines). Hardware-agnostic Fhir/Dicom/hl7 ingestion from medical regulator-cleared dermatoscopes, heart rhythm trace/vascular cuffs, and Clia blood panels.",
+        "business_model": "Sells via services to consumer buyers. Reassurance or an early finding plus a doctor's explanation in one visit, far below whole-body magnetic scan prices.",
+        "evidence_boundary": "Inside: pre-visit risk enrichment, Fhir/Dicom ingestion, calibrated triage models, clinician disclosure user interface, and 90-day closed-loop referral ledger. Outside: clinic real estate, clinical staffing, proprietary scanner hardware manufacturing, and downstream specialist procedures."
+      },
+      "what_this_does_not_show": "Public thin record across 25 sources and 2 job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive2-owkin",
@@ -1435,6 +1660,31 @@
       "what_this_does_not_show": "Public moderate record across 26 sources and 12 job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-exhaustive-quantinuum",
+      "slug": "quantinuum",
+      "name": "Quantinuum",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d18-quantinuum",
+      "domain_id": "D18",
+      "sl_theme": "quantum",
+      "sl_subtheme": "qc-delivered-now",
+      "problem_type_id": "quantum-compute-capability",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 34,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "A hardware-neutral, transport- and heating-aware quantum error correction compiler, closed-loop decoder-service target profiler. Classical-baseline-paired logical benchmark control plane for Qccd trapped-ion, neutral-atom. Superconducting quantum systems.",
+      "problem_summary": "Errors limit useful quantum computation on noisy hardware. No clear path from noisy devices to fault-tolerant logical qubits.",
+      "uvp_summary": "The most accurate quantum computers available, with all-to-all connectivity and a demonstrated route to fault-tolerant logical computation, plus the software to use them.",
+      "four_pillar_summary": {
+        "problem": "Errors limit useful quantum computation on noisy hardware. No clear path from noisy devices to fault-tolerant logical qubits.",
+        "mechanism": "Ingest fault-tolerant programs in Guppy/Hugr, qir, or OpenQASM 3 with target quantum error correction code profiles (Bring's qLDPC, Steane, Iceberg, or surface codes). Co-schedule ion or atom transport, parallel gate zones, and sympathetic cooling using per-qubit phonon-heating tracking.",
+        "business_model": "Sells via usage based, hardware plus service, licence to enterprise, research, government buyers. Quantum skills and algorithms on the most accurate hardware; fault-tolerant test beds.",
+        "evidence_boundary": "Inside: logical-infrared ingestion, transport/heating-aware Qccd and neutral-atom scheduler, phonon/cooling cost simulator, closed-loop decoder-service target profiler, qed c/Ftqc benchmark harness, and classical-baseline gate. Outside: ion-trap chip fabrication, laser/optical hardware, low-level awg/programmable chip pulse firmware, and quantum processor cloud hosting."
+      },
+      "what_this_does_not_show": "Public strong record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-exhaustive-cornelis-networks",
       "slug": "cornelis-networks",
       "name": "Cornelis Networks",
@@ -1533,6 +1783,31 @@
         "evidence_boundary": "Licensee-controlled evaluation of Chimera design block inside actual system chip and product; licenses and programmable chip demos remain separate from field deployment."
       },
       "what_this_does_not_show": "Public moderate record across 30 sources and 1 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-exhaustive-rambus",
+      "slug": "rambus",
+      "name": "Rambus",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d19-rambus",
+      "domain_id": "D19",
+      "sl_theme": "semiconductors-packaging",
+      "sl_subtheme": "electrical-connectivity-ip",
+      "problem_type_id": "ai-compute-cost-power",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 32,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "A chiplet memory and coherent fabric co-design, partitioning, and telemetry suite optimizing hbm4/UCIe controller splits, multi-tier ddr5/Mrdimm/memory interconnect kvcache placement, and inline encryption overhead.",
+      "problem_summary": "AI and data-centre processors are starved for memory bandwidth at each new memory generation. Building memory controllers in-house is slow and risky.",
+      "uvp_summary": "Proven chips and controller design block that let your processor talk to the newest, fastest memory reliably and securely, without designing the hard parts yourself.",
+      "four_pillar_summary": {
+        "problem": "AI and data-centre processors are starved for memory bandwidth at each new memory generation. Building memory controllers in-house is slow and risky.",
+        "mechanism": "Optimize host-die vs hbm4/UCIe-Mem base-die controller function placement for shoreline, area, latency, and thermal break-even. Simulate multi-tier high-bandwidth memory + Mrdimm/socamm2 + memory interconnect 3.1 kvcache placement with ddr5 ecc bank-parallelism and dma prefetching.",
+        "business_model": "Sells via hardware sale, royalty, licence to enterprise buyers. Memory running at the newest speeds without re-spins or in-house controller design.",
+        "evidence_boundary": "Inside: hbm4/UCIe partitioning optimizer, multi-tier working memory/memory interconnect large language model simulator, inline-security timing analyzer, dfi/Pipe interop verification suite, and programmable chip calibration workbench. Outside: wafer fabrication, working memory/Dimm manufacturing, physical rcd/Pmic/retimer chip sales, and patent licensing."
+      },
+      "what_this_does_not_show": "Public strong record across 32 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-rebellions",
@@ -1658,6 +1933,31 @@
         "evidence_boundary": "Inside: document quality contract, region provenance, adaptive routing, verifier and accepted-output ledger. Integrated: parsers, vision models, document stores, identity and downstream workflow. Humans approve consequential outputs."
       },
       "what_this_does_not_show": "Public moderate record across 26 sources and 2 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-wave4-materialize",
+      "slug": "materialize",
+      "name": "Materialize",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d2-materialize",
+      "domain_id": "D2",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "query-compute-pipelines",
+      "problem_type_id": "data-and-ai-plumbing",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 34,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "A freshness-contracted incremental context store (fc ics) that compiles PostgreSQL-wire database query into memory-bounded incremental dataflows. Switches automatically between incremental delta maintenance and batched recomputation on high-churn updates, enforces strict-serializable cross-source frontiers. Proves zero read skew via continuous snapshot equivalence checks.",
+      "problem_summary": "Internal tools and products run on data hours or days out of date. Oltp stores are siloed, lakehouses are not fresh, and diy streaming needs specialist talent.",
+      "uvp_summary": "Write database query once and get results that stay correct and about a second fresh as your data changes, without building streaming pipelines.",
+      "four_pillar_summary": {
+        "problem": "Internal tools and products run on data hours or days out of date. Oltp stores are siloed, lakehouses are not fresh, and diy streaming needs specialist talent.",
+        "mechanism": "Ingest cdc streams (Debezium/Postgres/MySQL/Kafka) with Hybrid Logical Clock (hlc) frontier tracking and schema-drift contracts. Compile database query-92 / Postgres-wire queries using structural join optimization, semijoin prefiltering (sip), and shared subplan arrangements to bound intermediate state.",
+        "business_model": "Sells via usage based, subscription, licence to enterprise, mid market, developer buyers. Fresh product features, fewer custom pipelines and microservices, less specialist streaming talent.",
+        "evidence_boundary": "Inside: cdc frontier coordinator, cost-based database query-to-incremental/recompute compiler, shared arrangement state manager, isolated serving/hydration clusters, query-policy admission guard, and continuous snapshot-equivalence verifier. Outside: upstream Oltp databases, Kafka brokers, downstream large language model weights, and business application logic."
+      },
+      "what_this_does_not_show": "Public moderate record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-motherduck",
@@ -1860,6 +2160,31 @@
       "what_this_does_not_show": "Public moderate record across 26 sources and 4 job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-wave4-lindy",
+      "slug": "lindy",
+      "name": "Lindy",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d20-lindy",
+      "domain_id": "D20",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "work-without-engineers",
+      "problem_type_id": "expert-time-and-throughput",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 26,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Help small teams delegate recurring cross-app tasks with explicit authority and independently checked outcomes.",
+      "problem_summary": "Small sales teams lose time to lead response, prospecting, outreach and customer management software upkeep. Routine support tickets consume small support teams.",
+      "uvp_summary": "Hire an AI employee you can text, call or meet with that does real work across your apps and learns how you work.",
+      "four_pillar_summary": {
+        "problem": "Small sales teams lose time to lead response, prospecting, outreach and customer management software upkeep. Routine support tickets consume small support teams.",
+        "mechanism": "Define a recurring task with trigger, expected final state, recipient and action scope. Connect apps under least-privilege identity and capture source and memory versions.",
+        "business_model": "Sells via subscription, usage based to small business, consumer buyers. Meetings booked, tickets deflected and hours freed.",
+        "evidence_boundary": "Inside: task and authority contract, permission broker, action preview, final-state verifier and work ledger. Integrated: existing models, email, calendar, customer management software, messaging and identity systems. People retain external communication authority."
+      },
+      "what_this_does_not_show": "Public moderate record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-wave4-opaque-systems",
       "slug": "opaque-systems",
       "name": "Opaque Systems",
@@ -1985,6 +2310,31 @@
       "what_this_does_not_show": "Public moderate record across 26 sources and 21 job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-exhaustive-olix",
+      "slug": "olix",
+      "name": "OLIX",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d3-olix",
+      "domain_id": "D3",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "entity_kind": "company",
+      "evidence_strength": "thin",
+      "sources_count": 32,
+      "sqlite_posting_count": 4,
+      "north_star_plain": "A buyer-owned frontier-inference acceptance laboratory that tests whether a delivered stage-specialized rack meets simultaneous service-speed and wall-energy gates.",
+      "problem_summary": "Accelerators cannot deliver high throughput per watt and high per-user speed at the same time. Cost per token at frontier scale.",
+      "uvp_summary": "A rack-scale token factory that gives top throughput per watt and top per-user speed at once, without high-bandwidth memory. By giving each model stage its own chip linked by light.",
+      "four_pillar_summary": {
+        "problem": "Accelerators cannot deliver high throughput per watt and high per-user speed at the same time. Cost per token at frontier scale.",
+        "mechanism": "Freeze buyer workload and acceptance gates. Separate x 1 projection from delivered silicon run.",
+        "business_model": "Sells via hardware sale to enterprise, government buyers. Lower cost per token with faster per-user speed, and capacity not gated on high-bandwidth memory allocation.",
+        "evidence_boundary": "Operator-controlled acceptance of delivered x 1 racks against a current graphics chip baseline; no projected silicon result counts as observed deployment."
+      },
+      "what_this_does_not_show": "Public thin record across 32 sources and 4 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-exhaustive-sambanova-systems",
       "slug": "sambanova-systems",
       "name": "SambaNova Systems",
@@ -2108,6 +2458,31 @@
         "evidence_boundary": "Inside: task and version contract, replay fixture, independent outcome evaluator, policy gate and regression ledger. Integrated: existing agent frameworks, models, tracing, tools and customer workflow systems. Human operators retain release and incident authority."
       },
       "what_this_does_not_show": "Public moderate record across 26 sources and 29 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-wave4-mostly-ai",
+      "slug": "mostly-ai",
+      "name": "Mostly AI",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d4-mostly-ai",
+      "domain_id": "D4",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "privacy-safe-data",
+      "problem_type_id": "data-that-cannot-move",
+      "entity_kind": "acquired or closed",
+      "evidence_strength": "moderate",
+      "sources_count": 35,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Every synthetic tabular or multi-table dataset released for analytics, testing. Or model training carries a machine-verifiable certificate proving its worst-record linkage risk sits inside legal anonymity bounds and its workload-specific behavioral and database. Query fidelity stays within a bounded multiple of real-data sampling noise.",
+      "problem_summary": "Most staff in regulated firms cannot access production data, so analytics and model work stall. Test and staging environments lack realistic data, so defects surface late.",
+      "uvp_summary": "Generate data that behaves like your production data but contains none of your customers, so everyone who needs data can have it.",
+      "four_pillar_summary": {
+        "problem": "Most staff in regulated firms cannot access production data, so analytics and model work stall. Test and staging environments lack realistic data, so defects surface late.",
+        "mechanism": "Declare ReleaseContract: source schema, primary/foreign-key graph, entity ids, protected attributes, target workload class, and regulatory regime. Isolate domain metadata (Zero-Leak Pre-flight): require public reference dictionaries, contract enums, or dpbudgeted range/category allocation per Nist sp 800-226; block raw-data-derived schema bounds.",
+        "business_model": "Sells via subscription to enterprise, developer buyers. Unblocked analysts and testers, faster release cycles and partner data sharing without a privacy incident.",
+        "evidence_boundary": "Inside: pre-flight metadata isolation, generator orchestration wrappers, shadow-model mia/attribute-inference auditing, database query/behavioral fidelity scoring, hybrid masking fallback routing, and compliance certificate emission. Outside: raw source database storage, graphics chip cluster provisioning, core neural generator research, and production model serving."
+      },
+      "what_this_does_not_show": "Public moderate record across 35 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-poolside",
@@ -2283,6 +2658,31 @@
         "evidence_boundary": "Inside: novelty measurement, ensembling, validity checking, calibration, interval and route emission, and the public scorecard. Outside: the predictive models (we train none), physics engines, chemistry, synthesis and anything clinical. We say how much to trust a number; we never produce the number and never claim a molecule is a good drug."
       },
       "what_this_does_not_show": "Public moderate record across 36 sources and 33 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-wave4-karius",
+      "slug": "karius",
+      "name": "Karius",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d5-karius",
+      "domain_id": "D5",
+      "sl_theme": "medical-devices-diagnostics",
+      "sl_subtheme": "infection-testing",
+      "problem_type_id": "late-diagnosis-care-gaps",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 33,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Every metagenomic microbial cell-free genetic code test returns a quantitatively adjudicated. Colonization-filtered pathogen and resistance call coupled to host-response probability and absolute burden trajectory within 24 hours of blood draw. Driving targeted antimicrobial escalation or de-escalation rather than ambiguous organism lists.",
+      "problem_summary": "Standard tests fail to identify the cause of infection in many immunocompromised patients. Cultures and sequential tests take days to weeks.",
+      "uvp_summary": "One blood draw, one test, next-day answer: the likely cause among more than a thousand pathogens when other tests are negative.",
+      "four_pillar_summary": {
+        "problem": "Standard tests fail to identify the cause of infection in many immunocompromised patients. Cultures and sequential tests take days to weeks.",
+        "mechanism": "Enforce pre-test clinical-appropriateness triage and collect paired 5 mL plasma (or 1 mL Balf) plus routine host inflammatory biomarkers prior to therapy escalation or surgery. Execute in-matrix (genetic code extraction-free) Helion-4 library prep spiked with synthetic Winc absolute-quantification and id contamination controls at regional or centralized hub labs.",
+        "business_model": "Sells via usage based, services to healthcare provider, enterprise, government buyers. Faster, targeted therapy; fewer invasive procedures and wasted tests.",
+        "evidence_boundary": "Inside: ordering appropriateness gate, quantitative ec/Winc normalization, pathogenicity & colonization filtering, host-biomarker infection probability fusion, serial clearance tracking, mobile robot reporting. Id stewardship health record workflow. Outside: Illumina sequencer/liquid-handler hardware manufacturing, antimicrobial drug prescribing, blood-draw phlebotomy, and routine 1-hour syndromic gene amplification panels."
+      },
+      "what_this_does_not_show": "Public strong record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-paige",
@@ -2510,6 +2910,31 @@
       "what_this_does_not_show": "Public moderate record across 26 sources and 51 job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-wave4-navvis",
+      "slug": "navvis",
+      "name": "NavVis",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d6-navvis",
+      "domain_id": "D6",
+      "sl_theme": "construction-built-environment",
+      "sl_subtheme": "existing-conditions-capture",
+      "problem_type_id": "seeing-physical-assets",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 34,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Hardware-agnostic, building model-anchored spatial truth that automatically detects visual mapping drift, occlusion gaps. Element-level as-built deviations across active buildings and factories before fabrication or installation errors lock in.",
+      "problem_summary": "Plans and drawings do not match what is actually built. Costly site visits, Rfis and travel to check conditions.",
+      "uvp_summary": "Capture a whole plant or building at survey grade in days while walking. Keep it as one current, shared digital record every team and tool can use.",
+      "four_pillar_summary": {
+        "problem": "Plans and drawings do not match what is actually built. Costly site visits, Rfis and travel to check conditions.",
+        "mechanism": "Ingest multi-vendor point clouds (.e57, .las, .ply), trajectory logs, and ifc/building model models via IfcOpenShell. Extract permanent ifc structural anchors and optimize inter-session pose-graph factors (building model-visual mapping) to remove global visual mapping drift without dense targets.",
+        "business_model": "Sells via hardware sale, subscription, services to enterprise, mid market, small business buyers. Fewer site visits and Rfis, less rework, shorter shutdowns.",
+        "evidence_boundary": "Inside: vendor-neutral point-cloud ingestion, building model-anchored drift correction, occlusion visibility mapping, element deviation classification, and verification software interfaces. Outside: scanner hardware, on-device visual mapping firmware, and licensed surveyor legal sign-off."
+      },
+      "what_this_does_not_show": "Public moderate record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-wave4-openspace",
       "slug": "openspace",
       "name": "OpenSpace",
@@ -2633,6 +3058,31 @@
         "evidence_boundary": "Inside: calibrated cell sim-shadow gate, robot-free human capture + skr policy adapter, edge policy runtime + deterministic safety supervisor, bounded-queue 1:10+ teleop escalation operating system. Shift-cost verification ledger. Outside: custom humanoid/actuator hardware manufacturing, battery packs, facility as/rs machinery, and training frontier vision-language models from scratch."
       },
       "what_this_does_not_show": "Public moderate record across 32 sources and 90 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-exhaustive-bright-machines",
+      "slug": "bright-machines",
+      "name": "Bright Machines",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d7-bright-machines",
+      "domain_id": "D7",
+      "sl_theme": "robotics-autonomy",
+      "sl_subtheme": "build-automation",
+      "problem_type_id": "production-without-tooling",
+      "entity_kind": "company",
+      "evidence_strength": "moderate",
+      "sources_count": 31,
+      "sqlite_posting_count": 3,
+      "north_star_plain": "An open-hardware engineering design software-to-Force-Skill Compiler, Visuotactile Assembly Policy Engine. Hybrid Human-Robot Traceability operating system that turns standard cobots, industrial arms. Existing contract hardware maker/ems test benches into <24-hour npi lines.",
+      "problem_summary": "New AI hardware models take weeks or months to bring into assembly. Electronics manufacturing is manual and fragmented, raising cost.",
+      "uvp_summary": "AI servers and racks built on software-defined robotic lines near deployment, faster to revenue and with a full data record for every unit.",
+      "four_pillar_summary": {
+        "problem": "New AI hardware models take weeks or months to bring into assembly. Electronics manufacturing is manual and fragmented, raising cost.",
+        "mechanism": "Parse OpenUSD/Step server and circuit board engineering design software to flag Design for Automated Assembly (Dfaa) clashes and compile parameterizable MoveIt 2 /. Robot operating software-Industrial force-bounded skill graphs. Execute rigid seating (Dimms, heatsinks, fasteners) and compliant connector/cable insertion using three-dimensional pose estimation fused with online contact-force models (lml) and visuotactile F/T policies.",
+        "business_model": "Sells via services, hardware plus service to enterprise buyers. Faster time from silicon to running capacity, traceability and quality.",
+        "evidence_boundary": "Inside: OpenUSD/engineering design software-to-Skill compiler + Dfaa analyzer, online contact-force and visuotactile insertion policies, digital-twin verification gate. Hybrid station traceability + opc ua/factory execution software bridge. Aoito-test correlator. Outside: building custom robotic cell enclosures, operating contract server factories, buying electronic component inventory, and manufacturing electrical test hardware."
+      },
+      "what_this_does_not_show": "Public moderate record across 31 sources and 3 job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-nuro",
@@ -2885,6 +3335,31 @@
       "what_this_does_not_show": "Public moderate record across 33 sources and 4 job postings does not measure revenue, margins, or private contracts."
     },
     {
+      "company_id": "co-ouster",
+      "slug": "ouster",
+      "name": "Ouster",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d8-ouster",
+      "domain_id": "D8",
+      "sl_theme": "sensing-photonics",
+      "sl_subtheme": "industrial-infrastructure-sensing",
+      "problem_type_id": "seeing-physical-assets",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 29,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "Build a hardware-agnostic, zero-touch site-calibrating roadside perception and digital-twin platform that ingests pole-mounted three-dimensional laser depth sensor (Ouster, Hesai, RoboSense. Sick) and existing municipal cameras to deliver auditable all-weather vru and near-miss analytics with zero per-site manual labeling.",
+      "problem_summary": "Point clouds carry range and intensity but no appearance, so colour must be fused in software with calibration and timing error. Range and resolution limit what deployed sensors can perceive.",
+      "uvp_summary": "High-resolution digital lidar that captures colour and depth together in the sensor. Delivered as a component to design in or as a complete detection system for a street or site.",
+      "four_pillar_summary": {
+        "problem": "Point clouds carry range and intensity but no appearance, so colour must be fused in software with calibration and timing error. Range and resolution limit what deployed sensors can perceive.",
+        "mechanism": "Multi-vendor udp/Rtsp ingestion of pole-mounted three-dimensional laser depth sensor (Ouster, Hesai, RoboSense, Sick) and existing municipal traffic cameras. Automatic pole coordinate-frame recovery and camera-laser depth sensor extrinsic estimation from 15 minutes of ambient traffic.",
+        "business_model": "Sells via hardware sale, hardware plus service to enterprise, government, developer buyers. Rugged aligned colour-and-depth data without a separate camera and calibration, and one installation replacing multiple cameras, radars and inductive loops while producing safety analytics.",
+        "evidence_boundary": "Inside: multi-vendor laser depth sensor/camera ingestion, automatic coordinate recovery, zero-label Sim2Real site-twin synthesis and detector adaptation, online sway/weather watchdog, Ntcip output, and audit console. Outside: laser depth sensor/camera hardware fabrication, physical pole mounting/conduit work, traffic cabinet hardware, and civil engineering."
+      },
+      "what_this_does_not_show": "Public strong record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
+    },
+    {
       "company_id": "co-d-matrix",
       "slug": "d-matrix",
       "name": "d-Matrix",
@@ -2933,6 +3408,31 @@
         "evidence_boundary": "Pre-gate weather, international standard. Meter ingestion through calibrated probabilistic load/net-load/lmp trajectories, scenario exports. Decision-cost scoring. Excludes physical generation/distributed power resource dispatch execution, bilateral contract settlement. Etrm accounting."
       },
       "what_this_does_not_show": "Public strong record across 28 sources and 1 job postings does not measure revenue, margins, or private contracts."
+    },
+    {
+      "company_id": "co-wave4-camus-energy",
+      "slug": "camus-energy",
+      "name": "Camus Energy",
+      "evidence_tier": "tier_a",
+      "tier_a_dossier_id": "d9-camus-energy",
+      "domain_id": "D9",
+      "sl_theme": "grid-power-systems",
+      "sl_subtheme": "capacity-from-existing-wires",
+      "problem_type_id": "grid-capacity-flexibility",
+      "entity_kind": "company",
+      "evidence_strength": "strong",
+      "sources_count": 32,
+      "sqlite_posting_count": 0,
+      "north_star_plain": "An alternating current-verified planning-to-operations grid orchestration platform that converts messy utility industrial control software/ami/gis into certified three-phase dynamic operating envelopes and enforceable conditional-firm interconnections. Unlocking stranded feeder and substation capacity without violating thermal or voltage limits.",
+      "problem_summary": "Utilities cannot see how electric vehicles, solar and batteries affect feeders and equipment in real time. Static hosting-capacity limits block new connections or force upgrades.",
+      "uvp_summary": "See every feeder hour by hour and safely connect more solar, electric vehicles. Batteries and data centers to the existing grid by coordinating flexible resources instead of waiting for upgrades.",
+      "four_pillar_summary": {
+        "problem": "Utilities cannot see how electric vehicles, solar and batteries affect feeders and equipment in real time. Static hosting-capacity limits block new connections or force upgrades.",
+        "mechanism": "Ingest and continuously audit utility gis connectivity, industrial control software/Adms switch states, ami intervals. Distributed power resource telemetry to repair phase-labeling and impedance errors before modeling. Run rolling 8,760-hour time-series alternating current hosting capacity and delay-aware n 1 Scopf studies to split large-load and distributed power resource requests. Into firm versus conditional-firm capacity tranches.",
+        "business_model": "Sells via subscription to enterprise, mid market buyers. Deferred capital spending, more connections on existing assets, faster time to power for large loads.",
+        "evidence_boundary": "Utility industrial control software/ami/gis/Adms ingestion, topology repair, 8,760-hour interconnection studies, hourly three-phase doe computation. Ieee 2030.5 / ul 3141 limit dispatch & compliance auditing. Excludes physical substation protection relays, internal data-center job schedulers. Wholesale international standard clearing."
+      },
+      "what_this_does_not_show": "Public strong record across 32 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive2-hadrian",
@@ -3243,26 +3743,6 @@
       "uvp_summary": "Outsource remote infrastructure access to a cloud service that cannot itself break into your infrastructure.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 27 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-exhaustive-bishop-fox",
-      "slug": "bishop-fox",
-      "name": "Bishop Fox",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D1",
-      "sl_theme": "cybersecurity-safety",
-      "sl_subtheme": "exploit-proof-remediation",
-      "problem_type_id": "software-and-ai-security",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 37,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "ProofOps: an Opsecsafe, sandbox-isolated, exploit-verified continuous red-teaming and detection compiler that proves web, software interface. AI-agent exposures with non-destructive PoCs inside kernel-confined workers and emits parser- and replay-validated Sigma, Suricata. Zeek rules.",
-      "problem_summary": "Security teams cannot tell which findings are valid, which matter and what to fix first. External attack surfaces, including newly exposed AI endpoints, change faster than teams can test.",
-      "uvp_summary": "Expert human attackers, scaled by a continuous testing platform and frontier AI cyber models. That show which exposures are actually exploitable and how bad they are.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 37 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-calypsoai-federal",
@@ -3883,26 +4363,6 @@
       "uvp_summary": "Voices and speech models trained on real, unscripted conversation: fast enough for live calls, controllable to the phoneme, and deployable on-prem.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-soniox",
-      "slug": "soniox",
-      "name": "Soniox",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D10",
-      "sl_theme": "speech-voice",
-      "sl_subtheme": "speech-recognition-apis",
-      "problem_type_id": "data-and-ai-plumbing",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 43,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "When frontline staff and a person who does not share their language talk, every safety-critical fact (dose, time, date, name, number, negation. Condition) reaches the other person intact, in both directions, in real time. The system calls a human interpreter whenever it cannot promise that.",
-      "problem_summary": "Speech recognition fails on many languages, code-switching, names and alphanumerics. Transcription cost per hour at scale.",
-      "uvp_summary": "Accurate real-time speech recognition, translation and voice in 60+ languages at about a tenth of the usual price.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 43 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-speechmatics",
@@ -5265,26 +5725,6 @@
       "what_this_does_not_show": "Public moderate record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-varda",
-      "slug": "varda",
-      "name": "Varda Space Industries",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D11",
-      "sl_theme": "advanced-manufacturing-space",
-      "sl_subtheme": "orbital-processing-and-return",
-      "problem_type_id": "space-access-and-operations",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 23,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Make returned orbital payloads yield customer-accepted research decisions with complete mission-to-result evidence.",
-      "problem_summary": "Poor crystallinity and hard-to-formulate molecules, especially high-concentration biologics, limit drug formulation. Defence and space agency lack affordable, frequent flight tests through real Mach-25 reentry.",
-      "uvp_summary": "Frequent, reliable and economical reentry and orbital processing: an autonomous orbital lab that comes back on a schedule.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 23 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-wave4-cape-privacy",
       "slug": "cape-privacy",
       "name": "Cape Privacy",
@@ -5385,26 +5825,6 @@
       "what_this_does_not_show": "Public moderate record across 21 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-wave4-roseman-labs",
-      "slug": "roseman-labs",
-      "name": "Roseman Labs",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D12",
-      "sl_theme": "privacy-preserving-computation",
-      "sl_subtheme": "cross-org-collaboration",
-      "problem_type_id": "data-that-cannot-move",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 33,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "An auditable, collusion-resistant multi-party analytics and anti-fraud signal engine: any consortium of banks, hospitals, or public agencies runs relational joins, cohort queries. Risk-scoring models across secret-shared datasets on mutually untrusting nodes, receiving only outputs backed by a cryptographic execution receipt and an automated cumulative disclosure-budget check.",
-      "problem_summary": "Data needed for decisions spans organisations that cannot pool it, so they exchange unsafely or do not cooperate. Fraud patterns span banks that cannot share customer data.",
-      "uvp_summary": "Link and analyse sensitive data across organisations as if it were in one database. It stays encrypted and nobody. Us, can see the records.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-wave4-the-climate-service",
       "slug": "the-climate-service",
       "name": "The Climate Service",
@@ -5423,26 +5843,6 @@
       "uvp_summary": "Your climate risk in dollars, physical and transition together, by asset, company and holdings, for any scenario to 2100, in three steps.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public thin record across 28 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-mithril-security",
-      "slug": "mithril-security",
-      "name": "Mithril Security",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D13",
-      "sl_theme": "privacy-preserving-computation",
-      "sl_subtheme": "confidential-workloads-ai",
-      "problem_type_id": "data-that-cannot-move",
-      "entity_kind": "company",
-      "evidence_strength": "thin",
-      "sources_count": 29,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "An attested model-and-data execution broker for multi-party AI inference and fine-tuning: a cloud-agnostic confidential runtime and bilateral verifier that proves both low-overhead processor+graphics. Chip trusted hardware enclave configuration and exact in-memory binding of base weights. LoRA adapters. Container digests before any prompt or decryption key is released.",
-      "problem_summary": "Using a hosted AI model means exposing prompts and documents to the provider. Deploying a model to a customer exposes the vendor's model design block.",
-      "uvp_summary": "Run or deploy AI where neither the provider nor the host can see the data, proven by hardware attestation rather than promised in a contract.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public thin record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-nillion",
@@ -5543,26 +5943,6 @@
       "uvp_summary": "Pick from a thousand voices in 140-plus languages and get a usable voiceover in minutes at a creator's monthly price.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public thin record across 28 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-exhaustive-murf-ai",
-      "slug": "murf-ai",
-      "name": "Murf AI",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D14",
-      "sl_theme": "speech-voice",
-      "sl_subtheme": "voiceover-production",
-      "problem_type_id": "expert-time-and-throughput",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 31,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "The voice of a conversational agent that never makes a caller wait or repeat: real-time speech whose first sound arrives within the natural. Gap between human turns and which says every number. Name, code and amount correctly, proven on live traffic in every language served.",
-      "problem_summary": "Corporate training and marketing voiceovers take hours and studios per language. Voice agents need speech synthesis fast and cheap enough for live calls at scale.",
-      "uvp_summary": "Studio-quality AI voiceovers for training and marketing in minutes, and the same voices fast and cheap enough to run live phone agents.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 31 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-play-ht",
@@ -5723,26 +6103,6 @@
       "uvp_summary": "Domestic, fresher tomatoes and produce grown in large high-tech greenhouses within a day's drive of most of the East Coast.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-biome-makers",
-      "slug": "biome-makers",
-      "name": "Biome Makers",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D15",
-      "sl_theme": "water-agtech-foodtech",
-      "sl_subtheme": "crop-inputs-and-soil",
-      "problem_type_id": "seeing-physical-assets",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 33,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "An open-protocol paired-trial soil biology verdict service: any grower, ag-retailer, or biological-input maker submits georeferenced soil samples with split-field treatment strips, soil chemistry. Management logs. Gets a calibrated forecast and harvest-verified verdict of whether a microbial input or practice change colonized, shifted soil function. Paid back above test and input cost.",
-      "problem_summary": "Farmers choose inputs without knowing what soil biology is doing, over-applying and mis-targeting. Input makers and distributors cannot prove product performance over time.",
-      "uvp_summary": "A genetic code test that shows what your soil's microbes are doing and which inputs and practices will pay off. For about the price of a lab test.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-blueconduit",
@@ -6345,26 +6705,6 @@
       "what_this_does_not_show": "Public thin record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-wave4-tabnine",
-      "slug": "tabnine",
-      "name": "Tabnine",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D16",
-      "sl_theme": "ai-agents-developer-infrastructure",
-      "sl_subtheme": "private-coding-ai",
-      "problem_type_id": "data-that-cannot-move",
-      "entity_kind": "acquired or closed",
-      "evidence_strength": "moderate",
-      "sources_count": 25,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Help restricted engineering teams ship AI-assisted code changes with provable data boundaries, policy conformance and released outcomes.",
-      "problem_summary": "Enterprises cannot send source code to third-party AI clouds. Licence risk in AI-generated code.",
-      "uvp_summary": "An AI coding assistant and agent you can run privately, even air-gapped, now repurposed to give Tricentis testing agents a live map of enterprise systems.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-4basebio",
       "slug": "4basebio",
       "name": "4basebio",
@@ -6683,26 +7023,6 @@
       "uvp_summary": "Fully computational design of drug-like antibodies against hard targets with double-digit success rates, so many targets can be pursued in parallel.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 20 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-exhaustive2-neko-health",
-      "slug": "neko-health",
-      "name": "Neko Health",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D17",
-      "sl_theme": "biotech-medical",
-      "sl_subtheme": "earlier-detection-lower-claims",
-      "problem_type_id": "late-diagnosis-care-gaps",
-      "entity_kind": "company",
-      "evidence_strength": "thin",
-      "sources_count": 25,
-      "sqlite_posting_count": 2,
-      "north_star_plain": "A calibrated multi-modal preventive triage and closed-loop referral platform (ScreenLedger) for risk-stratified clinics that pairs optical skin, vascular. Blood screening with probability recalibration and 90-day referral closure denominators.",
-      "problem_summary": "Health systems are reactive; healthy adults get little measured early warning on skin, heart, vessel and metabolic risk. Comprehensive full-body scans cost $1,000-$5,000 out of pocket.",
-      "uvp_summary": "A one-hour, doctor-reviewed check of skin, heart, vessels and metabolism for a few hundred dollars, with results before you leave.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public thin record across 25 sources and 2 job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive2-orbital-therapeutics",
@@ -7365,26 +7685,6 @@
       "what_this_does_not_show": "Public moderate record across 31 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-exhaustive-quantinuum",
-      "slug": "quantinuum",
-      "name": "Quantinuum",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D18",
-      "sl_theme": "quantum",
-      "sl_subtheme": "qc-delivered-now",
-      "problem_type_id": "quantum-compute-capability",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 34,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "A hardware-neutral, transport- and heating-aware quantum error correction compiler, closed-loop decoder-service target profiler. Classical-baseline-paired logical benchmark control plane for Qccd trapped-ion, neutral-atom. Superconducting quantum systems.",
-      "problem_summary": "Errors limit useful quantum computation on noisy hardware. No clear path from noisy devices to fault-tolerant logical qubits.",
-      "uvp_summary": "The most accurate quantum computers available, with all-to-all connectivity and a demonstrated route to fault-tolerant logical computation, plus the software to use them.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-exhaustive-rigetti-computing",
       "slug": "rigetti-computing",
       "name": "Rigetti Computing",
@@ -7745,26 +8045,6 @@
       "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-exhaustive-rambus",
-      "slug": "rambus",
-      "name": "Rambus",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D19",
-      "sl_theme": "semiconductors-packaging",
-      "sl_subtheme": "electrical-connectivity-ip",
-      "problem_type_id": "ai-compute-cost-power",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 32,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "A chiplet memory and coherent fabric co-design, partitioning, and telemetry suite optimizing hbm4/UCIe controller splits, multi-tier ddr5/Mrdimm/memory interconnect kvcache placement, and inline encryption overhead.",
-      "problem_summary": "AI and data-centre processors are starved for memory bandwidth at each new memory generation. Building memory controllers in-house is slow and risky.",
-      "uvp_summary": "Proven chips and controller design block that let your processor talk to the newest, fastest memory reliably and securely, without designing the hard parts yourself.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 32 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-exhaustive-salience-labs",
       "slug": "salience-labs",
       "name": "Salience Labs",
@@ -7985,26 +8265,6 @@
       "what_this_does_not_show": "Public moderate record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-wave4-materialize",
-      "slug": "materialize",
-      "name": "Materialize",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D2",
-      "sl_theme": "data-knowledge-infrastructure",
-      "sl_subtheme": "query-compute-pipelines",
-      "problem_type_id": "data-and-ai-plumbing",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 34,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "A freshness-contracted incremental context store (fc ics) that compiles PostgreSQL-wire database query into memory-bounded incremental dataflows. Switches automatically between incremental delta maintenance and batched recomputation on high-churn updates, enforces strict-serializable cross-source frontiers. Proves zero read skew via continuous snapshot equivalence checks.",
-      "problem_summary": "Internal tools and products run on data hours or days out of date. Oltp stores are siloed, lakehouses are not fresh, and diy streaming needs specialist talent.",
-      "uvp_summary": "Write database query once and get results that stay correct and about a second fresh as your data changes, without building streaming pipelines.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-wave4-metaplane",
       "slug": "metaplane",
       "name": "Metaplane",
@@ -8185,26 +8445,6 @@
       "what_this_does_not_show": "Public thin record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-exhaustive-olix",
-      "slug": "olix",
-      "name": "OLIX",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D3",
-      "sl_theme": "ai-hardware",
-      "sl_subtheme": "dc-llm-inference",
-      "problem_type_id": "ai-compute-cost-power",
-      "entity_kind": "company",
-      "evidence_strength": "thin",
-      "sources_count": 32,
-      "sqlite_posting_count": 4,
-      "north_star_plain": "A buyer-owned frontier-inference acceptance laboratory that tests whether a delivered stage-specialized rack meets simultaneous service-speed and wall-energy gates.",
-      "problem_summary": "Accelerators cannot deliver high throughput per watt and high per-user speed at the same time. Cost per token at frontier scale.",
-      "uvp_summary": "A rack-scale token factory that gives top throughput per watt and top per-user speed at once, without high-bandwidth memory. By giving each model stage its own chip linked by light.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public thin record across 32 sources and 4 job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-exhaustive-recogni",
       "slug": "recogni",
       "name": "Recogni",
@@ -8263,26 +8503,6 @@
       "uvp_summary": "Run the largest models at fast chip memory-like speed: rack-scale memory capacity with fast chip memory-level bandwidth, in a system that fits existing racks.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public thin record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-mostly-ai",
-      "slug": "mostly-ai",
-      "name": "Mostly AI",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D4",
-      "sl_theme": "data-knowledge-infrastructure",
-      "sl_subtheme": "privacy-safe-data",
-      "problem_type_id": "data-that-cannot-move",
-      "entity_kind": "acquired or closed",
-      "evidence_strength": "moderate",
-      "sources_count": 35,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Every synthetic tabular or multi-table dataset released for analytics, testing. Or model training carries a machine-verifiable certificate proving its worst-record linkage risk sits inside legal anonymity bounds and its workload-specific behavioral and database. Query fidelity stays within a bounded multiple of real-data sampling noise.",
-      "problem_summary": "Most staff in regulated firms cannot access production data, so analytics and model work stall. Test and staging environments lack realistic data, so defects surface late.",
-      "uvp_summary": "Generate data that behaves like your production data but contains none of your customers, so everyone who needs data can have it.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 35 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-tonic-ai",
@@ -8583,26 +8803,6 @@
       "uvp_summary": "A pacemaker-sized implant that makes the weakened heart contract more strongly. Patients out of drug options can walk further, feel better and stay out of hospital.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 30 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-karius",
-      "slug": "karius",
-      "name": "Karius",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D5",
-      "sl_theme": "medical-devices-diagnostics",
-      "sl_subtheme": "infection-testing",
-      "problem_type_id": "late-diagnosis-care-gaps",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 33,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Every metagenomic microbial cell-free genetic code test returns a quantitatively adjudicated. Colonization-filtered pathogen and resistance call coupled to host-response probability and absolute burden trajectory within 24 hours of blood draw. Driving targeted antimicrobial escalation or de-escalation rather than ambiguous organism lists.",
-      "problem_summary": "Standard tests fail to identify the cause of infection in many immunocompromised patients. Cultures and sequential tests take days to weeks.",
-      "uvp_summary": "One blood draw, one test, next-day answer: the likely cause among more than a thousand pathogens when other tests are negative.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-modernizing-medicine",
@@ -9225,26 +9425,6 @@
       "what_this_does_not_show": "Public moderate record across 25 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-wave4-lindy",
-      "slug": "lindy",
-      "name": "Lindy",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D6",
-      "sl_theme": "ai-agents-developer-infrastructure",
-      "sl_subtheme": "work-without-engineers",
-      "problem_type_id": "expert-time-and-throughput",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 26,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Help small teams delegate recurring cross-app tasks with explicit authority and independently checked outcomes.",
-      "problem_summary": "Small sales teams lose time to lead response, prospecting, outreach and customer management software upkeep. Routine support tickets consume small support teams.",
-      "uvp_summary": "Hire an AI employee you can text, call or meet with that does real work across your apps and learns how you work.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-wave4-mighty-buildings",
       "slug": "mighty-buildings",
       "name": "Mighty Buildings",
@@ -9263,26 +9443,6 @@
       "uvp_summary": "Factory-printed, net-zero-energy prefab homes built far faster, with far less labour and waste, than conventional construction.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public thin record across 26 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-navvis",
-      "slug": "navvis",
-      "name": "NavVis",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D6",
-      "sl_theme": "construction-built-environment",
-      "sl_subtheme": "existing-conditions-capture",
-      "problem_type_id": "seeing-physical-assets",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 34,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Hardware-agnostic, building model-anchored spatial truth that automatically detects visual mapping drift, occlusion gaps. Element-level as-built deviations across active buildings and factories before fabrication or installation errors lock in.",
-      "problem_summary": "Plans and drawings do not match what is actually built. Costly site visits, Rfis and travel to check conditions.",
-      "uvp_summary": "Capture a whole plant or building at survey grade in days while walking. Keep it as one current, shared digital record every team and tool can use.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 34 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-wave4-new-story",
@@ -9443,26 +9603,6 @@
       "uvp_summary": "Robotic picking, sorting and unloading that handles almost any item or parcel in half the floor space with far fewer people, backed by 24/7 service.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 27 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-exhaustive-bright-machines",
-      "slug": "bright-machines",
-      "name": "Bright Machines",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D7",
-      "sl_theme": "robotics-autonomy",
-      "sl_subtheme": "build-automation",
-      "problem_type_id": "production-without-tooling",
-      "entity_kind": "company",
-      "evidence_strength": "moderate",
-      "sources_count": 31,
-      "sqlite_posting_count": 3,
-      "north_star_plain": "An open-hardware engineering design software-to-Force-Skill Compiler, Visuotactile Assembly Policy Engine. Hybrid Human-Robot Traceability operating system that turns standard cobots, industrial arms. Existing contract hardware maker/ems test benches into <24-hour npi lines.",
-      "problem_summary": "New AI hardware models take weeks or months to bring into assembly. Electronics manufacturing is manual and fragmented, raising cost.",
-      "uvp_summary": "AI servers and racks built on software-defined robotic lines near deployment, faster to revenue and with a full data record for every unit.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public moderate record across 31 sources and 3 job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-covariant",
@@ -11105,26 +11245,6 @@
       "what_this_does_not_show": "Public moderate record across 33 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
-      "company_id": "co-ouster",
-      "slug": "ouster",
-      "name": "Ouster",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D8",
-      "sl_theme": "sensing-photonics",
-      "sl_subtheme": "industrial-infrastructure-sensing",
-      "problem_type_id": "seeing-physical-assets",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 29,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "Build a hardware-agnostic, zero-touch site-calibrating roadside perception and digital-twin platform that ingests pole-mounted three-dimensional laser depth sensor (Ouster, Hesai, RoboSense. Sick) and existing municipal cameras to deliver auditable all-weather vru and near-miss analytics with zero per-site manual labeling.",
-      "problem_summary": "Point clouds carry range and intensity but no appearance, so colour must be fused in software with calibration and timing error. Range and resolution limit what deployed sensors can perceive.",
-      "uvp_summary": "High-resolution digital lidar that captures colour and depth together in the sensor. Delivered as a component to design in or as a complete detection system for a street or site.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 29 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
       "company_id": "co-exhaustive2-photonic-inc",
       "slug": "photonic-inc",
       "name": "Photonic Inc.",
@@ -12123,26 +12243,6 @@
       "uvp_summary": "The same testing standard-standard portland cement you already specify, made from carbon-free rock. With alumina and other materials from the same plant paying part of the cost.",
       "four_pillar_summary": null,
       "what_this_does_not_show": "Public moderate record across 23 sources with no matched job postings does not measure revenue, margins, or private contracts."
-    },
-    {
-      "company_id": "co-wave4-camus-energy",
-      "slug": "camus-energy",
-      "name": "Camus Energy",
-      "evidence_tier": "tier_b",
-      "tier_a_dossier_id": null,
-      "domain_id": "D9",
-      "sl_theme": "grid-power-systems",
-      "sl_subtheme": "capacity-from-existing-wires",
-      "problem_type_id": "grid-capacity-flexibility",
-      "entity_kind": "company",
-      "evidence_strength": "strong",
-      "sources_count": 32,
-      "sqlite_posting_count": 0,
-      "north_star_plain": "An alternating current-verified planning-to-operations grid orchestration platform that converts messy utility industrial control software/ami/gis into certified three-phase dynamic operating envelopes and enforceable conditional-firm interconnections. Unlocking stranded feeder and substation capacity without violating thermal or voltage limits.",
-      "problem_summary": "Utilities cannot see how electric vehicles, solar and batteries affect feeders and equipment in real time. Static hosting-capacity limits block new connections or force upgrades.",
-      "uvp_summary": "See every feeder hour by hour and safely connect more solar, electric vehicles. Batteries and data centers to the existing grid by coordinating flexible resources instead of waiting for upgrades.",
-      "four_pillar_summary": null,
-      "what_this_does_not_show": "Public strong record across 32 sources with no matched job postings does not measure revenue, margins, or private contracts."
     },
     {
       "company_id": "co-exhaustive-captura",

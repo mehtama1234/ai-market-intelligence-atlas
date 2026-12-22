@@ -93,11 +93,11 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"] },
     "dossiers": {
       "type": "array",
-      "minItems": 120,
-      "maxItems": 120,
+      "minItems": 140,
+      "maxItems": 140,
       "items": {
         "type": "object",
         "additionalProperties": false,

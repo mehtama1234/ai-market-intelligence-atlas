@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "captured_at": "2026-12-22",
-  "generated_at_utc": "2026-12-22T04:15:00Z",
+  "generated_at_utc": "2026-12-22T07:00:00Z",
   "records": [
     {
       "paper_id": "lit-d1-01",
@@ -85,7 +85,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d1-02",
@@ -95,7 +97,7 @@
       "arxiv_id": "2406.13352",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2406.13352",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Most agent benchmarks still struggle to separate benign tool ambiguity from malicious indirect injections.",
         "Capability-based data-flow enforcement breaks multi-step agents unless tool schemas carry explicit taint metadata."
@@ -168,7 +170,16 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open research tests into commercial agent security gateways in 2026, including Akto runtime checks and TrustPlane Firewall.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Akto 2026 TrueFoundry AI Gateway runtime integration and TrustPlane Firewall MCP injection guardrails."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d1-03",
@@ -250,7 +261,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d1-04",
@@ -333,7 +346,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d1-05",
@@ -416,7 +431,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d1-06",
@@ -499,7 +516,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d2-01",
@@ -582,7 +601,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d2-02",
@@ -664,7 +685,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2021
     },
     {
       "paper_id": "lit-d2-03",
@@ -746,7 +769,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d2-04",
@@ -830,7 +855,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d2-05",
@@ -913,7 +940,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d2-06",
@@ -996,7 +1025,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d3-01",
@@ -1079,7 +1110,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d3-02",
@@ -1162,7 +1195,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d3-03",
@@ -1244,7 +1279,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d3-04",
@@ -1326,7 +1363,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d3-05",
@@ -1409,7 +1448,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d3-06",
@@ -1496,7 +1537,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d4-01",
@@ -1579,7 +1622,9 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d4-02",
@@ -1661,7 +1706,9 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d4-03",
@@ -1744,7 +1791,9 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d4-04",
@@ -1827,7 +1876,9 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d4-05",
@@ -1837,7 +1888,7 @@
       "arxiv_id": "2107.06499",
       "pmcid": null,
       "source_url": "https://aclanthology.org/2022.acl-long.577/",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
       "unsolved_bottlenecks": [
         "Exact substring dedup alone misses paraphrased benchmark contamination across synthetic data.",
         "Most open post-training pipelines lack automated holdout n-gram and fuzzy Jaccard gates."
@@ -1910,7 +1961,16 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from open code into major vendor data pipelines after NVIDIA acquired Gretel in 2025 and added DataForge Align checks.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed following NVIDIA's 2025 acquisition of Gretel and DataForge Align near-duplicate filtering integration."
+      },
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d4-06",
@@ -1993,7 +2053,9 @@
             "repo://dataforge-align"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d5-01",
@@ -2079,7 +2141,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d5-02",
@@ -2162,7 +2226,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d5-03",
@@ -2244,7 +2310,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d5-04",
@@ -2326,7 +2394,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d5-05",
@@ -2408,7 +2478,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d5-06",
@@ -2495,7 +2567,9 @@
             "repo://clinical-audit-workbench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021
     },
     {
       "paper_id": "lit-d6-01",
@@ -2577,7 +2651,9 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d6-02",
@@ -2660,7 +2736,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d6-03",
@@ -2742,7 +2820,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d6-04",
@@ -2829,7 +2909,9 @@
             "repo://atlas-mep"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d6-05",
@@ -2839,7 +2921,7 @@
       "arxiv_id": "2308.08155",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2308.08155",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Conversable multi-agent chats lack tenant isolation (RLS), maker-checker policies, and non-destructive replay.",
         "Open-ended agent group chats frequently loop or exceed cost caps without deterministic orchestration."
@@ -2912,7 +2994,16 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open research tooling into paid multi-agent legal and enterprise workflows at Harvey and AI Platform Mesh in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Harvey 2026 enterprise legal agent deployments and AI Platform Mesh orchestration."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d6-06",
@@ -2922,7 +3013,7 @@
       "arxiv_id": "2308.00352",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2308.00352",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "SOP-driven software agents still omit physical/functional safety gates required for robotics and defense autonomy.",
         "Multi-agent role pipelines rarely include SHA-256 cryptographic audit logs or PE/human sign-off seals."
@@ -3001,7 +3092,16 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open multi-agent code into production engineering workflows at Figure and Anduril alongside AtlasMEP and Agentic Enterprise Platform.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Figure AI and Anduril 2025-2026 deployments paired with AtlasMEP and Agentic Enterprise Platform."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d7-01",
@@ -3088,7 +3188,9 @@
             "repo://sim2real-envelope"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021
     },
     {
       "paper_id": "lit-d7-02",
@@ -3175,7 +3277,9 @@
             "repo://gauntlet-sim2real"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d7-03",
@@ -3258,7 +3362,9 @@
             "repo://sim2real-envelope"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d7-04",
@@ -3342,7 +3448,9 @@
             "repo://gauntlet-sim2real"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d7-05",
@@ -3426,7 +3534,9 @@
             "repo://atlas-mep"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d7-06",
@@ -3514,7 +3624,9 @@
             "repo://gauntlet-sim2real"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d8-01",
@@ -3601,7 +3713,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d8-02",
@@ -3684,7 +3798,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2018
     },
     {
       "paper_id": "lit-d8-03",
@@ -3771,7 +3887,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d8-04",
@@ -3858,7 +3976,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d8-05",
@@ -3945,7 +4065,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d8-06",
@@ -4033,7 +4155,9 @@
             "repo://ai-hardware-analysis"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d9-01",
@@ -4118,7 +4242,9 @@
             "repo://grid-forecast-dispatch"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d9-02",
@@ -4201,7 +4327,9 @@
             "repo://grid-forecast-dispatch"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d9-03",
@@ -4283,7 +4411,9 @@
             "repo://grid-forecast-dispatch"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d9-04",
@@ -4370,7 +4500,9 @@
             "repo://gridcompute-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d9-05",
@@ -4453,7 +4585,9 @@
             "repo://grid-forecast-dispatch"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2019
     },
     {
       "paper_id": "lit-d9-06",
@@ -4540,7 +4674,9 @@
             "repo://gridcompute-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d10-01",
@@ -4623,7 +4759,9 @@
             "repo://voice-turn-latency"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2021
     },
     {
       "paper_id": "lit-d10-02",
@@ -4633,7 +4771,7 @@
       "arxiv_id": "2212.04356",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2212.04356",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Fixed thirty-second encoder windows add tail latency when adapted naively for live conversational turns.",
         "Weakly supervised speech models hallucinate repeated phrases during long silences without strict acoustic gating."
@@ -4707,7 +4845,16 @@
             "repo://auralis-voice-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open speech models into commercial transcription services at AssemblyAI and Auralis Voice OS by 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via AssemblyAI 2026 production transcription workflows and Auralis Voice OS benchmarks."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d10-03",
@@ -4794,7 +4941,9 @@
             "repo://voice-turn-latency"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d10-04",
@@ -4881,7 +5030,9 @@
             "repo://auralis-voice-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d10-05",
@@ -4964,7 +5115,9 @@
             "repo://auralis-voice-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d10-06",
@@ -5047,7 +5200,9 @@
             "repo://voice-turn-latency"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d11-01",
@@ -5134,7 +5289,9 @@
             "repo://silentgrid-c2"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d11-02",
@@ -5221,7 +5378,9 @@
             "repo://silentgrid-c2"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d11-03",
@@ -5310,7 +5469,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d11-04",
@@ -5397,7 +5558,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d11-05",
@@ -5480,7 +5643,9 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d11-06",
@@ -5567,7 +5732,9 @@
             "repo://silentgrid-c2"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d12-01",
@@ -5655,7 +5822,9 @@
             "repo://semantic-trust-plane"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d12-02",
@@ -5743,7 +5912,9 @@
             "repo://semantic-trust-plane"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d12-03",
@@ -5831,7 +6002,9 @@
             "repo://trustplane-firewall"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021
     },
     {
       "paper_id": "lit-d12-04",
@@ -5917,7 +6090,9 @@
             "repo://agentic-commerce-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d12-05",
@@ -6009,7 +6184,9 @@
             "repo://agentic-commerce-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d12-06",
@@ -6097,7 +6274,9 @@
             "repo://semantic-trust-plane"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d13-01",
@@ -6185,7 +6364,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d13-02",
@@ -6267,7 +6448,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d13-03",
@@ -6354,7 +6537,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d13-04",
@@ -6442,7 +6627,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d13-05",
@@ -6529,7 +6716,9 @@
             "repo://semantic-trust-plane"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d13-06",
@@ -6618,7 +6807,9 @@
             "repo://si-rmf-2-pac"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d14-01",
@@ -6705,7 +6896,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d14-02",
@@ -6791,7 +6984,9 @@
             "repo://vericite-rag"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2018
     },
     {
       "paper_id": "lit-d14-03",
@@ -6874,7 +7069,9 @@
             "repo://auralis-voice-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d14-04",
@@ -6961,7 +7158,9 @@
             "repo://voice-turn-latency"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d14-05",
@@ -7047,7 +7246,9 @@
             "repo://auralis-voice-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d14-06",
@@ -7135,7 +7336,9 @@
             "repo://voice-turn-latency"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d15-01",
@@ -7222,7 +7425,9 @@
             "repo://gauntlet-sim2real"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d15-02",
@@ -7309,7 +7514,9 @@
             "repo://fleetcarbon-dmrv"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d15-03",
@@ -7392,7 +7599,9 @@
             "repo://grid-forecast-dispatch"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d15-04",
@@ -7478,7 +7687,9 @@
             "repo://sim2real-envelope"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d15-05",
@@ -7565,7 +7776,9 @@
             "repo://fleetcarbon-dmrv"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d15-06",
@@ -7653,7 +7866,9 @@
             "repo://sim2real-envelope"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d16-01",
@@ -7663,7 +7878,7 @@
       "arxiv_id": "2407.16741",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2407.16741",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Long-running coding agents still stall or loop inside sandboxed shells when build environments drift.",
         "Comparing coding agent harnesses remains hard without reproducible event-stream logs and resettable container snapshots."
@@ -7736,7 +7951,16 @@
             "repo://meridian"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from an open coding agent into Replit enterprise software workflows and Meridian verification checks in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Replit Agent November 2026 enterprise deployments and Meridian test-gated checks."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d16-02",
@@ -7746,7 +7970,7 @@
       "arxiv_id": "2407.01489",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2407.01489",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Open-ended tool-calling agents burn excessive tokens exploring repositories compared to structured localization-plus-repair pipelines.",
         "Regression test selection misses subtle semantic bugs when repositories lack strong existing test suites."
@@ -7819,7 +8043,16 @@
             "repo://meridian"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open benchmark findings into Factory enterprise coding agents and Meridian quality gates in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Factory Droids 2025-2026 production deployments and Meridian CI/CD routing."
+      },
+      "commercialization_year": 2026
     },
     {
       "paper_id": "lit-d16-03",
@@ -7906,7 +8139,9 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d16-04",
@@ -7988,7 +8223,9 @@
             "repo://meridian"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d16-05",
@@ -8070,7 +8307,9 @@
             "repo://meridian"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d16-06",
@@ -8156,7 +8395,9 @@
             "repo://meridian"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d17-01",
@@ -8239,7 +8480,9 @@
             "repo://ai-for-sciences"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d17-02",
@@ -8321,7 +8564,9 @@
             "repo://ai-for-sciences"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d17-03",
@@ -8404,7 +8649,9 @@
             "repo://neuro-foundation-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d17-04",
@@ -8486,7 +8733,9 @@
             "repo://ai-for-sciences"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null
     },
     {
       "paper_id": "lit-d17-05",
@@ -8573,7 +8822,9 @@
             "repo://neuro-foundation-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d17-06",
@@ -8663,7 +8914,9 @@
             "repo://ai-for-sciences"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d18-01",
@@ -8749,7 +9002,9 @@
             "repo://continual-rl-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d18-02",
@@ -8831,7 +9086,9 @@
             "repo://mech-trust-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d18-03",
@@ -8917,7 +9174,9 @@
             "repo://mech-trust-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d18-04",
@@ -9003,7 +9262,9 @@
             "repo://worldaction-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d18-05",
@@ -9089,7 +9350,9 @@
             "repo://continual-rl-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d18-06",
@@ -9171,7 +9434,9 @@
             "repo://mech-trust-os"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d19-01",
@@ -9254,7 +9519,9 @@
             "repo://llm-training-inference"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d19-02",
@@ -9340,7 +9607,9 @@
             "repo://llm-training-inference"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023
     },
     {
       "paper_id": "lit-d19-03",
@@ -9350,7 +9619,7 @@
       "arxiv_id": "2407.08608",
       "pmcid": null,
       "source_url": "https://arxiv.org/abs/2407.08608",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
       "unsolved_bottlenecks": [
         "Warp-specialized asynchronous kernels are tightly tied to specific hardware generations and break easily on new microarchitectures.",
         "Low-precision FP8 attention still risks accuracy loss on long-context outliers without block-wise scaling."
@@ -9426,7 +9695,16 @@
             "repo://inference-north-star"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from open kernel code into default NVIDIA graphics chip software and Inference North Star serving stacks in 2025.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed via NVIDIA CUDA/NCCL Hopper kernel adoption across PyTorch, vLLM, SGLang, and Inference North Star."
+      },
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d19-04",
@@ -9436,7 +9714,7 @@
       "arxiv_id": "1910.02054",
       "pmcid": null,
       "source_url": "https://doi.org/10.1109/SC41405.2020.00024",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
       "unsolved_bottlenecks": [
         "All-gather and reduce-scatter collectives still saturate cluster fabric bandwidth when parameter sharding crosses rack switches.",
         "Dynamic communication overlap tuning remains fragile across heterogeneous network topologies."
@@ -9512,7 +9790,16 @@
             "repo://llm-training-inference"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from an open training library into standard cloud and LLM Training & Inference production training stacks.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed via ubiquitous Microsoft DeepSpeed ZeRO, PyTorch FSDP, and LLM Training & Inference production training."
+      },
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d19-05",
@@ -9595,7 +9882,9 @@
             "repo://llm-training-inference"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d19-06",
@@ -9678,7 +9967,9 @@
             "repo://inferlens-bench"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d20-01",
@@ -9765,7 +10056,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d20-02",
@@ -9852,7 +10145,9 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d20-03",
@@ -9938,7 +10233,9 @@
             "repo://agentic-enterprise-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022
     },
     {
       "paper_id": "lit-d20-04",
@@ -9948,7 +10245,7 @@
       "arxiv_id": "2401.13138",
       "pmcid": null,
       "source_url": "https://doi.org/10.1145/3630106.3658948",
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
       "unsolved_bottlenecks": [
         "Cryptographic agent-identity and action-attribution standards remain fragmented across model and tool providers.",
         "Logging rich agent trajectories for compliance must avoid exposing sensitive customer secrets."
@@ -10020,7 +10317,16 @@
             "repo://verifiable-rules-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open agent monitoring code into commercial enterprise governance products at CalypsoAI and Verifiable Rules Platform.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via CalypsoAI / F5 2025-2026 enterprise AI governance deployments and Verifiable Rules Platform."
+      },
+      "commercialization_year": 2025
     },
     {
       "paper_id": "lit-d20-05",
@@ -10102,7 +10408,9 @@
             "repo://verifiable-rules-platform"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024
     },
     {
       "paper_id": "lit-d20-06",
@@ -10189,7 +10497,9 @@
             "repo://ai-platform-mesh"
           ]
         }
-      }
+      },
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025
     }
   ]
 }

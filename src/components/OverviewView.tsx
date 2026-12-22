@@ -1,7 +1,20 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
-import { atlasState, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, dossiers, literature, patents, roleMatrix, startupUniverse, synthesis } from '../data';
+import {
+  atlasState,
+  atsDeltas,
+  crosswalk,
+  DOMAIN_ORDER,
+  DOMAIN_SPECS,
+  dossiers,
+  flagshipTelemetry,
+  literature,
+  patents,
+  roleMatrix,
+  startupUniverse,
+  synthesis,
+} from '../data';
 import type { DomainId } from '../types';
 
 interface OverviewViewProps {
@@ -19,6 +32,22 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const domainCount = crosswalk.domains?.length ?? 20;
   const startupCount = startupUniverse.counts?.total_startups ?? atlasState.metrics.startup_universe_count;
   const oppCount = synthesis.opportunities?.length ?? atlasState.metrics.synthesis_opportunities_count;
+  const flagshipRepoCount = flagshipTelemetry.totals.flagship_repos_count;
+  const ecosystemRepoCount = flagshipTelemetry.totals.ecosystem_repos_count;
+
+  const dossiersPerDomain = useMemo(() => {
+    const counts = new Map<DomainId, number>();
+    for (const d of dossiers.dossiers) {
+      counts.set(d.domain_id, (counts.get(d.domain_id) ?? 0) + 1);
+    }
+    return counts;
+  }, []);
+
+  const perDomainDossierCount = Math.round(dossierCount / Math.max(1, domainCount));
+  const netDeltaLabel =
+    atsDeltas.poll_summary.net_delta >= 0
+      ? `+${atsDeltas.poll_summary.net_delta.toLocaleString()}`
+      : atsDeltas.poll_summary.net_delta.toLocaleString();
 
   return (
     <section aria-labelledby="overview-heading">
@@ -26,8 +55,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div>
           <p className="hero-kicker" data-testid="overview-kicker">
             {techMode
-              ? `WAVE 1–4 CORPUS · R1–R5 · 3,341 POSTINGS / 389 COMPANIES / ${domainCount} DOMAINS / ${startupCount} STARTUPS`
-              : 'WHAT THIS ATLAS DOES, AND WHAT IS VERIFIED'}
+              ? `WAVE 1–5 CORPUS · R1–R6 · 3,341 POSTINGS / 389 COMPANIES / ${domainCount} DOMAINS / ${startupCount} STARTUPS / ${flagshipRepoCount} RECEIPTS`
+              : 'WHAT THIS ATLAS DOES, AND WHAT IS VERIFIED LIVE'}
           </p>
           <h1
             id="overview-heading"
@@ -36,7 +65,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           >
             {techMode ? (
               <>
-                Twenty-domain AI market intelligence across <em>jobs, {roleMatrix.job_families.length}×{domainCount} matrix, {startupCount} startups, patents, and papers</em>
+                Twenty-domain AI market intelligence across <em>jobs, live ATS delta, {startupCount} startups, {patentCount} patents, and {flagshipRepoCount} flagship receipts</em>
               </>
             ) : (
               <>
@@ -49,17 +78,19 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {techMode ? (
               <>
                 <p>
-                  Wave 1–4 reconcile {crosswalk.totals.unique_postings.toLocaleString()} unique job
-                  postings across {crosswalk.totals.unique_companies} companies,{' '}
+                  Wave 1–5 reconcile {crosswalk.totals.unique_postings.toLocaleString()} baseline
+                  job postings across {crosswalk.totals.unique_companies} companies,{' '}
                   {crosswalk.totals.controlled_themes} controlled themes (T01–T15),{' '}
                   {roleMatrix.job_families.length} job families, and{' '}
                   {crosswalk.totals.portfolio_packages} portfolio packages into domains D1–D20.
                 </p>
                 <p>
-                  Every domain binds {dossierCount} 7-Q dossiers, {startupCount} indexed startups
-                  ({startupUniverse.counts.tier_a_count} Tier-A + {startupUniverse.counts.tier_b_count} Tier-B),{' '}
-                  {patentCount} patent and negative-evidence records, {paperCount} verified anchor
-                  papers, and {oppCount} ranked white-space pockets.
+                  Wave 5 adds live ATS polling ({atsDeltas.poll_summary.boards_succeeded}/
+                  {atsDeltas.poll_summary.boards_attempted} boards, {netDeltaLabel} net),{' '}
+                  {dossierCount} 7-Q dossiers ({startupUniverse.counts.tier_a_count} Tier-A +{' '}
+                  {startupUniverse.counts.tier_b_count} Tier-B = {startupCount}), {patentCount} patent
+                  records, {paperCount} papers with citation velocity, and {flagshipRepoCount}{' '}
+                  verified flagship receipts across {oppCount} white-space pockets.
                 </p>
               </>
             ) : (
@@ -69,12 +100,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   patent, and publish.
                 </p>
                 <p>
-                  Every claim shows its evidence source, and blank patent searches are recorded
-                  openly instead of hidden.
+                  Wave 5 adds live job-board checks, patent re-checks, paper citation speeds,{' '}
+                  {dossierCount} startup profiles, and {flagshipRepoCount} verified tool receipts.
                 </p>
                 <p>
-                  You can switch between everyday words and specialist codes at any time from the
-                  top bar.
+                  Every claim shows its evidence source, and blank patent searches are recorded
+                  openly instead of hidden.
                 </p>
               </>
             )}
@@ -91,22 +122,22 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </button>
             <StatusTag kind="public">
               {techMode
-                ? `${crosswalk.totals.unique_postings} POSTINGS · SHA-256 VERIFIED`
-                : 'Public evidence · Sources checked'}
+                ? `${crosswalk.totals.unique_postings} BASELINE · ${atsDeltas.poll_summary.live_postings_observed.toLocaleString()} LIVE ATS`
+                : 'Public evidence · Live checks verified'}
             </StatusTag>
           </div>
         </div>
 
-        <div className="plate" aria-label="Twenty Wave 1 to Wave 4 domain readiness">
+        <div className="plate" aria-label="Twenty Wave 1 to Wave 5 domain readiness">
           <div className="plate__head">
             <div>
               <h2 className="plate__title">
-                {techMode ? 'Wave 1–4 Domain Coverage (D1–D20)' : 'Twenty AI Areas Covered'}
+                {techMode ? 'Wave 1–5 Domain Coverage (D1–D20)' : 'Twenty AI Areas Covered'}
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'All 20 domains (D1–D6 W1, D7–D11 W2, D12–D15 W3, D16–D20 W4) are disjointly reconciled.'
-                  : 'Click any area to inspect its diagram, startups, and product fit.'}
+                  ? `All 20 domains carry ${perDomainDossierCount} dossiers each (${dossierCount} total) and live ATS + flagship receipts.`
+                  : 'Click any area to inspect its diagram, startups, and verified tool receipts.'}
               </p>
             </div>
           </div>
@@ -115,6 +146,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {DOMAIN_ORDER.map((domainId) => {
               const domain = crosswalk.domains.find((d) => d.domain_id === domainId);
               const spec = DOMAIN_SPECS[domainId];
+              const domDossierCount = dossiersPerDomain.get(domainId) ?? 0;
               return (
                 <button
                   key={domainId}
@@ -133,8 +165,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   </div>
                   <p className="domain-tile__desc">
                     {techMode
-                      ? `${spec.wave} · ${domain?.primary_theme_ids.join(', ') ?? ''} · ${domain?.unique_companies_count ?? 0} cos`
-                      : `${domain?.unique_companies_count ?? 0} companies hiring · 6 startups`}
+                      ? `${spec.wave} · ${domain?.primary_theme_ids.join(', ') ?? ''} · ${domDossierCount} dossiers`
+                      : `${domain?.unique_companies_count ?? 0} companies hiring · ${domDossierCount} startups`}
                   </p>
                 </button>
               );
@@ -146,15 +178,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       <div className="kpi-strip" aria-label="Corpus accounting totals">
         <div className="kpi-card">
           <span className="kpi-card__label">
-            {techMode ? 'EXPANSION.SQLITE POSTINGS' : 'Job Postings Checked'}
+            {techMode ? 'BASELINE / LIVE ATS POSTINGS' : 'Job Postings Checked'}
           </span>
           <span className="kpi-card__val">
             {crosswalk.totals.unique_postings.toLocaleString()}
           </span>
           <span className="kpi-card__sub">
             {techMode
-              ? `${crosswalk.totals.unique_companies} unique companies · 15 themes`
-              : `Across ${crosswalk.totals.unique_companies} companies`}
+              ? `${atsDeltas.poll_summary.live_postings_observed.toLocaleString()} live (${netDeltaLabel} net · ${atsDeltas.poll_summary.boards_succeeded}/${atsDeltas.poll_summary.boards_attempted} boards)`
+              : `${atsDeltas.poll_summary.live_postings_observed.toLocaleString()} live openings seen (${netDeltaLabel} net)`}
           </span>
         </div>
         <div className="kpi-card">
@@ -163,7 +195,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </span>
           <span className="kpi-card__val">{dossierCount}</span>
           <span className="kpi-card__sub">
-            {techMode ? `6 entities × ${domainCount} domains · ${startupCount} directory` : `Six profiles in each of ${domainCount} areas`}
+            {techMode
+              ? `${perDomainDossierCount} entities × ${domainCount} domains · ${startupCount} directory`
+              : `${perDomainDossierCount} profiles in each of ${domainCount} areas`}
           </span>
         </div>
         <div className="kpi-card">
@@ -179,13 +213,43 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
         <div className="kpi-card">
           <span className="kpi-card__label">
-            {techMode ? 'ANCHOR PAPERS (R4)' : 'Research Papers'}
+            {techMode ? 'FLAGSHIP RECEIPTS & PAPERS' : 'Verified Tools & Papers'}
           </span>
-          <span className="kpi-card__val">{paperCount}</span>
+          <span className="kpi-card__val">
+            {flagshipRepoCount} / {paperCount}
+          </span>
           <span className="kpi-card__sub">
-            {techMode ? 'OpenAlex / arXiv / EPMC · 7-Q lens' : 'Linked to jobs and patent gaps'}
+            {techMode
+              ? `${flagshipRepoCount} flagship + ${ecosystemRepoCount} hub SHAs · ${flagshipTelemetry.totals.total_ci_workflows} CI`
+              : `${flagshipRepoCount} tool receipts · ${paperCount} research papers`}
           </span>
         </div>
+      </div>
+
+      {/* Wave 5 Live Telemetry & ATS Delta Summary */}
+      <div className="plate plate--sand wipe-section" data-testid="overview-wave5-telemetry">
+        <div className="plate__head">
+          <div>
+            <h2 className="plate__title">
+              {techMode
+                ? 'Wave 5 Live Telemetry · ATS Delta & Sibling Flagship Receipts'
+                : 'What Wave 5 Checked Live'}
+            </h2>
+            <p className="plate__sub">
+              {techMode
+                ? atsDeltas.summary_technical
+                : atsDeltas.summary_plain}
+            </p>
+          </div>
+          <StatusTag kind="public">
+            {techMode
+              ? `${flagshipTelemetry.totals.repos_with_verified_artifact}/${flagshipTelemetry.totals.total_repos_count} ARTIFACT SHA-256`
+              : `${flagshipRepoCount} tool receipts checked`}
+          </StatusTag>
+        </div>
+        <p className="muted-note">
+          {techMode ? flagshipTelemetry.summary_technical : flagshipTelemetry.summary_plain}
+        </p>
       </div>
 
       <div className="double-rule double-rule--full" />
@@ -201,7 +265,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               </h2>
               <p className="plate__sub">
                 {techMode
-                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–4 atlas.'
+                  ? 'Drag the divider to compare fragmented ATS/patent silos against the FK-reconciled Wave 1–5 atlas.'
                   : 'Drag the handle to compare guesswork reports with source-checked research.'}
               </p>
             </div>
@@ -210,13 +274,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <RevealPair
             title={
               techMode
-                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–4 Corpus'
+                ? 'Comparison 1 · Unreconciled ATS exports vs. FK-locked Wave 1–5 Corpus'
                 : 'Pair 1 · Scattered market notes compared with a checked atlas'
             }
             pairName="corpus comparison"
             what={
               techMode
-                ? ['Unreconciled Silos', 'Wave 1–4 Corpus']
+                ? ['Unreconciled Silos', 'Wave 1–5 Corpus']
                 : ['Before: Scattered Notes', 'After: Checked Atlas']
             }
             beforeTag="illustrative"
@@ -269,7 +333,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   </li>
                   <li>
                     {techMode
-                      ? 'Live Plain words <-> Technical codes toggle across R1–R5'
+                      ? 'Live Plain words <-> Technical codes toggle across R1–R6'
                       : 'Live switch between plain words and specialist codes'}
                   </li>
                 </ul>
@@ -306,8 +370,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </li>
           <li>
             {techMode
-              ? 'Longitudinal snapshot deltas across Wave 1–4 reflect fixed-archive partition splits rather than monthly live hiring series.'
-              : 'Wave comparisons show how our fixed job archive was grouped across waves, not live monthly hiring growth.'}
+              ? 'Longitudinal snapshot deltas across Wave 1–5 pair the fixed 3,341-posting partition with live ATS polling from 343 reachable boards.'
+              : 'Wave comparisons show how our fixed archive grew across five waves alongside live job-board checks on reachable public boards.'}
           </li>
         </ul>
       </div>

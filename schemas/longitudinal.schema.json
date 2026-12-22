@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-market-intelligence-atlas.local/schemas/longitudinal.schema.json",
-  "title": "Wave 1 to Wave 4 Longitudinal Deltas and Compute Supply Chain Ledger",
+  "title": "Wave 1 to Wave 5 Longitudinal Deltas and Compute Supply Chain Ledger",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -28,22 +28,22 @@
     },
     "waveId": {
       "type": "string",
-      "enum": ["wave-1", "wave-2", "wave-3", "wave-4"]
+      "enum": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"]
     }
   },
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "const": "wave-4" },
-    "hook_id": { "type": "string", "const": "w4-compute-supply-chain-longitudinal-deltas" },
+    "wave": { "type": "string", "const": "wave-5" },
+    "hook_id": { "type": "string", "const": "w5-flagship-ci-benchmarks" },
     "sqlite_sha256": {
       "type": "string",
       "const": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
     },
     "snapshot_summaries": {
       "type": "array",
-      "minItems": 4,
-      "maxItems": 4,
+      "minItems": 5,
+      "maxItems": 5,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -95,22 +95,30 @@
           "postings_w2",
           "postings_w3",
           "postings_w4",
+          "postings_w5",
+          "live_ats_net_delta_w5",
+          "live_ats_churn_pct_w5",
           "posting_delta_w1_w2",
           "posting_delta_w2_w3",
           "posting_delta_w3_w4",
+          "dossiers_w5",
           "verified_patents_w2",
           "verified_patents_w3",
           "verified_patents_w4",
+          "verified_patents_w5",
           "patent_delta_w2_w3",
           "patent_delta_w3_w4",
           "negative_evidence_w2",
           "negative_evidence_w3",
           "negative_evidence_w4",
+          "negative_evidence_w5",
           "composite_score_w2",
           "composite_score_w3",
           "composite_score_w4",
+          "composite_score_w5",
           "score_delta_w2_w3",
           "score_delta_w3_w4",
+          "score_delta_w4_w5",
           "delta_note_plain",
           "delta_note_technical"
         ],
@@ -123,22 +131,30 @@
           "postings_w2": { "type": "integer", "minimum": 0 },
           "postings_w3": { "type": "integer", "minimum": 0 },
           "postings_w4": { "type": "integer", "minimum": 0 },
+          "postings_w5": { "type": "integer", "minimum": 0 },
+          "live_ats_net_delta_w5": { "type": "integer" },
+          "live_ats_churn_pct_w5": { "type": "number", "minimum": 0 },
           "posting_delta_w1_w2": { "type": "integer" },
           "posting_delta_w2_w3": { "type": "integer" },
           "posting_delta_w3_w4": { "type": "integer" },
+          "dossiers_w5": { "type": "integer", "minimum": 0 },
           "verified_patents_w2": { "type": "integer", "minimum": 0 },
           "verified_patents_w3": { "type": "integer", "minimum": 0 },
           "verified_patents_w4": { "type": "integer", "minimum": 0 },
+          "verified_patents_w5": { "type": "integer", "minimum": 0 },
           "patent_delta_w2_w3": { "type": "integer" },
           "patent_delta_w3_w4": { "type": "integer" },
           "negative_evidence_w2": { "type": "integer", "minimum": 0 },
           "negative_evidence_w3": { "type": "integer", "minimum": 0 },
           "negative_evidence_w4": { "type": "integer", "minimum": 0 },
+          "negative_evidence_w5": { "type": "integer", "minimum": 0 },
           "composite_score_w2": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "composite_score_w3": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "composite_score_w4": { "type": "number", "minimum": 0, "maximum": 100 },
+          "composite_score_w5": { "type": "number", "minimum": 0, "maximum": 100 },
           "score_delta_w2_w3": { "type": ["number", "null"] },
           "score_delta_w3_w4": { "type": ["number", "null"] },
+          "score_delta_w4_w5": { "type": "number" },
           "delta_note_plain": { "type": "string", "minLength": 1 },
           "delta_note_technical": { "type": "string", "minLength": 1 }
         }
@@ -159,13 +175,17 @@
           "rank_w2",
           "rank_w3",
           "rank_w4",
+          "rank_w5",
           "rank_delta_w2_w3",
           "rank_delta_w3_w4",
+          "rank_delta_w4_w5",
           "score_w2",
           "score_w3",
           "score_w4",
+          "score_w5",
           "score_delta_w2_w3",
-          "score_delta_w3_w4"
+          "score_delta_w3_w4",
+          "score_delta_w4_w5"
         ],
         "properties": {
           "opportunity_id": { "type": "string", "pattern": "^ws-d(?:[1-9]|1[0-9]|20)-[0-9]{2}$" },
@@ -176,13 +196,17 @@
           "rank_w2": { "type": ["integer", "null"], "minimum": 1 },
           "rank_w3": { "type": ["integer", "null"], "minimum": 1 },
           "rank_w4": { "type": "integer", "minimum": 1 },
+          "rank_w5": { "type": "integer", "minimum": 1 },
           "rank_delta_w2_w3": { "type": ["integer", "null"] },
           "rank_delta_w3_w4": { "type": ["integer", "null"] },
+          "rank_delta_w4_w5": { "type": "integer" },
           "score_w2": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "score_w3": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "score_w4": { "type": "number", "minimum": 0, "maximum": 100 },
+          "score_w5": { "type": "number", "minimum": 0, "maximum": 100 },
           "score_delta_w2_w3": { "type": ["number", "null"] },
-          "score_delta_w3_w4": { "type": ["number", "null"] }
+          "score_delta_w3_w4": { "type": ["number", "null"] },
+          "score_delta_w4_w5": { "type": "number" }
         }
       }
     },

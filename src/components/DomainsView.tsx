@@ -1,6 +1,18 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, domainsCatalog, dossiers, literature, patents } from '../data';
+import {
+  atsDeltas,
+  crosswalk,
+  DOMAIN_ORDER,
+  DOMAIN_SPECS,
+  domainsCatalog,
+  dossiers,
+  flagshipTelemetry,
+  literature,
+  patents,
+  shortHash,
+  synthesis,
+} from '../data';
 import type { DomainId } from '../types';
 
 interface DomainsViewProps {
@@ -54,6 +66,12 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
   const verifiedPatents = domainPatents.filter((p) => p.status === 'verified_filing').length;
   const negativePatents = domainPatents.filter((p) => p.status === 'negative_evidence').length;
   const domainPapers = literature.papers.filter((p) => p.domain_id === selectedDomain);
+  const domainSynthesis = synthesis.domain_scores.find((d) => d.domain_id === selectedDomain);
+  const domainAtsDelta = atsDeltas.domain_deltas.find((d) => d.domain_id === selectedDomain);
+  const domainFlagshipRepos = flagshipTelemetry.flagship_repos.filter((repo) =>
+    domainCatalogEntry.flagship_repos.includes(repo.repo_slug as never) ||
+    repo.mapped_domains.includes(selectedDomain)
+  );
 
   const renderChamberRow = (
     rowDomains: DomainId[],
@@ -197,7 +215,7 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? 'ARCHITECTURAL CUTAWAY · D1–D20 WAVE 1–4 FLAGSHIP PRODUCT MAP'
+              ? 'ARCHITECTURAL CUTAWAY · D1–D20 WAVE 1–5 FLAGSHIP TELEMETRY & RECEIPTS'
               : 'EXPLORE ALL TWENTY AI AREAS'}
           </p>
           <h1 id="domains-heading" className="hero-title">
@@ -463,15 +481,26 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           <div className="card-stack">
             <div className="ledger-card state-verified">
               <div className="meta-row">
-                <strong>{techMode ? 'R1 Job Demand' : 'Hiring Demand'}</strong>
+                <strong>{techMode ? 'R1 Job Demand & W5 Live ATS' : 'Hiring Demand & Live Shift'}</strong>
                 <span>
-                  {domainData.primary_postings_count} primary postings ·{' '}
+                  {domainData.primary_postings_count} baseline ·{' '}
                   {domainData.unique_companies_count} companies
+                  {domainAtsDelta
+                    ? ` · ${domainAtsDelta.live_postings_observed.toLocaleString()} live (${
+                        domainAtsDelta.net_delta >= 0
+                          ? `+${domainAtsDelta.net_delta}`
+                          : domainAtsDelta.net_delta
+                      } net)`
+                    : ''}
                 </span>
               </div>
               <p className="muted-note">
                 {techMode
-                  ? `Integration hook: ${spec.integrationHook}`
+                  ? `Integration hook: ${spec.integrationHook}${
+                      domainAtsDelta
+                        ? ` · churn ${domainAtsDelta.churn_rate_pct.toFixed(1)}% (${domainAtsDelta.polled_ok_baseline_postings} polled / ${domainAtsDelta.custom_portal_postings} custom portal)`
+                        : ''
+                    }`
                   : `Role clusters tracked: ${domainData.under_explored_role_clusters.length} groups`}
               </p>
             </div>
@@ -489,6 +518,38 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
                   ? `startups-landscape themes: ${domainData.startups_landscape_themes.join(', ')}`
                   : `Startups covered: ${domainDossiers.map((d) => d.name).join(', ')}`}
               </p>
+            </div>
+
+            <div className="ledger-card state-verified" data-testid="domain-flagship-receipts">
+              <div className="meta-row">
+                <strong>
+                  {techMode ? 'R5 Verified Flagship Telemetry Receipts' : 'Verified Software Tool Receipts'}
+                </strong>
+                <span className="code-pill">
+                  {techMode
+                    ? `readiness ${domainSynthesis?.sub_scores.flagship_readiness_score.toFixed(1) ?? '—'}/100 · ${(domainSynthesis?.flagship_receipts ?? []).length} receipts`
+                    : `${domainFlagshipRepos.length} linked tools checked`}
+                </span>
+              </div>
+              <div className="card-stack">
+                {domainFlagshipRepos.map((repo) => (
+                  <div key={repo.repo_slug} className="drawer-section">
+                    <div className="meta-row">
+                      <strong>{repo.repo_slug}</strong>
+                      <span className="code-pill">
+                        {techMode
+                          ? `HEAD:${shortHash(repo.git_head_sha)} · SHA256:${shortHash(repo.artifact_sha256)}`
+                          : `Code stamp ${shortHash(repo.git_head_sha)} · File ${shortHash(repo.artifact_sha256)}`}
+                      </span>
+                    </div>
+                    <p className="muted-note">
+                      {techMode
+                        ? `${repo.receipt_kind} · ${repo.artifact_path} · ${repo.ci_workflow_count} CI workflows · ${repo.verified_capabilities[0] ?? ''}`
+                        : `${repo.ci_workflow_count} automated test workflows · ${repo.verified_capabilities[0] ?? ''}`}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

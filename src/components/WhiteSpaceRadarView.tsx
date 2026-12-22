@@ -1,8 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
-import { DOMAIN_ORDER, DOMAIN_SPECS, literature, synthesis, toStatusTagKind } from '../data';
-import type { DomainId, SynthesisDomainScore, SynthesisOpportunity, SynthesisSubScores } from '../types';
+import {
+  DOMAIN_ORDER,
+  DOMAIN_SPECS,
+  flagshipTelemetry,
+  literature,
+  shortHash,
+  synthesis,
+  toStatusTagKind,
+} from '../data';
+import type {
+  DomainId,
+  RepoTelemetryEntry,
+  SynthesisDomainScore,
+  SynthesisOpportunity,
+  SynthesisSubScores,
+} from '../types';
 
 export type RadarSortKey = 'composite' | 'hiring' | 'patent_gap' | 'literature';
 export type WaveFilter = 'ALL' | 'wave-1' | 'wave-2' | 'wave-3' | 'wave-4';
@@ -67,6 +81,14 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
 }) => {
   const [waveFilter, setWaveFilter] = useState<WaveFilter>('ALL');
   const [sortBy, setSortBy] = useState<RadarSortKey>('composite');
+
+  const repoTelemetryMap = useMemo(() => {
+    const map = new Map<string, RepoTelemetryEntry>();
+    for (const r of flagshipTelemetry.flagship_repos) {
+      map.set(r.repo_slug, r);
+    }
+    return map;
+  }, []);
 
   const sortedDomainScores = useMemo<SynthesisDomainScore[]>(() => {
     const filtered = synthesis.domain_scores.filter((d) => {
@@ -183,7 +205,9 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
             {Math.round(synthesis.rubric.weights.flagship_readiness_score * 100)}%
           </span>
           <span className="kpi-card__sub">
-            {techMode ? 'dossiers.json Q7 hook + package count' : 'Ready software hooks & packages'}
+            {techMode
+              ? `${flagshipTelemetry.totals.flagship_repos_count} sibling receipts + Q7 hooks`
+              : `${flagshipTelemetry.totals.flagship_repos_count} verified tool receipts & hooks`}
           </span>
         </div>
       </div>
@@ -317,8 +341,8 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           }
           subtitle={
             techMode
-              ? 'Deterministic 0–100 sub-scores joined across crosswalk.json, patents.json, literature.json, and dossiers.json.'
-              : 'Higher scores mark areas where hiring demand, open patent space, and unsolved research overlap.'
+              ? 'Deterministic 0–100 sub-scores joined across crosswalk.json, patents.json, literature.json, dossiers.json, and flagship_telemetry.json.'
+              : 'Higher scores mark areas where hiring demand, open patent space, research gaps, and verified tools overlap.'
           }
           status="reading"
           max={100}
@@ -327,7 +351,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           axisTitle={getSortLabel(sortBy, techMode)}
           source={
             techMode
-              ? 'data/synthesis.json (Wave 1–4, D1–D20)'
+              ? 'data/synthesis.json + flagship_telemetry.json (Wave 1–5, D1–D20)'
               : 'Cross-Wave White-Space Synthesis (D1–D20)'
           }
           bars={sortedDomainScores.map((d) => ({
@@ -383,6 +407,8 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
 
           {filteredOpportunities.map((opp, idx) => {
             const activeScore = getScoreBySortKey(opp, sortBy);
+            const telemetry = repoTelemetryMap.get(opp.flagship_repo);
+            const receipt = opp.flagship_receipt;
             return (
               <article
                 key={opp.opportunity_id}
@@ -495,6 +521,19 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
                   {techMode
                     ? `flagship_repo=${opp.flagship_repo} · hook=${opp.concrete_hook}`
                     : `Tool connection (${opp.flagship_repo}): ${opp.concrete_hook}`}
+                </div>
+
+                <div className="drawer-section" data-testid={`synthesis-receipt-${opp.opportunity_id}`}>
+                  <h4>
+                    {techMode
+                      ? `Flagship Telemetry Receipt · ${receipt.repo_slug} (Readiness ${opp.sub_scores.flagship_readiness_score.toFixed(1)}/100)`
+                      : `Verified Sibling Tool Receipt (${receipt.repo_slug})`}
+                  </h4>
+                  <p>
+                    {techMode
+                      ? `HEAD=${shortHash(receipt.git_head_sha)} · artifact=${receipt.artifact_path} (${shortHash(receipt.artifact_sha256)}) · ${receipt.ci_workflow_count} CI workflows${telemetry ? ` · ${telemetry.receipt_kind}` : ''}`
+                      : `Code version ${shortHash(receipt.git_head_sha)} · Receipt file ${receipt.artifact_path} (${shortHash(receipt.artifact_sha256)}) · ${receipt.ci_workflow_count} automated test workflows`}
+                  </p>
                 </div>
 
                 <div className="meta-row">

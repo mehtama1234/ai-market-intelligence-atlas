@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T04:15:00Z",
-  "wave": "wave-4",
+  "generated_at": "2026-12-22T07:28:55Z",
+  "wave": "wave-5",
   "entries": [
     {
       "entry_id": "pat-d1-hiddenlayer",
@@ -34,17 +34,19 @@
       "queries_run": [
         "site:patents.google.com \"Chainguard\" OR \"Wiz, Inc.\" patent",
         "\"Chainguard, Inc.\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"Chainguard\""
+        "site:patents.justia.com/assignee \"Chainguard\"",
+        "USPTO: \"Chainguard\".as. OR \"Chainguard, Inc.\".as.",
+        "EPO: vcard:fn text:query 'Chainguard'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Public registry searches found zero software supply-chain patents assigned to Chainguard, Inc. Unrelated bicycle chain-guard and chemical results were excluded.",
-      "white_space_gap": "Open freedom to patent cryptographic model-weight provenance coupled with runtime AI firewall admission gates."
+      "white_space_gap": "Open freedom to patent cryptographic model-weight provenance coupled with runtime AI firewall admission gates.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d1-wiz",
@@ -77,18 +79,19 @@
       "queries_run": [
         "site:patents.google.com \"Lakera\" OR \"Akto\" OR \"Zama\" patent",
         "\"Lakera\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"Lakera\""
+        "site:patents.justia.com/assignee \"Lakera\"",
+        "USPTO: \"Lakera\".as. OR \"Lakera AI\".as.",
+        "EPO: vcard:fn text:query 'Lakera'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No published patent grants or applications appear under Lakera or its Swiss and United States corporate entities. Guardrail classifiers are held as proprietary weights and software.",
-      "white_space_gap": "High freedom to operate for deterministic decoding proxies, reversible PII vaults, and cryptographic tool-call audit trails."
+      "white_space_gap": "High freedom to operate for deterministic decoding proxies, reversible PII vaults, and cryptographic tool-call audit trails.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d1-akto",
@@ -102,18 +105,19 @@
       "queries_run": [
         "site:patents.google.com \"Lakera\" OR \"Akto\" OR \"Zama\" patent",
         "\"Akto\" patents USPTO WIPO EPO assignee search",
-        "\"Akto\" \"Akto.io\" \"Akto Security\" patent US2024 OR US2025 OR US2026 OR WO assignee"
+        "\"Akto\" \"Akto.io\" \"Akto Security\" patent US2024 OR US2025 OR US2026 OR WO assignee",
+        "USPTO: \"Akto\".as. OR \"Akto Security\".as.",
+        "EPO: vcard:fn text:query 'Akto'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No patents assigned to Akto or Akto Security appear in public registries through 2026. Matches for tent gear and reagents were unrelated.",
-      "white_space_gap": "Open room for schema-validated MCP tool capability enforcement combined with automated API red-teaming replay."
+      "white_space_gap": "Open room for schema-validated MCP tool capability enforcement combined with automated API red-teaming replay.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d1-zama",
@@ -146,17 +150,19 @@
       "queries_run": [
         "site:patents.google.com \"Pinecone\" vector database patent",
         "\"Pinecone Systems\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"Pinecone Systems\""
+        "site:patents.justia.com/assignee \"Pinecone Systems\"",
+        "USPTO: \"Pinecone Systems\".as. OR \"Pinecone\".as.",
+        "EPO: vcard:fn text:query 'Pinecone Systems'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No granted patents or published applications are assigned to Pinecone Systems, Inc. Other firms only cite Pinecone as a commercial vector store.",
-      "white_space_gap": "Open space to patent sub-span citation offset verification and strict abstention thresholds over managed vector indexes."
+      "white_space_gap": "Open space to patent sub-span citation offset verification and strict abstention thresholds over managed vector indexes.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d2-weaviate",
@@ -170,18 +176,19 @@
       "queries_run": [
         "site:patents.google.com \"Weaviate\" OR \"LlamaIndex\" OR \"MotherDuck\" patent",
         "\"Weaviate\" OR \"SeMI Technologies\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"Weaviate\""
+        "site:patents.justia.com/assignee \"Weaviate\"",
+        "USPTO: \"Weaviate\".as. OR \"SeMI Technologies\".as.",
+        "EPO: vcard:fn text:query 'Weaviate'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patent filings appear under Weaviate B.V. or SeMI Technologies B.V. Core hybrid search engine is released under open-source licensing.",
-      "white_space_gap": "Unpatented opportunity in cryptographic chunk offset proofs and cross-feature reranking with verified abstention."
+      "white_space_gap": "Unpatented opportunity in cryptographic chunk offset proofs and cross-feature reranking with verified abstention.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d2-llamaindex",
@@ -195,17 +202,19 @@
       "queries_run": [
         "site:patents.google.com \"Weaviate\" OR \"LlamaIndex\" OR \"MotherDuck\" patent",
         "\"LlamaIndex\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"LlamaIndex\""
+        "site:patents.justia.com/assignee \"LlamaIndex\"",
+        "USPTO: \"LlamaIndex\".as. OR \"RunLlama\".as.",
+        "EPO: vcard:fn text:query 'LlamaIndex'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No patents are assigned to LlamaIndex, Inc. External filings cite LlamaIndex only as an open-source orchestration library.",
-      "white_space_gap": "Open freedom to patent heading-aware byte-offset chunking with deterministic SHA-256 provenance verification."
+      "white_space_gap": "Open freedom to patent heading-aware byte-offset chunking with deterministic SHA-256 provenance verification.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d2-motherduck",
@@ -219,17 +228,19 @@
       "queries_run": [
         "site:patents.google.com \"Weaviate\" OR \"LlamaIndex\" OR \"MotherDuck\" patent",
         "\"MotherDuck\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"MotherDuck\""
+        "site:patents.justia.com/assignee \"MotherDuck\"",
+        "USPTO: \"MotherDuck\".as.",
+        "EPO: vcard:fn text:query 'MotherDuck'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Public databases show zero patents assigned to MotherDuck, Inc. Serverless DuckDB execution relies on open-source core and trade secrets.",
-      "white_space_gap": "Clear space for hybrid analytical SQL plus FTS5/vector citation-verified retrieval pipelines."
+      "white_space_gap": "Clear space for hybrid analytical SQL plus FTS5/vector citation-verified retrieval pipelines.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d2-hebbia",
@@ -262,18 +273,19 @@
       "queries_run": [
         "site:patents.google.com \"Hebbia\" OR \"Atlan\" patent",
         "\"Atlan Pte\" patents USPTO WIPO EPO assignee search",
-        "site:patents.justia.com/assignee \"Atlan\""
+        "site:patents.justia.com/assignee \"Atlan\"",
+        "USPTO: \"Atlan\".as.",
+        "EPO: vcard:fn text:query 'Atlan'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents belong to data catalog firm Atlan Pte. Ltd. Earlier drone matches belong to an unrelated entity named Atlan Space.",
-      "white_space_gap": "Open opportunity to connect column-level ACL metadata lineage directly to RAG retrieval filtering and citation checks."
+      "white_space_gap": "Open opportunity to connect column-level ACL metadata lineage directly to RAG retrieval filtering and citation checks.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d3-tenstorrent",
@@ -419,16 +431,19 @@
       "source_url": null,
       "queries_run": [
         "\"LangChain\" patents assigned \"LangChain\" site:patents.justia.com OR site:patents.google.com/patent",
-        "site:patents.justia.com/assignee \"LangChain\""
+        "site:patents.justia.com/assignee \"LangChain\"",
+        "USPTO: \"LangChain\".as.",
+        "EPO: vcard:fn text:query 'LangChain'"
       ],
       "sources_checked": [
         "USPTO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No utility patents are assigned to LangChain, Inc. Core orchestration is open source while tracing tools rely on trade secrets.",
-      "white_space_gap": "Open freedom to patent trace-to-DPO preference-pair mining coupled with automated holdout contamination gates."
+      "white_space_gap": "Open freedom to patent trace-to-DPO preference-pair mining coupled with automated holdout contamination gates.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d4-poolside",
@@ -441,17 +456,19 @@
       "source_url": null,
       "queries_run": [
         "\"Poolside\" \"Poolside AI\" patents assigned site:patents.justia.com OR site:patents.google.com/patent",
-        "\"Poolside\" \"Poolside AI\" patent US2024 OR US2025 OR US2026 OR WO assignee"
+        "\"Poolside\" \"Poolside AI\" patent US2024 OR US2025 OR US2026 OR WO assignee",
+        "USPTO: \"Poolside AI\".as. OR \"Poolside\".as.",
+        "EPO: vcard:fn text:query 'Poolside AI'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No published patents appear under Poolside AI or Poolside, Inc. Reinforcement learning code execution sandboxes are guarded as trade secrets.",
-      "white_space_gap": "Clear space for deterministic compiler-feedback RL preference-pair auditing and hash-chained ablation tracking."
+      "white_space_gap": "Clear space for deterministic compiler-feedback RL preference-pair auditing and hash-chained ablation tracking.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d4-snorkel-ai",
@@ -503,17 +520,19 @@
       "queries_run": [
         "site:patents.google.com \"Snorkel AI\" OR \"Labelbox\" OR \"Gretel Labs\" patent",
         "\"Gretel Labs\" \"12602551\" OR \"Gretel\" synthetic data patent assigned",
-        "\"Gretel Labs\" OR \"Gretel.ai\" patent US2023 OR US2024 OR US2025 OR US2026 OR WO assignee"
+        "\"Gretel Labs\" OR \"Gretel.ai\" patent US2023 OR US2024 OR US2025 OR US2026 OR WO assignee",
+        "USPTO: \"Gretel Labs\".as. OR \"Gretel\".as.",
+        "EPO: vcard:fn text:query 'Gretel Labs'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents are assigned to Gretel Labs, Inc. through 2026. A separate IBM patent only cites a Gretel blog post as background.",
-      "white_space_gap": "Open space for synthetic-data leakage auditing and differential-privacy fidelity verification gates."
+      "white_space_gap": "Open space for synthetic-data leakage auditing and differential-privacy fidelity verification gates.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d5-abridge",
@@ -793,18 +812,19 @@
       "queries_run": [
         "site:patents.google.com \"Physical Intelligence\" patent",
         "site:patents.justia.com/assignee \"Physical Intelligence\"",
-        "\"Physical Intelligence\" assignee USPTO WIPO EPO robot foundation model"
+        "\"Physical Intelligence\" assignee USPTO WIPO EPO robot foundation model",
+        "USPTO: \"Physical Intelligence\".as.",
+        "EPO: vcard:fn text:query 'Physical Intelligence'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No published patents or applications appear under Physical Intelligence as corporate assignee. Model weights and training recipes stay private or appear in open research papers.",
-      "white_space_gap": "Open freedom to patent deterministic safety-envelope wrappers and contact-force verification gates around generalist vision-language-action policies."
+      "white_space_gap": "Open freedom to patent deterministic safety-envelope wrappers and contact-force verification gates around generalist vision-language-action policies.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d7-1x-technologies",
@@ -850,24 +870,19 @@
       "entity_name": "Skild AI",
       "entity_kind": "startup",
       "domain_id": "D7",
-      "status": "negative_evidence",
-      "patent_id": null,
-      "source_url": null,
-      "queries_run": [
-        "site:patents.google.com \"Skild AI\" patent",
-        "site:patents.justia.com/assignee \"Skild AI\"",
-        "\"Skild AI\" assignee USPTO WIPO EPO robotics"
-      ],
-      "sources_checked": [
-        "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
-      ],
-      "checked_at": "2026-12-18",
-      "findings_count": 0,
-      "notes": "Public registry searches found zero patent grants or published applications assigned to Skild AI. Foundation control policies remain proprietary software.",
-      "white_space_gap": "Clear room to patent cross-robot sim-to-real verification gauntlets and deterministic safety-envelope certification harnesses."
+      "status": "verified_filing",
+      "patent_id": "US12810463B2",
+      "jurisdiction": "USPTO",
+      "title": "System and method for robotic object detection using a convolutional neural network",
+      "assignee": "Skild-Fetch LLC",
+      "filing_or_pub_date": "2026-11-24",
+      "source_url": "https://patents.google.com/patent/US12810463B2/en",
+      "claim_mechanism_plain": "Runs robot sensor readings through a staged neural network pipeline with a networked server to spot nearby objects during mobile navigation.",
+      "claim_mechanism_technical": "Client-server mobile robot perception pipeline executing sensor data collection, transformation, convolutional neural network object detection, and output mapping (acquired Fetch portfolio under Skild-Fetch LLC; siblings US12818705B2, US12759145B2).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Covers networked mobile-robot object-detection pipelines acquired from Fetch Robotics; cross-embodiment sim-to-real perturbation gauntlets and deterministic contact-force safety envelopes operate orthogonally.",
+      "white_space_gap": "Mobile perception and fleet routing filings leave cross-robot sim-to-real verification gauntlets and deterministic safety-envelope certification harnesses open.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d8-d-matrix",
@@ -1033,17 +1048,19 @@
       "queries_run": [
         "\"Watershed Technology\" carbon accounting patent assigned USPTO OR WIPO",
         "site:patents.google.com \"Watershed Technology\" patent",
-        "site:patents.justia.com/assignee \"Watershed Technology\""
+        "site:patents.justia.com/assignee \"Watershed Technology\"",
+        "USPTO: \"Watershed Technology\".as. OR \"Watershed\".as.",
+        "EPO: vcard:fn text:query 'Watershed Technology'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No patents or published applications appear under Watershed Technology, Inc. Unrelated geosynthetics and water-drainage records were excluded.",
-      "white_space_gap": "Open freedom to patent audit-ready grid carbon intensity attribution coupled with real-time power dispatch."
+      "white_space_gap": "Open freedom to patent audit-ready grid carbon intensity attribution coupled with real-time power dispatch.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d9-phaidra",
@@ -1076,17 +1093,19 @@
       "queries_run": [
         "\"Amperon\" electricity load forecast patent assigned USPTO OR WIPO",
         "site:patents.google.com \"Amperon Holdings\" patent",
-        "site:patents.justia.com/assignee \"Amperon\""
+        "site:patents.justia.com/assignee \"Amperon\"",
+        "USPTO: \"Amperon\".as.",
+        "EPO: vcard:fn text:query 'Amperon'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents are assigned to Amperon Holdings, Inc. Older hardware records under the name Amperion belong to a separate powerline firm.",
-      "white_space_gap": "Clear room to patent probabilistic meter-to-grid load forecasting coupled directly with automated battery dispatch bounds."
+      "white_space_gap": "Clear room to patent probabilistic meter-to-grid load forecasting coupled directly with automated battery dispatch bounds.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d9-outrider",
@@ -1119,18 +1138,19 @@
       "queries_run": [
         "\"ElevenLabs\" patent number US OR WO assignee \"Eleven Labs\" OR \"ElevenLabs\"",
         "site:patents.google.com \"Eleven Labs\" OR \"ElevenLabs\" patent",
-        "site:patents.justia.com/assignee \"ElevenLabs\""
+        "site:patents.justia.com/assignee \"ElevenLabs\"",
+        "USPTO: \"ElevenLabs\".as. OR \"Eleven Labs\".as.",
+        "EPO: vcard:fn text:query 'ElevenLabs'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Public databases list zero patents or published applications assigned to Eleven Labs Inc. Acoustic synthesis models rely on trade secrets.",
-      "white_space_gap": "Open space to patent sub-300ms full-duplex interruption handling and deterministic turn-latency SLA routing."
+      "white_space_gap": "Open space to patent sub-300ms full-duplex interruption handling and deterministic turn-latency SLA routing.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d10-assemblyai",
@@ -1144,17 +1164,19 @@
       "queries_run": [
         "\"AssemblyAI\" patent number US OR WO assignee \"AssemblyAI\"",
         "site:patents.google.com \"AssemblyAI\" patent",
-        "site:patents.justia.com/assignee \"AssemblyAI\""
+        "site:patents.justia.com/assignee \"AssemblyAI\"",
+        "USPTO: \"AssemblyAI\".as. OR \"Assembly AI\".as.",
+        "EPO: vcard:fn text:query 'AssemblyAI'"
       ],
       "sources_checked": [
         "USPTO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No granted patents or published applications appear under AssemblyAI, Inc. Speech recognition and streaming endpoint models are kept as proprietary software.",
-      "white_space_gap": "High freedom to operate for cross-vendor speech-to-speech turn-latency profilers and adaptive barge-in controllers."
+      "white_space_gap": "High freedom to operate for cross-vendor speech-to-speech turn-latency profilers and adaptive barge-in controllers.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d10-hume-ai",
@@ -1357,18 +1379,19 @@
       "source_url": null,
       "queries_run": [
         "site:patents.google.com \"Evervault\" patent",
-        "\"Evervault Limited\" OR \"Evervault Inc\" patents USPTO WIPO EPO assignee"
+        "\"Evervault Limited\" OR \"Evervault Inc\" patents USPTO WIPO EPO assignee",
+        "USPTO: \"Evervault Limited\".as. OR \"Evervault, Inc.\".as.",
+        "EPO: vcard:fn text:query 'Evervault Limited'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero published patents or applications appear under Evervault Limited or Evervault Inc. Matches for EnerVault flow batteries belong to an unrelated energy company.",
-      "white_space_gap": "Open freedom to patent deterministic payment-mandate cryptographic audit trails coupled with reversible sensitive-field tokenization."
+      "white_space_gap": "Open freedom to patent deterministic payment-mandate cryptographic audit trails coupled with reversible sensitive-field tokenization.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d12-hazy",
@@ -1419,18 +1442,19 @@
       "source_url": null,
       "queries_run": [
         "\"Climate X\" patent assignee site:patents.google.com OR site:patents.justia.com",
-        "\"Climate X Ltd\" OR \"Climate X Limited\" patents USPTO WIPO EPO assignee"
+        "\"Climate X Ltd\" OR \"Climate X Limited\" patents USPTO WIPO EPO assignee",
+        "USPTO: \"Climate X\".as.",
+        "EPO: vcard:fn text:query 'Climate X'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patent filings appear under Climate X Ltd in public registries. Unrelated results for Climate Corp or heating controls belong to other firms.",
-      "white_space_gap": "Unencumbered room to patent auditable physical-risk underwriting pipelines tied to deterministic covenant stress tests."
+      "white_space_gap": "Unencumbered room to patent auditable physical-risk underwriting pipelines tied to deterministic covenant stress tests.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d12-modo-energy",
@@ -1443,18 +1467,19 @@
       "source_url": null,
       "queries_run": [
         "\"Modo Energy\" patent assignee site:patents.google.com OR site:patents.justia.com",
-        "\"Modo Energy\" patents USPTO WIPO EPO"
+        "\"Modo Energy\" patents USPTO WIPO EPO",
+        "USPTO: \"Modo Energy\".as.",
+        "EPO: vcard:fn text:query 'Modo Energy'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No granted patents or published applications appear under Modo Energy in public registries. Battery storage benchmarks and pricing indices rely on proprietary datasets.",
-      "white_space_gap": "Open space for verifiable credit-facility cashflow stress testing on energy and compute-infrastructure assets."
+      "white_space_gap": "Open space for verifiable credit-facility cashflow stress testing on energy and compute-infrastructure assets.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d12-cluster-fintech-underwriting",
@@ -1505,18 +1530,19 @@
       "source_url": null,
       "queries_run": [
         "\"Blindata\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Blindata S.r.l.\" OR \"Blindata\" \"data governance\" patents USPTO WIPO EPO assignee"
+        "\"Blindata S.r.l.\" OR \"Blindata\" \"data governance\" patents USPTO WIPO EPO assignee",
+        "USPTO: \"Blindata\".as.",
+        "EPO: vcard:fn text:query 'Blindata'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Blindata S.r.l. across public registries. Italian patent matches for armored doors or switchgear are unrelated hardware items.",
-      "white_space_gap": "Open freedom to patent continuous regulatory compliance control planes tied to verifiable data lineage proofs."
+      "white_space_gap": "Open freedom to patent continuous regulatory compliance control planes tied to verifiable data lineage proofs.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d13-duality-technologies",
@@ -1567,18 +1593,19 @@
       "source_url": null,
       "queries_run": [
         "\"Privado ID\" OR \"Polygon ID\" OR \"Iden3\" patent site:patents.google.com",
-        "\"Privado ID\" patents USPTO WIPO EPO"
+        "\"Privado ID\" patents USPTO WIPO EPO",
+        "USPTO: \"Privado ID\".as. OR \"Privado\".as.",
+        "EPO: vcard:fn text:query 'Privado ID'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "No patents appear under the identity startup or Iden3 in public registries. Decentralized zero-knowledge identity protocols rely on open-source specifications and code.",
-      "white_space_gap": "Clear room to integrate cryptographic identity attestation directly with verifiable regulatory audit trails."
+      "white_space_gap": "Clear room to integrate cryptographic identity attestation directly with verifiable regulatory audit trails.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d13-cluster-legal-ediscovery",
@@ -1629,18 +1656,19 @@
       "source_url": null,
       "queries_run": [
         "\"Respeecher\" patent assignee site:patents.google.com OR site:patents.justia.com",
-        "\"Respeecher\" patents USPTO WIPO EPO"
+        "\"Respeecher\" patents USPTO WIPO EPO",
+        "USPTO: \"Respeecher\".as.",
+        "EPO: vcard:fn text:query 'Respeecher'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Respeecher in public registries. Voice conversion models and studio consent workflows rely on trade secrets and licensing contracts.",
-      "white_space_gap": "Open freedom to patent cryptographic speaker-consent proofs and real-time voice watermark verification."
+      "white_space_gap": "Open freedom to patent cryptographic speaker-consent proofs and real-time voice watermark verification.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d14-wellsaid-labs",
@@ -1748,18 +1776,19 @@
       "source_url": null,
       "queries_run": [
         "\"Kilimo\" irrigation OR water patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Kilimo\" patents USPTO WIPO EPO"
+        "\"Kilimo\" patents USPTO WIPO EPO",
+        "USPTO: \"Kilimo\".as.",
+        "EPO: vcard:fn text:query 'Kilimo'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Kilimo in public registries. Irrigation recommendations and verified water-savings models use satellite weather data and proprietary software.",
-      "white_space_gap": "Open space to patent cryptographic water-savings telemetry and anti-double-counting ledger proofs."
+      "white_space_gap": "Open space to patent cryptographic water-savings telemetry and anti-double-counting ledger proofs.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d15-waterplan",
@@ -1772,18 +1801,19 @@
       "source_url": null,
       "queries_run": [
         "\"Waterplan\" water risk patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Waterplan\" patents USPTO WIPO EPO"
+        "\"Waterplan\" patents USPTO WIPO EPO",
+        "USPTO: \"Waterplan\".as.",
+        "EPO: vcard:fn text:query 'Waterplan'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Waterplan in public registries. Corporate water-risk dashboards and basin telemetry tools rely on proprietary models and software copyrights.",
-      "white_space_gap": "Unencumbered room for auditable basin telemetry verification and verifiable water-offset registries."
+      "white_space_gap": "Unencumbered room for auditable basin telemetry verification and verifiable water-offset registries.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d15-onesoil",
@@ -1796,18 +1826,19 @@
       "source_url": null,
       "queries_run": [
         "\"OneSoil\" agriculture patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"OneSoil\" patents USPTO WIPO EPO"
+        "\"OneSoil\" patents USPTO WIPO EPO",
+        "USPTO: \"OneSoil\".as.",
+        "EPO: vcard:fn text:query 'OneSoil'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents are assigned to OneSoil in public registries. Third-party filings cite OneSoil public crop boundary maps only as prior literature.",
-      "white_space_gap": "Open freedom to patent cross-sensor satellite field calibration coupled with verifiable farm telemetry ledgers."
+      "white_space_gap": "Open freedom to patent cross-sensor satellite field calibration coupled with verifiable farm telemetry ledgers.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d15-jupiter-intelligence",
@@ -1820,18 +1851,19 @@
       "source_url": null,
       "queries_run": [
         "\"Jupiter Intelligence\" patent US11 OR US10 OR US12 OR WO site:patents.google.com",
-        "\"Jupiter Intelligence\" patents USPTO WIPO EPO"
+        "\"Jupiter Intelligence\" patents USPTO WIPO EPO",
+        "USPTO: \"Jupiter Intelligence\".as.",
+        "EPO: vcard:fn text:query 'Jupiter Intelligence'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Jupiter Intelligence in public registries. Unrelated results belong to Jupiter Endovascular. Climate hazard models remain trade secrets.",
-      "white_space_gap": "High freedom to operate for downscaled earth-observation pipelines with auditable physical-risk proof chains."
+      "white_space_gap": "High freedom to operate for downscaled earth-observation pipelines with auditable physical-risk proof chains.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d15-cluster-ag-earth-telemetry",
@@ -1863,18 +1895,19 @@
       "source_url": null,
       "queries_run": [
         "\"Anysphere\" OR \"Anysphere, Inc.\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Anysphere\" \"Cursor\" patent assignee site:patents.justia.com"
+        "\"Anysphere\" \"Cursor\" patent assignee site:patents.justia.com",
+        "USPTO: \"Anysphere\".as.",
+        "EPO: vcard:fn text:query 'Anysphere'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero published patents appear under Anysphere in public registries. Its code editor indexing and speculative editing models remain trade secrets.",
-      "white_space_gap": "Open room to patent formal verification gates and signed patch-provenance receipts for autonomous coding editors."
+      "white_space_gap": "Open room to patent formal verification gates and signed patch-provenance receipts for autonomous coding editors.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d16-factory",
@@ -1887,18 +1920,19 @@
       "source_url": null,
       "queries_run": [
         "\"The San Francisco AI Factory\" OR \"Factory AI\" coding patent assignee USPTO WIPO EPO",
-        "\"Factory\" \"Matan Grinberg\" OR \"Eno Reyes\" patent site:patents.google.com"
+        "\"Factory\" \"Matan Grinberg\" OR \"Eno Reyes\" patent site:patents.google.com",
+        "USPTO: \"San Francisco AI Factory\".as. OR \"Factory AI\".as.",
+        "EPO: vcard:fn text:query 'San Francisco AI Factory'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero published patents appear under The San Francisco AI Factory across public registries. Industrial manufacturing hits were unrelated and excluded.",
-      "white_space_gap": "Unencumbered freedom to patent deterministic sandbox execution policies and formal patch verification harnesses."
+      "white_space_gap": "Unencumbered freedom to patent deterministic sandbox execution policies and formal patch verification harnesses.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d16-replit",
@@ -1930,18 +1964,19 @@
       "source_url": null,
       "queries_run": [
         "\"Magic AI\" OR \"Magic.dev\" \"Eric Steinberger\" patent USPTO WIPO EPO site:patents.google.com",
-        "\"Magic\" \"long-context\" coding patent assignee site:patents.justia.com"
+        "\"Magic\" \"long-context\" coding patent assignee site:patents.justia.com",
+        "USPTO: \"Magic AI\".as. OR \"Magic Dev\".as.",
+        "EPO: vcard:fn text:query 'Magic AI'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents are assigned to Eric Steinberger or his AI coding company across public registries. Blockchain patents under Magic Labs are unrelated.",
-      "white_space_gap": "Open space to patent long-context repository verification and cryptographic specification-to-patch proof checks."
+      "white_space_gap": "Open space to patent long-context repository verification and cryptographic specification-to-patch proof checks.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d16-augment-code",
@@ -2106,18 +2141,19 @@
       "source_url": null,
       "queries_run": [
         "\"Goodfire\" OR \"Goodfire AI\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Goodfire\" \"sparse autoencoder\" OR \"mechanistic interpretability\" patent"
+        "\"Goodfire\" \"sparse autoencoder\" OR \"mechanistic interpretability\" patent",
+        "USPTO: \"Goodfire\".as.",
+        "EPO: vcard:fn text:query 'Goodfire'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Goodfire across public registries. Its feature dictionaries and Ember monitoring platform rely on open weights and proprietary software.",
-      "white_space_gap": "Clear freedom to patent cryptographic mechanistic-interpretability receipts, activation circuit breakers, and glass-box alignment passports."
+      "white_space_gap": "Clear freedom to patent cryptographic mechanistic-interpretability receipts, activation circuit breakers, and glass-box alignment passports.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d18-normal-computing",
@@ -2149,18 +2185,19 @@
       "source_url": null,
       "queries_run": [
         "\"Gray Swan AI\" OR \"Gray Swan, Inc.\" patent assignee USPTO WIPO EPO",
-        "\"Gray Swan\" \"Cygnet\" OR \"red-teaming\" patent site:patents.google.com"
+        "\"Gray Swan\" \"Cygnet\" OR \"red-teaming\" patent site:patents.google.com",
+        "USPTO: \"Gray Swan\".as.",
+        "EPO: vcard:fn text:query 'Gray Swan'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Gray Swan AI in public registries. Its circuit-breaking safety weights and red-teaming suites are protected via trade secrets.",
-      "white_space_gap": "Open space to patent hardware-signed activation circuit breakers paired with auditable continual safety passports."
+      "white_space_gap": "Open space to patent hardware-signed activation circuit breakers paired with auditable continual safety passports.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d18-perplexity",
@@ -2168,23 +2205,19 @@
       "entity_name": "Perplexity",
       "entity_kind": "startup",
       "domain_id": "D18",
-      "status": "negative_evidence",
-      "patent_id": null,
-      "source_url": null,
-      "queries_run": [
-        "\"Perplexity AI, Inc.\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Perplexity AI\" patent applicant site:patents.justia.com"
-      ],
-      "sources_checked": [
-        "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
-      ],
-      "checked_at": "2026-12-22",
-      "findings_count": 0,
-      "notes": "Zero published patents are assigned to Perplexity AI in public registries. Public records reflect trademark filings and patent review proceedings.",
-      "white_space_gap": "High freedom to operate for pre-training lineage verification, citation faithfulness proofs, and mechanistic refusal checks."
+      "status": "verified_filing",
+      "patent_id": "US12730849B2",
+      "jurisdiction": "USPTO",
+      "title": "Augmented search engine",
+      "assignee": "Perplexity AI, Inc.",
+      "filing_or_pub_date": "2026-09-08",
+      "source_url": "https://patents.google.com/patent/US12730849B2/en",
+      "claim_mechanism_plain": "Classifies a user search query to pick the next step, generating and storing clarifying prompts when more user context is needed.",
+      "claim_mechanism_technical": "Search-state classification model trained on annotated initial queries to select follow-up search phases, generating and persisting clarifying user prompts in a search state database (siblings US12832351B2, US12832352B2).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Scoped to multi-turn search-state classification and follow-up prompt storage; mechanistic interpretability probes, pre-training lineage proofs, and independent citation-faithfulness verifiers remain outside claims.",
+      "white_space_gap": "Search-state prompt routing leaves pre-training lineage verification, citation faithfulness proofs, and mechanistic refusal checks unencumbered.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d18-futurehouse",
@@ -2197,18 +2230,19 @@
       "source_url": null,
       "queries_run": [
         "\"FutureHouse\" OR \"FutureHouse Inc.\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"FutureHouse\" \"Edison Scientific\" patent site:patents.justia.com"
+        "\"FutureHouse\" \"Edison Scientific\" patent site:patents.justia.com",
+        "USPTO: \"FutureHouse\".as. OR \"Edison Scientific\".as.",
+        "EPO: vcard:fn text:query 'FutureHouse'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under FutureHouse across public registries. Prior founder patents belong to academic institutes while current science agents publish openly.",
-      "white_space_gap": "Open room to patent verifiable scientific reasoning receipts and closed-loop automated hypothesis audit trails."
+      "white_space_gap": "Open room to patent verifiable scientific reasoning receipts and closed-loop automated hypothesis audit trails.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d18-cortical-labs",
@@ -2335,18 +2369,19 @@
       "source_url": null,
       "queries_run": [
         "\"Positron AI\" OR \"Thomas Sohmers\" patent assignee USPTO WIPO EPO site:patents.google.com",
-        "\"Positron\" \"Asimov\" OR \"Atlas\" inference patent"
+        "\"Positron\" \"Asimov\" OR \"Atlas\" inference patent",
+        "USPTO: \"Positron AI\".as.",
+        "EPO: vcard:fn text:query 'Positron AI'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero published patents appear under Positron AI or Thomas Sohmers across public registries. Its custom memory server architecture remains proprietary.",
-      "white_space_gap": "Open freedom to patent memory-bandwidth-aware compiler lowering and verifiable cross-hardware inference benchmarks."
+      "white_space_gap": "Open freedom to patent memory-bandwidth-aware compiler lowering and verifiable cross-hardware inference benchmarks.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d20-decagon",
@@ -2359,18 +2394,19 @@
       "source_url": null,
       "queries_run": [
         "\"Decagon AI\" OR \"Jesse Zhang\" OR \"Ashwin Sreenivas\" patent assignee USPTO WIPO EPO",
-        "\"Decagon\" customer support agent patent site:patents.google.com"
+        "\"Decagon\" customer support agent patent site:patents.google.com",
+        "USPTO: \"Decagon AI\".as.",
+        "EPO: vcard:fn text:query 'Decagon AI'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero published patents appear under Decagon AI across public registries. Customer-agent playbooks and workflow builders rely on trade secrets.",
-      "white_space_gap": "High freedom to patent verifiable enterprise rule-execution receipts and customer-rollout policy guardrails."
+      "white_space_gap": "High freedom to patent verifiable enterprise rule-execution receipts and customer-rollout policy guardrails.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d20-glean",
@@ -2402,18 +2438,19 @@
       "source_url": null,
       "queries_run": [
         "\"Permutation Labs\" OR \"dust.tt\" \"Stanislas Polu\" patent assignee USPTO WIPO EPO",
-        "\"Dust\" enterprise AI agent patent excluding \"DUST Identity\""
+        "\"Dust\" enterprise AI agent patent excluding \"DUST Identity\"",
+        "USPTO: \"Permutation Labs\".as. OR \"Dust.tt\".as.",
+        "EPO: vcard:fn text:query 'Permutation Labs'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents appear under Permutation Labs or Dust across public registries. Unrelated hardware filings belong to Dust Identity.",
-      "white_space_gap": "Open space to patent verifiable cross-connector agent policies and deterministic governance audit trails."
+      "white_space_gap": "Open space to patent verifiable cross-connector agent policies and deterministic governance audit trails.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d20-crewai",
@@ -2426,18 +2463,19 @@
       "source_url": null,
       "queries_run": [
         "\"CrewAI Inc.\" OR \"CrewAI\" \"Joao Moura\" patent assignee USPTO WIPO EPO",
-        "\"CrewAI\" patent applicant site:patents.google.com"
+        "\"CrewAI\" patent applicant site:patents.google.com",
+        "USPTO: \"CrewAI\".as. OR \"Crew AI\".as.",
+        "EPO: vcard:fn text:query 'CrewAI'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero patents are assigned to CrewAI across public registries. Third-party filings mention the framework only as an open tool.",
-      "white_space_gap": "Clear freedom to patent deterministic multi-agent policy enforcement and signed enterprise rollout metrics."
+      "white_space_gap": "Clear freedom to patent deterministic multi-agent policy enforcement and signed enterprise rollout metrics.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-d20-calypsoai",
@@ -2476,6 +2514,430 @@
       "moat_strength": "moderate",
       "moat_vs_workaround": "Published application scoped to attested TEE service meshes; enclave-free deterministic policy engines and signed enterprise governance receipts stay outside claims.",
       "white_space_gap": "Confidential enclave mesh filings omit lightweight policy-as-code verification and forward-deployed ROI telemetry."
+    },
+    {
+      "entry_id": "pat-d1-bishop-fox",
+      "entity_id": "d1-bishop-fox",
+      "entity_name": "Bishop Fox",
+      "entity_kind": "startup",
+      "domain_id": "D1",
+      "status": "verified_filing",
+      "patent_id": "US11218496B2",
+      "jurisdiction": "USPTO",
+      "title": "Application of computer visual classification to security events",
+      "assignee": "Bishop Fox",
+      "filing_or_pub_date": "2022-01-04",
+      "source_url": "https://patents.google.com/patent/US11218496B2/en",
+      "claim_mechanism_plain": "Applies computer visual classification to spot security events across web interfaces and reduce false alarms during live attack testing.",
+      "claim_mechanism_technical": "Visual classification pipeline mapping rendered application states and security scan events to triage genuine exposures from benign anomalies (US11218496B2).",
+      "moat_strength": "narrow",
+      "moat_vs_workaround": "Scoped to visual classification of web security scan events; inline AI prompt canonicalization, MCP capability tokens, and HMAC audit proxies remain unencumbered.",
+      "white_space_gap": "Visual security-event triage leaves runtime AI prompt firewalls and deterministic tool-permission gates open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d2-materialize",
+      "entity_id": "d2-materialize",
+      "entity_name": "Materialize",
+      "entity_kind": "startup",
+      "domain_id": "D2",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Materialize, Inc.\".as. OR \"Materialize Inc\".as.",
+        "EPO: vcard:fn text:query 'Materialize, Inc.'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches returned zero published patents assigned to Materialize, Inc. Core incremental dataflow engine rests on open-source software and trade secrets.",
+      "white_space_gap": "Open freedom to patent freshness-contracted SQL views coupled with downstream citation provenance gates.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d3-olix",
+      "entity_id": "d3-olix",
+      "entity_name": "OLIX",
+      "entity_kind": "startup",
+      "domain_id": "D3",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"OLIX\".as. OR \"OLIX Ltd\".as. OR \"OLIX AI\".as.",
+        "EPO: vcard:fn text:query 'OLIX'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches found zero AI-silicon patents for Olix. Unrelated pharmaceutical filings from OliX Pharmaceuticals were excluded.",
+      "white_space_gap": "High freedom to operate for stage-disaggregated optical inference racks and buyer-owned serving test harnesses.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d4-mostly-ai",
+      "entity_id": "d4-mostly-ai",
+      "entity_name": "Mostly AI",
+      "entity_kind": "acquired_startup",
+      "domain_id": "D4",
+      "status": "verified_filing",
+      "patent_id": "EP4033411A1",
+      "jurisdiction": "EPO",
+      "title": "SYNTHESIZING MOBILITY TRACES",
+      "assignee": "MOSTLY AI Solutions MP GmbH",
+      "filing_or_pub_date": "2022-07-27",
+      "source_url": "https://patents.google.com/patent/EP4033411A1/en",
+      "claim_mechanism_plain": "Generates synthetic movement traces that match statistical travel patterns without exposing any real person's location history.",
+      "claim_mechanism_technical": "Generative synthesis of privacy-safe mobility traces preserving population spatial-temporal distributions while decoupling individual trajectories (EP4033411A1).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Scoped to mobility-trace synthesis; pre-training LLM n-gram holdout leakage detectors and preference-pair length-bias auditors remain independent.",
+      "white_space_gap": "Mobility trace synthesis leaves LLM benchmark contamination and alignment-pair auditing tooling open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d5-karius",
+      "entity_id": "d5-karius",
+      "entity_name": "Karius",
+      "entity_kind": "startup",
+      "domain_id": "D5",
+      "status": "verified_filing",
+      "patent_id": "US12753448B2",
+      "jurisdiction": "USPTO",
+      "title": "Detection and prediction of infectious disease",
+      "assignee": "Karius, Inc.",
+      "filing_or_pub_date": "2026-10-06",
+      "source_url": "https://patents.google.com/patent/US12753448B2/en",
+      "claim_mechanism_plain": "Detects and predicts infectious disease by measuring free microbial genetic fragments in patient blood samples against baseline controls.",
+      "claim_mechanism_technical": "Quantitative metagenomic cell-free nucleic acid assay and statistical pathogen-calling pipeline for infectious disease detection and prediction (US12753448B2; siblings US12601089B2, US12595509B2).",
+      "moat_strength": "strong",
+      "moat_vs_workaround": "Covers plasma mcfDNA library prep and quantitative pathogen detection; downstream clinician sign-off queues, abstention gates, and 21 CFR Part 11 audit vaults stay distinct.",
+      "white_space_gap": "Diagnostic blood-assay patents leave downstream hospital sign-off workflows and tamper-proof clinical audit bundles open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d6-navvis",
+      "entity_id": "d6-navvis",
+      "entity_name": "NavVis",
+      "entity_kind": "startup",
+      "domain_id": "D6",
+      "status": "verified_filing",
+      "patent_id": "US12718468B2",
+      "jurisdiction": "USPTO",
+      "title": "Visual localization",
+      "assignee": "NavVis GmbH",
+      "filing_or_pub_date": "2026-08-25",
+      "source_url": "https://patents.google.com/patent/US12718468B2/en",
+      "claim_mechanism_plain": "Matches mobile camera images against stored three-dimensional building scans to pinpoint exact indoor position without extra beacons.",
+      "claim_mechanism_technical": "Visual localization pipeline aligning mobile device imagery to large-scale indoor SLAM point clouds for sub-decimeter pose recovery (US12718468B2; sibling EP3775993A1).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Covers visual relocalization against mobile-mapped point clouds; deterministic MEP code-compliance clash checkers and MuJoCo/IFC geometry exporters remain outside claims.",
+      "white_space_gap": "Indoor visual localization leaves automated building-system code checking and clash-resolution engines unencumbered.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d7-bright-machines",
+      "entity_id": "d7-bright-machines",
+      "entity_name": "Bright Machines",
+      "entity_kind": "startup",
+      "domain_id": "D7",
+      "status": "verified_filing",
+      "patent_id": "US12782920B2",
+      "jurisdiction": "USPTO",
+      "title": "Vision-based programless assembly",
+      "assignee": "Bright Machines, Inc.",
+      "filing_or_pub_date": "2026-11-03",
+      "source_url": "https://patents.google.com/patent/US12782920B2/en",
+      "claim_mechanism_plain": "Uses camera guidance to steer robotic assembly tools without custom hand-written motion scripts for each new product.",
+      "claim_mechanism_technical": "Vision-based programless robotic assembly pipeline pairing online pose feedback with automated workcell skill execution (US12782920B2; siblings US20260278223A1, EP4045245A1).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Covers vision-guided assembly cell workflows; cross-embodiment sim-to-real safety gauntlets and independent ISO 10218 contact-force verification operate upstream.",
+      "white_space_gap": "Programless assembly cells leave independent physics-twin safety verification gauntlets open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d8-ouster",
+      "entity_id": "d8-ouster",
+      "entity_name": "Ouster",
+      "entity_kind": "startup",
+      "domain_id": "D8",
+      "status": "verified_filing",
+      "patent_id": "US12638561B2",
+      "jurisdiction": "USPTO",
+      "title": "Solid-state electronic scanning laser array with high-side and low-side switches for increased channels",
+      "assignee": "Ouster, Inc.",
+      "filing_or_pub_date": "2026-05-26",
+      "source_url": "https://patents.google.com/patent/US12638561B2/en",
+      "claim_mechanism_plain": "Switches laser emitter arrays using custom chip circuits to pack more depth channels into compact solid-state sensors.",
+      "claim_mechanism_technical": "Solid-state electronic scanning laser array utilizing high-side and low-side switch matrix architecture for higher LiDAR channel density (US12638561B2; sibling US12625265B2, EP3887758A1).",
+      "moat_strength": "strong",
+      "moat_vs_workaround": "Protects solid-state VCSEL/SPAD switching hardware and digital LiDAR pixel memory; software roofline profilers and edge thermal-budget planners sit above sensor silicon.",
+      "white_space_gap": "Sensor silicon patents leave cross-vendor edge compute roofline and thermal-budget evaluators open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d9-camus-energy",
+      "entity_id": "d9-camus-energy",
+      "entity_name": "Camus Energy",
+      "entity_kind": "startup",
+      "domain_id": "D9",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Camus Energy\".as.",
+        "EPO: vcard:fn text:query 'Camus Energy'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO assignee searches returned zero published patents for Camus Energy. Grid orchestration relies on proprietary utility software.",
+      "white_space_gap": "Open white space for dynamic grid-envelope orchestration coupled with flexible compute dispatch ledgers.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d10-soniox",
+      "entity_id": "d10-soniox",
+      "entity_name": "Soniox",
+      "entity_kind": "startup",
+      "domain_id": "D10",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Soniox\".as. OR \"Soniox, Inc.\".as.",
+        "EPO: vcard:fn text:query 'Soniox'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches found zero published patents assigned to Soniox. Multilingual streaming speech models remain proprietary software weights.",
+      "white_space_gap": "Clear freedom to patent low-latency streaming turn-taking and critical-fact voice verification gates.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d11-varda",
+      "entity_id": "d11-varda",
+      "entity_name": "Varda Space Industries",
+      "entity_kind": "startup",
+      "domain_id": "D11",
+      "status": "verified_filing",
+      "patent_id": "US12779361B2",
+      "jurisdiction": "USPTO",
+      "title": "Hypergravity thermal payload system",
+      "assignee": "Varda Space Industries, Inc.",
+      "filing_or_pub_date": "2026-11-03",
+      "source_url": "https://patents.google.com/patent/US12779361B2/en",
+      "claim_mechanism_plain": "Controls heating and cooling inside high-gravity or orbital test capsules to keep sensitive material experiments stable during flight.",
+      "claim_mechanism_technical": "Hypergravity and microgravity thermal-regulated payload enclosure for orbital material processing and reentry capsules (US12779361B2; siblings US12779362B2, US12544688B2, EP4577541A2).",
+      "moat_strength": "strong",
+      "moat_vs_workaround": "Covers orbital/reentry thermal payload hardware and pharmaceutical crystallization apparatus; ground mission telemetry and Watch Officer approval ledgers remain distinct.",
+      "white_space_gap": "Orbital capsule hardware leaves ground command-and-control telemetry and mission sign-off ledgers open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d12-roseman-labs",
+      "entity_id": "d12-roseman-labs",
+      "entity_name": "Roseman Labs",
+      "entity_kind": "startup",
+      "domain_id": "D12",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Roseman Labs\".as.",
+        "EPO: vcard:fn text:query 'Roseman Labs'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches returned zero published patents for Roseman Labs. Multi-party encrypted analytics rests on proprietary cryptographic software.",
+      "white_space_gap": "Open white space for disclosure-budgeted multi-party joins paired with zero-leak compliance proof packets.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d13-mithril-security",
+      "entity_id": "d13-mithril-security",
+      "entity_name": "Mithril Security",
+      "entity_kind": "startup",
+      "domain_id": "D13",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Mithril Security\".as.",
+        "EPO: vcard:fn text:query 'Mithril Security'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches found zero published patents for Mithril Security. Confidential enclave tooling is distributed via open-source and proprietary software.",
+      "white_space_gap": "High freedom to operate for hardware-attested AI admission gates and signed compliance export bundles.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d14-murf-ai",
+      "entity_id": "d14-murf-ai",
+      "entity_name": "Murf AI",
+      "entity_kind": "startup",
+      "domain_id": "D14",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Murf AI\".as.",
+        "EPO: vcard:fn text:query 'Murf AI'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches returned zero published patents assigned to Murf AI. Voice studio and streaming synthesis models remain trade secrets.",
+      "white_space_gap": "Open freedom to patent real-time voice evaluation labs and spoken key-span accuracy checks.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d15-biome-makers",
+      "entity_id": "d15-biome-makers",
+      "entity_name": "Biome Makers",
+      "entity_kind": "startup",
+      "domain_id": "D15",
+      "status": "verified_filing",
+      "patent_id": "US12247968B2",
+      "jurisdiction": "USPTO",
+      "title": "Methods and systems for generating and applying agronomic indices from microbiome-derived parameters",
+      "assignee": "Biome Makers Inc.",
+      "filing_or_pub_date": "2025-03-11",
+      "source_url": "https://patents.google.com/patent/US12247968B2/en",
+      "claim_mechanism_plain": "Turns soil microbe counts into farm health scores that guide which biological or chemical inputs a field actually needs.",
+      "claim_mechanism_technical": "Agronomic index generation from soil-microbiome sequencing parameters to quantify ecological disturbance and crop-input fit (US12247968B2; siblings US12161059B2, EP4072259A1).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Scoped to microbiome-derived agronomic scoring; downstream cryptographic carbon claim anti-double-counting ledgers remain unencumbered.",
+      "white_space_gap": "Soil scoring patents leave verifiable digital emissions measurement and anti-double-counting ledgers open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d16-tabnine",
+      "entity_id": "d16-tabnine",
+      "entity_name": "Tabnine",
+      "entity_kind": "acquired_startup",
+      "domain_id": "D16",
+      "status": "verified_filing",
+      "patent_id": "US10210211B2",
+      "jurisdiction": "USPTO",
+      "title": "Code searching and ranking",
+      "assignee": "CODOTA DOT COM LTD.",
+      "filing_or_pub_date": "2019-02-19",
+      "source_url": "https://patents.google.com/patent/US10210211B2/en",
+      "claim_mechanism_plain": "Searches and ranks reusable code examples across software repositories so developers find working snippets faster inside code editors.",
+      "claim_mechanism_technical": "AST-aware code searching and semantic ranking system developed under Codota/Tabnine for IDE developer assistance (US10210211B2; sibling US9852217B2).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Covers code-search ranking pipelines; automated pull-request compute-economics gates, reusable holdout validation, and canary rollback controllers remain independent.",
+      "white_space_gap": "Code search patents leave automated pull-request release verification and canary rollback gates open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d17-neko-health",
+      "entity_id": "d17-neko-health",
+      "entity_name": "Neko Health",
+      "entity_kind": "startup",
+      "domain_id": "D17",
+      "status": "verified_filing",
+      "patent_id": "US12555237B2",
+      "jurisdiction": "USPTO",
+      "title": "Closeup image linking",
+      "assignee": "Neko Health AB",
+      "filing_or_pub_date": "2026-02-17",
+      "source_url": "https://patents.google.com/patent/US12555237B2/en",
+      "claim_mechanism_plain": "Links close-up skin camera scans accurately across body maps so doctors can track spots consistently across clinic visits.",
+      "claim_mechanism_technical": "Automated closeup skin-image registration and camera-module calibration system for longitudinal preventive body-scan clinics (US12555237B2; siblings US12369807B2, EP4355195A1).",
+      "moat_strength": "moderate",
+      "moat_vs_workaround": "Covers multi-camera dermatology/vascular capture hardware; software provenance bundles and closed-loop clinical variant triage platforms remain outside claims.",
+      "white_space_gap": "Clinic imaging hardware leaves cross-visit clinical provenance and triage audit software open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d18-quantinuum",
+      "entity_id": "d18-quantinuum",
+      "entity_name": "Quantinuum",
+      "entity_kind": "startup",
+      "domain_id": "D18",
+      "status": "verified_filing",
+      "patent_id": "US12831190B2",
+      "jurisdiction": "USPTO",
+      "title": "Simultaneous sideband and doppler laser cooling",
+      "assignee": "Quantinuum LLC",
+      "filing_or_pub_date": "2026-12-15",
+      "source_url": "https://patents.google.com/patent/US12831190B2/en",
+      "claim_mechanism_plain": "Cools trapped atoms using combined laser pulses so quantum processors keep higher accuracy across longer calculation sequences.",
+      "claim_mechanism_technical": "Simultaneous sideband and Doppler laser-cooling protocol for QCCD trapped-ion quantum processors (US12831190B2; siblings US12825421B2, US12819015B2, EP4060568A2).",
+      "moat_strength": "strong",
+      "moat_vs_workaround": "Protects physical trapped-ion cooling, fiber delivery, and shelving readout; hardware-neutral policy-bounded reinforcement-learning control planes operate orthogonally.",
+      "white_space_gap": "Trapped-ion physics patents leave hardware-agnostic adaptive calibration safety planes open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d19-rambus",
+      "entity_id": "d19-rambus",
+      "entity_name": "Rambus",
+      "entity_kind": "startup",
+      "domain_id": "D19",
+      "status": "verified_filing",
+      "patent_id": "US12832750B2",
+      "jurisdiction": "USPTO",
+      "title": "DRAM retention test method for dynamic error correction",
+      "assignee": "Rambus Inc.",
+      "filing_or_pub_date": "2026-12-15",
+      "source_url": "https://patents.google.com/patent/US12832750B2/en",
+      "claim_mechanism_plain": "Tests how long dynamic memory cells hold charge so high-speed server chips can tune error correction without wasting power.",
+      "claim_mechanism_technical": "DRAM retention test circuitry and partial-array refresh timing for dynamic ECC in high-bandwidth server memory subsystems (US12832750B2; siblings US12831467B2, US12831480B2).",
+      "moat_strength": "strong",
+      "moat_vs_workaround": "Covers physical DRAM retention/refresh signaling and memory-controller IP; software KV-cache inference proxies and mixed-tier latency probes sit outside silicon claims.",
+      "white_space_gap": "Memory-interface circuit patents leave software serving proxies and memory-tier profilers open.",
+      "reverified_at": "2026-12-22"
+    },
+    {
+      "entry_id": "pat-d20-lindy",
+      "entity_id": "d20-lindy",
+      "entity_name": "Lindy",
+      "entity_kind": "startup",
+      "domain_id": "D20",
+      "status": "negative_evidence",
+      "patent_id": null,
+      "source_url": null,
+      "queries_run": [
+        "USPTO: \"Lindy.ai\".as. OR \"Lindy AI\".as. OR \"Lindy Technologies\".as.",
+        "EPO: vcard:fn text:query 'Lindy.ai'"
+      ],
+      "sources_checked": [
+        "USPTO",
+        "EPO"
+      ],
+      "checked_at": "2026-12-22",
+      "findings_count": 0,
+      "notes": "Live USPTO and EPO searches found zero published patents assigned to Lindy AI or Lindy Technologies. Cross-app agent workflows rely on software orchestration.",
+      "white_space_gap": "Clear white space for deterministic spend caps, replay diffs, and approval gates on delegated agent tasks.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-inc-d1-paloalto",
@@ -3077,18 +3539,19 @@
       "source_url": null,
       "queries_run": [
         "\"JetBrains s.r.o.\" OR \"JetBrains N.V.\" patent assignee USPTO EPO WIPO",
-        "\"JetBrains\" patent applicant site:patents.google.com OR site:patents.justia.com"
+        "\"JetBrains\" patent applicant site:patents.google.com OR site:patents.justia.com",
+        "USPTO: \"JetBrains\".as. OR \"JetBrains s.r.o.\".as.",
+        "EPO: vcard:fn text:query 'JetBrains'"
       ],
       "sources_checked": [
         "USPTO",
-        "EPO",
-        "WIPO",
-        "Google Patents"
+        "EPO"
       ],
       "checked_at": "2026-12-22",
       "findings_count": 0,
       "notes": "Zero granted patents appear under JetBrains s.r.o. across public registries. Its developer tools rely on copyright and commercial licensing.",
-      "white_space_gap": "Unencumbered space to patent formal code-verification harnesses and multi-agent static-analysis proof gates."
+      "white_space_gap": "Unencumbered space to patent formal code-verification harnesses and multi-agent static-analysis proof gates.",
+      "reverified_at": "2026-12-22"
     },
     {
       "entry_id": "pat-inc-d17-roche",

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-market-intelligence-atlas.local/schemas/ats_deltas.schema.json",
+  "title": "Wave 5 Live ATS Snapshot Delta and Churn Attribution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "wave",
+    "hook_id",
+    "sqlite_sha256",
+    "baseline_totals",
+    "poll_summary",
+    "domain_deltas",
+    "job_family_deltas",
+    "board_receipts",
+    "summary_plain",
+    "summary_technical",
+    "what_this_does_not_show"
+  ],
+  "$defs": {
+    "domainId": {
+      "type": "string",
+      "enum": [
+        "D1", "D2", "D3", "D4", "D5",
+        "D6", "D7", "D8", "D9", "D10",
+        "D11", "D12", "D13", "D14", "D15",
+        "D16", "D17", "D18", "D19", "D20"
+      ]
+    },
+    "familyId": {
+      "type": "string",
+      "enum": [
+        "JF01", "JF02", "JF03", "JF04", "JF05", "JF06",
+        "JF07", "JF08", "JF09", "JF10", "JF11", "JF12"
+      ]
+    },
+    "providerId": {
+      "type": "string",
+      "enum": ["ashby", "greenhouse", "lever", "custom"]
+    },
+    "boardStatus": {
+      "type": "string",
+      "enum": ["ok", "http_error", "network_error", "custom_portal_skipped"]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "wave": { "type": "string", "const": "wave-5" },
+    "hook_id": { "type": "string", "const": "w5-live-ats-delta-refresh" },
+    "sqlite_sha256": {
+      "type": "string",
+      "const": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
+    },
+    "baseline_totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "postings",
+        "companies",
+        "public_ats_boards",
+        "public_ats_companies",
+        "public_ats_baseline_postings",
+        "custom_portal_companies",
+        "custom_portal_postings"
+      ],
+      "properties": {
+        "postings": { "type": "integer", "const": 3341 },
+        "companies": { "type": "integer", "const": 389 },
+        "public_ats_boards": { "type": "integer", "minimum": 1 },
+        "public_ats_companies": { "type": "integer", "minimum": 1 },
+        "public_ats_baseline_postings": { "type": "integer", "minimum": 1 },
+        "custom_portal_companies": { "type": "integer", "minimum": 1 },
+        "custom_portal_postings": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "poll_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boards_attempted",
+        "boards_succeeded",
+        "boards_failed",
+        "custom_portals_skipped",
+        "live_postings_observed",
+        "polled_ok_baseline_postings",
+        "added_postings",
+        "removed_postings",
+        "retained_postings",
+        "net_delta",
+        "churn_rate_pct"
+      ],
+      "properties": {
+        "boards_attempted": { "type": "integer", "minimum": 0 },
+        "boards_succeeded": { "type": "integer", "minimum": 0 },
+        "boards_failed": { "type": "integer", "minimum": 0 },
+        "custom_portals_skipped": { "type": "integer", "minimum": 0 },
+        "live_postings_observed": { "type": "integer", "minimum": 0 },
+        "polled_ok_baseline_postings": { "type": "integer", "minimum": 0 },
+        "added_postings": { "type": "integer", "minimum": 0 },
+        "removed_postings": { "type": "integer", "minimum": 0 },
+        "retained_postings": { "type": "integer", "minimum": 0 },
+        "net_delta": { "type": "integer" },
+        "churn_rate_pct": { "type": "number", "minimum": 0 }
+      }
+    },
+    "domain_deltas": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "domain_name",
+          "domain_plain_name",
+          "baseline_postings",
+          "polled_ok_baseline_postings",
+          "custom_portal_postings",
+          "failed_board_postings",
+          "live_postings_observed",
+          "added_postings",
+          "removed_postings",
+          "retained_postings",
+          "net_delta",
+          "churn_rate_pct",
+          "velocity_pct"
+        ],
+        "properties": {
+          "domain_id": { "$ref": "#/$defs/domainId" },
+          "domain_name": { "type": "string", "minLength": 1 },
+          "domain_plain_name": { "type": "string", "minLength": 1 },
+          "baseline_postings": { "type": "integer", "minimum": 0 },
+          "polled_ok_baseline_postings": { "type": "integer", "minimum": 0 },
+          "custom_portal_postings": { "type": "integer", "minimum": 0 },
+          "failed_board_postings": { "type": "integer", "minimum": 0 },
+          "live_postings_observed": { "type": "integer", "minimum": 0 },
+          "added_postings": { "type": "integer", "minimum": 0 },
+          "removed_postings": { "type": "integer", "minimum": 0 },
+          "retained_postings": { "type": "integer", "minimum": 0 },
+          "net_delta": { "type": "integer" },
+          "churn_rate_pct": { "type": "number", "minimum": 0 },
+          "velocity_pct": { "type": "number" }
+        }
+      }
+    },
+    "job_family_deltas": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family_id",
+          "family_name",
+          "family_plain_name",
+          "baseline_postings",
+          "polled_ok_baseline_postings",
+          "custom_portal_postings",
+          "failed_board_postings",
+          "live_postings_observed",
+          "added_postings",
+          "removed_postings",
+          "retained_postings",
+          "net_delta",
+          "churn_rate_pct",
+          "velocity_pct"
+        ],
+        "properties": {
+          "family_id": { "$ref": "#/$defs/familyId" },
+          "family_name": { "type": "string", "minLength": 1 },
+          "family_plain_name": { "type": "string", "minLength": 1 },
+          "baseline_postings": { "type": "integer", "minimum": 0 },
+          "polled_ok_baseline_postings": { "type": "integer", "minimum": 0 },
+          "custom_portal_postings": { "type": "integer", "minimum": 0 },
+          "failed_board_postings": { "type": "integer", "minimum": 0 },
+          "live_postings_observed": { "type": "integer", "minimum": 0 },
+          "added_postings": { "type": "integer", "minimum": 0 },
+          "removed_postings": { "type": "integer", "minimum": 0 },
+          "retained_postings": { "type": "integer", "minimum": 0 },
+          "net_delta": { "type": "integer" },
+          "churn_rate_pct": { "type": "number", "minimum": 0 },
+          "velocity_pct": { "type": "number" }
+        }
+      }
+    },
+    "board_receipts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "board",
+          "company",
+          "board_status",
+          "http_status",
+          "baseline_count",
+          "live_count",
+          "added_count",
+          "removed_count",
+          "retained_count",
+          "net_delta",
+          "fetched_at_utc"
+        ],
+        "properties": {
+          "provider": { "$ref": "#/$defs/providerId" },
+          "board": { "type": "string", "minLength": 1 },
+          "company": { "type": "string", "minLength": 1 },
+          "board_status": { "$ref": "#/$defs/boardStatus" },
+          "http_status": { "type": ["integer", "null"] },
+          "baseline_count": { "type": "integer", "minimum": 0 },
+          "live_count": { "type": ["integer", "null"], "minimum": 0 },
+          "added_count": { "type": ["integer", "null"], "minimum": 0 },
+          "removed_count": { "type": ["integer", "null"], "minimum": 0 },
+          "retained_count": { "type": ["integer", "null"], "minimum": 0 },
+          "net_delta": { "type": ["integer", "null"] },
+          "fetched_at_utc": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
+    "summary_plain": { "type": "string", "minLength": 1 },
+    "summary_technical": { "type": "string", "minLength": 1 },
+    "what_this_does_not_show": { "type": "string", "minLength": 1 }
+  }
+}

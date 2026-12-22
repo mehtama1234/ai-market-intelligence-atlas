@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -90,6 +91,29 @@ BANNED_CLICHES: tuple[str, ...] = (
 )
 
 
+TRANSIENT_HTTP_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
+DEFAULT_REFERENCE_YEAR = 2026
+
+UNCHANGED_TRANSITION_NOTES: dict[str, tuple[str, str]] = {
+    "academic_only": (
+        "This paper remains in academic research without a verified product or open software release yet.",
+        "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026.",
+    ),
+    "open_source_library": (
+        "This work remains an open software library used by builders without a standalone startup product change.",
+        "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package.",
+    ),
+    "startup_productized": (
+        "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5.",
+    ),
+    "incumbent_deployed": (
+        "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5.",
+    ),
+}
+
+
 def split_sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
 
@@ -111,10 +135,26 @@ def scan_cliches(obj: Any, prefix: str = "") -> list[str]:
     return hits
 
 
-def fetch_openalex_work_by_url(url: str, label: str, timeout_s: int = 20) -> dict[str, Any]:
+def _retry_delay_seconds(attempt: int, retry_after_header: str | None = None) -> float:
+    if retry_after_header:
+        try:
+            parsed = float(retry_after_header.strip())
+            if parsed > 0:
+                return min(parsed, 30.0)
+        except ValueError:
+            pass
+    return 1.5 * (2**attempt)
+
+
+def fetch_openalex_work_by_url(
+    url: str,
+    label: str,
+    timeout_s: int = 20,
+    max_attempts: int = 4,
+) -> dict[str, Any]:
     headers = {"User-Agent": "ai-market-intelligence-atlas/1.0 (mailto:atlas-research@example.org)"}
     last_exc: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(max_attempts):
         req = urllib.request.Request(url, headers=headers, method="GET")
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -124,15 +164,24 @@ def fetch_openalex_work_by_url(url: str, label: str, timeout_s: int = 20) -> dic
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_exc = exc
-            if exc.code == 429 and attempt < 2:
-                time.sleep(1.5 * (attempt + 1))
+            if exc.code in TRANSIENT_HTTP_CODES and attempt < max_attempts - 1:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                time.sleep(_retry_delay_seconds(attempt, retry_after))
                 continue
             raise RuntimeError(
                 f"fetch_error: OpenAlex API returned HTTP {exc.code} ({exc.reason}) for {url}"
             ) from exc
         except urllib.error.URLError as exc:
+            last_exc = exc
+            if attempt < max_attempts - 1:
+                time.sleep(_retry_delay_seconds(attempt))
+                continue
             raise RuntimeError(f"fetch_error: OpenAlex network error for {url}: {exc.reason}") from exc
         except TimeoutError as exc:
+            last_exc = exc
+            if attempt < max_attempts - 1:
+                time.sleep(_retry_delay_seconds(attempt))
+                continue
             raise RuntimeError(f"fetch_error: OpenAlex timeout after {timeout_s}s for {url}") from exc
     raise RuntimeError(f"fetch_error: Failed OpenAlex lookup for {label}: {last_exc}")
 
@@ -142,17 +191,26 @@ def fetch_openalex_work_by_doi(doi: str, timeout_s: int = 20) -> dict[str, Any]:
     return fetch_openalex_work_by_url(url, f"DOI {doi}", timeout_s=timeout_s)
 
 
-def fetch_openalex_work_for_record(rec: dict[str, Any], timeout_s: int = 20) -> dict[str, Any] | None:
+def fetch_openalex_work_for_record(
+    rec: dict[str, Any],
+    timeout_s: int = 20,
+    fallback_openalex_id: str | None = None,
+) -> dict[str, Any] | None:
     if rec.get("metadata_source") == "extra_cache_fallback":
         if not (rec.get("title") and rec.get("authors") and rec.get("year")):
             raise ValueError(
                 f"{rec['paper_id']}: extra_cache_fallback requires title, authors, and year"
             )
         return None
-    if rec.get("openalex_id"):
-        oa_short = str(rec["openalex_id"]).rsplit("/", 1)[-1]
+    oa_candidate = rec.get("openalex_id") or fallback_openalex_id
+    if oa_candidate:
+        oa_short = str(oa_candidate).rsplit("/", 1)[-1]
         url = f"https://api.openalex.org/works/{oa_short}"
-        return fetch_openalex_work_by_url(url, oa_short, timeout_s=timeout_s)
+        try:
+            return fetch_openalex_work_by_url(url, oa_short, timeout_s=timeout_s)
+        except RuntimeError as exc:
+            if "HTTP 404" not in str(exc) or not (rec.get("doi") or rec.get("arxiv_id")):
+                raise
     if rec.get("doi"):
         return fetch_openalex_work_by_doi(str(rec["doi"]), timeout_s=timeout_s)
     if rec.get("arxiv_id"):
@@ -163,22 +221,80 @@ def fetch_openalex_work_for_record(rec: dict[str, Any], timeout_s: int = 20) -> 
     )
 
 
+def _utc_now_iso() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def refresh_openalex_cache(
     extra_cache_path: Path,
     openalex_cache_path: Path,
 ) -> dict[str, Any]:
     extra = json.loads(extra_cache_path.read_text(encoding="utf-8"))
     records = extra.get("records", [])
-    works: list[dict[str, Any]] = []
-    for rec in records:
-        raw_work = fetch_openalex_work_for_record(rec)
-        if raw_work is None:
-            continue
-        queried_key = rec.get("doi") or rec.get("openalex_id") or rec.get("arxiv_id")
-        # Store clean verified OpenAlex work payload alongside paper_id mapping
-        works.append(
-            {
-                "paper_id": rec["paper_id"],
+
+    existing_cache: dict[str, Any] = {}
+    if openalex_cache_path.exists():
+        existing_cache = json.loads(openalex_cache_path.read_text(encoding="utf-8"))
+
+    existing_by_pid: dict[str, dict[str, Any]] = {
+        w["paper_id"]: dict(w)
+        for w in existing_cache.get("works", [])
+        if isinstance(w, dict) and w.get("paper_id")
+    }
+    works_by_pid: dict[str, dict[str, Any]] = {pid: dict(w) for pid, w in existing_by_pid.items()}
+    reference_year = int(existing_cache.get("reference_year") or DEFAULT_REFERENCE_YEAR)
+
+    def _ordered_works() -> list[dict[str, Any]]:
+        seen: set[str] = set()
+        ordered: list[dict[str, Any]] = []
+        for rec in records:
+            pid = rec["paper_id"]
+            if pid in works_by_pid:
+                ordered.append(works_by_pid[pid])
+                seen.add(pid)
+        for pid, work in works_by_pid.items():
+            if pid not in seen:
+                ordered.append(work)
+        return ordered
+
+    def _persist_cache(refreshed_at: str) -> dict[str, Any]:
+        payload = {
+            "schema_version": "1.0.0",
+            "source": "https://api.openalex.org/works",
+            "captured_at": refreshed_at[:10],
+            "reference_year": reference_year,
+            "refreshed_at_utc": refreshed_at,
+            "works": _ordered_works(),
+        }
+        openalex_cache_path.parent.mkdir(parents=True, exist_ok=True)
+        openalex_cache_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        return payload
+
+    run_refreshed_at = _utc_now_iso()
+    try:
+        for idx, rec in enumerate(records, start=1):
+            pid = rec["paper_id"]
+            prev = existing_by_pid.get(pid, {})
+            raw_work = fetch_openalex_work_for_record(
+                rec,
+                fallback_openalex_id=prev.get("id"),
+            )
+            if raw_work is None:
+                continue
+
+            if prev.get("baseline_w4_cited_by_count") is not None:
+                baseline_w4 = int(prev["baseline_w4_cited_by_count"])
+            elif prev.get("cited_by_count") is not None:
+                baseline_w4 = int(prev["cited_by_count"])
+            elif raw_work.get("cited_by_count") is not None:
+                baseline_w4 = int(raw_work["cited_by_count"])
+            else:
+                baseline_w4 = 0
+
+            queried_key = rec.get("doi") or rec.get("openalex_id") or rec.get("arxiv_id") or prev.get("queried_doi")
+            item_refreshed_at = _utc_now_iso()
+            works_by_pid[pid] = {
+                "paper_id": pid,
                 "queried_doi": queried_key,
                 "id": raw_work.get("id"),
                 "doi": raw_work.get("doi"),
@@ -187,7 +303,9 @@ def refresh_openalex_cache(
                 "publication_year": raw_work.get("publication_year"),
                 "publication_date": raw_work.get("publication_date"),
                 "type": raw_work.get("type"),
-                "cited_by_count": raw_work.get("cited_by_count"),
+                "baseline_w4_cited_by_count": baseline_w4,
+                "cited_by_count": int(raw_work.get("cited_by_count") or 0),
+                "refreshed_at_utc": item_refreshed_at,
                 "open_access": raw_work.get("open_access"),
                 "primary_location": raw_work.get("primary_location"),
                 "authorships": [
@@ -201,17 +319,13 @@ def refresh_openalex_cache(
                     for a in raw_work.get("authorships", [])
                 ],
             }
-        )
-        time.sleep(0.2)
+            if idx % 15 == 0:
+                _persist_cache(item_refreshed_at)
+            time.sleep(0.15)
+        run_refreshed_at = _utc_now_iso()
+    finally:
+        cache_payload = _persist_cache(run_refreshed_at)
 
-    cache_payload = {
-        "schema_version": "1.0.0",
-        "source": "https://api.openalex.org/works",
-        "captured_at": extra.get("captured_at", "2026-12-18"),
-        "works": works,
-    }
-    openalex_cache_path.parent.mkdir(parents=True, exist_ok=True)
-    openalex_cache_path.write_text(json.dumps(cache_payload, indent=2) + "\n", encoding="utf-8")
     return cache_payload
 
 
@@ -226,6 +340,46 @@ def normalize_pmcid(raw_pmcid: str | None) -> str | None:
     return raw_pmcid
 
 
+def _build_transition_record(rec: dict[str, Any]) -> dict[str, Any]:
+    status = rec["commercialization_status"]
+    prev_status = rec.get("commercialization_status_prev", status)
+    changed = status != prev_status
+    explicit = rec.get("commercialization_transition")
+    if isinstance(explicit, dict):
+        return {
+            "changed": bool(changed),
+            "from_status": str(explicit.get("from_status") or prev_status),
+            "to_status": str(explicit.get("to_status") or status),
+            "transition_note_plain": str(explicit["transition_note_plain"]).strip(),
+            "transition_note_technical": str(explicit["transition_note_technical"]).strip(),
+        }
+    if changed:
+        raise ValueError(
+            f"{rec['paper_id']}: status changed {prev_status} -> {status} without commercialization_transition notes"
+        )
+    plain_note, tech_note = UNCHANGED_TRANSITION_NOTES[status]
+    return {
+        "changed": False,
+        "from_status": prev_status,
+        "to_status": status,
+        "transition_note_plain": plain_note,
+        "transition_note_technical": tech_note,
+    }
+
+
+def _to_velocity_highlight(paper: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "domain_id": paper["domain_id"],
+        "paper_id": paper["paper_id"],
+        "title": paper["title"],
+        "citations_per_year": paper["citations_per_year"],
+        "cited_by_count": paper["cited_by_count"],
+        "translation_lag_years": paper["translation_lag_years"],
+        "commercialization_status": paper["commercialization_status"],
+        "top_bottleneck": paper["unsolved_bottlenecks"][0],
+    }
+
+
 def build_literature_from_cache(
     openalex_cache_path: Path,
     extra_cache_path: Path,
@@ -237,6 +391,7 @@ def build_literature_from_cache(
     openalex_cache = json.loads(openalex_cache_path.read_text(encoding="utf-8"))
     extra = json.loads(extra_cache_path.read_text(encoding="utf-8"))
 
+    reference_year = int(openalex_cache.get("reference_year") or DEFAULT_REFERENCE_YEAR)
     oa_by_paper_id = {w["paper_id"]: w for w in openalex_cache.get("works", [])}
     papers: list[dict[str, Any]] = []
 
@@ -259,6 +414,9 @@ def build_literature_from_cache(
             pmcid = oa_pmcid or rec.get("pmcid")
             title = str(oa["title"]).strip()
             year = int(oa["publication_year"])
+            if oa.get("cited_by_count") is None:
+                raise ValueError(f"OpenAlex cache missing cited_by_count for {pid}")
+            cited_by_count = int(oa["cited_by_count"])
         elif rec.get("metadata_source") == "extra_cache_fallback":
             title = str(rec.get("title") or "").strip()
             authors = [str(a).strip() for a in rec.get("authors", []) if str(a).strip()]
@@ -268,8 +426,26 @@ def build_literature_from_cache(
             year = int(year_raw)
             oa_short_id = rec.get("openalex_id")
             pmcid = normalize_pmcid(rec.get("pmcid"))
+            cited_by_count = int(rec.get("cited_by_count") or 0)
         else:
             raise ValueError(f"OpenAlex cache missing paper_id {pid}")
+
+        status = rec["commercialization_status"]
+        status_prev = rec.get("commercialization_status_prev", status)
+        raw_comm_year = rec.get("commercialization_year")
+        if status == "academic_only":
+            if raw_comm_year is not None:
+                raise ValueError(f"{pid}: academic_only must have commercialization_year=null")
+            commercialization_year: int | None = None
+            translation_lag_years: int | None = None
+        else:
+            if raw_comm_year is None:
+                raise ValueError(f"{pid}: non-academic_only paper missing commercialization_year")
+            commercialization_year = int(raw_comm_year)
+            translation_lag_years = max(0, commercialization_year - year)
+
+        citations_per_year = round(cited_by_count / max(1, reference_year - year + 1), 2)
+        transition = _build_transition_record(rec)
 
         paper = {
             "paper_id": pid,
@@ -286,7 +462,13 @@ def build_literature_from_cache(
             },
             "source_url": rec["source_url"],
             "lens_7q": rec["lens_7q"],
-            "commercialization_status": rec["commercialization_status"],
+            "commercialization_status": status,
+            "commercialization_status_prev": status_prev,
+            "commercialization_year": commercialization_year,
+            "translation_lag_years": translation_lag_years,
+            "cited_by_count": cited_by_count,
+            "citations_per_year": citations_per_year,
+            "commercialization_transition": transition,
             "unsolved_bottlenecks": rec["unsolved_bottlenecks"],
             "downstream_job_roles": rec["downstream_job_roles"],
             "downstream_patent_opportunities": rec["downstream_patent_opportunities"],
@@ -303,16 +485,45 @@ def build_literature_from_cache(
         rec.get("domain_id") in ("D7", "D8", "D9", "D10", "D11") for rec in records
     )
     wave = (
-        "wave-4"
+        "wave-5"
         if has_wave4
         else ("wave-3" if has_wave3 else ("wave-2" if has_wave2 else "wave-1"))
     )
 
+    total_citations = sum(p["cited_by_count"] for p in papers)
+    mean_citations_per_year = (
+        round(sum(p["citations_per_year"] for p in papers) / len(papers), 2) if papers else 0.0
+    )
+    status_transitions_count = sum(1 for p in papers if p["commercialization_transition"]["changed"])
+
+    fastest_by_domain: list[dict[str, Any]] = []
+    for dom in (f"D{i}" for i in range(1, 21)):
+        dom_papers = [p for p in papers if p["domain_id"] == dom]
+        if dom_papers:
+            top_dom_paper = min(dom_papers, key=lambda p: (-p["citations_per_year"], p["paper_id"]))
+            fastest_by_domain.append(_to_velocity_highlight(top_dom_paper))
+
+    top_accelerating_bottlenecks = [
+        _to_velocity_highlight(p)
+        for p in sorted(papers, key=lambda p: (-p["citations_per_year"], p["paper_id"]))[:10]
+    ]
+
+    velocity_summary = {
+        "reference_year": reference_year,
+        "total_citations": total_citations,
+        "mean_citations_per_year": mean_citations_per_year,
+        "status_transitions_count": status_transitions_count,
+        "fastest_accelerating_by_domain": fastest_by_domain,
+        "top_accelerating_bottlenecks": top_accelerating_bottlenecks,
+    }
+
     return {
         "schema_version": "1.0.0",
-        "generated_at": extra.get("generated_at_utc", "2026-12-22T04:15:00Z"),
+        "generated_at": openalex_cache.get("refreshed_at_utc")
+        or extra.get("generated_at_utc", "2026-12-22T07:00:00Z"),
         "wave": wave,
         "papers": papers,
+        "velocity_summary": velocity_summary,
     }
 
 
@@ -333,7 +544,7 @@ def validate_literature_payload(
     papers = payload["papers"]
     dom_counts = Counter(p["domain_id"] for p in papers)
     wave = payload.get("wave")
-    if wave == "wave-4":
+    if wave in ("wave-4", "wave-5"):
         expected_domains: tuple[str, ...] = tuple(f"D{i}" for i in range(1, 21))
     elif wave == "wave-3":
         expected_domains = tuple(f"D{i}" for i in range(1, 16))
@@ -349,7 +560,7 @@ def validate_literature_payload(
     valid_rcs = {rc["cluster_id"] for rc in manifest.get("role_clusters", [])}
     patents = json.loads(patents_path.read_text(encoding="utf-8"))
     valid_patents = {e["entry_id"] for e in patents.get("entries", [])}
-    if wave == "wave-4" and patents.get("wave") != "wave-4":
+    if wave in ("wave-4", "wave-5") and patents.get("wave") not in ("wave-4", "wave-5"):
         for ent in manifest.get("wave4_entities", []):
             valid_patents.add(f"pat-{ent['entity_id']}")
         for inc in manifest.get("incumbents", []):
@@ -375,6 +586,29 @@ def validate_literature_payload(
                     raise ValueError(
                         f"{p['paper_id']}.lens_7q.{q_key}.plain[{idx}] has {wc} words (> 25): {sent!r}"
                     )
+        tr = p["commercialization_transition"]
+        for idx, sent in enumerate(split_sentences(tr["transition_note_plain"])):
+            wc = len(sent.split())
+            if wc > 25:
+                raise ValueError(
+                    f"{p['paper_id']}.commercialization_transition.transition_note_plain[{idx}] has {wc} words (> 25): {sent!r}"
+                )
+        if p["commercialization_status"] == "academic_only":
+            if p["commercialization_year"] is not None or p["translation_lag_years"] is not None:
+                raise ValueError(f"{p['paper_id']}: academic_only must have null commercialization_year and translation_lag_years")
+        else:
+            if p["commercialization_year"] is None or p["translation_lag_years"] is None:
+                raise ValueError(f"{p['paper_id']}: non-academic_only must have integer commercialization_year and translation_lag_years")
+
+    vs = payload["velocity_summary"]
+    if vs["total_citations"] != sum(p["cited_by_count"] for p in papers):
+        raise ValueError("velocity_summary.total_citations mismatch")
+    if vs["status_transitions_count"] != sum(
+        1 for p in papers if p["commercialization_transition"]["changed"]
+    ):
+        raise ValueError("velocity_summary.status_transitions_count mismatch")
+    if [item["domain_id"] for item in vs["fastest_accelerating_by_domain"]] != list(expected_domains):
+        raise ValueError("velocity_summary.fastest_accelerating_by_domain must cover D1..D20 in order")
 
     cliche_hits = scan_cliches(payload, "literature.json")
     if cliche_hits:

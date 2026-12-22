@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { DOMAIN_ORDER, DOMAIN_SPECS, patents } from '../data';
+import { DOMAIN_ORDER, DOMAIN_SPECS, patents, patentSnapshots } from '../data';
 import type { DomainId, PatentEntry } from '../types';
 
 interface PatentsViewProps {
@@ -45,7 +45,16 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
   const negativeCount = patents.entries.filter((e) => e.status === 'negative_evidence').length;
   const incumbentCount = patents.entries.filter((e) => e.entity_kind === 'incumbent').length;
   const entityCount = patents.entries.length - incumbentCount;
+  const reverifiedCount = patents.entries.filter((e) => Boolean(e.reverified_at)).length;
+  const reverifSummary = patents.reverification_summary ?? patentSnapshots.reverification_summary;
   const targetDomain: DomainId = selectedDomain === 'ALL' ? 'D1' : selectedDomain;
+
+  const drawerLiveReceipts = useMemo(() => {
+    if (!drawerEntry || !patentSnapshots.live_verification_log) return [];
+    return patentSnapshots.live_verification_log.filter(
+      (row) => row.entity_id === drawerEntry.entity_id
+    );
+  }, [drawerEntry]);
 
   return (
     <section aria-labelledby="patents-heading">
@@ -53,7 +62,7 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? `R3 PATENT LEDGER · ${patents.entries.length} ENTRIES · USPTO / EPO / WIPO / GOOGLE PATENTS`
+              ? `R3 PATENT LEDGER · ${patents.entries.length} ENTRIES · WAVE 5 RE-VERIFIED ${reverifSummary?.checked_at ?? '2026-12-22'} (${reverifSummary?.registries_verified.join(' / ') ?? 'USPTO / EPO'})`
               : 'PATENT FILINGS AND HONEST ZERO-RESULT CHECKS'}
           </p>
           <h1 id="patents-heading" className="hero-title">
@@ -96,7 +105,9 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
           </span>
           <span className="kpi-card__val">{verifiedCount}</span>
           <span className="kpi-card__sub">
-            {techMode ? 'Solid border · patent_id + source_url' : 'Solid border · linked to registry'}
+            {techMode
+              ? `${reverifSummary?.promoted_to_verified ?? 0} W5 promoted · patent_id + source_url`
+              : `${reverifSummary?.promoted_to_verified ?? 0} newly found in Wave 5`}
           </span>
         </div>
         <div className="kpi-card">
@@ -105,7 +116,9 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
           </span>
           <span className="kpi-card__val">{negativeCount}</span>
           <span className="kpi-card__sub">
-            {techMode ? 'Hatched · >=2 registries checked' : 'Hatched · exact queries saved'}
+            {techMode
+              ? `Hatched · ${reverifiedCount} re-verified ${reverifSummary?.checked_at ?? '2026-12-22'}`
+              : `Hatched · ${reverifiedCount} re-checked ${reverifSummary?.checked_at ?? '2026-12-22'}`}
           </span>
         </div>
         <div className="kpi-card">
@@ -232,6 +245,13 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
                         ? 'NEGATIVE_EVIDENCE (0 findings)'
                         : 'Negative evidence · 0 public filings found'}
                     </span>
+                    {(entry.reverified_at || entry.checked_at) && (
+                      <span className="code-pill" data-testid={`patent-reverified-${entry.entry_id}`}>
+                        {techMode
+                          ? `reverified:${entry.reverified_at ?? entry.checked_at}`
+                          : `Re-checked ${entry.reverified_at ?? entry.checked_at}`}
+                      </span>
+                    )}
                   </div>
                   <h2 className="ledger-card__title">
                     {entry.entity_name}
@@ -344,6 +364,12 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
                     <li>Jurisdiction: {drawerEntry.jurisdiction}</li>
                     <li>Assignee: {drawerEntry.assignee}</li>
                     <li>Date: {drawerEntry.filing_or_pub_date}</li>
+                    {(drawerEntry.reverified_at || drawerEntry.checked_at) && (
+                      <li>
+                        {techMode ? 'Wave 5 Re-Verified:' : 'Re-checked on:'}{' '}
+                        {drawerEntry.reverified_at ?? drawerEntry.checked_at}
+                      </li>
+                    )}
                   </ul>
                 </div>
                 <div className="drawer-section">
@@ -372,6 +398,7 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
                   <h4>{techMode ? 'Verification Timestamp & Tag' : 'Empty Search Confirmation'}</h4>
                   <p>
                     Status: negative_evidence (0 findings) · Checked at: {drawerEntry.checked_at}
+                    {drawerEntry.reverified_at ? ` · Re-verified: ${drawerEntry.reverified_at}` : ''}
                   </p>
                 </div>
                 <div className="drawer-section">
@@ -395,6 +422,31 @@ export const PatentsView: React.FC<PatentsViewProps> = ({
                   <p>{drawerEntry.notes}</p>
                 </div>
               </>
+            )}
+
+            {drawerLiveReceipts.length > 0 && (
+              <div className="drawer-section" data-testid="provenance-live-receipts">
+                <h4>
+                  {techMode
+                    ? `Wave 5 Live Registry Sync Log (${drawerLiveReceipts.length})`
+                    : `Live Registry Search Receipts (${drawerLiveReceipts.length})`}
+                </h4>
+                <ul>
+                  {drawerLiveReceipts.map((log, idx) => (
+                    <li key={`${log.registry}-${idx}`}>
+                      <strong>{log.registry}</strong> · HTTP {log.http_status ?? 'err'} ·{' '}
+                      {log.verified_ok
+                        ? techMode
+                          ? `verified_ok=true (matched=${log.matched_result_count ?? log.result_count ?? 0})`
+                          : `Verified JSON (${log.matched_result_count ?? log.result_count ?? 0} matches)`
+                        : techMode
+                        ? `verified_ok=false (${log.error_reason ?? 'blocked'})`
+                        : `Not counted (${log.error_reason ?? 'blocked'})`}{' '}
+                      · {log.checked_at_utc}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <StatusTag kind="public">

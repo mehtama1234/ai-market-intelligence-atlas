@@ -35,6 +35,11 @@ export const StartupUniverseView: React.FC<StartupUniverseViewProps> = ({
     startupUniverse.startups[0]?.company_id ?? ''
   );
 
+  const linkedDossierCount = useMemo(
+    () => startupUniverse.startups.filter((s) => s.tier_a_dossier_id !== null).length,
+    []
+  );
+
   const filteredStartups = useMemo<StartupUniverseEntry[]>(() => {
     const q = searchQuery.trim().toLowerCase();
     return startupUniverse.startups.filter((s) => {
@@ -127,7 +132,9 @@ export const StartupUniverseView: React.FC<StartupUniverseViewProps> = ({
           </span>
           <span className="kpi-card__val">{startupUniverse.counts.tier_a_count}</span>
           <span className="kpi-card__sub">
-            {techMode ? '4-pillar previews (117 linked to 7-Q dossiers)' : '4-part breakdown included'}
+            {techMode
+              ? `4-pillar previews (${linkedDossierCount} linked to 7-Q dossiers)`
+              : `4-part breakdown (${linkedDossierCount} linked to 7-Q dossiers)`}
           </span>
         </div>
         <div className="kpi-card">
@@ -198,7 +205,7 @@ export const StartupUniverseView: React.FC<StartupUniverseViewProps> = ({
 
           <div className="universe-field">
             <label className="context-strip__label" htmlFor="universe-theme-select">
-              {techMode ? 'sl_theme (24)' : 'Topic Group'}
+              {techMode ? `sl_theme (${startupUniverse.facets.themes.length})` : 'Topic Group'}
             </label>
             <select
               id="universe-theme-select"
@@ -221,7 +228,9 @@ export const StartupUniverseView: React.FC<StartupUniverseViewProps> = ({
 
           <div className="universe-field">
             <label className="context-strip__label" htmlFor="universe-problem-select">
-              {techMode ? 'problem_type_id (18)' : 'Problem Type'}
+              {techMode
+                ? `problem_type_id (${startupUniverse.facets.problem_types.length})`
+                : 'Problem Type'}
             </label>
             <select
               id="universe-problem-select"
@@ -258,12 +267,16 @@ export const StartupUniverseView: React.FC<StartupUniverseViewProps> = ({
                 setPage(1);
               }}
             >
-              <option value="ALL">All tiers (670)</option>
+              <option value="ALL">All tiers ({startupUniverse.counts.total_startups})</option>
               <option value="tier_a">
-                {techMode ? 'tier_a (120)' : 'Deep-checked (120)'}
+                {techMode
+                  ? `tier_a (${startupUniverse.counts.tier_a_count})`
+                  : `Deep-checked (${startupUniverse.counts.tier_a_count})`}
               </option>
               <option value="tier_b">
-                {techMode ? 'tier_b (550)' : 'Standard profile (550)'}
+                {techMode
+                  ? `tier_b (${startupUniverse.counts.tier_b_count})`
+                  : `Standard profile (${startupUniverse.counts.tier_b_count})`}
               </option>
             </select>
           </div>

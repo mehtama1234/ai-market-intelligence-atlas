@@ -793,6 +793,7 @@ def build_startup_universe(
         + manifest.get("wave2_entities", [])
         + manifest.get("wave3_entities", [])
         + manifest.get("wave4_entities", [])
+        + manifest.get("wave5_entities", [])
     )
     manifest_by_sl_id: dict[str, dict[str, Any]] = {}
     mepf_cluster_members: set[str] = set()
@@ -861,7 +862,7 @@ def build_startup_universe(
 
         seen_problem_types.add(problem_type_id)
 
-        # Tier-A (120) vs Tier-B (550) partitioning
+        # Tier-A (140) vs Tier-B (530) partitioning
         manifest_ent = manifest_by_sl_id.get(rr_id) or manifest_by_sl_id.get(spec_cid)
         if manifest_ent is not None:
             evidence_tier = "tier_a"
@@ -962,11 +963,11 @@ def build_startup_universe(
     non_null_dossiers = sum(1 for s in startups_out if s["tier_a_dossier_id"] is not None)
     null_tier_a = [s["name"] for s in startups_out if s["evidence_tier"] == "tier_a" and s["tier_a_dossier_id"] is None]
 
-    if len(startups_out) != 670 or tier_a_count != 120 or tier_b_count != 550:
+    if len(startups_out) != 670 or tier_a_count != 140 or tier_b_count != 530:
         raise RuntimeError(
             f"Unexpected startup counts: total={len(startups_out)}, tier_a={tier_a_count}, tier_b={tier_b_count}"
         )
-    if non_null_dossiers != 117 or set(null_tier_a) != {"Nuro", "Skydio", "Hadrian"}:
+    if non_null_dossiers != 137 or set(null_tier_a) != {"Nuro", "Skydio", "Hadrian"}:
         raise RuntimeError(
             f"Tier-A dossier linkage mismatch: non_null={non_null_dossiers}, null_tier_a={null_tier_a}"
         )
@@ -978,7 +979,7 @@ def build_startup_universe(
     payload: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": manifest["generated_at"],
-        "wave": "wave-4",
+        "wave": "wave-5",
         "counts": {
             "total_startups": len(startups_out),
             "tier_a_count": tier_a_count,

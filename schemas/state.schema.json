@@ -47,16 +47,17 @@
   },
   "properties": {
     "project": { "type": "string", "const": "ai-market-intelligence-atlas" },
-    "current_wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
+    "current_wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"] },
     "wave_status": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["wave-1", "wave-2", "wave-3", "wave-4"],
+      "required": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"],
       "properties": {
         "wave-1": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
         "wave-2": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
         "wave-3": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
-        "wave-4": { "type": "string", "enum": ["queued", "in_progress", "completed"] }
+        "wave-4": { "type": "string", "enum": ["queued", "in_progress", "completed"] },
+        "wave-5": { "type": "string", "enum": ["queued", "in_progress", "completed"] }
       }
     },
     "completed_domains": {
@@ -90,7 +91,7 @@
       "properties": {
         "postings_accounted": { "type": "integer", "const": 3341 },
         "companies_accounted": { "type": "integer", "const": 389 },
-        "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
+        "dossiers_count": { "type": "integer", "minimum": 30, "maximum": 140 },
         "patent_entries_count": { "type": "integer", "minimum": 48 },
         "literature_papers_count": { "type": "integer", "minimum": 30, "maximum": 120 },
         "synthesis_opportunities_count": { "type": "integer", "minimum": 11 },

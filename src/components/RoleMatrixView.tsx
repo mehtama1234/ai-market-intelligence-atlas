@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, roleMatrix } from '../data';
-import type { DomainId, RoleMatrixCell } from '../types';
+import { atsDeltas, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, roleMatrix } from '../data';
+import type { AtsJobFamilyDelta, DomainId, RoleMatrixCell } from '../types';
 
 interface RoleMatrixViewProps {
   selectedDomain: DomainId | 'ALL';
@@ -25,6 +25,14 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
     const map = new Map<string, RoleMatrixCell>();
     for (const cell of roleMatrix.cells) {
       map.set(`${cell.family_id}::${cell.domain_id}`, cell);
+    }
+    return map;
+  }, []);
+
+  const familyDeltaMap = useMemo(() => {
+    const map = new Map<string, AtsJobFamilyDelta>();
+    for (const jf of atsDeltas.job_family_deltas) {
+      map.set(jf.family_id, jf);
     }
     return map;
   }, []);
@@ -66,6 +74,7 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
   const activeCrosswalkDomain = crosswalk.domains.find(
     (d) => d.domain_id === activeCell?.domain_id
   );
+  const activeFamilyDelta = activeFamily ? familyDeltaMap.get(activeFamily.family_id) : undefined;
 
   const skillGapDetails = useMemo(() => {
     if (!activeCell || !activeCrosswalkDomain) return [];
@@ -80,7 +89,7 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
         <div>
           <p className="hero-kicker" data-testid="matrix-kicker">
             {techMode
-              ? `R3 ROLE-FUNCTION MATRIX · 12 JOB FAMILIES × 20 DOMAINS (${roleMatrix.total_postings.toLocaleString()} POSTINGS)`
+              ? `R3 ROLE-FUNCTION MATRIX · 12 JOB FAMILIES × 20 DOMAINS (${roleMatrix.total_postings.toLocaleString()} BASELINE + W5 ATS VELOCITY)`
               : 'JOB FAMILIES ACROSS ALL TWENTY AI AREAS'}
           </p>
           <h1 id="matrix-heading" className="hero-title" data-testid="matrix-headline">
@@ -132,7 +141,7 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
           </span>
           <span className="kpi-card__val">{roleMatrix.domains.length}</span>
           <span className="kpi-card__sub">
-            {techMode ? 'D1–D20 Wave 1–4 partition' : 'All 20 areas side by side'}
+            {techMode ? 'D1–D20 Wave 1–5 partition' : 'All 20 areas side by side'}
           </span>
         </div>
         <div className="kpi-card">
@@ -236,7 +245,9 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
               </tr>
             </thead>
             <tbody>
-              {visibleFamilies.map((jf) => (
+              {visibleFamilies.map((jf) => {
+                const jfDelta = familyDeltaMap.get(jf.family_id);
+                return (
                 <tr key={jf.family_id}>
                   <th className="matrix-row-head" scope="row">
                     <span className="matrix-row-head__title">
@@ -245,6 +256,9 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
                     <span className="matrix-row-head__meta">
                       {jf.total_postings} {techMode ? 'postings' : 'jobs'} · {jf.unique_companies}{' '}
                       {techMode ? 'cos' : 'firms'}
+                      {jfDelta
+                        ? ` · ${jfDelta.net_delta >= 0 ? `+${jfDelta.net_delta}` : jfDelta.net_delta} live (${jfDelta.velocity_pct.toFixed(0)}%)`
+                        : ''}
                     </span>
                   </th>
                   {visibleDomains.map((domainId) => {
@@ -273,7 +287,8 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
                     );
                   })}
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -379,6 +394,29 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
                 </p>
               </div>
 
+              {activeFamilyDelta && (
+                <div className="ledger-card state-verified" data-testid="matrix-family-ats-delta">
+                  <div className="ledger-card__head">
+                    <strong>
+                      {techMode
+                        ? `${activeFamilyDelta.family_id} W5 Live ATS Velocity & Churn`
+                        : `${activeFamilyDelta.family_plain_name} Live Hiring Velocity`}
+                    </strong>
+                    <span className="code-pill">
+                      {activeFamilyDelta.net_delta >= 0
+                        ? `+${activeFamilyDelta.net_delta.toLocaleString()}`
+                        : activeFamilyDelta.net_delta.toLocaleString()}{' '}
+                      net · {activeFamilyDelta.velocity_pct.toFixed(1)}%
+                    </span>
+                  </div>
+                  <p className="muted-note">
+                    {techMode
+                      ? `Live ${activeFamilyDelta.live_postings_observed.toLocaleString()} (+${activeFamilyDelta.added_postings} / -${activeFamilyDelta.removed_postings}, ${activeFamilyDelta.retained_postings} retained) · churn ${activeFamilyDelta.churn_rate_pct.toFixed(1)}% across ${activeFamilyDelta.polled_ok_baseline_postings} polled baseline (${activeFamilyDelta.custom_portal_postings} custom skipped)`
+                      : `${activeFamilyDelta.live_postings_observed.toLocaleString()} live openings (${activeFamilyDelta.added_postings} added, ${activeFamilyDelta.removed_postings} removed) across ${activeFamilyDelta.polled_ok_baseline_postings} checked baseline postings.`}
+                  </p>
+                </div>
+              )}
+
               {skillGapDetails.length > 0 && (
                 <div className="ledger-card state-verified">
                   <div className="ledger-card__head">
@@ -424,6 +462,72 @@ export const RoleMatrixView: React.FC<RoleMatrixViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* Per-Job-Family ATS Hiring Velocity & Churn Attribution */}
+      <div className="plate wipe-section" data-testid="matrix-ats-velocity-section">
+        <div className="plate__head">
+          <div>
+            <h2 className="plate__title">
+              {techMode
+                ? 'Wave 5 Job-Family ATS Hiring Velocity & Churn (JF01–JF12)'
+                : 'Live Hiring Speed & Turnover by Job Type'}
+            </h2>
+            <p className="plate__sub">
+              {techMode
+                ? 'Un-diluted churn and net velocity computed strictly across polled-ok public ATS boards (custom portals and failed boards excluded).'
+                : 'Shows how live public job boards shifted across each of the 12 job families.'}
+            </p>
+          </div>
+          <StatusTag kind="public">
+            {techMode ? '12 FAMILIES · 343/346 BOARDS OK' : '12 job types tracked'}
+          </StatusTag>
+        </div>
+
+        <div className="atlas-table-wrap">
+          <table className="atlas-table" data-testid="matrix-ats-velocity-table">
+            <thead>
+              <tr>
+                <th>{techMode ? 'Job Family' : 'Job Type'}</th>
+                <th>{techMode ? 'Polled / Custom Baseline' : 'Checked vs. Custom'}</th>
+                <th>{techMode ? 'Live Observed' : 'Live Openings'}</th>
+                <th>{techMode ? '+Added / -Removed' : 'Added / Removed'}</th>
+                <th>{techMode ? 'Churn %' : 'Turnover'}</th>
+                <th>{techMode ? 'Velocity %' : 'Net Speed'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleFamilies.map((jf) => {
+                const row = familyDeltaMap.get(jf.family_id);
+                if (!row) return null;
+                return (
+                  <tr key={row.family_id}>
+                    <td>
+                      <strong>
+                        {techMode ? `${row.family_id} · ${row.family_name}` : row.family_plain_name}
+                      </strong>
+                    </td>
+                    <td>
+                      {row.polled_ok_baseline_postings} / {row.custom_portal_postings} custom
+                    </td>
+                    <td>
+                      <strong>{row.live_postings_observed.toLocaleString()}</strong>
+                    </td>
+                    <td>
+                      +{row.added_postings.toLocaleString()} / -{row.removed_postings.toLocaleString()}
+                    </td>
+                    <td>{row.churn_rate_pct.toFixed(1)}%</td>
+                    <td>
+                      <span className="code-pill">
+                        {row.net_delta >= 0 ? `+${row.net_delta}` : row.net_delta} ({row.velocity_pct.toFixed(1)}%)
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div className="boundary-box" data-testid="matrix-what-this-does-not-show">
         <h3 className="boundary-box__title">What this does not show</h3>

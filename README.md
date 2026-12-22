@@ -1,6 +1,6 @@
-# AI Market Intelligence Atlas (Wave 1–4)
+# AI Market Intelligence Atlas (Wave 1–5)
 
-Source-backed research corpus (R1–R4), 12 × 20 Role-Function Matrix (`data/role_matrix.json`), 670/670 Startup Universe Index (`data/startup_universe.json`), Cross-Wave White-Space Synthesis (`data/synthesis.json`), Longitudinal & Compute Supply-Chain Ledger (`data/longitudinal.json`), persistent multi-wave state (`STATE.json`, `GOAL.md`, `HANDOFF.md`), and 10-view Signal Desk v0.5.0 Visual Atlas web application (R5) covering all 20 domains (`D1`–`D20`).
+Source-backed research corpus (R1–R4), Wave 5 live ATS delta & flagship telemetry (`data/ats_deltas.json`, `data/flagship_telemetry.json`), 12 × 20 Role-Function Matrix (`data/role_matrix.json`), 670/670 Startup Universe Index (`data/startup_universe.json`), Cross-Wave White-Space Synthesis (`data/synthesis.json`), Longitudinal & Compute Supply-Chain Ledger (`data/longitudinal.json`), persistent multi-wave state (`STATE.json`, `GOAL.md`, `HANDOFF.md`), and 10-view Signal Desk v0.5.0 Visual Atlas web application covering all 20 domains (`D1`–`D20`).
 
 ---
 
@@ -36,9 +36,11 @@ Every metric, dossier, patent entry, anchor paper, role-matrix cell, startup pro
     - `D19` GPU Kernels, Compilers & Distributed Training Systems (`T04`/`T08` kernel/compiler/comms split, `136` postings / `32` companies): `llm-training-inference`, `inference-north-star`, `inferlens-bench` — Cross-accelerator Triton/CUDA/MLIR lowering verification and NCCL/RDMA collective straggler diagnostics.
     - `D20` Forward-Deployed AI, AI Product/GTM & Governance/Trust-Safety Ops (non-core-SWE customer/GTM/policy split, `371` postings / `120` companies): `ai-platform-mesh`, `agentic-enterprise-platform`, `verifiable-rules-platform` — Rollout gatekeepers, agent UX rework ROI ledgers, and deterministic policy-as-code trust packs.
 - **Role-Function Matrix (`data/role_matrix.json` & View 4 `Matrix`)**: Partitions all `3,341` postings across `12` canonical AI job families (`JF01`–`JF12`) × `20` domains (`240` cells) with skill gaps and flagship repo links.
-- **670/670 Startup Universe Index (`data/startup_universe.json` & View 5 `Startups`)**: Indexes all `670` `startups-landscape` companies (`120` Tier-A + `550` Tier-B across `24` themes and `18` problem types; `117` non-null `tier_a_dossier_id` FKs + `3` SQLite-overlapped Tier-A profiles + `550` normalized Tier-B profiles).
-- **Cross-Wave White-Space Synthesis (`data/synthesis.json` & View 9 `Radar`)**: Joins `crosswalk.json`, `dossiers.json`, `patents.json`, and `literature.json` across `D1`–`D20` to rank `40` white-space pockets (`ws-d1-01`..`ws-d20-02`) under a transparent weighted rubric (`0.30` hiring demand + `0.30` patent white space + `0.25` literature bottleneck + `0.15` flagship readiness).
-- **Longitudinal & Compute Supply-Chain Ledger (`data/longitudinal.json` & View 10 `Deltas`)**: Tracks Wave 1 -> Wave 2 -> Wave 3 -> Wave 4 snapshot progression (`6 -> 11 -> 15 -> 20` domains, `48 -> 88 -> 120 -> 160` patents, `0 -> 22 -> 30 -> 40` pockets) and `T08`/`T04` compute supply-chain telemetry (`673` postings, `222` multi-cycle postings, 5 chokepoints, 3 regional footprints, and `121`-filing patent jurisdiction mix).
+- **670/670 Startup Universe Index (`data/startup_universe.json` & View 5 `Startups`)**: Indexes all `670` `startups-landscape` companies (`140` Tier-A + `530` Tier-B across `24` themes and `18` problem types; `137` non-null `tier_a_dossier_id` FKs + `3` SQLite-overlapped Tier-A profiles + `530` normalized Tier-B profiles).
+- **Live ATS Delta Attribution (`data/ats_deltas.json` & Views 3/4)**: Polls `346` public Ashby/Greenhouse/Lever boards (`343` HTTP 200 ok, `3` failed, `39` custom portals skipped), observing `21,328` live openings (`+18,572` net delta over `2,756` polled-ok baseline postings) without altering the fixed `3,341`-posting baseline partition.
+- **Sibling Flagship CI & Benchmark Telemetry (`data/flagship_telemetry.json` & Views 2/9)**: Collects real git HEAD SHAs, artifact SHA-256 hashes, and `88` GitHub Actions workflows across all `31` canonical flagship repos and `3` ecosystem hubs.
+- **Cross-Wave White-Space Synthesis (`data/synthesis.json` & View 9 `Radar`)**: Joins `crosswalk.json`, `dossiers.json`, `patents.json`, `literature.json`, and `flagship_telemetry.json` across `D1`–`D20` to rank `40` white-space pockets (`ws-d1-01`..`ws-d20-02`) under a transparent weighted rubric (`0.30` hiring demand + `0.30` patent white space + `0.25` literature bottleneck + `0.15` receipt-backed flagship readiness).
+- **Longitudinal & Compute Supply-Chain Ledger (`data/longitudinal.json` & View 10 `Deltas`)**: Tracks Wave 1 -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5 snapshot progression (`6 -> 11 -> 15 -> 20 -> 20` domains, `48 -> 88 -> 120 -> 160 -> 180` patents, `36 -> 66 -> 90 -> 120 -> 140` dossiers, `0 -> 22 -> 30 -> 40 -> 40` pockets) and `T08`/`T04` compute supply-chain telemetry (`673` postings, `222` multi-cycle postings, 5 chokepoints, 3 regional footprints, and `135`-filing patent jurisdiction mix).
 - **Visual Design System (`@mehtama1234/signal-desk-ui` v0.5.0)**: Local zero-CDN Ink-and-Paper Signal Desk tokens (`#f3ede2` paper light / `#191614` dark, `#9a4a22` single rust accent per view, zero green, `>= 14px` text floor across HTML and SVG, `>= 44px` tap targets, `<= 52px` single-line desktop topbar, live `Plain words <-> Technical codes` toggle, and explicit `"What this does not show"` boundaries).
 
 ---
@@ -48,25 +50,27 @@ Every metric, dossier, patent entry, anchor paper, role-matrix cell, startup pro
 ```text
 ai-market-intelligence-atlas/
 ├── .github/workflows/ci.yml        # Python 3.11 + Node 20 GitHub Pages & Playwright CI
-├── GOAL.md                         # Multi-wave mission, invariants & Wave 4 completion
-├── STATE.json                      # Persistent Wave 1-4 state & completed/queued hooks
+├── GOAL.md                         # Multi-wave mission, invariants & Wave 5 completion
+├── STATE.json                      # Persistent Wave 1-5 state & completed hooks
 ├── HANDOFF.md                      # Operator/agent checkpoint & rebuild guide
 ├── README.md                       # Architecture, provenance, CI & quickstart
 ├── public/.nojekyll                # Copied to dist/.nojekyll for GitHub Pages static serving
-├── schemas/                        # 11 Draft 2020-12 JSON Schemas (cohort, domains, R1-R4, matrix, universe, synthesis, longitudinal, state)
+├── schemas/                        # 13 Draft 2020-12 JSON Schemas (cohort, domains, R1-R4, matrix, universe, ats_deltas, flagship_telemetry, synthesis, longitudinal, state)
 ├── data/
-│   ├── cohort_manifest.json        # Locked 120 entities (36 W1 + 30 W2 + 24 W3 + 30 W4), 60 clusters, 40 incumbents
+│   ├── cohort_manifest.json        # Locked 140 entities (36 W1 + 30 W2 + 24 W3 + 30 W4 + 20 W5), 60 clusters, 40 incumbents
 │   ├── domains.json                # Canonical D1-D20 domain index & disjoint split rules
 │   ├── crosswalk.json              # R1: 3,341 postings, 389 companies, 15 themes, 50 packages -> D1-D20
-│   ├── dossiers.json               # R2: 120 7-question layman & technical dossiers
-│   ├── patents.json                # R3: 160 source-backed patent & negative-evidence entries
-│   ├── literature.json             # R4: 120 anchor papers mapped to 7-Q lens, roles & patent gaps
+│   ├── dossiers.json               # R2: 140 7-question layman & technical dossiers
+│   ├── patents.json                # R3: 180 source-backed patent & negative-evidence entries
+│   ├── literature.json             # R4: 120 anchor papers mapped to 7-Q lens, velocity & translation lag
+│   ├── ats_deltas.json             # Wave 5: Live Ashby/Greenhouse/Lever ATS snapshot & churn attribution
+│   ├── flagship_telemetry.json     # Wave 5: 31 flagship + 3 ecosystem sibling repository CI/artifact receipts
 │   ├── role_matrix.json            # R3: 12 job families x 20 domains (240 cells, 3,341 postings)
-│   ├── startup_universe.json       # R4: 670/670 Startup Universe Index (120 Tier-A + 550 Tier-B)
+│   ├── startup_universe.json       # R4: 670/670 Startup Universe Index (140 Tier-A + 530 Tier-B)
 │   ├── synthesis.json              # Cross-wave white-space rubric, 20 domain scores & 40 ranked pockets
-│   ├── longitudinal.json           # Wave 1->4 deltas + T08/T04 compute supply-chain ledger
-│   └── cache/                      # Offline baseline, OpenAlex / arXiv / EPMC / venue / patent snapshots
-├── scripts/                        # Crosswalk, patent/lit fetchers, role matrix, startup universe, synthesis, longitudinal, validator & UI audit
+│   ├── longitudinal.json           # Wave 1->5 deltas + T08/T04 compute supply-chain ledger
+│   └── cache/                      # Offline baselines, ATS delta snapshot, OpenAlex & patent search snapshots
+├── scripts/                        # Crosswalk, ATS delta, flagship telemetry, patent/lit fetchers, role matrix, startup universe, synthesis, longitudinal, validator & UI audit
 ├── src/                            # Vite + React 18 + TS 5 10-view Signal Desk v0.5.0 Visual Atlas (R5)
 └── tests/                          # Corpus integrity, determinism & 10-view Playwright UI tests
 ```
@@ -78,16 +82,18 @@ ai-market-intelligence-atlas/
 Run all commands from `C:\Users\mehta\.gemini\antigravity\scratch\ai-market-intelligence-atlas`:
 
 ```powershell
-# 1. Rebuild deterministic corpus artifacts offline (R1, R3, R4, Role Matrix, Startup Universe, Synthesis & Longitudinal)
+# 1. Rebuild deterministic corpus artifacts offline (R1-R4, ATS Deltas, Flagship Telemetry, Matrix, Universe, Synthesis & Longitudinal)
 python scripts/build_crosswalk.py
+python scripts/collect_ats_delta.py --offline
 python scripts/fetch_patents.py --offline
 python scripts/fetch_literature.py --offline
 python scripts/build_role_matrix.py
 python scripts/build_startup_universe.py
+python scripts/collect_flagship_telemetry.py --offline
 python scripts/build_synthesis.py
 python scripts/build_longitudinal.py
 
-# 2. Validate all 11 JSON schemas, foreign keys, accounting sums, rubric math, deltas, clichés & SQLite SHA-256
+# 2. Validate all 13 JSON schemas, foreign keys, accounting sums, rubric math, deltas, clichés & SQLite SHA-256
 python scripts/validate_corpus.py --stage full
 python scripts/validate_corpus.py --stage full --offline-ci
 

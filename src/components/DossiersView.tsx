@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { DOMAIN_ORDER, DOMAIN_SPECS, dossiers, toStatusTagKind } from '../data';
+import { DOMAIN_ORDER, DOMAIN_SPECS, dossiers, toStatusTagKind, WAVE5_ENTITY_IDS } from '../data';
 import type { DomainId } from '../types';
 
 interface DossiersViewProps {
@@ -56,7 +56,7 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? `R2 7-QUESTION DOSSIERS · ${dossiers.dossiers.length} ENTITIES`
+              ? `R2 7-QUESTION DOSSIERS · ${dossiers.dossiers.length} ENTITIES (7 PER DOMAIN · ${WAVE5_ENTITY_IDS.size} W5 PROMOTED)`
               : 'PLAIN-LANGUAGE STARTUP PROFILES'}
           </p>
           <h1 id="dossiers-heading" className="hero-title">
@@ -116,11 +116,12 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
             {techMode ? `Entities (${filteredDossiers.length})` : `Pick a Profile (${filteredDossiers.length})`}
           </h2>
           <p className="plate__sub">
-            {techMode ? 'Click any Wave 1–4 startup or cluster.' : 'Select a company or group.'}
+            {techMode ? 'Click any Wave 1–5 startup or cluster.' : 'Select a company or group.'}
           </p>
           <div className="entity-list wipe-section">
             {filteredDossiers.map((item) => {
               const isSelected = item.entity_id === activeDossier.entity_id;
+              const isWave5Promoted = WAVE5_ENTITY_IDS.has(item.entity_id);
               return (
                 <button
                   key={item.entity_id}
@@ -130,7 +131,14 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
                   aria-pressed={isSelected}
                   onClick={() => onSelectEntity(item.entity_id)}
                 >
-                  <span className="entity-btn__name">{item.name}</span>
+                  <span className="entity-btn__name">
+                    {item.name}
+                    {isWave5Promoted
+                      ? techMode
+                        ? ' · [W5]'
+                        : ' · Wave 5'
+                      : ''}
+                  </span>
                   <span className="entity-btn__meta">
                     {techMode
                       ? `${item.domain_id} · ${item.entity_kind} · ${item.sqlite_footprint.posting_count} jobs`
@@ -188,6 +196,11 @@ export const DossiersView: React.FC<DossiersViewProps> = ({
                   ? `flagship_repo: ${q7.flagship_repo}`
                   : `Pairs with: ${q7.flagship_repo}`}
               </span>
+              {WAVE5_ENTITY_IDS.has(activeDossier.entity_id) && (
+                <span className="code-pill" data-testid="dossier-wave5-badge">
+                  {techMode ? 'wave=wave-5 (Tier-B -> Tier-A promoted)' : 'Wave 5 promoted startup'}
+                </span>
+              )}
             </div>
           </div>
 

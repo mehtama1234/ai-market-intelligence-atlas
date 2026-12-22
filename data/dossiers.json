@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T04:15:00Z",
-  "wave": "wave-4",
+  "generated_at": "2026-12-22T07:30:00Z",
+  "wave": "wave-5",
   "dossiers": [
     {
       "entity_id": "d1-hiddenlayer",
@@ -10337,6 +10337,1712 @@
         }
       },
       "what_this_does_not_show": "Thin public records omit independent hardware-enclave vs. plaintext serving throughput benchmarks, rollback-protection audit results, and standalone pricing."
+    },
+    {
+      "entity_id": "d1-bishop-fox",
+      "name": "Bishop Fox",
+      "domain_id": "D1",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-bishop-fox",
+      "sl_theme": "cybersecurity-safety",
+      "sl_subtheme": "exploit-proof-remediation",
+      "problem_type_id": "software-and-ai-security",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Bishop Fox tests company websites, software interfaces, and AI tools like a real attacker. It proves which security flaws actually work so teams fix real risks first.",
+      "technical_summary_code": "Continuous offensive security platform + Cosmos/AI cyber-testing workflows: external/API/AI-endpoint attack-surface discovery, exploit-verified PoC validation, and prioritized remediation.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Security teams get flooded with scanner warnings and cannot tell which bugs are actually dangerous. New AI endpoints also change faster than manual reviews can check.",
+          "technical": "Scanner alert fatigue leaves teams unable to separate theoretical CVEs from genuinely exploitable exposures across fast-changing web, API, and AI-agent surfaces.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/canvas.json",
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/spec.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Proving a flaw is real without breaking live apps or setting off alarms takes careful human skill. Checking voice, wireless, and AI tools adds extra complexity.",
+          "technical": "Exploit verification requires OPSEC-safe, non-destructive PoC chaining across multi-step business logic, MCP/AI endpoints, and specialized firmware/voice surfaces.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/software-and-ai-security.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Bishop Fox pairs expert human testers with continuous automated scanning and AI security models. It delivers verified attack paths instead of long lists of guesses.",
+          "technical": "Combines Cosmos continuous attack-surface testing, expert penetration testers, and AI cyber models to validate exploitability and severity before remediation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/canvas.json",
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Fixing proven holes stops real break-ins and saves engineering hours wasted on false alarms. Verified test reports also help companies pass customer security audits.",
+          "technical": "Prioritized, PoC-backed findings reduce mean-time-to-remediate and provide auditable assurance across over 1,800 reported client engagements.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/canvas.json",
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/spec.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Bishop Fox sells security testing services and recurring platform subscriptions to large businesses. Contract prices stay private and depend on testing scope.",
+          "technical": "Services plus recurring continuous-testing subscriptions sold to enterprise security budgets; economics depend on senior researcher utilization and platform automation.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "The company wins deals through security chief relationships, partner ecosystems, and specialized product security reviews. No open job listings appear in our hiring database.",
+          "technical": "Enterprise direct sales, OpenAI Daybreak / partner channels, and offensive security brand reputation; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/canvas.json",
+            "startups-landscape/products/cybersecurity-safety/bishop-fox/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "TrustPlane Firewall blocks dangerous AI prompt tricks and locks down tool permissions in live traffic while Bishop Fox tests for weak spots.",
+          "technical": "Complements Bishop Fox's external/offensive exploit verification by enforcing inline NFKC/bidi normalization, PII tokenization, and HMAC-SHA256 MCP capability checks.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "trustplane-firewall/README.md",
+            "trustplane-firewall/src/trustplane_firewall/mcp_guard.py"
+          ],
+          "flagship_repo": "trustplane-firewall",
+          "integration_mode": "complement",
+          "concrete_hook": "POST /v1/mcp/authorize & mcp_guard.py HMAC-SHA256 capability tokens paired with offensive PoC findings"
+        }
+      },
+      "what_this_does_not_show": "Public company materials do not verify independent attack detection rates, false-positive rates, customer retention, or private service margins."
+    },
+    {
+      "entity_id": "d2-materialize",
+      "name": "Materialize",
+      "domain_id": "D2",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-materialize",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "query-compute-pipelines",
+      "problem_type_id": "data-and-ai-plumbing",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Materialize keeps live database views fresh within about a second as business data changes. Teams write standard database queries instead of building complex streaming pipelines.",
+      "technical_summary_code": "Operational data store built on Timely/Differential Dataflow: PostgreSQL-wire SQL views incrementally maintained over CDC/Kafka streams with strict serializability.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Internal tools and AI agents often read stale warehouse data that is hours old. Building custom streaming pipelines to stay current takes rare specialists.",
+          "technical": "Operational OLTP databases are siloed, lakehouses lag in batch freshness, and DIY Flink/Kafka streaming requires specialist engineering and heavy state upkeep.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/spec.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Updating complex table joins continuously without blowing up memory or showing half-finished answers requires exact time tracking across every connected data stream.",
+          "technical": "Maintaining strict-serializable multi-way SQL joins under Differential Dataflow risks unbounded arrangement memory growth during bulk updates and schema drift.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-and-ai-plumbing.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Developers write one standard database query and get continuously updated, consistent results in roughly a second. No custom streaming microservices are needed.",
+          "technical": "Compiles PostgreSQL-wire SQL into incremental dataflows over Debezium/Postgres/Kafka CDC streams with Hybrid Logical Clock frontiers and indexed serving clusters.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Live dashboards, fraud checks, and AI agents get accurate up-to-the-second context without waiting for slow nightly jobs or hiring extra streaming engineers.",
+          "technical": "Eliminates microservice glue between OLTP stores and real-time operational features for named customers (Zepz, Density, Kepler Cheuvreux).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Materialize sells cloud usage plans, subscriptions, and software licenses to companies and developer teams. Public pricing lists compute-sized tiers for running live views.",
+          "technical": "Usage-based cloud, subscription, and self-hosted license pricing; unit economics depend on cluster memory footprint, hydration compute, and cloud infrastructure.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Developers adopt it through cloud trials, Postgres compatibility, and public pricing pages before scaling into enterprise workloads. Zero open roles appear in our hiring database.",
+          "technical": "Self-serve cloud/developer adoption paired with enterprise database infrastructure sales; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/materialize/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "VeriCite RAG checks that AI answers match exact quotes from the live records Materialize keeps fresh, blocking unsupported claims before release.",
+          "technical": "Downstream `vericite_rag/verifier.py` CitationVerifier and `eval_gate.py` regression checks validate grounded answers sourced from Materialize fresh operational views.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "vericite-rag/README.md",
+            "vericite-rag/src/vericite_rag/verifier.py"
+          ],
+          "flagship_repo": "vericite-rag",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "verifier.py CitationVerifier sub-span provenance + eval_gate.py regression gate over fresh Materialize views"
+        }
+      },
+      "what_this_does_not_show": "Public documentation and pricing do not verify independent tail-latency, memory stability under bulk churn, or net dollar retention."
+    },
+    {
+      "entity_id": "d3-olix",
+      "name": "OLIX",
+      "domain_id": "D3",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-olix",
+      "sl_theme": "ai-hardware",
+      "sl_subtheme": "dc-llm-inference",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 4,
+        "themes": [
+          "T06"
+        ]
+      },
+      "layman_summary_plain": "Olix designs custom AI racks that split model steps onto specialized chips connected by light. It aims for fast responses without scarce stacked memory chips.",
+      "technical_summary_code": "Stage-disaggregated photonic-interconnect inference rack architecture (DX-1 target H2 2027) decoupling prefill/decode silicon without HBM/CoWoS bottlenecks.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Current AI chips struggle to deliver both fast single-user speeds and low cost per answer at the same time. Memory chip shortages also slow supply.",
+          "technical": "Monolithic GPU racks face simultaneous TTFT/goodput-per-watt tradeoffs and packaging bottlenecks across HBM and CoWoS supply chains.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/olix/canvas.json",
+            "startups-landscape/products/ai-hardware/olix/spec.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Splitting a huge AI model across separate chips linked by light requires new compilers, tight timing, and reliable hardware before any customer system ships.",
+          "technical": "Disaggregating prefill and decode across stage-specialized ASICs over optical fabrics demands co-designed compiler scheduling, low-error SERDES/photonics, and silicon bring-up.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-hardware/olix/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/ai-compute-cost-power.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Olix pairs specialized compute stages with optical links inside a full rack design. The goal is higher speed per watt without relying on scarce stacked memory.",
+          "technical": "Stage-specialized rack-scale token factory (DX-1) using photonic interconnects and custom non-HBM silicon to optimize interactive latency and throughput per watt.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-hardware/olix/canvas.json",
+            "startups-landscape/products/ai-hardware/olix/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Cloud buyers and governments want another compute option that cuts power bills and avoids memory chip supply bottlenecks. First delivery is targeted for late 2027.",
+          "technical": "Backed by UK government institutional support and $220M Series A / Series B financing toward H2 2027 first-customer DX-1 delivery targets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/olix/canvas.json",
+            "startups-landscape/products/ai-hardware/olix/spec.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Olix plans to sell complete rack hardware systems to large enterprises and government buyers. No shipping revenue or named commercial customer is verified yet.",
+          "technical": "Planned hardware-sale model targeting enterprise and sovereign inference capex budgets; pre-product status with no confirmed customer deployments.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-hardware/olix/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "The company uses government partnerships and direct enterprise outreach while hiring compiler, embedded, and security engineers. Four openings appear in our hiring database.",
+          "technical": "Sovereign UK institutional backing and direct enterprise engagement; 4 postings in expansion.sqlite (T06: AI Security, Infrastructure Manager, Senior Compiler, Embedded SW).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='OLIX']",
+            "startups-landscape/products/ai-hardware/olix/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "InferLens Bench gives buyers a neutral speed and energy test harness to compare future Olix racks fairly against existing graphics chip servers.",
+          "technical": "Complements `inferlens-bench` `profiler.py` (SSE TTFT/ITL sweep) and `router.py` EWMA failover as a buyer-owned acceptance testbed for delivered DX-1 racks.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "inferlens-bench/README.md",
+            "inferlens-bench/src/inferlens_bench/profiler.py"
+          ],
+          "flagship_repo": "inferlens-bench",
+          "integration_mode": "complement",
+          "concrete_hook": "profiler.py async SSE TTFT/ITL acceptance suite & router.py EWMA failover against GPU baseline"
+        }
+      },
+      "what_this_does_not_show": "Public records reflect pre-delivery 2027 targets and omit taped-out silicon results, independent speed benchmarks, and signed customer contracts."
+    },
+    {
+      "entity_id": "d4-mostly-ai",
+      "name": "Mostly AI",
+      "domain_id": "D4",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-mostly-ai",
+      "sl_theme": "data-knowledge-infrastructure",
+      "sl_subtheme": "privacy-safe-data",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Mostly AI generates synthetic customer tables that mirror real business patterns without exposing any real person. Syntho acquired its brand and assets in 2026.",
+      "technical_summary_code": "Multi-table synthetic data platform and local SDK (TabularARGN / mostlyai-engine) for privacy-safe analytics and testing; brand/assets acquired by Syntho in June 2026.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Analysts and testers in banks and hospitals cannot touch real customer databases. Missing realistic test data slows software releases and stalls new AI models.",
+          "technical": "Strict privacy controls block analyst and QA access to production multi-table schemas, leaving staging environments with brittle or unrepresentative mock data.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Keeping linked tables accurate while ensuring no single unusual customer can be traced back is tricky. Bad synthetic data breaks downstream rules and models.",
+          "technical": "Preserving cross-table foreign-key correlations and rare-tail distributions without memorizing outlier records requires calibrated privacy guards and fidelity validation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-that-cannot-move.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "The software learns statistical patterns from private tables inside company walls and produces shareable synthetic datasets with zero real customer rows.",
+          "technical": "Trains tabular/sequential generative models locally or inside VPCs to synthesize multi-table records with privacy distance metrics and connector workflows.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Product teams and data scientists can test software and train models faster without waiting months for legal data approvals or risking privacy leaks.",
+          "technical": "Unlocks cross-team analytics, software staging, and partner sharing under GDPR/financial governance rules for named enterprise customers such as Merkur.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Mostly AI sold software subscriptions to enterprise privacy and data teams before winding down independent operations and transferring its brand to Syntho.",
+          "technical": "Enterprise subscription licensing targeting governance and testing budgets; independent Austrian entity ceased operations in 2026 prior to Syntho brand acquisition.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/VISION.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "An open developer toolkit and local mode seeded developer interest alongside enterprise sales. Now distribution runs through Syntho's commercial team.",
+          "technical": "Open-source SDK/local-mode adoption combined with enterprise direct sales (now powered by Syntho); 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/canvas.json",
+            "startups-landscape/products/data-knowledge-infrastructure/mostly-ai/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "DataForge Align checks generated training files for duplicates and leaked test answers before a model trains on them, acting as an upstream safety gate.",
+          "technical": "Upstream `dataforge-align` (`dedup.py` + `leakage.py`) audits synthetic tabular/text outputs for n-gram holdout contamination and duplicate collapse before fine-tuning.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "dataforge-align/README.md",
+            "dataforge-align/src/dataforge_align/pref_audit.py"
+          ],
+          "flagship_repo": "dataforge-align",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "dataforge-align dedup.py + leakage.py pre-training contamination & synthetic quality audit gate"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent worst-record privacy leak tests, post-acquisition customer retention under Syntho, and contract margins."
+    },
+    {
+      "entity_id": "d5-karius",
+      "name": "Karius",
+      "domain_id": "D5",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-karius",
+      "sl_theme": "medical-devices-diagnostics",
+      "sl_subtheme": "infection-testing",
+      "problem_type_id": "late-diagnosis-care-gaps",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Karius uses one blood draw to scan for over a thousand infection-causing microbes in seriously ill patients. Results return the next day when standard tests miss the cause.",
+      "technical_summary_code": "Metagenomic microbial cell-free DNA (mcfDNA) liquid biopsy test (Karius Test) detecting >1,000 pathogens and AMR markers from plasma within next-day turnaround.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Standard hospital cultures often miss hidden infections in immune-weakened patients or take days to grow. Doctors end up guessing with harsh broad antibiotics or risky biopsies.",
+          "technical": "Conventional cultures and targeted PCR panels fail to identify fastidious or antibiotic-masked pathogens in immunocompromised hosts, forcing invasive biopsies or empiric therapy.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Tiny bits of germ genetic code float alongside huge amounts of human blood material. Separating real dangerous infections from harmless background microbes is difficult.",
+          "technical": "Quantifying trace plasma mcfDNA against dominant host cfDNA noise and distinguishing true invasive pathogens from commensal shedding or reagent contamination requires strict calibration.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/late-diagnosis-care-gaps.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "A single blood draw goes to a central lab that sequences free microbial fragments and reports likely pathogens and resistance markers by the next day.",
+          "technical": "Extraction-free plasma library preparation with synthetic WINC quantification controls sequences mcfDNA to report pathogen calls and selected bacterial AMR markers.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/canvas.json",
+            "startups-landscape/products/medical-devices-diagnostics/karius/spec.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Faster diagnosis helps hospital doctors switch to targeted treatments sooner and avoid painful surgeries or wasted broad drugs in fragile patients.",
+          "technical": "Medical regulator expedited review designation and inpatient/send-out deployments support faster antimicrobial stewardship and fewer invasive diagnostic procedures.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Karius charges per test through hospital lab budgets, select insurance coverage, and government or drug-maker contracts. Lab sequencing and clinical review drive unit costs.",
+          "technical": "Usage-based per-test diagnostics billing (hospital send-out budgets, selective payer coverage, pharma/government contracts); costs center on wet-lab sequencing and clinical ops.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Hospital infectious-disease teams and pediatric oncology centers adopt the test through lab ordering links and clinical validation studies. Zero openings appear in our hiring database.",
+          "technical": "Direct hospital health-system sales, clinical stewardship validation partnerships, and government contracts; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/medical-devices-diagnostics/karius/canvas.json",
+            "startups-landscape/products/medical-devices-diagnostics/karius/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Clinical Audit Workbench logs every lab call into a tamper-proof review queue so infectious-disease doctors must sign off before treatment changes.",
+          "technical": "Downstream `clinical-audit-workbench` (`POST /v1/triage`, `POST /v1/queue/{case_id}/sign`) enforces temperature-scaled abstention and 21 CFR Part 11 clinician sign-off.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "clinical-audit-workbench/README.md",
+            "clinical-audit-workbench/src/clinical_audit/hitl.py"
+          ],
+          "flagship_repo": "clinical-audit-workbench",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "POST /v1/triage & POST /v1/queue/{case_id}/sign enforcing clinician sign-off and Merkle-root audit packs"
+        }
+      },
+      "what_this_does_not_show": "Public sources omit independent head-to-head accuracy across all patient groups, full payer reimbursement rates, and net clinic margins."
+    },
+    {
+      "entity_id": "d6-navvis",
+      "name": "NavVis",
+      "domain_id": "D6",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-navvis",
+      "sl_theme": "construction-built-environment",
+      "sl_subtheme": "existing-conditions-capture",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "NavVis builds wearable laser scanners and cloud software that map active factories and buildings while someone walks through. Teams get one shared three-dimensional site record.",
+      "technical_summary_code": "Wearable mobile mapping (VLX 4) + IVION spatial cloud platform converting walk-through SLAM point clouds and panoramic imagery into BIM/CAD-aligned digital twins.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Building plans rarely match what workers actually installed on site. Setting up tripod scanners takes too long and forces busy factories to pause work.",
+          "technical": "As-built construction and factory conditions diverge from design BIM models, while static terrestrial tripod scanning disrupts active sites and drives costly RFIs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Walking with a scanner causes position tracking to drift over long hallways. Turning messy raw clouds into clean measurements tied to building plans is hard.",
+          "technical": "Mobile SLAM accumulates planar/vertical drift across multi-story plants and faces sensor occlusion when aligning raw `.e57`/`.las` point clouds to IFC/BIM coordinates.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/seeing-physical-assets.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "An operator wears the scanner and walks through the plant at normal pace. Cloud software stitches the scan into a shared map engineers inspect remotely.",
+          "technical": "VLX mobile laser-scanning hardware pairs with IVION cloud processing to register survey-grade point clouds and 360-degree imagery for BIM/CAD comparison.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/canvas.json",
+            "startups-landscape/products/construction-built-environment/navvis/spec.json"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Factory planners and builders cut travel costs, catch clashes before installation, and shorten plant shutdowns using up-to-date measurements from their desks.",
+          "technical": "Reduces site-visit travel, manual RFIs, and physical rework across industrial manufacturing, automotive, and surveying service workflows.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "NavVis sells wearable scanner hardware alongside recurring cloud hosting subscriptions and services. Hardware production and cloud processing drive operating costs.",
+          "technical": "Hardware-sale (VLX) plus recurring SaaS hosting (IVION) and enterprise services sold to factory-planning, VDC, and surveying budgets.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Surveying partners buy scanners to serve local builders, while large manufacturers buy directly for factory planning. Zero open roles appear in our hiring database.",
+          "technical": "Direct enterprise industrial sales plus surveying/reality-capture service partner channel; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/construction-built-environment/navvis/canvas.json",
+            "startups-landscape/products/construction-built-environment/navvis/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AtlasMEP checks scanned building layouts against mechanical, electrical, and plumbing design rules before crews cut pipes or mount equipment.",
+          "technical": "Upstream `atlas-mep` (`GET /api/simulation`, `/api/export-ifc`, `engine/clash.py`) converts as-built NavVis scans into clash-checked IFC/DXF/MuJoCo building-system layouts.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "atlas-mep/README.md",
+            "atlas-mep/server/app.py"
+          ],
+          "flagship_repo": "atlas-mep",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "GET /api/simulation & /api/export-ifc clash-checking as-built NavVis scans against MEP code rules"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent scan accuracy distributions across cluttered factories, cloud uptime metrics, and hardware gross margins."
+    },
+    {
+      "entity_id": "d7-bright-machines",
+      "name": "Bright Machines",
+      "domain_id": "D7",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-bright-machines",
+      "sl_theme": "robotics-autonomy",
+      "sl_subtheme": "build-automation",
+      "problem_type_id": "production-without-tooling",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 3,
+        "themes": [
+          "T06",
+          "T13"
+        ]
+      },
+      "layman_summary_plain": "Bright Machines uses software-controlled robotic assembly cells to build AI servers and electronics near customers. Every unit carries a digital assembly record.",
+      "technical_summary_code": "Software-defined electronics manufacturing (Bright Factory: Bright Designer, Smart Skills, Hybrid Robotic Cells, Bright Data) targeting AI server/rack assembly.",
+      "questions": {
+        "q1_problem": {
+          "plain": "New AI servers change quickly and take months of custom tooling to automate. Manual assembly is slow, costly, and hard to move closer to buyers.",
+          "technical": "Rapidly evolving AI server/rack SKUs break fixed hard-tooling lines, while manual electronics assembly causes yield loss and rigid offshore supply dependency.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/robotics-autonomy/bright-machines/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Plugging delicate memory sticks, cables, and heat sinks takes gentle force control and precise vision. One bad insert can ruin an expensive server board.",
+          "technical": "High-value server/PCB assembly demands sub-millimeter 3D pose estimation, compliant force-bounded connector insertion, and unbroken unit-level test traceability.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/robotics-autonomy/bright-machines/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/production-without-tooling.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Pre-built robot skills turn digital product plans into working assembly stations in days instead of months, logging vision and torque checks on every part.",
+          "technical": "Combines Bright Designer CAD analysis, reusable Smart Skills, hybrid human-robot cells, and Bright Data unit genealogy (backed by Teradyne test collaboration).",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/robotics-autonomy/bright-machines/canvas.json",
+            "startups-landscape/products/robotics-autonomy/bright-machines/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Server makers get new hardware into data centers faster with higher build quality and full traceability when parts need regional manufacturing.",
+          "technical": "Company reports 130+ microfactory deployments across 40+ manufacturers, compressing NPI ramp time for AI infrastructure hardware.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/robotics-autonomy/bright-machines/canvas.json",
+            "startups-landscape/products/robotics-autonomy/bright-machines/VISION.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Bright Machines sells hardware-plus-service cells and manufacturing services to enterprise electronics buyers. Cell hardware, robotics engineering, and operations drive costs.",
+          "technical": "Hardware-plus-service and contract manufacturing services targeting AI infrastructure budgets; backed by Series C ($126M) and Teradyne strategic investment.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/robotics-autonomy/bright-machines/canvas.json",
+            "startups-landscape/products/robotics-autonomy/bright-machines/VISION.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "The company sells directly to electronics makers and teams with test-equipment giant Teradyne. Three job openings in our database seek robotics vision and site automation staff.",
+          "technical": "Enterprise direct sales and Teradyne channel alignment; 3 postings in expansion.sqlite (T06, T13: Robot Perception/MLOps, Site Automation/PLC, Manufacturing Training).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Bright Machines']",
+            "startups-landscape/products/robotics-autonomy/bright-machines/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Gauntlet Sim2Real stress-tests robot assembly moves inside physics simulation before factory deployment, catching excessive force or safety-zone risks early.",
+          "technical": "Upstream `gauntlet-sim2real` (`evaluate_gauntlet()`) verifies contact-force limits, torque bounds, and ISO 10218 worker-zone safety before Bright Factory skill release.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "gauntlet-sim2real/README.md",
+            "gauntlet-sim2real/gauntlet_sim2real/app.py"
+          ],
+          "flagship_repo": "gauntlet-sim2real",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "gauntlet_sim2real/app.py evaluate_gauntlet() verifying contact torque and ISO 10218 clearance before cell rollout"
+        }
+      },
+      "what_this_does_not_show": "Public disclosures omit independent first-pass yield rates, cost per assembled server rack, and unit-level cell uptime metrics."
+    },
+    {
+      "entity_id": "d8-ouster",
+      "name": "Ouster",
+      "domain_id": "D8",
+      "entity_kind": "startup",
+      "sl_company_id": "co-ouster",
+      "sl_theme": "sensing-photonics",
+      "sl_subtheme": "industrial-infrastructure-sensing",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Ouster builds digital laser depth sensors and traffic perception software for roads, factories, and robots. Newer units capture aligned color and depth inside one rugged device.",
+      "technical_summary_code": "Custom-silicon direct time-of-flight (dToF) digital LiDAR sensors (OS0/OS1/OS2/OSDome Rev8 native color) paired with ouster-sdk, BlueCity traffic, and Gemini security software.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Separate cameras and depth sensors are hard to keep aligned on shaky poles or dusty machines. Cities and factories want clear safety alerts instead of raw point clouds.",
+          "technical": "Fusing external RGB cameras with spinning LiDAR introduces extrinsic calibration drift and timing error, while infrastructure buyers need events rather than raw point clouds.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Packing laser timing, color sensing, and outdoor ruggedness onto custom chips while handling rain, fog, and unique street corners is an engineering challenge.",
+          "technical": "Hardware-level color/depth fusion on custom dToF silicon plus zero-touch extrinsic site calibration under pole sway, weather degradation, and safety rules remain complex.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/seeing-physical-assets.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Ouster builds custom digital laser chips that capture depth and color together, paired with ready-made software for smart intersections and perimeter security.",
+          "technical": "Monolithic digital dToF LiDAR architecture with Rev8 hardware color fusion, open `ouster-sdk`, and vertical BlueCity/Gemini analytics software.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/canvas.json",
+            "startups-landscape/products/sensing-photonics/ouster/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "One rugged sensor can replace multiple street cameras and road loops, helping cities spot near-miss traffic hazards without filming private faces.",
+          "technical": "Company reports 1,200+ contracted Gemini/BlueCity sites (including Nashville expansion), consolidating intersection safety and industrial sensing hardware.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/canvas.json",
+            "startups-landscape/products/sensing-photonics/ouster/VISION.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Ouster sells hardware sensors to equipment makers and bundles hardware plus software services to cities and industrial sites. Silicon fabrication and sensor assembly drive costs.",
+          "technical": "Hardware-sale plus hardware-plus-service software licensing targeting OEM BOMs, municipal traffic budgets, and site-security programs.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "The company sells sensors into robotics makers, partners with municipal traffic integrators, and shares open developer tools. Zero open roles appear in our hiring database.",
+          "technical": "OEM hardware design-ins, municipal/traffic distributor channels, and `ouster-sdk` developer ecosystem; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/sensing-photonics/ouster/canvas.json",
+            "startups-landscape/products/sensing-photonics/ouster/VISION.md"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Hardware Analysis benchmarks how well edge vision chips handle Ouster's color-and-depth streams within strict heat and power budgets before deployment.",
+          "technical": "Upstream `ai-hardware-analysis` (`POST /v1/profiler/analyze`, `edge-thermal-budget`) models edge inference latency and thermal headroom for roadside/robotic perception.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-hardware-analysis/README.md",
+            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/profiler.py"
+          ],
+          "flagship_repo": "ai-hardware-analysis",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "s2s_api POST /v1/profiler/analyze & edge-thermal-budget sizing edge perception compute for Ouster streams"
+        }
+      },
+      "what_this_does_not_show": "Public filings and announcements omit weather-stratified false-alarm rates, site-level uptime denominators, and software-only gross margins."
+    },
+    {
+      "entity_id": "d9-camus-energy",
+      "name": "Camus Energy",
+      "domain_id": "D9",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-camus-energy",
+      "sl_theme": "grid-power-systems",
+      "sl_subtheme": "capacity-from-existing-wires",
+      "problem_type_id": "grid-capacity-flexibility",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Camus Energy builds grid orchestration software that helps utilities see local power lines hour by hour. It lets solar, batteries, and data centers connect without long wire upgrades.",
+      "technical_summary_code": "Real-time utility grid orchestration platform transforming SCADA/AMI/GIS telemetry into capacity visibility, DER coordination, and flexible interconnection limits.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Utilities lack real-time visibility into local power lines, so fixed safety caps block new electric vehicle chargers, solar farms, and data centers for years.",
+          "technical": "Static hosting-capacity caps and blind spots across distribution feeders stall DER and data-center interconnections behind multi-year physical substation upgrades.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Utility records of wires, meters, and switches are often messy or incomplete. Coordinating thousands of batteries safely without overheating transformers requires strict power math.",
+          "technical": "Corrupted utility GIS/phase labels and noisy AMI/SCADA feeds complicate three-phase AC power-flow verification and enforceable Dynamic Operating Envelopes.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/grid-capacity-flexibility.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Camus maps every local power line hourly and coordinates flexible loads and batteries so utilities safely squeeze more capacity from existing grid wires.",
+          "technical": "Ingests utility SCADA, AMI, and GIS telemetry to run time-series hosting studies and dispatch hourly flexible-resource limits without violating feeder bounds.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/canvas.json",
+            "startups-landscape/products/grid-power-systems/camus-energy/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Utilities defer expensive hardware rebuilds while bringing clean energy and large computing loads online much faster on existing neighborhood lines.",
+          "technical": "Enables rate-recoverable grid-modernization savings, faster time-to-power for flexible large loads, and managed EV/DER charging across utility partners.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Camus sells software subscriptions to utility grid-modernization budgets. Engineering talent for power-systems modeling and utility data integration drives its main costs.",
+          "technical": "Enterprise/mid-market SaaS subscriptions funded via utility operations and rate-recoverable grid-modernization budgets; costs center on power-systems engineering.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "The company wins utility contracts through cooperative pilots, managed-charging deployments, and utility consortium references. Zero open roles appear in our hiring database.",
+          "technical": "Direct utility partner sales and cooperative/municipal utility deployment references; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/grid-power-systems/camus-energy/canvas.json",
+            "startups-landscape/products/grid-power-systems/camus-energy/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "GridCompute OS pairs with Camus Energy by coordinating flexible data-center loads and batteries within strict minute-by-minute grid safety limits and audit logs.",
+          "technical": "Complements Camus feeder-level orchestration via `gridcompute-os` `orchestrate_aidc_flex()` and `POST /api/v1/flex` (60s SLA curtailment + hash-chained FERC 2222 audit ledger).",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "gridcompute-os/README.md",
+            "gridcompute-os/gridcompute/server.py"
+          ],
+          "flagship_repo": "gridcompute-os",
+          "integration_mode": "complement",
+          "concrete_hook": "POST /api/v1/flex & orchestrate_aidc_flex() enforcing 60s flexible-load dispatch under Camus feeder envelopes"
+        }
+      },
+      "what_this_does_not_show": "Public sources omit independent dispatch accuracy, feeder constraint violation rates, avoided utility capital spend, and contract renewal rates."
+    },
+    {
+      "entity_id": "d10-soniox",
+      "name": "Soniox",
+      "domain_id": "D10",
+      "entity_kind": "startup",
+      "sl_company_id": "co-soniox",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "speech-recognition-apis",
+      "problem_type_id": "data-and-ai-plumbing",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Soniox provides fast speech recognition, translation, and voice interfaces across more than sixty languages at low per-hour cost. It handles mixed-language speech and names accurately.",
+      "technical_summary_code": "Real-time multilingual speech-to-text (STT v6), two-way speech translation, and TTS/voice APIs supporting 60+ languages, code-switching, and regional residency.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Many speech tools stumble when speakers switch languages mid-sentence or say uncommon names and numbers. High per-hour fees also hurt margins for voice products.",
+          "technical": "Conventional ASR systems degrade on multilingual code-switching, proper nouns, and alphanumeric spans while per-hour API pricing compresses voice-agent COGS.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Delivering instant audio recognition across dozens of languages with low error rates on numbers and regional data hosting requires tight model compression.",
+          "technical": "Maintaining low-latency streaming accuracy across 60+ languages, mixed-language boundaries, and regional cloud endpoints (such as India) strains acoustic-language models.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-and-ai-plumbing.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Soniox runs a unified streaming speech engine that transcribes, translates, and speaks in over sixty languages at roughly a tenth of usual market prices.",
+          "technical": "Unified low-cost streaming STT/translation/TTS API stack with custom context vocabulary biasing, regional deployment endpoints, and Pipecat/cloud integrations.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/canvas.json",
+            "startups-landscape/products/speech-voice/soniox/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Developers building global voice agents and translation tools cut audio infrastructure bills sharply while reaching callers outside English-only markets.",
+          "technical": "Improves voice-agent gross margins and expands non-English / code-switched enterprise adoption across automotive, regional cloud, and developer products.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Soniox charges developers and enterprises based on audio hours used through published online pricing. Inference compute and speech model research drive its operating costs.",
+          "technical": "Usage-based API pricing targeting voice-product COGS budgets; cost structure centers on real-time streaming inference GPUs and multilingual speech modeling.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Developers test public pricing and voice-agent toolkits directly, while cloud partners like Tencent Cloud widen regional reach. Zero open roles appear in our hiring database.",
+          "technical": "Self-serve developer API docs, Pipecat/benchmark ecosystem visibility, and Tencent Cloud distribution partnership; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/soniox/canvas.json",
+            "startups-landscape/products/speech-voice/soniox/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Auralis Voice OS manages live call turn-taking and human approval rules around Soniox speech streams so voice agents never interrupt callers or act unsafely.",
+          "technical": "Complements `auralis-voice-os` `FullDuplexLiveRelay` (`POST /api/v1/telephony/simulate-call`) and `ApprovalPolicyEngine` write gates with Soniox multilingual streaming STT.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "auralis-voice-os/README.md",
+            "auralis-voice-os/services/api-bff/app/routes/telephony.py"
+          ],
+          "flagship_repo": "auralis-voice-os",
+          "integration_mode": "complement",
+          "concrete_hook": "FullDuplexLiveRelay & ApprovalPolicyEngine wrapping Soniox multilingual streaming turns"
+        }
+      },
+      "what_this_does_not_show": "Public benchmarks and pricing omit customer-domain noise robustness, regional uptime distributions, financing history, and paid retention."
+    },
+    {
+      "entity_id": "d11-varda",
+      "name": "Varda Space Industries",
+      "domain_id": "D11",
+      "entity_kind": "startup",
+      "sl_company_id": "co-varda",
+      "sl_theme": "advanced-manufacturing-space",
+      "sl_subtheme": "orbital-processing-and-return",
+      "problem_type_id": "space-access-and-operations",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Varda builds autonomous orbital capsules that manufacture materials in zero gravity and fly back through the atmosphere. Customers use them for drug research and defense flight tests.",
+      "technical_summary_code": "Autonomous orbital manufacturing and Mach-25 reentry capsules (W-series missions) serving pharma microgravity crystallization and US Air Force/NASA hypersonic flight testing.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Drug makers rarely get scheduled returns from space for crystal experiments, and defense teams lack frequent, affordable flights at extreme atmospheric reentry speeds.",
+          "technical": "Researchers lack scheduled microgravity sample return for biologics formulation, while defense/NASA programs lack high-cadence Mach-25 thermal-protection testbeds.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Operating an automated lab in orbit, surviving extreme reentry heat, recovering the capsule intact, and winning aviation return approvals requires multi-discipline engineering.",
+          "technical": "Requires autonomous spacecraft attitude/orbital processing, Mach-25 C-PICA heat-shield survivability, FAA multi-reentry licensing, and post-recovery sample custody.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/space-access-and-operations.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Varda flies compact unmanned factories on commercial rockets, runs experiments in orbit, and lands capsules back on Earth on a repeatable schedule.",
+          "technical": "Standardized W-series spacecraft and reentry capsules integrate customer pharma/defense payloads, fly aboard commercial launches, and return under FAA multi-mission authorization.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/canvas.json",
+            "startups-landscape/products/advanced-manufacturing-space/varda/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Defense agencies get real hypersonic flight data more often than bespoke tests allow, while pharma researchers can test space-grown crystal forms for stability.",
+          "technical": "Demonstrated W-2/W-3/W-5 flights with AFRL/NASA heat-shield payloads and FAA multiple-reentry authorization unlock higher-cadence reentry testing and orbital R&D.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/canvas.json",
+            "startups-landscape/products/advanced-manufacturing-space/varda/spec.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Varda earns revenue through government contracts, research grants, and commercial payload services. Spacecraft builds, launch rides, and recovery operations drive high capital costs.",
+          "technical": "Services and government/defense grants backed by Series A-D venture financing; unit economics hinge on launch cadence, capsule reuse, and payload slot pricing.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Flight contracts with defense research labs, the US space agency, and pharmaceutical partners anchor demand. Zero open roles appear in our hiring database.",
+          "technical": "Direct defense/NASA contracting (AFRL, C-PICA) paired with commercial pharma formulation partnerships; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/advanced-manufacturing-space/varda/canvas.json",
+            "startups-landscape/products/advanced-manufacturing-space/varda/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "SilentGrid C2 tracks power, link-outage telemetry, and human sign-off logs during autonomous mission windows so flight operators verify every payload decision cleanly.",
+          "technical": "Complements `silentgrid-c2` (`evaluate_silentgrid()` DDIL power/signature budget and Watch Officer sign-off ledger) for mission telemetry and payload acceptance.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "silentgrid-c2/README.md",
+            "silentgrid-c2/silentgrid_c2/app.py"
+          ],
+          "flagship_repo": "silentgrid-c2",
+          "integration_mode": "complement",
+          "concrete_hook": "silentgrid_c2/app.py evaluate_silentgrid() DDIL mission telemetry & Watch Officer sign-off ledger"
+        }
+      },
+      "what_this_does_not_show": "Public flight records omit repeatable pharmaceutical crystallization yields, unit mission economics, and long-term fleet recovery reliability."
+    },
+    {
+      "entity_id": "d12-roseman-labs",
+      "name": "Roseman Labs",
+      "domain_id": "D12",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-roseman-labs",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "cross-org-collaboration",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Roseman Labs lets banks, hospitals, and public agencies analyze sensitive records together while keeping every dataset encrypted. Neither partners nor Roseman can view raw entries.",
+      "technical_summary_code": "Multi-party computation (MPC) analytics engine (crisp) executing cross-organization joins, cohort queries, and anti-fraud scoring on secret-shared encrypted data.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Fraud rings cross between banks and patient trends span hospitals, yet privacy laws stop groups from pooling raw tables into one shared database.",
+          "technical": "Cross-bank fraud detection, cyber threat sharing, and multi-institution health research stall because privacy and regulatory barriers prohibit pooling raw records.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running table joins and models across encrypted shares without slowing down or letting repeated questions leak individual records is mathematically demanding.",
+          "technical": "Relational MPC joins risk O(N^2) overhead and require malicious-security integrity checks plus cumulative output-disclosure controls to stop differencing leaks.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-that-cannot-move.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Each organization splits its data into encrypted shares across separate servers that compute joint answers together without any party seeing another group's records.",
+          "technical": "Secret-sharing MPC platform links and analyzes sensitive multi-party tables as a virtual single database while keeping inputs encrypted and unreadable to hosts.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Banks spot shared fraud patterns and health researchers link cross-hospital studies safely, unlocking insights that legal rules otherwise block completely.",
+          "technical": "Public-sector pilots (CBS/RIVM, Rotterdam) and anti-fraud consortium workflows demonstrate privacy-bound cross-organization insights without raw data transfer.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/spec.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Roseman Labs sells software subscriptions and licenses to consortiums, government agencies, and regulated enterprises. Cryptography engineers drive its main operating cost.",
+          "technical": "Subscription and license revenue targeting cybersecurity, fraud, public-health, and municipal budgets; backed by EUR 5M Series A financing context.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Public-sector privacy pilots in Europe and multi-bank fraud groups introduce the platform to enterprise buyers. Zero open roles appear in our hiring database.",
+          "technical": "Public-sector consortium projects and direct European enterprise security/compliance outreach; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/roseman-labs/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Semantic Trust Plane issues clean zero-leak audit packets around multi-party financial results so compliance teams verify rules before releasing joint insights.",
+          "technical": "Upstream `semantic-trust-plane` (`compliance_engine.py`, `proof_exchange.py`) wraps Roseman multi-party risk outputs in zero-PII OKF-Exchange v1 compliance packets.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "semantic-trust-plane/README.md",
+            "semantic-trust-plane/src/semantic_trust_plane/compliance_engine.py"
+          ],
+          "flagship_repo": "semantic-trust-plane",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "compliance_engine.py certify() & proof_exchange.py zero-PII underwriting packets over MPC outputs"
+        }
+      },
+      "what_this_does_not_show": "Public pilot records omit independent collusion-resistance audits, large-table throughput benchmarks, and commercial contract margins."
+    },
+    {
+      "entity_id": "d13-mithril-security",
+      "name": "Mithril Security",
+      "domain_id": "D13",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-mithril-security",
+      "sl_theme": "privacy-preserving-computation",
+      "sl_subtheme": "confidential-workloads-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Mithril Security runs AI models inside hardware-sealed cloud enclaves so neither the cloud host nor model vendor can view private customer prompts. Hardware proofs verify the setup.",
+      "technical_summary_code": "Confidential AI runtime (BlindAI / AICert) pairing CPU/GPU TEEs with cryptographic remote attestation to protect prompts, weights, and training provenance.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Sending sensitive legal or medical files to hosted AI models exposes private data, while installing models inside customer clouds risks leaking vendor model secrets.",
+          "technical": "Hosted inference exposes prompts to operators, on-prem deployment exposes vendor weights, and buyers lack hardware proof of exact model/code execution.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Proving both the processor and graphics chip are locked down without badly slowing down model speed or breaking remote handshake checks takes deep systems work.",
+          "technical": "Co-verifying CPU TDX/SEV-SNP and GPU CC attestation quotes while avoiding TEE serving overhead and TOCTOU key-release flaws is technically subtle.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-that-cannot-move.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Hardware chips sign a digital proof of the exact software running inside a sealed memory box before any prompt or model key is unlocked.",
+          "technical": "Uses confidential-computing TEE remote attestation and open-source BlindAI tooling so clients verify runtime code digests before releasing encrypted payloads.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Regulated teams can adopt outside AI tools without trusting paper privacy promises, while AI vendors protect their model files on customer hardware.",
+          "technical": "Enables confidential multi-tenant SaaS and protected on-premises AI deployment under strict enterprise and healthcare data-custody mandates.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Mithril Security has leaned on grants and research partnerships while targeting enterprise security and compliance buyers. Full commercial pricing remains undisclosed.",
+          "technical": "Grant-supported (OpenAI program update) and enterprise/AI-vendor confidential deployment GTM; pricing and commercial contract structures remain undisclosed.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/spec.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Open-source repositories, Microsoft cloud ecosystem links, and research grants bring security-minded teams into trials. Zero open roles appear in our hiring database.",
+          "technical": "GitHub open-source community adoption, cloud confidential-computing ecosystem (Microsoft), and enterprise security outreach; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/canvas.json",
+            "startups-landscape/products/privacy-preserving-computation/mithril-security/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Si-RMF-2 PAC checks policy rules before each confidential AI run and packages hardware attestation receipts into signed compliance bundles for auditors.",
+          "technical": "Upstream `si-rmf-2-pac` (`POST /v1/evaluate`, `audit_pack_exporter.py`) pairs NIST SP 2400-101 admission gates with Mithril TEE attestation evidence.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "si-rmf-2-pac/README.md",
+            "si-rmf-2-pac/server/admission_server.py"
+          ],
+          "flagship_repo": "si-rmf-2-pac",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "POST /v1/evaluate & build_audit_pack_zip() packaging NIST compliance gates with TEE quotes"
+        }
+      },
+      "what_this_does_not_show": "Public documentation omits independent side-channel security audits, enclave vs. plaintext latency benchmarks, and recurring revenue scale."
+    },
+    {
+      "entity_id": "d14-murf-ai",
+      "name": "Murf AI",
+      "domain_id": "D14",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-murf-ai",
+      "sl_theme": "speech-voice",
+      "sl_subtheme": "voiceover-production",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Murf AI turns scripts into studio-quality voiceovers in minutes and supplies fast streaming speech for live phone agents across multiple world regions.",
+      "technical_summary_code": "Dual-surface voice studio and Falcon streaming TTS API platform serving enterprise training/marketing localization and low-latency conversational voice agents.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Recording training and marketing voiceovers in studios across languages takes hours or days. Live phone bots also need fast speech at low cost.",
+          "technical": "Studio localization is slow and costly per language, while live voice agents require sub-200ms streaming TTS with strict enterprise governance and regional hosting.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Making synthesized speech sound natural in the first fraction of a second while saying numbers, dates, and brand names right in every language is tough.",
+          "technical": "Streaming TTS must minimize time-to-first-audio across 11+ global regions while maintaining locale-accurate pronunciation of numbers, codes, and proper nouns.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/expert-time-and-throughput.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Murf offers one studio editor for quick training audio and a streaming speech interface for live phone agents with enterprise data controls.",
+          "technical": "Combines browser voiceover studio workflows with Falcon streaming TTS API, enterprise consent/deployment controls, and multi-region Amazon cloud edge hosting.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/canvas.json",
+            "startups-landscape/products/speech-voice/murf-ai/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Learning and marketing teams publish multilingual videos in minutes instead of booking studio sessions, while agent builders lower speech costs on live calls.",
+          "technical": "Compresses corporate L&D/marketing production cycles and lowers voice-agent TTS cost across documented AWS multi-region deployments.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Murf sells subscriptions, usage-based speech plans, and enterprise licenses to creators, small firms, and large companies. Inference servers and voice research drive costs.",
+          "technical": "SaaS subscriptions, usage-based TTS API billing, and enterprise licenses backed by Series A financing; costs center on GPU synthesis and audio R&D.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Self-serve studio accounts bring in training teams, while developer docs and cloud case studies reach voice-agent builders. Zero open roles appear in our hiring database.",
+          "technical": "Self-serve studio PLG, developer API documentation, and AWS 11-region co-marketing case studies; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/speech-voice/murf-ai/canvas.json",
+            "startups-landscape/products/speech-voice/murf-ai/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Auralis Voice OS tests Murf's spoken turns against scripted quality gates and tracks caller wait times across simulated phone calls before live rollout.",
+          "technical": "Downstream `auralis-voice-os` (`labs/run_all_labs.py` and `EvalReport` ledger) benchmarks turn latency, barge-in handling, and spoken span fidelity on Murf TTS streams.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "auralis-voice-os/README.md",
+            "auralis-voice-os/services/api-bff/app/main.py"
+          ],
+          "flagship_repo": "auralis-voice-os",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "labs/run_all_labs.py & EvalReport ledger verifying clean-turn latency and key-span accuracy"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent matched latency distributions across languages, customer retention, and full enterprise fleet utilization."
+    },
+    {
+      "entity_id": "d15-biome-makers",
+      "name": "Biome Makers",
+      "domain_id": "D15",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-biome-makers",
+      "sl_theme": "water-agtech-foodtech",
+      "sl_subtheme": "crop-inputs-and-soil",
+      "problem_type_id": "seeing-physical-assets",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Biome Makers uses genetic soil testing and machine learning to map field microbes. It helps farmers see which biological crop inputs will pay off.",
+      "technical_summary_code": "BeCrop soil-microbiome intelligence platform combining 16S/ITS amplicon sequencing with agronomic risk and biological-input recommendation models.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Farmers apply fertilizers and biological products blindly because standard soil tests miss living microbes. Input makers also struggle to prove product performance.",
+          "technical": "Growers lack visibility into soil microbial function, leading to mis-targeted inputs, while input suppliers and sustainability programs lack verifiable soil-health proof.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Soil samples vary wildly by field, weather, and lab batch, and dead microbes can skew genetic counts. Linking microbe lists to real harvest payback is hard.",
+          "technical": "Cross-lab sequencing batch noise, relic extracellular DNA, and site-specific soil chemistry confound causal attribution of microbial colonization and crop yield payback.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/seeing-physical-assets.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Labs sequence soil samples and Biome Makers scores disease risk, nutrient cycling, and input fit for roughly the price of a routine lab test.",
+          "technical": "BeCrop platform pairs standardized soil amplicon sequencing with proprietary microbial reference databases to score functional pathways and product efficacy.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Growers cut wasted chemical and biological spending while food companies and lenders get measurable soil-health data for sustainability programs.",
+          "technical": "Supports targeted agronomy input decisions, product-trial proof for ag-input vendors, and regenerative-agriculture banking/program monitoring.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Biome Makers sells per-sample lab tests and software subscriptions to farms, input makers, and food programs. Lab sequencing partners and bioinformatics drive costs.",
+          "technical": "Usage-based per-test pricing plus software subscriptions sold to farm agronomy, ag-input R&D, and sustainability budgets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Agricultural retailers, partner testing labs, and regenerative-farming programs bring tests directly to local growers. Zero open roles appear in our hiring database.",
+          "technical": "Partner laboratory network, ag-retailer/input-maker trials, and regenerative banking projects; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/canvas.json",
+            "startups-landscape/products/water-agtech-foodtech/biome-makers/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "FleetCarbon dMRV locks soil sample claims into a tamper-proof digital ledger so carbon programs cannot double-count the same field improvement.",
+          "technical": "Downstream `fleetcarbon-dmrv` (`compute_session_fingerprint()`, `evaluate_dmrv_claim()`) binds BeCrop soil-health claims into SHA-256 anti-double-counting dMRV receipts.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "fleetcarbon-dmrv/README.md",
+            "fleetcarbon-dmrv/fleetcarbon/dmrv.py"
+          ],
+          "flagship_repo": "fleetcarbon-dmrv",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "fleetcarbon/dmrv.py compute_session_fingerprint() SHA-256 anti-double-counting ledger over BeCrop field claims"
+        }
+      },
+      "what_this_does_not_show": "Public sources omit independent multi-season yield-gain studies, cross-lab repeatability metrics, and unit lab gross margins."
+    },
+    {
+      "entity_id": "d16-tabnine",
+      "name": "Tabnine",
+      "domain_id": "D16",
+      "entity_kind": "acquired_startup",
+      "sl_company_id": "co-wave4-tabnine",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "private-coding-ai",
+      "problem_type_id": "data-that-cannot-move",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Tabnine provides AI coding assistants that run privately inside a company's own network or offline servers. Tricentis acquired the business in July 2026 to power enterprise software testing.",
+      "technical_summary_code": "Air-gapped/VPC private AI coding assistant and enterprise context engine; acquired by Tricentis in July 2026 to ground automated quality-engineering agents.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Banks, defense firms, and regulated teams cannot send private source code to outside AI clouds. Generic coding bots also miss complex internal system links and license rules.",
+          "technical": "Regulated engineering orgs prohibit sending proprietary code to external SaaS clouds, while off-the-shelf coding agents lack full enterprise dependency context and license hygiene.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running smart coding models inside disconnected servers while tracking permissions, open-source licenses, and sprawling codebases is far harder than hosting one cloud service.",
+          "technical": "Delivering high coding-agent accuracy inside air-gapped or private VPC deployments requires local context indexing, license attribution guards, and strict boundary isolation.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/data-that-cannot-move.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Tabnine deploys coding models directly on customer hardware with zero outside data calls and now maps internal systems for Tricentis automated testing tools.",
+          "technical": "Private/air-gapped IDE assistant and repository context engine deployed on customer infrastructure (including Dell partnerships), now integrated with Tricentis QA agents.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Restricted software teams gain AI speedups without risking source-code leaks, while quality-assurance teams get automated tests grounded in real system architecture.",
+          "technical": "Preserves air-gapped IP/license compliance for regulated enterprises and feeds repository dependency graphs into Tricentis quality-engineering workflows.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Tabnine sold enterprise software subscriptions to developer tooling budgets before joining Tricentis to serve broader software-quality budgets.",
+          "technical": "Enterprise subscription licensing targeting developer-tooling and security-approved AI spend, now folded into Tricentis quality-engineering commercial packaging.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/VISION.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Code-editor plugins, hardware partner bundles with Dell, and now Tricentis enterprise sales drive customer rollout. Zero open roles appear in our hiring database.",
+          "technical": "IDE plugin footprint, Dell private-AI infrastructure partnership, and Tricentis enterprise distribution; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/tabnine/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Meridian runs automated code, cost, and safety checks before any AI-written change ships, giving restricted teams an automatic rollback gate.",
+          "technical": "Downstream `meridian` (`compute_economics_gate.py`, `canary_rollback.py`, `adaptive_holdout.py`) verifies policy conformance and release safety on private Tabnine PRs.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "meridian/README.md",
+            "meridian/src/meridian/canary_rollback.py"
+          ],
+          "flagship_repo": "meridian",
+          "integration_mode": "downstream_audit",
+          "concrete_hook": "meridian compute_economics_gate.py + canary_rollback.py 10% auto-undo gate on private AI PRs"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent matched coding benchmarks across private deployment modes, defect rates, and post-acquisition revenue."
+    },
+    {
+      "entity_id": "d17-neko-health",
+      "name": "Neko Health",
+      "domain_id": "D17",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive2-neko-health",
+      "sl_theme": "biotech-medical",
+      "sl_subtheme": "earlier-detection-lower-claims",
+      "problem_type_id": "late-diagnosis-care-gaps",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": true,
+        "posting_count": 2,
+        "themes": [
+          "T10"
+        ]
+      },
+      "layman_summary_plain": "Neko Health runs clinics that check skin, heart, blood vessels, and metabolism in one non-invasive hour. A doctor reviews the results with the patient on the spot.",
+      "technical_summary_code": "Multi-modal preventive screening clinics combining optical skin, vascular stiffness/ECG, and blood panels with clinician-reviewed risk triage across Sweden and the UK.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Most healthcare waits until people feel sick, while full-body private scans cost thousands of dollars and leave patients without a doctor to explain numbers.",
+          "technical": "Healthy adults lack affordable, clinician-interpreted preventive screening across dermatologic, cardiovascular, and metabolic risk factors without $1,000-$5,000 MRI bills.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/neko-health/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Running fast multi-sensor scans on thousands of people without flooding specialists with false alarms requires careful calibration and clear follow-up tracking.",
+          "technical": "Multi-modal screening across low-prevalence populations risks over-referral and external calibration drift without site-calibrated risk models and closed-loop follow-up.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/biotech-medical/neko-health/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/late-diagnosis-care-gaps.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Customers book a one-hour clinic visit for skin, heart, and blood checks priced at a few hundred dollars and leave with a doctor's explanation.",
+          "technical": "Integrates non-invasive optical dermoscopy, vascular/ECG measurements, and blood biomarkers into a standardized 1-hour clinic workflow with immediate clinician review.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/biotech-medical/neko-health/canvas.json",
+            "startups-landscape/products/biotech-medical/neko-health/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Patients get early warning on treatable skin or heart issues in one visit. Clinics have completed over one hundred thousand scans in Sweden and the UK.",
+          "technical": "Company reports 100,000+ scans completed across Swedish and UK clinics, demonstrating strong consumer preventive-screening demand.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/neko-health/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Neko Health charges consumers directly per scan visit. Clinic leases, medical hardware, doctors, and clinical software engineering drive its main operating costs.",
+          "technical": "Direct-to-consumer fee-for-service preventive clinic visits; cost structure centers on clinic real estate, clinical staffing, and regulatory engineering.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/biotech-medical/neko-health/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Waitlists and word-of-mouth fill urban clinics, while recent hiring targets clinical software and regulatory evaluation leads. Two openings appear in our hiring database.",
+          "technical": "Consumer clinic waitlists and geographic expansion; 2 postings in expansion.sqlite (T10: Clinical Development Lead AI/LLM, Regulatory Affairs Engineering Lead).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "expansion.sqlite#postings[company='Neko Health']",
+            "startups-landscape/products/biotech-medical/neko-health/canvas.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI for Sciences adds tamper-proof lab and clinical data tracking so every screening model update carries verifiable patient-outcome records.",
+          "technical": "Complements `ai-for-sciences` (`02-variant-intelligence` `triage_variants()` + `sdl_common` `build_prov_bundle()`) for multi-modal clinical triage and provenance tracking.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-for-sciences/README.md",
+            "ai-for-sciences/packages/sdl_common/sdl_common/provenance.py"
+          ],
+          "flagship_repo": "ai-for-sciences",
+          "integration_mode": "complement",
+          "concrete_hook": "02-variant-intelligence triage_variants() + sdl_common build_prov_bundle() tracking clinical screening outcomes"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent clinical false-positive rates, 90-day specialist confirmation rates, long-term health outcomes, and clinic unit margins."
+    },
+    {
+      "entity_id": "d18-quantinuum",
+      "name": "Quantinuum",
+      "domain_id": "D18",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-quantinuum",
+      "sl_theme": "quantum",
+      "sl_subtheme": "qc-delivered-now",
+      "problem_type_id": "quantum-compute-capability",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Quantinuum builds trapped-ion quantum computers and software tools aimed at reliable error-corrected calculations. It operates systems for researchers, large enterprises, and national labs.",
+      "technical_summary_code": "Full-stack QCCD trapped-ion quantum computing (H2/Helios processors, Guppy FT, TKET compiler, Selene emulator, Nexus platform, InQuanto chemistry) listed on Nasdaq (QNT).",
+      "questions": {
+        "q1_problem": {
+          "plain": "Noisy quantum bits lose accuracy quickly, blocking practical chemistry or physics calculations. Developers also need software that works across both simulators and real hardware.",
+          "technical": "Physical qubit errors limit circuit depth on noisy devices, while teams lack portable toolchains bridging emulators, HPC workflows, and fault-tolerant logical qubits.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Moving charged atoms precisely without heating them up and decoding errors faster than the next calculation step requires tight hardware and software control.",
+          "technical": "QCCD ion shuttling introduces motional-heating taxes, and real-time fault-tolerant syndrome decoding must stay inside tight physical cycle-latency budgets.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/quantum-compute-capability.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Quantinuum pairs high-accuracy trapped-ion chips with compilers, emulators, and chemistry software so teams can test error-corrected programs across connected qubits.",
+          "technical": "Combines all-to-all QCCD trapped-ion hardware (H2, 98-qubit Helios) with TKET/Guppy compilers, Nexus cloud platform, and real-time NVIDIA GPU syndrome decoding.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/canvas.json",
+            "startups-landscape/products/quantum/quantinuum/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "National labs and enterprise research teams gain early fault-tolerant test beds and higher gate accuracy for chemistry and materials problems.",
+          "technical": "Deployed systems (Reimei at RIKEN), UK ProQure contract, and universal fault-tolerant Helios demonstrations advance logical-qubit capability.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/canvas.json",
+            "startups-landscape/products/quantum/quantinuum/VISION.md"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Quantinuum earns revenue from cloud usage, system access, software licenses, and enterprise research services. Building traps, optics, and cryogenics drives heavy costs.",
+          "technical": "Usage-based cloud, hardware-plus-service access, software licenses, and R&D services; backed by $600M equity raise and Nasdaq public listing (QNT).",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/canvas.json",
+            "startups-landscape/products/quantum/quantinuum/VISION.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Government national-capability programs, supercomputing centers, and enterprise research deals drive adoption alongside developer toolkits. Zero open roles appear in our hiring database.",
+          "technical": "National lab/government contracts (RIKEN, UK ProQure), enterprise R&D engagements, and Nexus/TKET developer ecosystem; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/quantum/quantinuum/canvas.json",
+            "startups-landscape/products/quantum/quantinuum/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "ContinualRL OS enforces strict safety and edit checks on adaptive tuning controllers so automated hardware calibration never drifts outside safe operating bounds.",
+          "technical": "Complements `continual-rl-os` (`ControlPlane`, `PolicyGraph`, `EditBoundaryEngine`) to gate closed-loop QEC decoder and ion-shuttle calibration updates.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "continual-rl-os/README.md",
+            "continual-rl-os/src/rl_os/control_plane.py"
+          ],
+          "flagship_repo": "continual-rl-os",
+          "integration_mode": "complement",
+          "concrete_hook": "continual-rl-os ControlPlane PolicyGraph + EditBoundaryEngine bounding closed-loop quantum calibration updates"
+        }
+      },
+      "what_this_does_not_show": "Public announcements omit independent classical-vs-quantum workload advantage benchmarks, sustained system uptime, logical-qubit yield, and operating margins."
+    },
+    {
+      "entity_id": "d19-rambus",
+      "name": "Rambus",
+      "domain_id": "D19",
+      "entity_kind": "startup",
+      "sl_company_id": "co-exhaustive-rambus",
+      "sl_theme": "semiconductors-packaging",
+      "sl_subtheme": "electrical-connectivity-ip",
+      "problem_type_id": "ai-compute-cost-power",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Rambus supplies memory interface chips and high-speed controller designs that help AI processors move data faster without each chipmaker building complex memory hardware from scratch.",
+      "technical_summary_code": "Public semiconductor supplier (NASDAQ: RMBS) providing DDR5/MRDIMM/SOCAMM2 interface chips plus HBM4E, CXL 3.1, PCIe 7.0, and Ultra Ethernet security IP.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Modern AI chips sit idle waiting for memory data. Building custom controllers for each fast new memory standard is slow and risks costly chip re-spins.",
+          "technical": "AI and data-center processors hit memory-bandwidth walls across generations while in-house HBM4/DDR5/CXL controller design carries severe schedule and silicon-respin risk.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "Moving data across tiny chip links at extreme speeds while adding inline encryption and staying compatible with many memory makers leaves almost no timing margin.",
+          "technical": "Co-designing HBM4E/UCIe partitioning, multi-tier DRAM/CXL timing, and inline encryption (IME/UET-TSS) across multi-vendor controllers and PHYs demands deep signal integrity.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/ai-compute-cost-power.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Rambus offers proven memory chips and licensed controller designs that plug straight into new server and AI processors so teams ship faster.",
+          "technical": "Supplies production DDR5/MRDIMM/SOCAMM2 interface chips alongside silicon-proven HBM4E, CXL 3.1, PCIe 7.0, and security controller IP cores.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/canvas.json",
+            "startups-landscape/products/semiconductors-packaging/rambus/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Server and AI chip designers reach higher memory bandwidth sooner with fewer tape-out delays, backed by a long-running supplier with steady quarterly sales.",
+          "technical": "Reported Q3 2026 revenue of ~$218M (~$114M product, ~$77M royalty) and ~$102.5M operating cash flow underscore sustained demand at the memory bottleneck.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/VISION.md",
+            "startups-landscape/products/semiconductors-packaging/rambus/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Rambus makes money from physical chip sales, design-block licenses, and patent royalties paid by module makers and chip designers.",
+          "technical": "Mixed hardware-sale, IP-licensing, and patent-royalty revenue model sold into memory-module BOMs and enterprise SoC R&D budgets.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/canvas.json",
+            "startups-landscape/products/semiconductors-packaging/rambus/VISION.md"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Ecosystem partnerships with design-tool vendors like Cadence and direct relationships with server memory and processor makers drive design wins. Zero openings appear in our hiring database.",
+          "technical": "Direct semiconductor OEM sales, EDA/subsystem integrations (Cadence HBM3E), and SEC-disclosed licensing programs; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/semiconductors-packaging/rambus/canvas.json",
+            "startups-landscape/products/semiconductors-packaging/rambus/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "Inference North Star tests how real memory-tier speeds affect live AI serving traffic so chip architects see the payoff before committing a design.",
+          "technical": "Complements `inference-north-star` (`gateway_proxy.py` + `hardware_probe.py`) by linking memory-tier bandwidth/latency profiles to live KV-cache inference serving.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "inference-north-star/README.md",
+            "inference-north-star/gateway_proxy.py",
+            "inference-north-star/hardware_probe.py"
+          ],
+          "flagship_repo": "inference-north-star",
+          "integration_mode": "complement",
+          "concrete_hook": "gateway_proxy.py + hardware_probe.py quantifying multi-tier memory bandwidth impact on KV-cache serving"
+        }
+      },
+      "what_this_does_not_show": "Public filings note Rambus is an established public supplier rather than an early startup and omit named customer tape-outs and field reliability rates."
+    },
+    {
+      "entity_id": "d20-lindy",
+      "name": "Lindy",
+      "domain_id": "D20",
+      "entity_kind": "startup",
+      "sl_company_id": "co-wave4-lindy",
+      "sl_theme": "ai-agents-developer-infrastructure",
+      "sl_subtheme": "work-without-engineers",
+      "problem_type_id": "expert-time-and-throughput",
+      "evidence_status": "Public evidence",
+      "sqlite_footprint": {
+        "in_db": false,
+        "posting_count": 0,
+        "themes": []
+      },
+      "layman_summary_plain": "Lindy lets small teams build AI assistants they can message, call, or meet with. The assistants handle email, scheduling, support, and sales follow-ups across apps.",
+      "technical_summary_code": "No-code cross-app AI employee platform automating email, calendar, CRM upkeep, phone/meeting workflows, and support ticket triage for SMB and lean teams.",
+      "questions": {
+        "q1_problem": {
+          "plain": "Small sales and support teams lose hours every week to repetitive inbox triage, meeting scheduling, invoice chasing, and updating customer records.",
+          "technical": "Lean SMB/founder teams spend heavy manual time on lead follow-up, CRM hygiene, routine support deflection, and cross-app scheduling.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/canvas.json"
+          ]
+        },
+        "q2_why_hard": {
+          "plain": "When an assistant sends emails or changes customer databases across many apps, one wrong guess can embarrass a team or contact the wrong person.",
+          "technical": "Multi-app workflow automation without deterministic permission scopes, human-preview approvals, and final-state verification risks silent external side effects.",
+          "evidence_tag": "Our reading",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/spec.json",
+            "startups-landscape/products/_patterns/briefs/problem-types/expert-time-and-throughput.md"
+          ]
+        },
+        "q3_uvp_mechanism": {
+          "plain": "Users describe routine tasks in plain English and connect everyday apps so Lindy handles outreach, notes, and support replies automatically.",
+          "technical": "Connects email, calendar, CRM, and voice/meeting channels in a no-code agent workflow builder driven by frontier foundation models.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/VISION.md"
+          ]
+        },
+        "q4_why_care": {
+          "plain": "Founders and small teams book more meetings, clear routine support tickets faster, and save staff hours without hiring extra part-time assistants or engineers.",
+          "technical": "Targets part-time assistant, SDR, and support-headcount budgets by automating repetitive multi-app workflows without engineering setup.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/canvas.json"
+          ]
+        },
+        "q5_business_model": {
+          "plain": "Lindy sells recurring subscriptions and usage-based plans to small businesses and individual professionals. Model inference tokens and app connectors drive its main costs.",
+          "technical": "Self-serve subscription and usage-based credits targeting SMB and prosumer budgets; COGS centers on LLM inference tokens and third-party API integrations.",
+          "evidence_tag": "Company report",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/canvas.json"
+          ]
+        },
+        "q6_distribution_wedges": {
+          "plain": "Product demos, template libraries, and model-provider customer stories attract small teams online. Zero open roles appear in our hiring database.",
+          "technical": "Self-serve PLG web funnel, pre-built workflow templates, and Anthropic customer-story co-marketing; 0 postings in expansion.sqlite.",
+          "evidence_tag": "Public evidence",
+          "sources": [
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/canvas.json",
+            "startups-landscape/products/ai-agents-developer-infrastructure/lindy/spec.json"
+          ]
+        },
+        "q7_flagship_fit": {
+          "plain": "AI Platform Mesh puts spend caps, replay checks, and clear approval gates underneath multi-app tasks so delegated work stays safe and predictable.",
+          "technical": "Upstream `ai-platform-mesh` (`POST /v1/mesh/finops/budget`, `POST /v1/mesh/replay/diff`, `eval_suite.py`) adds deterministic budget caps and replay gates to Lindy workflows.",
+          "evidence_tag": "Our proposal",
+          "sources": [
+            "ai-platform-mesh/README.md",
+            "ai-platform-mesh/src/platform_mesh/replay.py",
+            "ai-platform-mesh/src/platform_mesh/eval_suite.py"
+          ],
+          "flagship_repo": "ai-platform-mesh",
+          "integration_mode": "upstream_gate",
+          "concrete_hook": "POST /v1/mesh/finops/budget & POST /v1/mesh/replay/diff gating delegated cross-app tasks"
+        }
+      },
+      "what_this_does_not_show": "Public materials omit independent task completion reliability rates, escalation error rates, customer retention, and unit margins."
     }
   ]
 }

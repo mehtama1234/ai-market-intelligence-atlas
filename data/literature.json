@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T04:15:00Z",
-  "wave": "wave-4",
+  "generated_at": "2026-12-22T07:00:44Z",
+  "wave": "wave-5",
   "papers": [
     {
       "paper_id": "lit-d1-01",
@@ -85,6 +85,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 634,
+      "citations_per_year": 158.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Differentially private fine-tuning degrades downstream utility on domain-specific enterprise jargon.",
         "Runtime gateways still miss semantic PII re-identification when attackers probe across multi-turn sessions."
@@ -188,7 +200,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 2,
+      "cited_by_count": 975,
+      "citations_per_year": 325.0,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open research tests into commercial agent security gateways in 2026, including Akto runtime checks and TrustPlane Firewall.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Akto 2026 TrueFoundry AI Gateway runtime integration and TrustPlane Firewall MCP injection guardrails."
+      },
       "unsolved_bottlenecks": [
         "Most agent benchmarks still struggle to separate benign tool ambiguity from malicious indirect injections.",
         "Capability-based data-flow enforcement breaks multi-step agents unless tool schemas carry explicit taint metadata."
@@ -282,6 +306,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 3173,
+      "citations_per_year": 793.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Obfuscation attacks using Base64, ROT13, and homoglyphs exploit capabilities that safety fine-tuning never covered.",
         "Increasing base model reasoning skills widens the attack surface faster than refusal tuning closes it."
@@ -377,6 +413,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 1092,
+      "citations_per_year": 364.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Trained privilege hierarchy remains probabilistic and cannot guarantee 100% isolation under adaptive multi-turn attacks.",
         "Open-weight enterprise models lack standardized system-versus-tool privilege token schemas."
@@ -478,6 +526,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 2486,
+      "citations_per_year": 621.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Adding a second 7B/8B guardrail model doubles GPU memory and adds 80-200ms per turn.",
         "Input-output safety taxonomies rarely inspect structured MCP tool arguments or SQL/shell injection syntax."
@@ -574,6 +634,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 4809,
+      "citations_per_year": 1202.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Retrieval pipelines pull untrusted web and email text directly into privileged prompt contexts.",
         "Zero-width and invisible HTML comments remain invisible to human reviewers auditing chat logs."
@@ -676,6 +748,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022,
+      "translation_lag_years": 2,
+      "cited_by_count": 34553,
+      "citations_per_year": 4936.14,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Original RAG passes fixed top-k chunks without checking whether retrieved spans actually support each output sentence.",
         "Stale vector indexes silently produce confident wrong answers when source permissions or documents change."
@@ -774,6 +858,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2021,
+      "translation_lag_years": 1,
+      "cited_by_count": 10420,
+      "citations_per_year": 1488.57,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Pure dense retrieval underperforms lexical BM25 on exact product SKUs, error codes, and proper nouns.",
         "High-dimensional float32 vector indexes consume excessive RAM without quantization or hybrid fusion."
@@ -868,6 +964,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 4138,
+      "citations_per_year": 1379.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Reflection tokens require custom model fine-tuning and cannot directly audit closed-weight API providers.",
         "Reflection loops increase token latency when invoked unconditionally on simple queries."
@@ -962,6 +1070,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 2471,
+      "citations_per_year": 823.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "LLM-as-a-judge evaluation metrics are noisy and expensive when run across thousands of CI regression cases.",
         "Reference-free faithfulness scores often miss subtle numeric or negation swaps inside long documents."
@@ -1057,6 +1177,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 1501,
+      "citations_per_year": 375.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Even top models frequently attach plausible-looking footnote numbers to unsupported claims.",
         "Standard citation benchmarks evaluate passage-level attribution rather than exact sub-span character offsets."
@@ -1156,6 +1288,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 4359,
+      "citations_per_year": 1453.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Offline LLM entity-graph extraction incurs massive indexing token costs on large changing corpora.",
         "Global community summaries blur exact document ACL permissions and fine-grained provenance offsets."
@@ -1256,6 +1400,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 13090,
+      "citations_per_year": 3272.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Single-cluster vLLM instances still suffer tail-latency spikes when upstream GPUs hit 429/503 overload.",
         "Teams still mis-size FP16 vs FP8/INT4 KV-cache footprints across MHA, GQA, and MLA models."
@@ -1353,6 +1509,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 1517,
+      "citations_per_year": 505.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Cross-node KV-cache transfer requires high-bandwidth RDMA/NVLink interconnects not present on commodity cloud VMs.",
         "Mixed workloads with unpredictable prompt lengths still need dynamic routing across fast/balanced/quality pools."
@@ -1448,6 +1616,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 7272,
+      "citations_per_year": 1454.4,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Kernel-level IO tiling still hits memory-bandwidth ceilings during single-batch autoregressive decoding.",
         "Custom fused kernels require re-porting for each new accelerator generation or sparse attention layout."
@@ -1545,6 +1725,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1214,
+      "citations_per_year": 404.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Optimal chunk size varies sharply with arrival bursts and prompt-to-output length ratios.",
         "Single-node schedulers still drop requests without multi-upstream token-bucket limiting and failover."
@@ -1644,6 +1836,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 1575,
+      "citations_per_year": 393.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Aggressive 4-bit weight quantization can still degrade brittle multi-step tool calling and math reasoning.",
         "Operators lack unified calculators comparing FP16, FP8, and INT4 accuracy-versus-VRAM cliffs."
@@ -1748,6 +1952,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 89,
+      "citations_per_year": 22.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Specialized sparse early-exit ASICs require custom compiler toolchains that lag PyTorch model releases.",
         "Thermal and power envelopes in edge deployments still constrain sustained multi-tenant throughput."
@@ -1848,6 +2064,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 13725,
+      "citations_per_year": 3431.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "DPO remains highly sensitive to preference-pair length bias, label flips, and beta regularization drift.",
         "Teams rarely audit training preference pairs against holdout benchmarks for n-gram or fuzzy leakage."
@@ -1942,6 +2170,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 9628,
+      "citations_per_year": 2407.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Fast single-GPU QLoRA tuning encourages teams to fine-tune un-deduplicated or contaminated datasets.",
         "De-quantization overhead slows training throughput unless paired with pre-filtered high-signal corpora."
@@ -2039,6 +2279,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 43796,
+      "citations_per_year": 8759.2,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Multi-tenant LoRA serving introduces batching complexity when dozens of customer adapters share one base model.",
         "Adapter weights still memorize PII or contaminated holdout items if training corpora are unaudited."
@@ -2149,6 +2401,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022,
+      "translation_lag_years": 0,
+      "cited_by_count": 33646,
+      "citations_per_year": 6729.2,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Human annotators exhibit strong verbosity bias, rewarding longer answers even when factual accuracy drops.",
         "Sycophancy and conflicting annotator rubrics persist when preference datasets are not audited for label flips."
@@ -2246,7 +2510,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025,
+      "translation_lag_years": 3,
+      "cited_by_count": 982,
+      "citations_per_year": 196.4,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from open code into major vendor data pipelines after NVIDIA acquired Gretel in 2025 and added DataForge Align checks.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed following NVIDIA's 2025 acquisition of Gretel and DataForge Align near-duplicate filtering integration."
+      },
       "unsolved_bottlenecks": [
         "Exact substring dedup alone misses paraphrased benchmark contamination across synthetic data.",
         "Most open post-training pipelines lack automated holdout n-gram and fuzzy Jaccard gates."
@@ -2349,6 +2625,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 17486,
+      "citations_per_year": 4371.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "LLM judges exhibit position bias, verbosity bias, and self-enhancement preference requiring explicit calibration.",
         "Open-ended judge scores often drift across judge model updates without trace replay diffing."
@@ -2449,6 +2737,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 91,
+      "citations_per_year": 30.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Ambient scribe deployments still require rigorous PHI de-identification and clinician sign-off audit trails.",
         "EHR note edits rarely feed back into formal 21 CFR Part 11 or EU AI Act post-market monitoring logs."
@@ -2594,6 +2894,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 113,
+      "citations_per_year": 37.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Alert fatigue rises sharply unless risk-stratified predictions trigger calibrated abstention or mandatory escalation.",
         "Multi-hospital distribution shifts demand continuous post-market audit trails and safety-case exports."
@@ -2692,6 +3004,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 163,
+      "citations_per_year": 54.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Passing multiple-choice medical board exams does not measure safe uncertainty abstention in live patient care.",
         "General-purpose models lack durable audit logs and Safe Harbor PHI safeguards required by clinics."
@@ -2813,6 +3137,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 8271,
+      "citations_per_year": 2067.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Instruction-tuned clinical LLMs still omit crucial harms or fabricate rare contraindications without retrieval.",
         "Clinician rubric evaluation does not enforce automated Safe Harbor PHI scrubbing or immutable audit trails."
@@ -2950,6 +3286,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 21193,
+      "citations_per_year": 7064.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Generative diffusion co-folding still requires wet-lab experimental assay verification before clinical nomination.",
         "Pharma teams need immutable assay-to-candidate provenance linking computational scores to lab outcomes."
@@ -3049,6 +3397,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021,
+      "translation_lag_years": 2,
+      "cited_by_count": 3691,
+      "citations_per_year": 461.38,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Whole-slide models still require hospital-specific stain calibration and continuous drift surveillance.",
         "Digital pathology deployments must integrate cleanly with immutable SaMD audit logs and pathologist sign-off."
@@ -3150,6 +3510,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 17317,
+      "citations_per_year": 4329.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Unconstrained ReAct loops can retry non-idempotent side effects or blow through token budgets.",
         "Enterprise deployments require explicit L0/L1/L2 autonomy tiers and maker-checker gates around tool calls."
@@ -3246,6 +3618,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 3679,
+      "citations_per_year": 1226.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Real enterprise repos carry cross-service auth, private registries, and policy gates absent from isolated bug suites.",
         "Agents need deterministic CI release probes and non-destructive policy replay before touching production code."
@@ -3345,6 +3729,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 9616,
+      "citations_per_year": 2404.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Self-taught tool-calling still fails when external API schemas evolve or require strict tenant permissions.",
         "Models rarely enforce idempotency keys or contract linting before firing external API mutations."
@@ -3441,6 +3837,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 4665,
+      "citations_per_year": 1555.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Domain-specific Agent-Computer Interfaces (CAD/BIM, EHR, ERP) remain bespoke and lack shared safety contracts.",
         "Long-horizon agent trajectories still loop or stall without explicit deterministic state-machine guardrails."
@@ -3548,7 +3956,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 3,
+      "cited_by_count": 5393,
+      "citations_per_year": 1348.25,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open research tooling into paid multi-agent legal and enterprise workflows at Harvey and AI Platform Mesh in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Harvey 2026 enterprise legal agent deployments and AI Platform Mesh orchestration."
+      },
       "unsolved_bottlenecks": [
         "Conversable multi-agent chats lack tenant isolation (RLS), maker-checker policies, and non-destructive replay.",
         "Open-ended agent group chats frequently loop or exceed cost caps without deterministic orchestration."
@@ -3654,7 +4074,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 2,
+      "cited_by_count": 5098,
+      "citations_per_year": 1699.33,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open multi-agent code into production engineering workflows at Figure and Anduril alongside AtlasMEP and Agentic Enterprise Platform.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Figure AI and Anduril 2025-2026 deployments paired with AtlasMEP and Agentic Enterprise Platform."
+      },
       "unsolved_bottlenecks": [
         "SOP-driven software agents still omit physical/functional safety gates required for robotics and defense autonomy.",
         "Multi-agent role pipelines rarely include SHA-256 cryptographic audit logs or PE/human sign-off seals."
@@ -3756,6 +4188,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021,
+      "translation_lag_years": 4,
+      "cited_by_count": 5909,
+      "citations_per_year": 590.9,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Heuristic domain randomization ranges often miss real-world actuator latency and non-rigid contact friction.",
         "Uniformly wide physics randomization degrades nominal task precision without formal distribution-shift monitors."
@@ -3857,6 +4301,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023,
+      "translation_lag_years": 4,
+      "cited_by_count": 2358,
+      "citations_per_year": 294.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Learned actuator networks still drift under gear wear, thermal heating, and payload shifts not seen during lab identification.",
         "High-rate locomotion policies rarely emit standardized pre-deployment safety-case certificates for shared human warehouses."
@@ -3958,6 +4414,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 3223,
+      "citations_per_year": 805.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Multi-step denoising inference adds edge compute latency that can destabilize contact-rich control loops.",
         "Diffusion action chunks lack built-in deterministic torque and collision bounds when objects move unexpectedly."
@@ -4067,6 +4535,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025,
+      "translation_lag_years": 0,
+      "cited_by_count": 6109,
+      "citations_per_year": 3054.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Seven-billion-parameter vision-language-action models run slowly on edge robots without quantization and safety filtering.",
         "Open weights omit deterministic collision checks and factory risk-assessment audit trails."
@@ -4183,6 +4663,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025,
+      "translation_lag_years": 0,
+      "cited_by_count": 4808,
+      "citations_per_year": 2404.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Generalist flow-matching robot models still lack formal deterministic safety guarantees around human workers.",
         "Cross-embodiment policies face silent failure when edge latency spikes or factory lighting shifts out of distribution."
@@ -4280,6 +4772,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 458,
+      "citations_per_year": 152.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Sim-to-real whole-body humanoid teleoperation still suffers torque-saturation falls on uneven warehouse floors.",
         "Commercial deployments require tamper-proof fleet telemetry and shadow release gates before over-the-air updates."
@@ -4389,6 +4893,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 996,
+      "citations_per_year": 249.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Optical circuit-switch topology compilers remain tightly coupled to proprietary datacenter pods.",
         "Mixed-vendor buyers lack open tools to compare optical switch reconfiguration gains against wall-plug rack power."
@@ -4487,6 +5003,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2018,
+      "translation_lag_years": 2,
+      "cited_by_count": 653,
+      "citations_per_year": 59.36,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Static spatial dataflows lose utilization on irregular transformer shapes and dynamic KV-cache sequences.",
         "Edge chip designers still rely on bespoke thermal and power spreadsheets rather than unified pre-silicon envelopes."
@@ -4600,6 +5128,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 101,
+      "citations_per_year": 33.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Compute-in-memory macros still face process-voltage-temperature variation and compiler mapping friction at full-model scale.",
         "Pre-silicon chip claims often omit realistic system-level host PCIe and SRAM-spill overheads."
@@ -4701,6 +5241,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 5,
+      "citations_per_year": 1.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Co-packaged optical interconnects still require standardized thermal management near hot laser sources and switch dies.",
         "Cluster buyers lack open tools comparing optical chiplet cost-per-token against copper electrical fabrics."
@@ -4802,6 +5354,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1388,
+      "citations_per_year": 462.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Cross-tier prefill and decode pools still lack vendor-neutral task-deadline routers across mixed silicon.",
         "Inter-node KV-cache transfers saturate cluster links if optical or RDMA bandwidth is mis-sized."
@@ -4910,6 +5474,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 351,
+      "citations_per_year": 117.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Static roofline charts miss thermal throttling, voltage-frequency scaling, and multi-tenant batch interference.",
         "Custom chip marketing claims rarely lock exact sequence length and batch contracts before comparing silicon."
@@ -5028,6 +5604,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022,
+      "translation_lag_years": 0,
+      "cited_by_count": 2605,
+      "citations_per_year": 521.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Generic forecasting models optimize average error rather than physical grid safety limits and utility revenue.",
         "Industrial and climate ML pipelines rarely connect verified emissions accounting directly to live dispatch controls."
@@ -5122,6 +5710,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 422,
+      "citations_per_year": 70.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Neural power-flow surrogates still struggle to certify 100% reserve-margin feasibility under unexpected line contingencies.",
         "Industrial operators rarely trust learned optimizers without deterministic fallback checks and signed sign-off trails."
@@ -5226,6 +5826,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 3,
+      "cited_by_count": 3972,
+      "citations_per_year": 496.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Lab cycle-life models trained on uniform fast-charging protocols generalize poorly to irregular grid-arbitrage duty cycles.",
         "Battery dispatch engines rarely co-optimize wholesale price revenue against real-time cell degradation cost."
@@ -5330,6 +5942,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 758,
+      "citations_per_year": 151.6,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Grid-aware compute shifting lacks standardized multi-ISO price and carbon telemetry feeds for smaller facilities.",
         "Synchronizing AI batch job curtailment with physical cooling and battery reserves requires strict SLA sign-off."
@@ -5426,6 +6050,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2019,
+      "translation_lag_years": 3,
+      "cited_by_count": 2007,
+      "citations_per_year": 182.45,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Point forecasts and isolated quantile accuracy metrics ignore downstream battery dispatch dollar value.",
         "Commercial metering pipelines lack standardized calibration checks across heatwaves and data-center load spikes."
@@ -5552,6 +6188,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 120,
+      "citations_per_year": 24.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Learned facility controllers rely on site-specific simulators and lack standard cross-plant safety-envelope benchmarks.",
         "Industrial workcells and cooling plants require deterministic human sign-off gates and hash-chained audit logs."
@@ -5657,6 +6305,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2021,
+      "translation_lag_years": 1,
+      "cited_by_count": 5558,
+      "citations_per_year": 794.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Non-causal global attention spikes streaming latency unless chunked with tight lookahead budgets.",
         "Streaming speech recognizers lack built-in end-of-turn latency attribution across downstream voice agents."
@@ -5752,7 +6412,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 3,
+      "cited_by_count": 10781,
+      "citations_per_year": 2695.25,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open speech models into commercial transcription services at AssemblyAI and Auralis Voice OS by 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via AssemblyAI 2026 production transcription workflows and Auralis Voice OS benchmarks."
+      },
       "unsolved_bottlenecks": [
         "Fixed thirty-second encoder windows add tail latency when adapted naively for live conversational turns.",
         "Weakly supervised speech models hallucinate repeated phrases during long silences without strict acoustic gating."
@@ -5846,6 +6518,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022,
+      "translation_lag_years": 0,
+      "cited_by_count": 184,
+      "citations_per_year": 36.8,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Acoustic turn predictors alone lack semantic confirmation and still misfire on noisy cellular packet jitter.",
         "Commercial contact-center stacks lack standard cross-vendor turn-timing and barge-in SLAs."
@@ -5948,6 +6632,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1160,
+      "citations_per_year": 386.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "End-to-end speech-to-speech models still lack deterministic tool-approval gates and multi-tenant policy enforcement.",
         "Enterprise telephony buyers still require transparent failover when unified audio models drift or drop under load."
@@ -6046,6 +6742,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 2024,
+      "citations_per_year": 506.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Residual vector quantization codebooks require careful bitrate-vs-latency tradeoffs for cellular voice streaming.",
         "Neural audio codecs rarely embed cryptographic speaker consent or provenance watermarks natively."
@@ -6144,6 +6852,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 2,
+      "cited_by_count": 985,
+      "citations_per_year": 197.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Audio anti-spoofing detectors degrade sharply on unseen neural vocoders and heavy phone-line compression.",
         "Inline deepfake screening adds latency that can push live voice calls over natural turn budgets."
@@ -6240,6 +6960,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 1389,
+      "citations_per_year": 347.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Agile vision-based drone policies trained for known gates lack contested-environment fault recovery and rules-of-engagement gates.",
         "Onboard flight control loops require deterministic energy/signature budgets and watch-officer sign-off before field release."
@@ -6337,6 +7069,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 4,
+      "cited_by_count": 5733,
+      "citations_per_year": 637.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Monocular visual-inertial odometry drifts over long missions in featureless maritime, smoke, or night environments.",
         "Contested navigation stacks lack unified telemetry contracts linking estimator uncertainty to mission abort thresholds."
@@ -6437,6 +7181,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 209,
+      "citations_per_year": 52.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Runtime assurance filters often trigger overly conservative aborts unless paired with calibrated uncertainty bounds.",
         "Enterprise defense software planes lack unified maker-checker approval and policy replay around runtime safety switches."
@@ -6536,6 +7292,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 5,
+      "citations_per_year": 2.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Vision-only swarm flocking degrades under occlusion, dust, and adversarial optical spoofing.",
         "Multi-vendor drone swarms still lack tamper-proof policy registries and offline release gates."
@@ -6634,6 +7402,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 83,
+      "citations_per_year": 16.6,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Reinforcement-learned orbital rendezvous policies lack deterministic keep-out-zone guarantees under plume or sensor failure.",
         "Orbital autonomy stacks rarely enforce read-only audit contracts and human escalation boards prior to thruster burns."
@@ -6728,6 +7508,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 0,
+      "citations_per_year": 0.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Cooperative fleet localization still degrades rapidly when inter-vehicle ranging links experience intermittent jamming.",
         "Fielded unmanned fleets lack standardized mission-assurance sign-off linking energy reserves to denied-navigation risk."
@@ -6827,6 +7619,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 2,
+      "cited_by_count": 1020,
+      "citations_per_year": 145.71,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Post-hoc Shapley feature attributions shift when correlated borrower features are perturbed across loan cohorts.",
         "Lenders still need deterministic adverse-action code mapping and signed audit packets for model risk committees."
@@ -6925,6 +7729,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 1,
+      "cited_by_count": 406,
+      "citations_per_year": 67.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Fairness adjustments applied only during training degrade when macroeconomic default rates shift.",
         "Lenders lack automated multi-jurisdiction audit trails linking profit-fairness thresholds to regulatory sign-offs."
@@ -7024,6 +7840,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2021,
+      "translation_lag_years": 2,
+      "cited_by_count": 3244,
+      "citations_per_year": 405.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Synthetic tabular generators can still memorize rare high-net-worth outliers without differential privacy bounds.",
         "Relational multi-table bank ledgers lose foreign-key integrity under single-table generative modeling."
@@ -7125,6 +7953,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023,
+      "translation_lag_years": 2,
+      "cited_by_count": 834,
+      "citations_per_year": 139.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Graph neighborhood sampling adds millisecond tail latency during live card and agentic mandate authorization.",
         "Cross-merchant fraud rings evade single-issuer graphs unless disputes carry signed mandate provenance."
@@ -7222,6 +8062,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 1,
+      "cited_by_count": 1269,
+      "citations_per_year": 211.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Long-horizon property and energy asset prices still lack standardized asset-level physical hazard calibration.",
         "Parametric payout triggers require tamper-evident physical sensor telemetry to prevent basis-risk disputes."
@@ -7332,6 +8184,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022,
+      "translation_lag_years": 1,
+      "cited_by_count": 1268,
+      "citations_per_year": 211.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Free-form financial language models frequently hallucinate multi-step arithmetic unless forced into symbolic program traces.",
         "Regulatory model auditors still require deterministic lineage back to exact filing tables and cell coordinates."
@@ -7431,6 +8295,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1112,
+      "citations_per_year": 370.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Even search-connected legal tools misstate case holdings or cite overruled precedent when span verification is omitted.",
         "Law firms still lack standardized sub-span citation abstention benchmarks across federal and state reporters."
@@ -7529,6 +8405,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023,
+      "translation_lag_years": 2,
+      "cited_by_count": 676,
+      "citations_per_year": 112.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Extracting subtle negative covenants and cross-referenced definitions across 100-page construction or M&A contracts remains brittle.",
         "Standard clause highlighters rarely output deterministic risk checklists tied to company playbooks."
@@ -7658,6 +8546,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 1279,
+      "citations_per_year": 319.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "High scores on single-turn legal questions do not predict reliability on multi-document litigation discovery workflows.",
         "Law firms still need private firm-specific grading harnesses to test prompt or model updates."
@@ -7760,6 +8660,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022,
+      "translation_lag_years": 0,
+      "cited_by_count": 945,
+      "citations_per_year": 189.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Generic legal text encoders degrade on multi-label statutory violations across long discovery productions.",
         "E-discovery teams still struggle to audit recall completeness across million-document litigation archives."
@@ -7876,6 +8788,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 514,
+      "citations_per_year": 102.8,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Encrypted model inference remains orders of magnitude slower than plaintext execution without scheme switching and hardware acceleration.",
         "Cross-organization encrypted queries still require verifiable compliance policies around key custody and permitted query templates."
@@ -7975,6 +8899,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 184,
+      "citations_per_year": 46.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Automated privacy agreement checkers struggle when obligations depend on dynamic sub-processor data flows.",
         "Compliance teams still need cryptographic proof linking legal agreement rules to live runtime identity and access logs."
@@ -8092,6 +9028,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 18617,
+      "citations_per_year": 4654.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "General chat tutors give away answers directly instead of scaffolding Socratic hints aligned to grade-level curricula.",
         "Schools still lack deterministic curriculum grounding and student-safety audit gates around adaptive tutoring sessions."
@@ -8188,6 +9136,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2018,
+      "translation_lag_years": 2,
+      "cited_by_count": 475,
+      "citations_per_year": 43.18,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Forgetting curves vary across open-ended speaking and writing tasks where binary recall scores do not apply.",
         "Adaptive spacing models need tighter links to grounded lesson explanations when students miss concepts."
@@ -8285,6 +9245,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 504,
+      "citations_per_year": 126.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Isolating overlapping backing vocals, dialogue, and sound effects in live film dubbing without phase artifacts remains hard.",
         "Commercial audio stem workflows still lack embedded rights-clearance and stem-provenance watermarks."
@@ -8378,6 +9350,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 1,
+      "cited_by_count": 1388,
+      "citations_per_year": 231.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Cross-lingual dubbing still struggles to preserve exact lip-sync timing and emotional emphasis across long video scenes.",
         "Commercial voice generators require explicit speaker licensing records and room-acoustic matching."
@@ -8477,6 +9461,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 247,
+      "citations_per_year": 82.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Heavy social-platform re-encoding and room-microphone replay still weaken fragile audio watermarks.",
         "Studios need unified manifests binding invisible acoustic watermarks to Content Credentials and voice-actor consent."
@@ -8577,6 +9573,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 10781,
+      "citations_per_year": 2695.25,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Non-verbatim filler-word smoothing in weakly supervised transcription hides hesitations needed for speech coaching.",
         "Long-form multilingual captioning still drops punctuation or speaker turns without acoustic alignment."
@@ -8681,6 +9689,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 141,
+      "citations_per_year": 47.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Outdoor sunlight glare, dust plumes, and soil-clod occlusion still degrade leaf-level crop vs weed segmentation.",
         "Field weeders require real-time sim-to-real validation against actuator timing drift on bumpy terrain."
@@ -8779,6 +9799,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 4,
+      "cited_by_count": 2755,
+      "citations_per_year": 306.11,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Ungauged agricultural watersheds still lack continuous soil-moisture and groundwater extraction telemetry.",
         "Corporate water-stewardship claims need anti-double-counting verification tying basin runoff models to metered savings."
@@ -8892,6 +9924,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 3686,
+      "citations_per_year": 921.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Quarter-degree global grids still require high-resolution local downscaling for parcel-level flood, hail, and grid risk.",
         "Ensemble uncertainty calibration for extreme tail events needs continuous verification against physical weather stations."
@@ -8990,6 +10034,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 2,
+      "cited_by_count": 1063,
+      "citations_per_year": 212.6,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Persistent cloud cover and cross-sensor radiometric drift still require SAR fusion and ground-truth calibration.",
         "Satellite crop maps rarely ship with standardized confidence envelopes for automated tractor or carbon-credit decisions."
@@ -9122,6 +10178,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 1,
+      "cited_by_count": 449,
+      "citations_per_year": 74.83,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Ensemble satellite evapotranspiration models diverge over sparse orchards and deficit-irrigated vineyards without local flux calibration.",
         "Volumetric water-savings certificates still require cryptographic anti-double-counting across corporate buyers."
@@ -9221,6 +10289,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2022,
+      "translation_lag_years": 3,
+      "cited_by_count": 116,
+      "citations_per_year": 14.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Repetitive crop rows, mud vibration, and canopy-blocked satellite signals still cause localization jumps in autonomous tractors.",
         "Field robot fleets need automated sensor-fault detection and telemetry checks before operating near workers."
@@ -9338,7 +10418,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 1,
+      "cited_by_count": 2128,
+      "citations_per_year": 1064.0,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from an open coding agent into Replit enterprise software workflows and Meridian verification checks in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Replit Agent November 2026 enterprise deployments and Meridian test-gated checks."
+      },
       "unsolved_bottlenecks": [
         "Long-running coding agents still stall or loop inside sandboxed shells when build environments drift.",
         "Comparing coding agent harnesses remains hard without reproducible event-stream logs and resettable container snapshots."
@@ -9432,7 +10524,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2026,
+      "translation_lag_years": 1,
+      "cited_by_count": 1317,
+      "citations_per_year": 658.5,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open benchmark findings into Factory enterprise coding agents and Meridian quality gates in 2026.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via Factory Droids 2025-2026 production deployments and Meridian CI/CD routing."
+      },
       "unsolved_bottlenecks": [
         "Open-ended tool-calling agents burn excessive tokens exploring repositories compared to structured localization-plus-repair pipelines.",
         "Regression test selection misses subtle semantic bugs when repositories lack strong existing test suites."
@@ -9532,6 +10636,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 839,
+      "citations_per_year": 209.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Iterative similarity retrieval misses cross-file type definitions and build-graph dependencies in polyglot monorepos.",
         "Repo-level code indexes drift rapidly during active branch merges unless updated incrementally."
@@ -9692,6 +10808,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1204,
+      "citations_per_year": 401.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Open code corpora still require careful license provenance and opt-out tracking for commercial enterprise adoption.",
         "Pull-request and issue metadata linkages remain noisy across rare programming languages."
@@ -9790,6 +10918,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2023,
+      "translation_lag_years": 0,
+      "cited_by_count": 883,
+      "citations_per_year": 220.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Formalizing real-world software specifications into Lean lemmas still requires expert human translation.",
         "Theorem search trees blow up in latency on multi-module industrial verification proofs."
@@ -9889,6 +11029,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025,
+      "translation_lag_years": 0,
+      "cited_by_count": 3117,
+      "citations_per_year": 1558.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Competitive-programming problems still under-represent multi-file architectural refactoring and stateful database migrations.",
         "Dynamic contamination checks must continually ingest fresh problems without leaking hidden test suites."
@@ -10010,6 +11162,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 3798,
+      "citations_per_year": 949.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Designed protein binders still require wet-lab expression and binding-affinity screens to filter false-positive folds.",
         "Incorporating flexible small-molecule pockets and conformational ensembles remains harder than rigid backbone scaffolds."
@@ -10126,6 +11290,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 827,
+      "citations_per_year": 206.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Programmable structural constraints still require careful weighting against sequence developability and immunogenicity.",
         "Scaling wet-lab validation across diverse multi-domain complexes remains slower than in-silico sampling."
@@ -10235,6 +11411,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 995,
+      "citations_per_year": 331.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Mammalian and human-scale genome context windows still demand heavy sparse attention and multimodal assay grounding.",
         "Biosecurity screening for generated viral or toxin sequences remains an active governance requirement."
@@ -10329,6 +11517,18 @@
         }
       },
       "commercialization_status": "academic_only",
+      "commercialization_status_prev": "academic_only",
+      "commercialization_year": null,
+      "translation_lag_years": null,
+      "cited_by_count": 3122,
+      "citations_per_year": 780.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "academic_only",
+        "to_status": "academic_only",
+        "transition_note_plain": "This paper remains in academic research without a verified product or open software release yet.",
+        "transition_note_technical": "Status unchanged from Wave 4 (academic_only); no verified open-source artifact or commercial deployment recorded through 2026."
+      },
       "unsolved_bottlenecks": [
         "Closed-loop lab robots still need strict reagent-safety interlocks and dual-use chemical screening.",
         "Hardware errors such as clogged pipettes or crystallization require real-time vision recovery loops."
@@ -10430,6 +11630,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 1566,
+      "citations_per_year": 391.5,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Sequence-only language models struggle with multi-objective therapeutic developability constraints like aggregation and viscosity.",
         "Validating generated enzyme families across diverse expression hosts remains experimentally bottlenecked."
@@ -10529,6 +11741,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 1,
+      "cited_by_count": 1199,
+      "citations_per_year": 299.75,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Rigid-receptor docking assumptions fail when protein pockets undergo large induced-fit conformational shifts.",
         "Generative docking poses still need physics-based binding free-energy scoring to rank true drug potency."
@@ -10648,6 +11872,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 1,
+      "cited_by_count": 8234,
+      "citations_per_year": 1646.8,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Compute-optimal pre-training curves ignore downstream inference costs, pushing labs to over-train smaller models.",
         "Scaling laws break down when synthetic or low-quality web tokens dominate late-stage training runs."
@@ -10746,6 +11982,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 1963,
+      "citations_per_year": 654.33,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Reconstruction error from sparse autoencoders still degrades downstream model perplexity on complex reasoning tasks.",
         "Auto-interpreting millions of latent features remains noisy and expensive to verify causally."
@@ -10845,6 +12093,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 722,
+      "citations_per_year": 240.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Open transcoder and sparse-autoencoder suites still incur memory overhead when attached across every transformer layer simultaneously.",
         "Feature stability across fine-tuning updates and quantized weights remains under-measured."
@@ -10963,6 +12223,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 1688,
+      "citations_per_year": 562.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Interactive video world models still drift over multi-minute horizons and lack physically verified contact dynamics.",
         "Frame-generation latency remains too high for closed-loop real-time robot safety certification."
@@ -11092,6 +12364,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 837,
+      "citations_per_year": 279.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Automated pretraining data curation pipelines still struggle to balance domain weights without costly ablation runs.",
         "Benchmark contamination and copyright provenance across multi-trillion-token mixes remain hard to audit."
@@ -11195,6 +12479,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 557,
+      "citations_per_year": 185.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Representation rerouting can still face adaptive white-box weight-space perturbations on open-weight deployments.",
         "Separating benign technical discussions from harmful intent requires careful refusal-boundary calibration."
@@ -11287,6 +12583,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022,
+      "translation_lag_years": 3,
+      "cited_by_count": 1429,
+      "citations_per_year": 178.62,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Writing near-hardware-peak attention kernels on brand-new tensor cores still demands manual warp and shared-memory tuning.",
         "Porting Triton kernels cleanly across non-NVIDIA accelerators requires vendor-maintained lowering backends."
@@ -11387,6 +12695,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2023,
+      "translation_lag_years": 2,
+      "cited_by_count": 1108,
+      "citations_per_year": 184.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Dialects across dozens of AI chip vendors still fragment lowering passes and complicate cross-hardware debugging.",
         "Autotuning polyhedral schedules for dynamic batch and sequence shapes remains slow at compile time."
@@ -11485,7 +12805,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 1099,
+      "citations_per_year": 366.33,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from open kernel code into default NVIDIA graphics chip software and Inference North Star serving stacks in 2025.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed via NVIDIA CUDA/NCCL Hopper kernel adoption across PyTorch, vLLM, SGLang, and Inference North Star."
+      },
       "unsolved_bottlenecks": [
         "Warp-specialized asynchronous kernels are tightly tied to specific hardware generations and break easily on new microarchitectures.",
         "Low-precision FP8 attention still risks accuracy loss on long-context outliers without block-wise scaling."
@@ -11582,7 +12914,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022,
+      "translation_lag_years": 2,
+      "cited_by_count": 3343,
+      "citations_per_year": 477.57,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "Moved from an open training library into standard cloud and LLM Training & Inference production training stacks.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 incumbent_deployed via ubiquitous Microsoft DeepSpeed ZeRO, PyTorch FSDP, and LLM Training & Inference production training."
+      },
       "unsolved_bottlenecks": [
         "All-gather and reduce-scatter collectives still saturate cluster fabric bandwidth when parameter sharding crosses rack switches.",
         "Dynamic communication overlap tuning remains fragile across heterogeneous network topologies."
@@ -11688,6 +13032,18 @@
         }
       },
       "commercialization_status": "open_source_library",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2022,
+      "translation_lag_years": 0,
+      "cited_by_count": 729,
+      "citations_per_year": 145.8,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "open_source_library",
+        "to_status": "open_source_library",
+        "transition_note_plain": "This work remains an open software library used by builders without a standalone startup product change.",
+        "transition_note_technical": "Status unchanged from Wave 4 (open_source_library); maintained as public research code or benchmark package."
+      },
       "unsolved_bottlenecks": [
         "Automated ILP/DP parallelization planners still assume static cluster health and struggle with dynamic node preemption.",
         "Manual Megatron-style 3D heuristics often outperform automated planners on tightly tuned homogeneous clusters."
@@ -11827,6 +13183,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2024,
+      "translation_lag_years": 0,
+      "cited_by_count": 2141,
+      "citations_per_year": 713.67,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Graph breaks from dynamic Python control flow still fall back to eager mode and add compilation warm-up latency.",
         "Cross-vendor inductor codegen requires continuous parity testing against eager numerics."
@@ -11921,6 +13289,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2025,
+      "translation_lag_years": 0,
+      "cited_by_count": 2406,
+      "citations_per_year": 1203.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Agents still break customer refund and booking rules across multi-turn edge cases, scoring low pass^k consistency.",
         "Evaluating simulated user personas misses subtle tone and escalation expectations in live enterprise support."
@@ -12027,6 +13407,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 648,
+      "citations_per_year": 216.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Browser agents struggle with multi-step permission forms, dynamic DOM tables, and enterprise SSO workflows.",
         "Latency and UI fragility make pure browser clicking slower and riskier than structured API connectors."
@@ -12134,6 +13526,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2022,
+      "translation_lag_years": 3,
+      "cited_by_count": 5353,
+      "citations_per_year": 669.12,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Multi-step autonomous agents introduce delayed side effects not fully covered by classic single-turn interface guidelines.",
         "Teams still lack automated telemetry linking user-override rates directly back to model calibration."
@@ -12238,7 +13642,19 @@
           ]
         }
       },
-      "commercialization_status": "open_source_library",
+      "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "open_source_library",
+      "commercialization_year": 2025,
+      "translation_lag_years": 1,
+      "cited_by_count": 398,
+      "citations_per_year": 132.67,
+      "commercialization_transition": {
+        "changed": true,
+        "from_status": "open_source_library",
+        "to_status": "startup_productized",
+        "transition_note_plain": "Moved from open agent monitoring code into commercial enterprise governance products at CalypsoAI and Verifiable Rules Platform.",
+        "transition_note_technical": "Transitioned Wave 4 open_source_library -> Wave 5 startup_productized via CalypsoAI / F5 2025-2026 enterprise AI governance deployments and Verifiable Rules Platform."
+      },
       "unsolved_bottlenecks": [
         "Cryptographic agent-identity and action-attribution standards remain fragmented across model and tool providers.",
         "Logging rich agent trajectories for compliance must avoid exposing sensitive customer secrets."
@@ -12330,6 +13746,18 @@
         }
       },
       "commercialization_status": "startup_productized",
+      "commercialization_status_prev": "startup_productized",
+      "commercialization_year": 2024,
+      "translation_lag_years": 6,
+      "cited_by_count": 452,
+      "citations_per_year": 50.22,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "startup_productized",
+        "to_status": "startup_productized",
+        "transition_note_plain": "This work stays productized by startups, with updated citation velocity tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (startup_productized); commercialized in startup product workflows prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Cryptographic blinding overheads still require careful scheduling on multi-GPU confidential inference workloads.",
         "Hardware enclave attestation chains must integrate cleanly with customer key-management policies."
@@ -12422,6 +13850,18 @@
         }
       },
       "commercialization_status": "incumbent_deployed",
+      "commercialization_status_prev": "incumbent_deployed",
+      "commercialization_year": 2025,
+      "translation_lag_years": 0,
+      "cited_by_count": 3696,
+      "citations_per_year": 1848.0,
+      "commercialization_transition": {
+        "changed": false,
+        "from_status": "incumbent_deployed",
+        "to_status": "incumbent_deployed",
+        "transition_note_plain": "This work stays deployed inside major company platforms, with citation growth tracked in Wave 5.",
+        "transition_note_technical": "Status unchanged from Wave 4 (incumbent_deployed); productionized across incumbent vendor stacks prior to Wave 5."
+      },
       "unsolved_bottlenecks": [
         "Real-world productivity gains depend heavily on onboarding playbooks, agent coaching UI, and human escalation design.",
         "Long-term customer retention and edge-case error rates require continuous field monitoring beyond initial pilot gains."
@@ -12441,5 +13881,315 @@
         }
       ]
     }
-  ]
+  ],
+  "velocity_summary": {
+    "reference_year": 2026,
+    "total_citations": 469046,
+    "mean_citations_per_year": 933.72,
+    "status_transitions_count": 10,
+    "fastest_accelerating_by_domain": [
+      {
+        "domain_id": "D1",
+        "paper_id": "lit-d1-06",
+        "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+        "citations_per_year": 1202.25,
+        "cited_by_count": 4809,
+        "translation_lag_years": 1,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Retrieval pipelines pull untrusted web and email text directly into privileged prompt contexts."
+      },
+      {
+        "domain_id": "D2",
+        "paper_id": "lit-d2-01",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "citations_per_year": 4936.14,
+        "cited_by_count": 34553,
+        "translation_lag_years": 2,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Original RAG passes fixed top-k chunks without checking whether retrieved spans actually support each output sentence."
+      },
+      {
+        "domain_id": "D3",
+        "paper_id": "lit-d3-01",
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "citations_per_year": 3272.5,
+        "cited_by_count": 13090,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Single-cluster vLLM instances still suffer tail-latency spikes when upstream GPUs hit 429/503 overload."
+      },
+      {
+        "domain_id": "D4",
+        "paper_id": "lit-d4-03",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "citations_per_year": 8759.2,
+        "cited_by_count": 43796,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Multi-tenant LoRA serving introduces batching complexity when dozens of customer adapters share one base model."
+      },
+      {
+        "domain_id": "D5",
+        "paper_id": "lit-d5-05",
+        "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "citations_per_year": 7064.33,
+        "cited_by_count": 21193,
+        "translation_lag_years": 0,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Generative diffusion co-folding still requires wet-lab experimental assay verification before clinical nomination."
+      },
+      {
+        "domain_id": "D6",
+        "paper_id": "lit-d6-01",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "citations_per_year": 4329.25,
+        "cited_by_count": 17317,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Unconstrained ReAct loops can retry non-idempotent side effects or blow through token budgets."
+      },
+      {
+        "domain_id": "D7",
+        "paper_id": "lit-d7-04",
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "citations_per_year": 3054.5,
+        "cited_by_count": 6109,
+        "translation_lag_years": 0,
+        "commercialization_status": "open_source_library",
+        "top_bottleneck": "Seven-billion-parameter vision-language-action models run slowly on edge robots without quantization and safety filtering."
+      },
+      {
+        "domain_id": "D8",
+        "paper_id": "lit-d8-05",
+        "title": "Splitwise: Efficient Generative LLM Inference Using Phase Splitting",
+        "citations_per_year": 462.67,
+        "cited_by_count": 1388,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Cross-tier prefill and decode pools still lack vendor-neutral task-deadline routers across mixed silicon."
+      },
+      {
+        "domain_id": "D9",
+        "paper_id": "lit-d9-01",
+        "title": "Tackling Climate Change with Machine Learning",
+        "citations_per_year": 521.0,
+        "cited_by_count": 2605,
+        "translation_lag_years": 0,
+        "commercialization_status": "open_source_library",
+        "top_bottleneck": "Generic forecasting models optimize average error rather than physical grid safety limits and utility revenue."
+      },
+      {
+        "domain_id": "D10",
+        "paper_id": "lit-d10-02",
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "citations_per_year": 2695.25,
+        "cited_by_count": 10781,
+        "translation_lag_years": 3,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Fixed thirty-second encoder windows add tail latency when adapted naively for live conversational turns."
+      },
+      {
+        "domain_id": "D11",
+        "paper_id": "lit-d11-02",
+        "title": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+        "citations_per_year": 637.0,
+        "cited_by_count": 5733,
+        "translation_lag_years": 4,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Monocular visual-inertial odometry drifts over long missions in featureless maritime, smoke, or night environments."
+      },
+      {
+        "domain_id": "D12",
+        "paper_id": "lit-d12-03",
+        "title": "Modeling Tabular data using Conditional GAN",
+        "citations_per_year": 405.5,
+        "cited_by_count": 3244,
+        "translation_lag_years": 2,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Synthetic tabular generators can still memorize rare high-net-worth outliers without differential privacy bounds."
+      },
+      {
+        "domain_id": "D13",
+        "paper_id": "lit-d13-01",
+        "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+        "citations_per_year": 370.67,
+        "cited_by_count": 1112,
+        "translation_lag_years": 0,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Even search-connected legal tools misstate case holdings or cite overruled precedent when span verification is omitted."
+      },
+      {
+        "domain_id": "D14",
+        "paper_id": "lit-d14-01",
+        "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+        "citations_per_year": 4654.25,
+        "cited_by_count": 18617,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "General chat tutors give away answers directly instead of scaffolding Socratic hints aligned to grade-level curricula."
+      },
+      {
+        "domain_id": "D15",
+        "paper_id": "lit-d15-03",
+        "title": "Learning skillful medium-range global weather forecasting",
+        "citations_per_year": 921.5,
+        "cited_by_count": 3686,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Quarter-degree global grids still require high-resolution local downscaling for parcel-level flood, hail, and grid risk."
+      },
+      {
+        "domain_id": "D16",
+        "paper_id": "lit-d16-06",
+        "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+        "citations_per_year": 1558.5,
+        "cited_by_count": 3117,
+        "translation_lag_years": 0,
+        "commercialization_status": "open_source_library",
+        "top_bottleneck": "Competitive-programming problems still under-represent multi-file architectural refactoring and stateful database migrations."
+      },
+      {
+        "domain_id": "D17",
+        "paper_id": "lit-d17-01",
+        "title": "De novo design of protein structure and function with RFdiffusion",
+        "citations_per_year": 949.5,
+        "cited_by_count": 3798,
+        "translation_lag_years": 1,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Designed protein binders still require wet-lab expression and binding-affinity screens to filter false-positive folds."
+      },
+      {
+        "domain_id": "D18",
+        "paper_id": "lit-d18-01",
+        "title": "Training Compute-Optimal Large Language Models",
+        "citations_per_year": 1646.8,
+        "cited_by_count": 8234,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Compute-optimal pre-training curves ignore downstream inference costs, pushing labs to over-train smaller models."
+      },
+      {
+        "domain_id": "D19",
+        "paper_id": "lit-d19-06",
+        "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+        "citations_per_year": 713.67,
+        "cited_by_count": 2141,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Graph breaks from dynamic Python control flow still fall back to eager mode and add compilation warm-up latency."
+      },
+      {
+        "domain_id": "D20",
+        "paper_id": "lit-d20-06",
+        "title": "Generative AI at Work",
+        "citations_per_year": 1848.0,
+        "cited_by_count": 3696,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Real-world productivity gains depend heavily on onboarding playbooks, agent coaching UI, and human escalation design."
+      }
+    ],
+    "top_accelerating_bottlenecks": [
+      {
+        "domain_id": "D4",
+        "paper_id": "lit-d4-03",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "citations_per_year": 8759.2,
+        "cited_by_count": 43796,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Multi-tenant LoRA serving introduces batching complexity when dozens of customer adapters share one base model."
+      },
+      {
+        "domain_id": "D5",
+        "paper_id": "lit-d5-05",
+        "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "citations_per_year": 7064.33,
+        "cited_by_count": 21193,
+        "translation_lag_years": 0,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "Generative diffusion co-folding still requires wet-lab experimental assay verification before clinical nomination."
+      },
+      {
+        "domain_id": "D4",
+        "paper_id": "lit-d4-04",
+        "title": "Training Language Models to Follow Instructions with Human Feedback",
+        "citations_per_year": 6729.2,
+        "cited_by_count": 33646,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Human annotators exhibit strong verbosity bias, rewarding longer answers even when factual accuracy drops."
+      },
+      {
+        "domain_id": "D2",
+        "paper_id": "lit-d2-01",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "citations_per_year": 4936.14,
+        "cited_by_count": 34553,
+        "translation_lag_years": 2,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Original RAG passes fixed top-k chunks without checking whether retrieved spans actually support each output sentence."
+      },
+      {
+        "domain_id": "D14",
+        "paper_id": "lit-d14-01",
+        "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+        "citations_per_year": 4654.25,
+        "cited_by_count": 18617,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "General chat tutors give away answers directly instead of scaffolding Socratic hints aligned to grade-level curricula."
+      },
+      {
+        "domain_id": "D4",
+        "paper_id": "lit-d4-06",
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "citations_per_year": 4371.5,
+        "cited_by_count": 17486,
+        "translation_lag_years": 1,
+        "commercialization_status": "startup_productized",
+        "top_bottleneck": "LLM judges exhibit position bias, verbosity bias, and self-enhancement preference requiring explicit calibration."
+      },
+      {
+        "domain_id": "D6",
+        "paper_id": "lit-d6-01",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "citations_per_year": 4329.25,
+        "cited_by_count": 17317,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Unconstrained ReAct loops can retry non-idempotent side effects or blow through token budgets."
+      },
+      {
+        "domain_id": "D4",
+        "paper_id": "lit-d4-01",
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "citations_per_year": 3431.25,
+        "cited_by_count": 13725,
+        "translation_lag_years": 1,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "DPO remains highly sensitive to preference-pair length bias, label flips, and beta regularization drift."
+      },
+      {
+        "domain_id": "D3",
+        "paper_id": "lit-d3-01",
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "citations_per_year": 3272.5,
+        "cited_by_count": 13090,
+        "translation_lag_years": 0,
+        "commercialization_status": "incumbent_deployed",
+        "top_bottleneck": "Single-cluster vLLM instances still suffer tail-latency spikes when upstream GPUs hit 429/503 overload."
+      },
+      {
+        "domain_id": "D7",
+        "paper_id": "lit-d7-04",
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "citations_per_year": 3054.5,
+        "cited_by_count": 6109,
+        "translation_lag_years": 0,
+        "commercialization_status": "open_source_library",
+        "top_bottleneck": "Seven-billion-parameter vision-language-action models run slowly on edge robots without quantization and safety filtering."
+      }
+    ]
+  }
 }

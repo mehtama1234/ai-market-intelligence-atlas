@@ -94,7 +94,7 @@ def test_crosswalk_d1_to_d20_primary_partition_totals() -> None:
     assert len(committed["company_index"]) == 389
     assert sum(c["posting_count"] for c in committed["company_index"]) == 3341
 
-    assert domains_doc["wave"] == "wave-4"
+    assert domains_doc["wave"] == "wave-5"
     assert domains_doc["total_domains"] == 20
     assert domains_doc["total_postings"] == 3341
     assert domains_doc["total_companies"] == 389
@@ -123,7 +123,12 @@ def test_wave4_disjoint_partition_harvey_parity_and_no_double_reference() -> Non
     assert "d18-goodfire" in d18_entities
     assert d18_entities["d18-goodfire"]["in_expansion_sqlite"] is False
 
-    # No entity_id is duplicated across wave1/wave2/wave3/wave4 manifests or crosswalk domains
+    # d20-lindy promoted into D20 in Wave 5 without double-counting SQLite
+    d20_entities = {m["entity_id"]: m for m in by_dom["D20"]["startup_hiring_mappings"]}
+    assert "d20-lindy" in d20_entities
+    assert d20_entities["d20-lindy"]["in_expansion_sqlite"] is False
+
+    # No entity_id is duplicated across wave1..wave5 manifests or crosswalk domains
     all_ent_ids = [
         e["entity_id"]
         for e in (
@@ -131,9 +136,10 @@ def test_wave4_disjoint_partition_harvey_parity_and_no_double_reference() -> Non
             + manifest["wave2_entities"]
             + manifest["wave3_entities"]
             + manifest["wave4_entities"]
+            + manifest["wave5_entities"]
         )
     ]
-    assert len(all_ent_ids) == len(set(all_ent_ids)) == 120
+    assert len(all_ent_ids) == len(set(all_ent_ids)) == 140
 
     cidx_by_name = {c["company"]: c for c in committed["company_index"]}
     assert cidx_by_name["Harvey"]["primary_domain_id"] == "D13"

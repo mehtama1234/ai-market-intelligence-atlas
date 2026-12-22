@@ -1,0 +1,1598 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T08:14:16Z",
+  "wave": "wave-5",
+  "hook_id": "w5-flagship-ci-benchmarks",
+  "totals": {
+    "flagship_repos_count": 31,
+    "ecosystem_repos_count": 3,
+    "total_repos_count": 34,
+    "standalone_git_count": 26,
+    "portfolio_package_count": 3,
+    "workspace_receipt_count": 2,
+    "repos_with_git_head_sha": 33,
+    "repos_with_verified_artifact": 34,
+    "total_ci_workflows": 88,
+    "repos_with_live_url": 4
+  },
+  "flagship_repos": [
+    {
+      "repo_slug": "agentic-commerce-os",
+      "repo_name": "Agentic Commerce OS (ACOS)",
+      "repo_role": "flagship",
+      "repo_path": "agentic-commerce-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "df04a130aa7e37febb767674644222006b62e71f",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "19C2A0E196D2CC535AF83F38680F3C1396AAB541509F8CE885972E0DF544ABE3",
+      "additional_artifacts": [
+        {
+          "path": "package.json",
+          "sha256": "1B6281007A54F8BDE8461DC40F24F5BDF51D332D14295FEF2AA9A497DBD674EA",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "403362D609A23EC9E9E294B2CCAD93F368F0A2A05B5CB520F02FD1C988FF3084",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "F80B123EEC2DDB7425AE7F1208724878DEC4B32B91ECE5EC558356B292D3521F",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Zero-dependency Python 3 SDK for the Unified Agentic Commerce OS (ACOS) implementing UCP, ACP, AP2 Mandates, A2A Negotiation, and Swarm Settlements.",
+        "Unified 4-Plane, 10-Horizon, 16-Sided Agentic Commerce OS implementing UCP, ACP, AP2 Mandates, Visa TAP / MC Agent Pay, MCP, A2A Negotiation, 2PC Universal Cart",
+        "Package scripts: start, mcp, cli, demo:agent, demo:federation",
+        "Passkey",
+        "Chargeback (Bank Dispute)",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D12"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "agentic-enterprise-platform",
+      "repo_name": "Agentic Enterprise Platform",
+      "repo_role": "flagship",
+      "repo_path": "agentic-enterprise-platform",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "3006c26e8ffb5ccdd174f48a34c5919bc620d671",
+      "git_head_source": "self",
+      "artifact_path": "evidence/umbrella-checkpoint-wave3.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "0007751C15789BB71F72EAF68BB8FAE86BA247ABC7A1A1ED0DF778EA76809F1B",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "BACFC6C2E027DC65E7A65DFBD3BB608F9256EA4B5B3089A7822698D03FBF6550",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/production-certification.yml",
+          "sha256": "249FE8D5D18D3D2A345836DBFFB96B8CE3272C88AF7D38582E9509079DA68EB3",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/production-certification.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "overall_status: LOCAL_STATIC_AND_UNIT_PASS_DOCKER_E2E_BLOCKED",
+        "North Star",
+        "Landing Page",
+        "10-Slide Executive Deck",
+        "Plain-English Whitepaper",
+        "CI workflows: production-certification"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D6",
+        "D11",
+        "D16",
+        "D20"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "ai-for-sciences",
+      "repo_name": "AI for Sciences \u00b7 Workbench Portfolio",
+      "repo_role": "flagship",
+      "repo_path": "ai-for-sciences",
+      "receipt_kind": "workspace_artifact_receipt",
+      "git_head_sha": "665ef1031ab6d6f0aa58ae9f011621462b399e50",
+      "git_head_source": "ai-for-sciences-gh",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "workspace_manifest",
+      "artifact_sha256": "B196DC8B97B4F348F4A329F4C45352F48574C1C1E12C830675E637660D525C89",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "8877CA2F38C390123E14434C1A343E568C2E4336292E9654C6B65E81439C27C6",
+          "kind": "documentation"
+        }
+      ],
+      "ci_workflows": [],
+      "ci_workflow_count": 0,
+      "verified_capabilities": [
+        "Workspace root for AI for Sciences workbenches extending self-driving-laboratory."
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D17"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "ai-hardware-analysis",
+      "repo_name": "Sense-to-Silicon (ai-hardware-analysis): Prove Whether Custom AI Chips Beat Software Before Spending Millions",
+      "repo_role": "flagship",
+      "repo_path": "ai-hardware-analysis",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "91155ba14320298ef2ea3979240c534b0541ec77",
+      "git_head_source": "self",
+      "artifact_path": "evidence/end-to-end-ai-chip-evaluation-clean-checkout-replay-20261126.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "34A7D186AFB1CEFD4FB3C75994E001DB7E715505321E825F0DD024D45755F5FD",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "595DE9A38D86374790D7548C005D342CBFF90CCF04CC4F1BC97E33DA5EE0969A",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "D31D34022A421A05E14F54A162E89AC3223B25A39457855CE58260EF5BC9AE35",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/agentic-evolution.yml",
+          "sha256": "3E43361E3E652834BED76FE35F37F10AB810E0925B4B66867413D3132437CCD5",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/aimc-end-to-end.yml",
+          "sha256": "B1D9CB25876D51E6B2B86ED16D49D6B3386CF4556C32159B6F9796726931110A",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/agentic-evolution.yml",
+        ".github/workflows/aimc-end-to-end.yml",
+        ".github/workflows/backend-industrial-gate.yml",
+        ".github/workflows/compiler-physics-ci.yml",
+        ".github/workflows/docker-smoke.yml",
+        ".github/workflows/monorepo-ci.yml",
+        ".github/workflows/nightly-drift-monitor.yml",
+        ".github/workflows/openlane-pnr.yml",
+        ".github/workflows/physics-crossval.yml",
+        ".github/workflows/portal-visual.yml",
+        ".github/workflows/portfolio-ci.yml",
+        ".github/workflows/portfolio-pages.yml",
+        ".github/workflows/presilicon-eda-and-portal-gate.yml",
+        ".github/workflows/release-private-ghcr.yml",
+        ".github/workflows/signed-benchmark-recompute-gate.yml",
+        ".github/workflows/silicon-eda-gate.yml",
+        ".github/workflows/studio-production-ci.yml",
+        ".github/workflows/ux-pdf-regression-guard.yml",
+        ".github/workflows/v30-truth-os-ci.yml",
+        ".github/workflows/v61-industrial-security-ci.yml",
+        ".github/workflows/v62-full-e2e-gate.yml",
+        ".github/workflows/workstreams-fast-ci.yml"
+      ],
+      "ci_workflow_count": 22,
+      "verified_capabilities": [
+        "Sense-to-Silicon Modular Monorepo Workspace (s2s-core + s2s-api): Product-to-Tapeout Compiler, Analog Physics, Schemas, Epistemic Guardrails & Hardware Bring-Up",
+        "CLI entrypoints: s2s, s2s-api",
+        "CI workflows: agentic-evolution, aimc-end-to-end, backend-industrial-gate, compiler-physics-ci, docker-smoke"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D8"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "ai-platform-mesh",
+      "repo_name": "AI Platform Mesh",
+      "repo_role": "flagship",
+      "repo_path": "ai-platform-mesh",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "cd653804522fef29b7f801881443716986706a6e",
+      "git_head_source": "self",
+      "artifact_path": "reports/mesh_e2e_receipt.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "0BB5BBC857958CF416AE7CCD5422660DA19826AD4224A6324C5A563A41D990D9",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "99748D32793F409C449229A6A031C919D7F60841F0000C18D0DE44D628A423F5",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "FECB53D45B840F5DC81D1FFB01DC260EBFD44A01E8785BA711714C25FDD6F7AD",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "7AEF56A28C6B4A059BC7721D33EF7EE19218B9D4F4146F5462CE7684BBB5F619",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/platform_mesh/api.py",
+          "sha256": "D5064A2180FF2815A7FAC4EC15F11D1B0FB4F55E4D018878023E3E8C539335BD",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Multi-tenant AI platform mesh wiring firewall, EWMA inference routing, grounded RAG, clinical HITL audit, and closed-loop DPO alignment with W3C tracing and Pro",
+        "CLI entrypoints: platform-mesh",
+        "Walkthrough Video",
+        "2\u00d72 Keyframe Storyboard",
+        "Immutable Policy Registry",
+        "CI workflows: ci"
+      ],
+      "live_url": "https://ai-platform-mesh.fly.dev",
+      "mapped_domains": [
+        "D6",
+        "D11",
+        "D16",
+        "D20"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "atlas-mep",
+      "repo_name": "AtlasMEP",
+      "repo_role": "flagship",
+      "repo_path": "atlas-mep",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "3474e724c580a2103d7fe9bd5e9a3cc5a6c053f5",
+      "git_head_source": "self",
+      "artifact_path": ".github/workflows/ci.yml",
+      "artifact_kind": "ci_workflow",
+      "artifact_sha256": "F933F6EB32BD936993FAA565B3633F9986736A427BE772B86981A447458C7BE2",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "FDB428EA5840E0DC876E324B621DF3B35DB4BA563D57E8AE8565A3EB1BAFE15C",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/release-docker.yml",
+          "sha256": "5D1EA45848E3AD1F81A6789E20C2089C9AD94C83293BB21514F3C0FB4DFC5E85",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release-docker.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "Compiler for Physical Buildings",
+        "Direct-to-Factory & Supply Chain",
+        "Pluggable Local Codes & Lifecycle Twin",
+        "North-Star Outcome",
+        "Building",
+        "CI workflows: ci, release-docker"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D6",
+        "D7"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "auralis-voice-os",
+      "repo_name": "Auralis Voice OS",
+      "repo_role": "flagship",
+      "repo_path": "auralis-voice-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "5fec30cbf8c9610b65b30f14e8dc30ad1a4534b3",
+      "git_head_source": "self",
+      "artifact_path": "data/exports/lab-verification-results.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "0AAA9FD4725417FE22CAD1762DF4E320E795A9445D1EED9743883F45E0858B5A",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "0812E1098F0250CBA7BF0BA230582F0C1C97A5F799EB3962014059B8B2F31779",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "3580029DAB00B799795F6444978C91EAB440DE9BE5ED7DEAB59AD790525E171B",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/deploy-pages.yml",
+          "sha256": "42356EAF8161076563D40F222A2273B40DA2F01B8FB02572C4CB7F332C20EF83",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/deploy-pages.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "Natural Barge-In & Semantic Endpointing",
+        "Two-Tier Edge Audio-to-Action (43 MB CPU)",
+        "Cryptographic Write-Locks & Two-Device Quorum",
+        "Air-Gap Zero-Egress & Phone Call-In",
+        "Open-Source Community (Apache-2.0)",
+        "CI workflows: ci, deploy-pages"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D10",
+        "D14"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "clinical-audit-workbench",
+      "repo_name": "Clinical Audit Workbench",
+      "repo_role": "flagship",
+      "repo_path": "clinical-audit-workbench",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "e971a05d0d75e122d8799d9bb4a3400c145fe8b0",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "A1FC5986DCF6E5E6F74CB9C2C857F6A3D8B5B70C2D0B597A3C555246D539EAB5",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "1F95CC5EF50A6B4EFDF97BF41A915B17E253AF3AD1DD5A14E534C88EADEBCBE9",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "2A977ACF3F3DC7243069741F730E88345CE5205FD260B433D41B8D5BE5F1FE04",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/semantic-zero-drift.yml",
+          "sha256": "D98DC7D235BAB44BE4FB61108D3D1EA112D3E1723483192FA0536512E3C9AD65",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/clinical_audit/api.py",
+          "sha256": "26F37DC3A6A5D23110541CFF4AC91D38E4EB0A41AB04FC1D0E5350DF0517763E",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/semantic-zero-drift.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "Clinical & Regulated AI Workbench: HIPAA Safe Harbor PHI De-Identification, Calibrated Abstention, Clinician HITL Queue, and 21 CFR Part 11 / EU AI Act Audit Va",
+        "CLI entrypoints: clinical-audit",
+        "Result",
+        "CI workflows: ci, semantic-zero-drift"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D5"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "continual-rl-os",
+      "repo_name": "Continual RL OS",
+      "repo_role": "flagship",
+      "repo_path": "continual-rl-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "22c879d5570ac9a245afa5d45503ed11bd48dc5f",
+      "git_head_source": "self",
+      "artifact_path": "artifacts/certified_passport_bundle.json",
+      "artifact_kind": "passport_bundle",
+      "artifact_sha256": "4E6648810C5CEF6876EBB9345CE18461B52AF457E1D98BDDA1402A3FED6492A5",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "55957D1F98900795053B17D70B14CFFA8F6E587CAE2B3482A85225D1F2DD33BD",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "1206D61911A8A94A45298474AB92AB42634C3BC9EE9A03E0D5B0FC2FAF03D65E",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "F8806972B62027CA84B5F08C7A16DEF1958C23DB777DC226B87C1A4B3DC4A6A7",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "sha256": "A27C144191C35D189B54395DD893917A069BFE0F313912F805EF0C9CB618099C",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "Clean 5-primitive dual-track Continual RL OS kernel: DexScale live-edit boundaries, 3-rule Experience Fabric with retroactive relabeling, multi-tenant RLEaaS, F",
+        "CLI entrypoints: rlos",
+        "Landing",
+        "Toolchain",
+        "Whitepaper",
+        "CI workflows: ci, release"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D18"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "dataforge-align",
+      "repo_name": "DataForge Align",
+      "repo_role": "flagship",
+      "repo_path": "dataforge-align",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "0e9560f17bfcc5baa76a7d38c9aa0da0ba4ae2c6",
+      "git_head_source": "self",
+      "artifact_path": "experiments/ablation_ledger.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "59674E8F80407699F977280536EE5F31B1E0701E9F45D40C831BFA429EB0F9FE",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "EFF0830391F8053268A85EC0FC9AEE8D176C97C08598B0465F2F629AFD9E9D68",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "CFC5B574534074650C9D84073FAF763226A870BF616F176EA5B9ABC29C62365C",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "14E149F573931159BA877166B13BCEDCFF81D935723AA609B31323D2B3140845",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/dataforge_align/api.py",
+          "sha256": "A9DC9C45EECD1152BFE029974CBEA12B6848CB6DFC0B00B805989E8DA243A30F",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Post-training data hygiene, train/eval contamination auditing, preference bias checks, DPO/LoRA training, and hash-chained ablation ledger.",
+        "CLI entrypoints: dataforge-align",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D4",
+        "D12",
+        "D14"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "fleetcarbon-dmrv",
+      "repo_name": "FleetCarbon",
+      "repo_role": "flagship",
+      "repo_path": "fleetcarbon-dmrv",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "dc0b83e0c1328ffb3d06949b6218873cf1956a1f",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "7E0DB4BB25D305977EDA704C085395913A091426151264C4FA389233418F531D",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "2562460FCDFCA145B44AB4775F2FBC898C429240605611BA3628A9A216BED949",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "4FCF6444180DF3815242B376EAE3941EFE66579B788D05F7090DC950C3D0F1E1",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Production LCFS & Fleet Carbon Credit dMRV Ledger (CA LCFS, OR CFP, WA CFS, EU RED III)",
+        "CLI entrypoints: fleetcarbon-server",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D15"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "gauntlet-sim2real",
+      "repo_name": "GauntletSim2real",
+      "repo_role": "flagship",
+      "repo_path": "gauntlet-sim2real",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "e91b2dc9aeae43e0ecbdf0961814d2459a0248f6",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "A1B14DCAA00F84E268909AC9AAB7430E9C325952714F42FDA2A0ACFF1DDF3413",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "7EE34F8EDF1527728CD99DEDE9BC59E27543758366766DA84BD66A8366361440",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "E9C7031ACA45E6241AC36BCF9621A49653D6021C538F8B43FD01C320907D6249",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "sha256": "D1B6247848E0531AE19D0AC5ABA6435BA7253D9CA8ECF444F593A46FDA12335C",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "GauntletSim2real \u2014 Governed EVForge Kit Production Service",
+        "CLI entrypoints: gauntlet-sim2real",
+        "CI workflows: ci, release"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D7",
+        "D15"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "gpuspv-credit",
+      "repo_name": "GpuspvCredit",
+      "repo_role": "flagship",
+      "repo_path": "gpuspv-credit",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "d0cb93b97a73ff41a7dddcc531dd2e80cb28b98f",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "2286E9DC227295681B9610C87E335EA2BB15E375CE1FB088D58ABAE39C5E7C24",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "7818930B8A745BAFDA8322DB3667533B5D78F8ECBB9A6A9A5BBFECB598E33FC8",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "75CCCA52706A6E7C42C853CA25B34709E26291C2A5F4DF7EF7704A1406346FE8",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "sha256": "D1B6247848E0531AE19D0AC5ABA6435BA7253D9CA8ECF444F593A46FDA12335C",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "GpuspvCredit \u2014 Governed EVForge Kit Production Service",
+        "CLI entrypoints: gpuspv-credit",
+        "CI workflows: ci, release"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D12"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "grid-forecast-dispatch",
+      "repo_name": "grid-forecast-dispatch",
+      "repo_role": "flagship",
+      "repo_path": "ai-engineering-portfolio/packages/grid-forecast-dispatch",
+      "receipt_kind": "portfolio_package",
+      "git_head_sha": "a4fd7c050f93c6426060b08832e1e5f9526efd5f",
+      "git_head_source": "ai-engineering-portfolio",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "A6ACF000BB8828490ED3C5936CEF273AA0620A70EC0339C36B236A9FA9CEB8E4",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "C1F5CDBBA7361D75B195F2BC24CB095DC07A71A337578C69AD96390F28C4D878",
+          "kind": "documentation"
+        },
+        {
+          "path": "src/grid_forecast_dispatch/cli.py",
+          "sha256": "6F10FE6D609284EF0D7E6D44E886A5A1DBFE790636BB4FADDE2382C8218B1AF1",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [],
+      "ci_workflow_count": 0,
+      "verified_capabilities": [
+        "Probabilistic load-forecasting and battery-dispatch optimizer with physical ramp and reserve constraints.",
+        "CLI entrypoints: grid-forecast-dispatch"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D9",
+        "D15"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "gridcompute-os",
+      "repo_name": "GridCompute OS",
+      "repo_role": "flagship",
+      "repo_path": "gridcompute-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "35d422d6cf7b8d60fc9639892df93254f56e2bc5",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "47CB15BDF4917F30ECB434A56150B3252419D96CE8D56663BEC1F3907DF4519F",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "84EF29B105192F8EA3C52447B361D7A0822B964A65C948A68609E58A6EA2C587",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "2E014D745FA4711EE66A00C75E51E3B23E9F3C261E188D907FE52ED1A1B5B760",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "FERC 2222 / TX SB 6 Co-Located AI-DC BESS, GPU & EV Fleet Flexibility Co-Orchestrator",
+        "CLI entrypoints: gridcompute-os",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D9"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "inference-north-star",
+      "repo_name": "Inference North Star (inference-north-star)",
+      "repo_role": "flagship",
+      "repo_path": "inference-north-star",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "58e5b4b4883496dfde321a0051dcb7cc69dacd6a",
+      "git_head_source": "self",
+      "artifact_path": "evidence/afd_kernel_verification_receipt.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "6A458C5C84DAF00471E05F93EF8BA231201F705602F7A922A211A9B055FFCDF2",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "27B8968E64046B302FBEBC85FAE718E542CFA68FFCE6A87EC34CD73ADFAC86E1",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "3E6A4565AA74579984511BDECD4DB8A364245899A87DDDEC1DD0AEFAAC5BEF75",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "0DA2E8AEAB42235EEA94B95B522862BEFA9980F3FF93E6DC748D176AD100B412",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Autonomous Heterogeneous AI Inference Fabric \u2014 AFD Compiler, OpenAI SSE Gateway, MCP Server & Eastlink Diligence Suite",
+        "CLI entrypoints: north-star",
+        "`gateway_http_measured_locally: true`",
+        "`measured_on_silicon: false`",
+        "Access Keys & Request Caps (`security_middleware.py`)",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D19"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "inferlens-bench",
+      "repo_name": "InferLens Bench",
+      "repo_role": "flagship",
+      "repo_path": "inferlens-bench",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "00e9e2030c7517c505c25bbb365083d2e103b326",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "07D4A7467BB5F220E1544698426B163672E8CEA76B0943EF2ECCB4B3A03D8667",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "1EA3BED2DC58BD241DAE7BC8DEDA3A79D191DE85459BD02BA8708CA038E4371B",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "6FC4119A14F51164473060723A82B240924CCEB3018338AA9E6BC9383E989BE0",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/inferlens_bench/cli.py",
+          "sha256": "0760A77BE8103412CA6956A3754B58897F3781AC9805272D0EC8E7E9666E9391",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Multi-upstream LLM router, async SSE TTFT/ITL profiler, KV-cache planner, and serving benchmark suite.",
+        "CLI entrypoints: inferlens-bench",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D3",
+        "D19"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "llm-training-inference",
+      "repo_name": "LLM Training & Inference",
+      "repo_role": "flagship",
+      "repo_path": "llm-training-inference",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "69895e4e3236afc2b3bacf0a1c9bc615b5a8bcdc",
+      "git_head_source": "self",
+      "artifact_path": "benchmarks/results/bench_summary.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "3C9F0D0095D0CAE9FB01ED9EAA668828BE35F3B82985FB796AA6EC319B2F4658",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "01CAC8F133B60047813B4D4760C431759EBA03B3851B6A686F7EDD29DF1F1258",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "reports/status.json",
+          "sha256": "AEF00E5029A05F66A43E151365C7DD1B00CF6BC407985CDEC00739D47B3D2CD8",
+          "kind": "ci_receipt"
+        },
+        {
+          "path": "README.md",
+          "sha256": "96D4E56B503797EAE38343945EC3D26FFBF1F971641356E9037F7F9BF4F483CB",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "D8799670E3D24D381276C35371AAD494EA6AA8534BA7CE61CB2A4275651EF7E7",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/frontier-radar.yml",
+        ".github/workflows/site-ci.yml"
+      ],
+      "ci_workflow_count": 3,
+      "verified_capabilities": [
+        "Production monorepo for end-to-end LLM training, post-training, serving, safety, and fleet ops: 100 zero-dependency Python packages, 20 plain-language chapters,",
+        "CI workflows: ci, frontier-radar, site-ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D19"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "mech-trust-os",
+      "repo_name": "MechTrust OS",
+      "repo_role": "flagship",
+      "repo_path": "mech-trust-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "a0be23380ef00169a031daca1399aebdb60ff1ed",
+      "git_head_source": "self",
+      "artifact_path": "reports/v2_production_receipt.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "4A0B459F52075E8D13E93708F3F18ECD5ED0A87D51523254B3D51E8B4A48580C",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "5BD52FE883E13BD86691930783E66E0A16D53EF56256258992E557634BE61BCC",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "reports/v1_production_receipt.json",
+          "sha256": "93DE4CF8C2D797E72C7EC6401D3CA4F879FA7F60757077D55AD0B7C8B46CCCAA",
+          "kind": "ci_receipt"
+        },
+        {
+          "path": "README.md",
+          "sha256": "93532678747F74080886559DDB908F5FC5440AB6AB97588D92DDD74E965EC275",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "927879FC1FB283730B087B8F9CEC525CE232365339D96B9D831C3164A83EDB99",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release-publish.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "Glass-Box Control Plane: Mechanistic Interpretability, Activation Steering, Cryptographic Attestation & Mechanistic Shaping OS",
+        "CLI entrypoints: mech-trust",
+        "all_tests_passed: true",
+        "all_gates_passed: true",
+        "The Product",
+        "CI workflows: ci, release-publish"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D18"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "meridian",
+      "repo_name": "Meridian: Test AI Code Changes Before Anyone Ships Them",
+      "repo_role": "flagship",
+      "repo_path": "meridian",
+      "receipt_kind": "workspace_artifact_receipt",
+      "git_head_sha": null,
+      "git_head_source": null,
+      "artifact_path": "reports/custom_paper_radar.json",
+      "artifact_kind": "ci_receipt",
+      "artifact_sha256": "107E5A4F08C56A7500E893F33B12382A319C1252942CDED203BC62D790795AE0",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "E6C6C56D8F42396F566C7412F391C0DA8C5F04F713231396A6F605E9AB842128",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "44472D0402180695D0F1A541B96C53AC1BC3F0C846569D4B246C423555E2CCAE",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/deploy-pages.yml",
+          "sha256": "93DD55E8D8CD60AECAA3E8A585A2866FABE83160F77E47AE3C349D66B51A5C6F",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/meridian-ci.yml",
+          "sha256": "56028D0A8CBBDEFDD5F11E2AAF874A36451189D418EE81D2A31C25AF6C6016D8",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/deploy-pages.yml",
+        ".github/workflows/meridian-ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "ci_workflow_count": 3,
+      "verified_capabilities": [
+        "Test, verify, and safely ship AI-written code changes with hidden exams, budget caps, and tamper-proof proof logs.",
+        "CLI entrypoints: meridian",
+        "Program",
+        "AI code editor",
+        "Test",
+        "CI workflows: deploy-pages, meridian-ci, release"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D16"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "neuro-foundation-platform",
+      "repo_name": "NeuroFlow Platform",
+      "repo_role": "flagship",
+      "repo_path": "neuro-foundation-platform",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "8c93d10652e4200cb6828403a5faea3446a06556",
+      "git_head_source": "self",
+      "artifact_path": "dashboard/real_flow2_benchmark.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "59994D0A57E3CD8C2788F292F6195A7903A9005F0BD98EE7014FCF1D18EEBF76",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "23B427259B1CF25B52FC78A367B2336CA04D4A5D3BCEFC8B8A98BDD3A644465D",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "C34C566C2A04CA731F83F792DC72F4FF5FEBB1610E966A3BF7E57C224014127C",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "1A88540134D7C2BF08E76BE90C7E576A2C1294C62BC0FEE122420CEE5D8DEEBF",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/deploy-pages.yml",
+          "sha256": "4A9DED36C95A131F3DD805940F1B54DF51FA95653386FFE71280B0D6750E9377",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/deploy-pages.yml"
+      ],
+      "ci_workflow_count": 2,
+      "verified_capabilities": [
+        "First-principles multimodal TD-fNIRS + EEG brain foundation model platform inspired by Kernel Flow / Flow2e.",
+        "8-Slide Hand-Crafted SVG Executive Deck",
+        "Print-Ready Whitepaper Booklet",
+        "CI workflows: ci, deploy-pages"
+      ],
+      "live_url": "https://mehtama1234.github.io/neuro-foundation-platform/",
+      "mapped_domains": [
+        "D17"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "semantic-trust-plane",
+      "repo_name": "Semantic Trust Plane",
+      "repo_role": "flagship",
+      "repo_path": "semantic-trust-plane",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "9ca559fe985deaa54c637789824c8413c2416b25",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "A6788991D0E2E60AD6E5BE1E4F82FA1BB51015242B85CF65FA5CC21372CB936F",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "52946F2C494645874924684C420BD164F3C367C48A4D47A879D301DB1EDEDE72",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "5D93B005B9213D3ACB724FAD708F39680595EB08F957D0610A795CE134CDEF00",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/drift-sentinel.yml",
+          "sha256": "959B25AE030D6F8FFE9D83C936B5756354E879276BD967B2A9EA1A54080C68B9",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/semantic_trust_plane/action_contracts.py",
+          "sha256": "68CFA77E3BC51DE67C06BA3CF65567122E1C388B6E5A5C5052F50E6B856DB62A",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/drift-sentinel.yml",
+        ".github/workflows/pages.yml",
+        ".github/workflows/release.yml"
+      ],
+      "ci_workflow_count": 4,
+      "verified_capabilities": [
+        "Cryptographically Verifiable Enterprise Knowledge & Semantic Control Plane (OKF + Apache Ossie + SHA-256 Attestation + RLS + Continuous Compliance + Counterfact",
+        "CLI entrypoints: trustplane",
+        "Autonomous Cross-Repo Drift Sentinel (`src/semantic_trust_plane/sentinel.py`)",
+        "17-Repo / 26-Concept Workspace Observatory (`GET /v1/workspace/observatory`)",
+        "HTTP Control Plane (`api.py`)",
+        "CI workflows: ci, drift-sentinel, pages, release"
+      ],
+      "live_url": "https://mehtama1234.github.io/semantic-trust-plane/",
+      "mapped_domains": [
+        "D12",
+        "D13"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "si-rmf-2-pac",
+      "repo_name": "Aegis-2400",
+      "repo_role": "flagship",
+      "repo_path": "si-rmf-2-pac",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "d3d604c85300e913ad08b60e445ce9e9ed1e6fa5",
+      "git_head_source": "self",
+      "artifact_path": "benchmarks/latest_benchmark_report.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "07AAE584C0975BF6BF184FC581FD53C523DE394C6982AECC4F2980487D91D1E8",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "0545D0D13AD001DDB39499C05A9C7545BE1A985B929AB4E1181727D321391400",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "B553F047AE765BC6934215A5F7F44299C3650A4D027876FF2820331C1159CAE0",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/aegis-full-e2e.yml",
+          "sha256": "FC1AB9698FFB9CFE8C15F7749980084518C798C9985D38F4EC06260F1A4B0B33",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/aegis-gate.yml",
+          "sha256": "CE905D7110E1778FEE83ABAB878F476A5DD275C553C381395B051EE2497C0075",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/aegis-full-e2e.yml",
+        ".github/workflows/aegis-gate.yml",
+        ".github/workflows/benchmark-gate.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/si-rmf-gate.yml",
+        ".github/workflows/si-rmf-policy-gate.yml"
+      ],
+      "ci_workflow_count": 6,
+      "verified_capabilities": [
+        "Aegis-2400 \u2014 Zero-Dependency AI Agent Safety, Policy-as-Code & Runtime Control Plane (NIST SP 2400-101 / SI RMF 2.0)",
+        "CLI entrypoints: aegis, si-rmf",
+        "verdict: PASS",
+        "benchmark_name: Aegis-2400 Adversarial & Benign Detection Benchmark",
+        "CI workflows: aegis-full-e2e, aegis-gate, benchmark-gate, ci, si-rmf-gate"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D13"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "silentgrid-c2",
+      "repo_name": "SilentgridC2",
+      "repo_role": "flagship",
+      "repo_path": "silentgrid-c2",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "34aa746373f1a3245db9e135f1ba398d3cf09282",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "76280C14E34F2AF8F88518CA72CCCB36772163F6305A84901109EEA08EBC47A5",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "A9858EE85FAA65F91611A1BFBBB480EEAF79F335EA219360554C40C6A5A491D2",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "E2D7D68C0149658E25668F9B9E221E94B89A8370B879110FAACE69CDC96B0261",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "SilentgridC2 \u2014 Governed EVForge Kit Production Service",
+        "CLI entrypoints: silentgrid-c2",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D11"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "sim2real-envelope",
+      "repo_name": "sim2real-envelope",
+      "repo_role": "flagship",
+      "repo_path": "ai-engineering-portfolio/packages/sim2real-envelope",
+      "receipt_kind": "portfolio_package",
+      "git_head_sha": "a4fd7c050f93c6426060b08832e1e5f9526efd5f",
+      "git_head_source": "ai-engineering-portfolio",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "76CC31AB2BFCB4D702ABBB2FFA1FBB90308291938DB50FFA9AB70579150107D0",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "BE29556876AE89138201232CEFFFF62F2AD2E6D0BA0B63DF8BBDB5E4673A5A27",
+          "kind": "documentation"
+        },
+        {
+          "path": "src/sim2real_envelope/cli.py",
+          "sha256": "BEBD2D34319CCE4491F08EF98B9160F24C133880CF8CD231367485380537E971",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [],
+      "ci_workflow_count": 0,
+      "verified_capabilities": [
+        "Operating-envelope comparator measuring sim-to-real transfer gaps across friction, mass, and latency shifts.",
+        "CLI entrypoints: sim2real-envelope"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D7",
+        "D15"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "trustplane-firewall",
+      "repo_name": "TrustPlane Firewall",
+      "repo_role": "flagship",
+      "repo_path": "trustplane-firewall",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "54001d5cd4946eed21499c358e8e0b63e18e4c30",
+      "git_head_source": "self",
+      "artifact_path": "benchmarks/receipt.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "013B8C903226D046CF533B7986DF80C77C075B4FFC83A602883134A481F9D26C",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "B031B420F1BB59D09D25FECE316AFA81C5ECB77619862DD15091074CF5154434",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "EBE55AA2DF65A65C5BF27FD18F304578AD2E27FECFE2BB5433E862DDF10F4414",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "517EFB57EB6C9456D9A185D01B03DDFBD3EADCC0B40358F851900F22A4B5CB93",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/trustplane_firewall/audit.py",
+          "sha256": "6D1C036D82F74FE21CF8847F9A947B57EDEF1100A229CC548EA74296D058CBFE",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "OpenAI-compatible AI firewall, PII/secret redactor, MCP tool-call proxy, and tamper-evident audit logger.",
+        "CLI entrypoints: trustplane-firewall",
+        "benchmark_type: local_proxy_benchmark",
+        "audit_chain_verified: true",
+        "Multi-layer Prompt Injection & Obfuscation Detector (`detectors.py`)",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D1",
+        "D12"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "vericite-rag",
+      "repo_name": "VeriCite RAG",
+      "repo_role": "flagship",
+      "repo_path": "vericite-rag",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "8bfaa9e5f813a4897052abf47af99569036b9035",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "A507B8378AA530EDDC1FB90FB86BCFBD8BD9220BC16C02A970B8A1D701B69B71",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "FB868F9C5984C8A5127A97A6464EFEBBF9407465C5F307C47702193044FA64B0",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "36272FA469863369B0913A2CD43FF0AEA3CE7EA74FA9ACEA3B8EF05EDEC5D688",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": "src/vericite_rag/api.py",
+          "sha256": "2BB7008DFF9BA7AC12D91EFAAD58D6B8EEFC361B020F0EA0B5DE9A8FFD1207C6",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Hybrid RAG engine with SQLite FTS5 + dense retrieval, RRF reranking, span-level citation provenance, calibrated abstention, and CI evaluation gate.",
+        "CLI entrypoints: vericite-rag",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D2",
+        "D13",
+        "D14"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "verifiable-rules-platform",
+      "repo_name": "Verifiable Rules Platform",
+      "repo_role": "flagship",
+      "repo_path": "verifiable-rules-platform",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "847b3c25a8eb83ab8cc0cb4a77fbae6b51e84107",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "6E08BA4EFF1A3EA962DFC6274EF3B6D51D6511F77618D6D231D93FF467A90E54",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "ACD699BF916EE6E22215638925D37FDAFD0327BC9AC8F0379FB6A82EA4B5B304",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "94F2AFCB71DE8A87B26A466DDD36F2810D2DFBB83A08B6A25E5C964DBF3FC9E5",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Multi-domain neuro-symbolic platform: Grounded Extraction -> Formal Rule Studio -> Deterministic Proof Kernel + Lean 4 Certificates.",
+        "CLI entrypoints: vrp, vrp-server, vrp-mcp",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D20"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "voice-turn-latency",
+      "repo_name": "voice-turn-latency",
+      "repo_role": "flagship",
+      "repo_path": "ai-engineering-portfolio/packages/voice-turn-latency",
+      "receipt_kind": "portfolio_package",
+      "git_head_sha": "a4fd7c050f93c6426060b08832e1e5f9526efd5f",
+      "git_head_source": "ai-engineering-portfolio",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "0AAF85DE7B8CF6A4D9AF624E6B25CA807A8E3C9C42B4A1EFE92A26668474CC26",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "6857BD810075A9C9D2A3791407173D9B784FFC7149EDB9C5D4A9C6E0132E0C98",
+          "kind": "documentation"
+        },
+        {
+          "path": "src/voice_turn_latency/cli.py",
+          "sha256": "CDD7269B4076DF5CE5A6517AB905B9F68709A164742F1FB21AFDAADAFA1F2911",
+          "kind": "source_module"
+        }
+      ],
+      "ci_workflows": [],
+      "ci_workflow_count": 0,
+      "verified_capabilities": [
+        "Real-time speech pipeline budgeter modeling VAD, ASR, LLM TTFT, TTS, and barge-in interruption timing.",
+        "CLI entrypoints: voice-turn-latency",
+        "End-of-Speech to First-Audio-Byte (EoS-to-FAB)",
+        "Streaming chunk-overlap simulation",
+        "Barge-in interruption cut-off latency and p95 jitter analysis"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D10",
+        "D14"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "voltdispatch",
+      "repo_name": "VoltDispatch",
+      "repo_role": "flagship",
+      "repo_path": "voltdispatch",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "d64150a62d2d8970b9cdc899584b79a6f1393f74",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "3579A81F24C18BC3A28BA5AF20C11D114578D971B4EE0EDA785300AA03549FD9",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "D81DE9713FF628839FD05023C11D69919E89078118BCA8145CAD5F52CDE904D1",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "31E774491D206C378363B0FF0A743BF1144C2634FBF941771E8E7077D46E255B",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "FMCSA / EU Reg 561 HOS-Synchronized Electric Freight, eTrailer & Autonomous Yard Coupling Co-Router",
+        "CLI entrypoints: voltdispatch",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D9"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "worldaction-os",
+      "repo_name": "WorldAction OS v1.0.0",
+      "repo_role": "flagship",
+      "repo_path": "worldaction-os",
+      "receipt_kind": "standalone_git",
+      "git_head_sha": "308c37aefbddc394e36d94b99d6df7205f13c88c",
+      "git_head_source": "self",
+      "artifact_path": "pyproject.toml",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "CF7EBC205FE92FC7B70E9979CAA4F26BBCB447CF4BF971D1BB5C80CD88C6845C",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "1CEBEA40CEF299D5A5A2DA1276736E3389ECC7E23FBF2A9A3F78763F1544108E",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "9EB80879461DF552EFCCC6808C1BC3DB74E09654728E4126DF0CE78D7211A903",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "ci_workflow_count": 1,
+      "verified_capabilities": [
+        "Production DriveMoT 5-Expert Plug-in World-Action Model (WAM) Shadow Evaluator & SOTIF Gate",
+        "CLI entrypoints: worldaction-server",
+        "Zero external Python runtime dependencies",
+        "DriveMoT 5-Expert Router (`0.0 ms` switching overhead)",
+        "5-Expert CSV Shadow Replay",
+        "CI workflows: ci"
+      ],
+      "live_url": null,
+      "mapped_domains": [
+        "D18"
+      ],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    }
+  ],
+  "ecosystem_repos": [
+    {
+      "repo_slug": "ai-engineering-portfolio",
+      "repo_name": "AI Engineering Portfolio \u00b7 Sense to Silicon",
+      "repo_role": "ecosystem",
+      "repo_path": "ai-engineering-portfolio",
+      "receipt_kind": "ecosystem_git",
+      "git_head_sha": "a4fd7c050f93c6426060b08832e1e5f9526efd5f",
+      "git_head_source": "self",
+      "artifact_path": "PROOF_PASSPORT.json",
+      "artifact_kind": "passport_bundle",
+      "artifact_sha256": "27DFC0125EBDE53139E432FB75D12797EFB706D152719B0B9FED2AA5F20F4E8E",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "0A79DC655DAFDDEC6E5626EBCEBD5A7D821D6BED30C594AE89560E591079B833",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "D7002446B51C1FBCD68B355C3E47CC7EF9D27E5D48EB2AE5155F9EB7286ACA86",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/community-benchmark-pr.yml",
+          "sha256": "7AFEACF3BFA90E328492381BDDBF3D48D2901EECB8553D3636E4FE6F8A05EFA7",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/dogfood-gatekeeper.yml",
+          "sha256": "4B08147679E5B8E4C8EC1F8AB785E3DBFE07AAAE807297DDB549D4B3182CFD2F",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/community-benchmark-pr.yml",
+        ".github/workflows/dogfood-gatekeeper.yml",
+        ".github/workflows/mint-passport.yml",
+        ".github/workflows/release-all.yml",
+        ".github/workflows/release-integrations.yml",
+        ".github/workflows/release-packages.yml",
+        ".github/workflows/site-ci.yml",
+        ".github/workflows/verify-benchmark-receipt.yml",
+        ".github/workflows/weekly-market-pulse.yml",
+        ".github/workflows/weekly-pulse.yml"
+      ],
+      "ci_workflow_count": 10,
+      "verified_capabilities": [
+        "Reproducible collection and analysis of AI job postings",
+        "CLI entrypoints: ai-jobs-live-agent-proof, ai-jobs-live-inference-proof, ai-jobs, ai-jobs-tutorial-sources, ai-jobs-canonical",
+        "contract: ai-portfolio.proof-passport.v1",
+        "Passport claims: 10 labs verified, 50 packages benchmarked",
+        "Playbook Flagships & 10-for-10 Ecosystem Explorer",
+        "CI workflows: community-benchmark-pr, dogfood-gatekeeper, mint-passport, release-all, release-integrations"
+      ],
+      "live_url": "https://mehtama1234.github.io/ai-engineering-portfolio/command-center.html",
+      "mapped_domains": [],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "startups-landscape",
+      "repo_name": "Deep-Tech Startup Intelligence for Industry SOTA",
+      "repo_role": "ecosystem",
+      "repo_path": "startups-landscape",
+      "receipt_kind": "ecosystem_git",
+      "git_head_sha": "6da1e8e77741468efff6c60df2a0115dd4336921",
+      "git_head_source": "self",
+      "artifact_path": "data/atlas-benchmark-register.json",
+      "artifact_kind": "benchmark_receipt",
+      "artifact_sha256": "B1D3A02E22BDC687F87CDFA92AF56BEB99B72594A8F42A3C068C4E3522587B69",
+      "additional_artifacts": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "0622F73EB1F09275F7B7979AC1BA45F32A027B46D596792AA971084CFA077F94",
+          "kind": "package_manifest"
+        },
+        {
+          "path": "README.md",
+          "sha256": "0CE6104FCF3FB4EF772950B4DFFC437569F3F57D9EFF715D3AE83BCA5D4106B0",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/foundry-ci.yml",
+          "sha256": "36BEA76F4A7E6BFEF1D87253BF40EF83098917D6798CA9553D8716509EC063C9",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/living-radar-weekly.yml",
+          "sha256": "30A9B0141788148C867DFFE10543D91FFE82D1F81A2BEE1521B722428F39D0FC",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/foundry-ci.yml",
+        ".github/workflows/living-radar-weekly.yml",
+        ".github/workflows/release-acp-guardrails.yml",
+        ".github/workflows/validate.yml"
+      ],
+      "ci_workflow_count": 4,
+      "verified_capabilities": [
+        "Evidence-grounded Deep-Tech Platform Compiler, Zero-GPU Verification Labs, Invariant Kernel Runtime, Control Plane API, and MCP Server.",
+        "CLI entrypoints: foundry, foundry-mcp",
+        "CI workflows: foundry-ci, living-radar-weekly, release-acp-guardrails, validate"
+      ],
+      "live_url": null,
+      "mapped_domains": [],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    },
+    {
+      "repo_slug": "signal-desk-ui",
+      "repo_name": "signal-desk-ui (@mehtama1234/signal-desk-ui)",
+      "repo_role": "ecosystem",
+      "repo_path": "signal-desk-ui",
+      "receipt_kind": "ecosystem_git",
+      "git_head_sha": "8f76066adc3cdbf8e417349fb0bec78659b11dd4",
+      "git_head_source": "self",
+      "artifact_path": "package.json",
+      "artifact_kind": "package_manifest",
+      "artifact_sha256": "E7E0EBDCBCEDEA404D4008760862A7B2152C2D6104CC26B0D342089BA55DF740",
+      "additional_artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "1E9F0EBF8270DB01FC3F0FF5D3D8AB4F117099833EF3D482C556BA8953D936E8",
+          "kind": "documentation"
+        },
+        {
+          "path": ".github/workflows/atlas-platform-ci.yml",
+          "sha256": "5EB1035A371AD1A7FE629CA97EBFA4968EF22A588D0BD900FDBD47A177B45D88",
+          "kind": "ci_workflow"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "EBFD1C13DAA2CFD49D11FF5EC6E76AA4E99C92796E97D0255563E35D6CCC7354",
+          "kind": "ci_workflow"
+        }
+      ],
+      "ci_workflows": [
+        ".github/workflows/atlas-platform-ci.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/docs.yml",
+        ".github/workflows/rebuild-studio.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/visual-references.yml"
+      ],
+      "ci_workflow_count": 6,
+      "verified_capabilities": [
+        "React + TypeScript components for Signal Desk research pages, ported from the Claude Design canvas \"Signal Desk Components\".",
+        "Package scripts: gen, gen:check, prepare, changelog, build",
+        "What moved",
+        "What stays at the root",
+        "`/all`",
+        "CI workflows: atlas-platform-ci, ci, docs, rebuild-studio, release"
+      ],
+      "live_url": null,
+      "mapped_domains": [],
+      "collected_at_utc": "2026-12-22T08:14:16Z"
+    }
+  ],
+  "summary_plain": "All 31 flagship software projects and 3 ecosystem hubs carry local file fingerprints. Of these, 33 projects also link tracked code version stamps across 88 test workflows.",
+  "summary_technical": "Collected 31 flagship and 3 ecosystem receipts: 26 standalone git HEADs, 3 portfolio package receipts, 2 workspace artifact receipts, 33/34 git HEAD SHAs, 88 GitHub Actions workflows, and 4 declared live URLs.",
+  "what_this_does_not_show": "Shows local repository snapshots, test workflow files, and saved result files on disk. Does not prove live hosted uptime or run external test suites remotely."
+}

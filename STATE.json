@@ -1,11 +1,12 @@
 {
   "project": "ai-market-intelligence-atlas",
-  "current_wave": "wave-4",
+  "current_wave": "wave-5",
   "wave_status": {
     "wave-1": "completed",
     "wave-2": "completed",
     "wave-3": "completed",
-    "wave-4": "completed"
+    "wave-4": "completed",
+    "wave-5": "completed"
   },
   "completed_domains": [
     "D1",
@@ -32,8 +33,8 @@
   "metrics": {
     "postings_accounted": 3341,
     "companies_accounted": 389,
-    "dossiers_count": 120,
-    "patent_entries_count": 160,
+    "dossiers_count": 140,
+    "patent_entries_count": 180,
     "literature_papers_count": 120,
     "synthesis_opportunities_count": 40,
     "role_matrix_postings_count": 3341,
@@ -41,7 +42,7 @@
   },
   "reference_integrity": {
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
-    "last_verified_utc": "2026-12-22T04:35:00Z"
+    "last_verified_utc": "2026-12-22T08:19:00Z"
   },
   "wave_2_continuation_hooks": [
     {
@@ -208,7 +209,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Ingest next-cycle ATS job snapshots into a new immutable snapshot while preserving Wave 1-4 expansion.sqlite SHA-256 baseline deltas.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w5-patent-registry-live-sync",
@@ -218,7 +219,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Re-query the 39 negative-evidence entities against live patent registries with zero fetch_error masking and update patent_search_snapshots.json.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w5-openalex-citation-velocity",
@@ -228,7 +229,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Refresh OpenAlex citation counts and commercialization_status transitions across all 120 anchor papers offline-reproducibly.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w5-startup-telemetry-ingestion",
@@ -238,7 +239,7 @@
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Promote selected Tier-B startups into verified 7-question dossiers without breaking the 670/670 Startup Universe accounting invariant.",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "hook_id": "w5-flagship-ci-benchmarks",
@@ -248,7 +249,7 @@
       "parallel_safe": false,
       "owner_role": "teamwork_implementer",
       "acceptance_gate": "Verify flagship_readiness_score receipts across all 31 sibling repositories and publish Wave 5 cross-wave deltas.",
-      "status": "queued"
+      "status": "completed"
     }
   ]
 }

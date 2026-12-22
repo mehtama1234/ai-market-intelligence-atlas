@@ -30,8 +30,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '1. Overview',
     labelTech: '1. Overview',
     mobileLabel: '1. Overview',
-    questionPlain: 'What is covered, and what is checked?',
-    questionTech: 'Wave 1–4 Corpus Reconciliation (3,341 / 389 / D1–D20 / 670)',
+    questionPlain: 'What is covered, and what is checked live?',
+    questionTech: 'Wave 1–5 Telemetry & Corpus Reconciliation (3,341 / 389 / D1–D20 / 670 / 31 Receipts)',
     testId: 'nav-overview',
   },
   {
@@ -40,8 +40,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '2. Domains',
     labelTech: '2. Domains',
     mobileLabel: '2. Domains',
-    questionPlain: 'How do all twenty AI areas and our tools connect?',
-    questionTech: 'D1–D20 Cutaway & Flagship Architecture Hooks',
+    questionPlain: 'How do all twenty AI areas and our verified tools connect?',
+    questionTech: 'D1–D20 Cutaway & Verified Flagship Telemetry Receipts (31 Repos)',
     testId: 'nav-domains',
   },
   {
@@ -50,8 +50,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '3. Jobs',
     labelTech: '3. Jobs',
     mobileLabel: '3. Jobs',
-    questionPlain: 'Where are companies hiring, and which skills are scarce?',
-    questionTech: 'R1 Crosswalk (15 Themes / 10 Tracks / 50 Packages)',
+    questionPlain: 'Where are companies hiring, and how did live boards shift?',
+    questionTech: 'R1 Crosswalk & Wave 5 Live ATS Delta (343/346 Boards · 15 Themes / 50 Packages)',
     testId: 'nav-crosswalk',
   },
   {
@@ -61,7 +61,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '4. Matrix',
     mobileLabel: '4. Matrix',
     questionPlain: 'How do job types map across all twenty AI areas?',
-    questionTech: 'R3 Role-Function Matrix (12 Job Families × 20 Domains · 3,341)',
+    questionTech: 'R3 Role-Function Matrix (12 Job Families × 20 Domains · 3,341 + ATS Velocity)',
     testId: 'nav-matrix',
   },
   {
@@ -71,7 +71,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '5. Startups',
     mobileLabel: '5. Startups',
     questionPlain: 'Which 670 startups sit in each area and topic?',
-    questionTech: 'R4 Startup Universe Index (120 Tier-A + 550 Tier-B = 670)',
+    questionTech: 'R4 Startup Universe Index (140 Tier-A + 530 Tier-B = 670)',
     testId: 'nav-universe',
   },
   {
@@ -81,7 +81,7 @@ const VIEWS: ViewMeta[] = [
     labelTech: '6. Dossiers',
     mobileLabel: '6. Dossiers',
     questionPlain: 'What problem does each startup solve, and how do we fit?',
-    questionTech: 'R2 7-Question Structured Entity Dossiers (120)',
+    questionTech: 'R2 7-Question Structured Entity Dossiers (140 · 7 per Domain)',
     testId: 'nav-dossiers',
   },
   {
@@ -90,8 +90,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '7. Patents',
     labelTech: '7. Patents',
     mobileLabel: '7. Patents',
-    questionPlain: 'What is patented, and where did searches find zero filings?',
-    questionTech: 'R3 USPTO / EPO / WIPO Patent & Negative-Evidence Ledger (160)',
+    questionPlain: 'What is patented, and where did live searches find zero filings?',
+    questionTech: 'R3 USPTO / EPO / WIPO / Google Patents Re-Verified Ledger (180)',
     testId: 'nav-patents',
   },
   {
@@ -100,8 +100,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '8. Papers',
     labelTech: '8. Papers',
     mobileLabel: '8. Papers',
-    questionPlain: 'Which research papers back this up, and what remains unsolved?',
-    questionTech: 'R4 OpenAlex / arXiv / EPMC Anchor Papers (120)',
+    questionPlain: 'Which research papers move fastest, and what remains unsolved?',
+    questionTech: 'R4 OpenAlex Citation Velocity & Translation Lag (120 Anchor Papers)',
     testId: 'nav-literature',
   },
   {
@@ -110,8 +110,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '9. Radar',
     labelTech: '9. Radar',
     mobileLabel: '9. Radar',
-    questionPlain: 'Where do job demand, open patent space, and research gaps overlap?',
-    questionTech: 'R5 Cross-Wave White-Space Synthesis (D1–D20 · 40 Pockets)',
+    questionPlain: 'Where do job demand, open patent space, and verified tools overlap?',
+    questionTech: 'R5 Cross-Wave White-Space Synthesis & Flagship Receipts (D1–D20 · 40 Pockets)',
     testId: 'nav-synthesis',
   },
   {
@@ -120,8 +120,8 @@ const VIEWS: ViewMeta[] = [
     labelPlain: '10. Deltas',
     labelTech: '10. Deltas',
     mobileLabel: '10. Deltas',
-    questionPlain: 'How did coverage change across waves, and where are chip bottlenecks?',
-    questionTech: 'Wave 1–4 Snapshot Deltas & T08/T04 Compute Supply Chain',
+    questionPlain: 'How did coverage change across five waves, and what shifted live?',
+    questionTech: 'Wave 1–5 Snapshot Deltas, Live ATS Delta & T08/T04 Compute Supply Chain',
     testId: 'nav-longitudinal',
   },
 ];
@@ -209,7 +209,7 @@ export const App: React.FC = () => {
       <header className="topbar" data-testid="topbar">
         <div className="topbar__brand">
           <span className="topbar__mark" aria-hidden="true" />
-          <span>{techMode ? 'AI Atlas · W1–4' : 'AI Map'}</span>
+          <span>{techMode ? 'AI Atlas · W1–5' : 'AI Map'}</span>
         </div>
 
         <nav className="topbar__nav" aria-label="Atlas sections">
@@ -278,7 +278,7 @@ export const App: React.FC = () => {
             }}
           >
             <option value="ALL">
-              {techMode ? 'All Wave 1–4 (D1–D20)' : 'All 20 Areas'}
+              {techMode ? 'All Wave 1–5 (D1–D20)' : 'All 20 Areas'}
             </option>
             {DOMAIN_ORDER.map((id) => (
               <option key={id} value={id}>
@@ -287,7 +287,7 @@ export const App: React.FC = () => {
             ))}
           </select>
           <span className="code-pill">
-            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1–4'}
+            {techMode ? `wave=${atlasState.current_wave}` : 'Wave 1–5'}
           </span>
         </div>
       </div>

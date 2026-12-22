@@ -456,11 +456,19 @@ def main() -> int:
             page.get_by_test_id("tech-mode-toggle").click()
             page.set_viewport_size({"width": 1440, "height": 900})
 
+            # Check View 1: Wave 5 Overview telemetry & dynamic 7-startup tiles
+            page.get_by_test_id("nav-overview").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("overview-wave5-telemetry").wait_for(state="visible")
+            if "7 startups" not in page.get_by_test_id("overview-tile-D1").inner_text().lower():
+                raise AssertionError("Expected overview-tile-D1 to display dynamic '7 startups' count")
+
             # Check 20-domain cutaway pins (D1-D20) and pin clicks update detail panel
             page.get_by_test_id("nav-domains").click()
             for idx in range(1, 21):
                 pin = page.get_by_test_id(f"domain-pin-D{idx}")
                 pin.wait_for(state="visible")
+            page.get_by_test_id("domain-flagship-receipts").wait_for(state="visible")
             before_panel = page.get_by_test_id("domain-detail-panel").inner_text()
             page.get_by_test_id("domain-pin-D3").click()
             after_panel = page.get_by_test_id("domain-detail-panel").inner_text()
@@ -479,7 +487,15 @@ def main() -> int:
             if "Chip Kernels & Cluster Training" not in page.get_by_test_id("domain-detail-panel").inner_text():
                 raise AssertionError("Clicking domain-pin-D19 did not show Wave 4 D19 detail panel")
 
-            # Check View 4: 12 x 20 Role-Function Matrix & Cell Inspector
+            # Check View 3: Crosswalk + Live ATS Delta section
+            page.get_by_test_id("nav-crosswalk").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("crosswalk-filter-ALL").click()
+            page.get_by_test_id("crosswalk-ats-delta-section").wait_for(state="visible")
+            if page.locator('[data-testid="crosswalk-ats-delta-table"] tbody tr').count() != 20:
+                raise AssertionError("Expected 20 domain rows in crosswalk-ats-delta-table")
+
+            # Check View 4: 12 x 20 Role-Function Matrix, Cell Inspector & ATS Velocity table
             page.get_by_test_id("nav-matrix").click()
             page.wait_for_timeout(40)
             page.get_by_test_id("matrix-domain-ALL").click()
@@ -499,6 +515,9 @@ def main() -> int:
             inspector_txt = page.get_by_test_id("matrix-cell-inspector").inner_text()
             if "Chip Kernels & Compilers" not in inspector_txt or "Chip Kernels & Cluster Training" not in inspector_txt:
                 raise AssertionError("Clicking matrix-cell-JF06-D19 did not update matrix-cell-inspector")
+            page.get_by_test_id("matrix-family-ats-delta").wait_for(state="visible")
+            if page.locator('[data-testid="matrix-ats-velocity-table"] tbody tr').count() != 12:
+                raise AssertionError("Expected 12 rows in matrix-ats-velocity-table")
             page.get_by_test_id("matrix-family-select").select_option("JF06")
             page.wait_for_timeout(30)
             if matrix_rows.count() != 1:
@@ -506,7 +525,7 @@ def main() -> int:
             page.get_by_test_id("matrix-family-select").select_option("ALL")
             page.get_by_test_id("matrix-domain-ALL").click()
 
-            # Check View 5: 670/670 Startup Universe Directory & Conditional Dossier Gating
+            # Check View 5: 670/670 Startup Universe Directory (140 Tier-A + 530 Tier-B) & Conditional Dossier Gating
             page.get_by_test_id("nav-universe").click()
             page.wait_for_timeout(40)
             if "view 5 of 10" not in page.get_by_test_id("view-counter").inner_text().lower():
@@ -515,14 +534,14 @@ def main() -> int:
                 raise AssertionError("Expected initial Startup Universe count = 670")
             page.get_by_test_id("universe-tier-select").select_option("tier_a")
             page.wait_for_timeout(30)
-            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "120":
-                raise AssertionError("Expected Tier-A count = 120")
+            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "140":
+                raise AssertionError("Expected Tier-A count = 140")
             page.get_by_test_id("universe-open-dossier-btn").wait_for(state="visible")
             page.get_by_test_id("universe-four-pillar-preview").wait_for(state="visible")
             page.get_by_test_id("universe-tier-select").select_option("tier_b")
             page.wait_for_timeout(30)
-            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "550":
-                raise AssertionError("Expected Tier-B count = 550")
+            if page.get_by_test_id("universe-filtered-count").inner_text().strip() != "530":
+                raise AssertionError("Expected Tier-B count = 530")
             page.get_by_test_id("universe-tier-b-preview").wait_for(state="visible")
             page.get_by_test_id("universe-reset-filters").click()
             page.wait_for_timeout(30)
@@ -536,24 +555,27 @@ def main() -> int:
                 raise AssertionError("Nuro (tier_a_dossier_id=null) must not render universe-open-dossier-btn")
             page.get_by_test_id("universe-reset-filters").click()
 
-            # Check View 6: 120 Dossiers including d18-goodfire (external_startup)
+            # Check View 6: 140 Dossiers including d18-goodfire (external_startup) & Wave 5 promoted startups
             page.get_by_test_id("nav-dossiers").click()
             page.wait_for_timeout(30)
             page.get_by_test_id("dossiers-filter-ALL").click()
-            if page.locator('[data-testid^="dossier-pick-"]').count() != 120:
-                raise AssertionError("Expected 120 dossiers in DossiersView")
+            if page.locator('[data-testid^="dossier-pick-"]').count() != 140:
+                raise AssertionError("Expected 140 dossiers in DossiersView")
+            page.get_by_test_id("dossiers-filter-D1").click()
+            page.get_by_test_id("dossier-pick-d1-bishop-fox").click()
+            page.get_by_test_id("dossier-wave5-badge").wait_for(state="visible")
             page.get_by_test_id("dossiers-filter-D18").click()
             page.get_by_test_id("dossier-pick-d18-goodfire").click()
             if "external startup" not in page.locator("main").inner_text().lower():
                 raise AssertionError("Expected external startup label on d18-goodfire dossier")
             page.get_by_test_id("dossiers-filter-ALL").click()
 
-            # Check View 7: 160 Patent Ledger & Provenance Drawer
+            # Check View 7: 180 Patent Ledger & Provenance Drawer with Wave 5 live receipts
             page.get_by_test_id("nav-patents").click()
             page.get_by_test_id("patents-filter-ALL").click()
             page.get_by_test_id("patents-status-ALL").click()
-            if page.locator('[data-testid^="patent-card-"]').count() != 160:
-                raise AssertionError("Expected 160 patent entries in PatentsView")
+            if page.locator('[data-testid^="patent-card-"]').count() != 180:
+                raise AssertionError("Expected 180 patent entries in PatentsView")
             page.get_by_test_id("patents-status-negative").click()
             first_inspect = page.locator('[data-testid^="inspect-provenance-"]').first
             first_inspect.click()
@@ -563,13 +585,19 @@ def main() -> int:
             sources_txt = page.get_by_test_id("provenance-sources-checked").inner_text()
             if not queries_txt.strip() or not sources_txt.strip():
                 raise AssertionError("Provenance drawer missing queries_run or sources_checked")
+            page.get_by_test_id("provenance-live-receipts").wait_for(state="visible")
             page.get_by_test_id("close-provenance-drawer").click()
 
-            # Check View 8: 120 Anchor Papers
+            # Check View 8: 120 Anchor Papers + Citation Velocity & Translation Lag
             page.get_by_test_id("nav-literature").click()
             page.get_by_test_id("literature-filter-ALL").click()
             if "120" not in page.get_by_test_id("literature-filter-ALL").inner_text():
                 raise AssertionError("Expected 120 papers in LiteratureView")
+            page.get_by_test_id("literature-velocity-kpis").wait_for(state="visible")
+            page.get_by_test_id("literature-velocity-meta").wait_for(state="visible")
+            page.get_by_test_id("literature-transition-note").wait_for(state="visible")
+            if page.locator('[data-testid="literature-velocity-table"] tbody tr').count() != 20:
+                raise AssertionError("Expected 20 domain rows in literature-velocity-table")
 
             # Check View 9: White-Space Radar interactive wave filters, sort metrics, boundary & drill-down
             page.get_by_test_id("nav-synthesis").click()
@@ -586,6 +614,8 @@ def main() -> int:
             total_count = all_cards.count()
             if total_count != 40:
                 raise AssertionError(f"Expected 40 synthesis opportunity cards, got {total_count}")
+            if page.locator('[data-testid^="synthesis-receipt-"]').count() != 40:
+                raise AssertionError("Expected 40 flagship receipt blocks on synthesis cards")
 
             for wave_slug, exp_cnt in (("wave-1", 12), ("wave-2", 10), ("wave-3", 8), ("wave-4", 10)):
                 page.get_by_test_id(f"synthesis-wave-{wave_slug}").click()
@@ -636,8 +666,9 @@ def main() -> int:
             if "what this does not show" not in long_boundary.inner_text().lower():
                 raise AssertionError("Longitudinal boundary block missing 'What this does not show'")
             page.get_by_test_id("longitudinal-snapshots").wait_for(state="visible")
-            if page.locator('[data-testid="longitudinal-snapshots"] article').count() != 4:
-                raise AssertionError("Expected 4 snapshot cards (W1->W4) on longitudinal view")
+            if page.locator('[data-testid="longitudinal-snapshots"] article').count() != 5:
+                raise AssertionError("Expected 5 snapshot cards (W1->W5) on longitudinal view")
+            page.get_by_test_id("longitudinal-wave5-telemetry").wait_for(state="visible")
             page.get_by_test_id("longitudinal-barchart").wait_for(state="visible")
             page.get_by_test_id("longitudinal-supply-chain").wait_for(state="visible")
 
@@ -668,6 +699,12 @@ def main() -> int:
             for cp_id in ("hbm_memory", "power_cooling", "photonics_optical", "fab_packaging", "sovereign_export"):
                 page.get_by_test_id(f"supply-chokepoint-{cp_id}").wait_for(state="visible")
 
+            page.get_by_test_id("longitudinal-chart-postings-w5").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("longitudinal-chart-score-w5").click()
+            page.wait_for_timeout(30)
+            page.get_by_test_id("longitudinal-chart-ats-delta-w5").click()
+            page.wait_for_timeout(30)
             page.get_by_test_id("longitudinal-chart-postings-w2").click()
             page.wait_for_timeout(30)
             page.get_by_test_id("longitudinal-chart-score-w4").click()

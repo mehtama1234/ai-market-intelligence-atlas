@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-market-intelligence-atlas.local/schemas/cohort_manifest.schema.json",
-  "title": "Wave 1, Wave 2, Wave 3 & Wave 4 Cohort Manifest",
+  "title": "Wave 1, Wave 2, Wave 3, Wave 4 & Wave 5 Cohort Manifest",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -12,6 +12,7 @@
     "wave2_entities",
     "wave3_entities",
     "wave4_entities",
+    "wave5_entities",
     "role_clusters",
     "incumbents"
   ],
@@ -69,7 +70,7 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"] },
     "wave1_entities": {
       "type": "array",
       "minItems": 36,
@@ -302,6 +303,75 @@
           "entity_id": { "type": "string", "pattern": "^d(?:1[6-9]|20)-[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 1 },
           "domain_id": { "type": "string", "enum": ["D16", "D17", "D18", "D19", "D20"] },
+          "entity_kind": { "$ref": "#/$defs/entityKind" },
+          "sl_company_id": { "type": ["string", "null"] },
+          "sl_slug": { "type": ["string", "null"] },
+          "sl_theme": { "type": "string", "minLength": 1 },
+          "sl_subtheme": { "type": "string", "minLength": 1 },
+          "problem_type_id": { "type": "string", "minLength": 1 },
+          "sqlite_company_name": { "type": ["string", "null"] },
+          "flagship_repo": { "$ref": "#/$defs/flagshipRepo" },
+          "cluster_members": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "entity_kind": { "const": "cluster" } } },
+            "then": {
+              "properties": {
+                "sl_company_id": { "type": "null" },
+                "sl_slug": { "type": "null" },
+                "cluster_members": { "minItems": 2 }
+              }
+            },
+            "else": {
+              "if": { "properties": { "entity_kind": { "const": "external_startup" } } },
+              "then": {
+                "properties": {
+                  "sl_company_id": { "type": "null" },
+                  "sl_slug": { "type": "null" },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              },
+              "else": {
+                "properties": {
+                  "sl_company_id": { "type": "string", "minLength": 1 },
+                  "sl_slug": { "type": "string", "minLength": 1 },
+                  "cluster_members": { "maxItems": 0 }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "wave5_entities": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "name",
+          "domain_id",
+          "entity_kind",
+          "sl_company_id",
+          "sl_slug",
+          "sl_theme",
+          "sl_subtheme",
+          "problem_type_id",
+          "sqlite_company_name",
+          "flagship_repo",
+          "cluster_members"
+        ],
+        "properties": {
+          "entity_id": { "type": "string", "pattern": "^d(?:[1-9]|1[0-9]|20)-[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain_id": { "$ref": "#/$defs/domainId" },
           "entity_kind": { "$ref": "#/$defs/entityKind" },
           "sl_company_id": { "type": ["string", "null"] },
           "sl_slug": { "type": ["string", "null"] },

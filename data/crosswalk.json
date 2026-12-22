@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-22T04:00:00Z",
+  "generated_at": "2026-12-22T07:30:00Z",
   "provenance": {
     "expansion_sqlite_path": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ai-engineering-portfolio\\data\\canonical\\expansion.sqlite",
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
@@ -623,6 +623,20 @@
             "rc-d1-01"
           ],
           "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d1-bishop-fox",
+          "name": "Bishop Fox",
+          "sl_slug": "bishop-fox",
+          "sl_theme": "cybersecurity-safety",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d1-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -868,6 +882,20 @@
           "entity_id": "d2-atlan",
           "name": "Atlan",
           "sl_slug": "atlan",
+          "sl_theme": "data-knowledge-infrastructure",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d2-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d2-materialize",
+          "name": "Materialize",
+          "sl_slug": "materialize",
           "sl_theme": "data-knowledge-infrastructure",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
@@ -1165,6 +1193,23 @@
             "rc-d3-01"
           ],
           "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d3-olix",
+          "name": "OLIX",
+          "sl_slug": "olix",
+          "sl_theme": "ai-hardware",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "OLIX",
+          "sqlite_posting_count": 4,
+          "sqlite_themes": [
+            "T06"
+          ],
+          "hired_role_clusters": [
+            "rc-d3-01",
+            "rc-d3-02"
+          ],
+          "hiring_signal_status": "thin_ats_coverage"
         }
       ]
     },
@@ -1425,6 +1470,20 @@
           "entity_id": "d4-gretel",
           "name": "Gretel",
           "sl_slug": "gretel",
+          "sl_theme": "data-knowledge-infrastructure",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d4-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d4-mostly-ai",
+          "name": "Mostly AI",
+          "sl_slug": "mostly-ai",
           "sl_theme": "data-knowledge-infrastructure",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
@@ -1707,6 +1766,20 @@
           "entity_id": "d5-paige",
           "name": "Paige",
           "sl_slug": "paige",
+          "sl_theme": "medical-devices-diagnostics",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d5-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d5-karius",
+          "name": "Karius",
+          "sl_slug": "karius",
           "sl_theme": "medical-devices-diagnostics",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
@@ -2050,6 +2123,20 @@
             "rc-d6-01"
           ],
           "hiring_signal_status": "adjacent_cluster_proxy"
+        },
+        {
+          "entity_id": "d6-navvis",
+          "name": "NavVis",
+          "sl_slug": "navvis",
+          "sl_theme": "construction-built-environment",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d6-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -2330,6 +2417,23 @@
             "rc-d7-01"
           ],
           "hiring_signal_status": "thin_ats_coverage"
+        },
+        {
+          "entity_id": "d7-bright-machines",
+          "name": "Bright Machines",
+          "sl_slug": "bright-machines",
+          "sl_theme": "robotics-autonomy",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Bright Machines",
+          "sqlite_posting_count": 3,
+          "sqlite_themes": [
+            "T06",
+            "T13"
+          ],
+          "hired_role_clusters": [
+            "rc-d7-01"
+          ],
+          "hiring_signal_status": "thin_ats_coverage"
         }
       ]
     },
@@ -2594,6 +2698,20 @@
           "name": "Ayar Labs",
           "sl_slug": "ayar-labs",
           "sl_theme": "semiconductors-packaging",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d8-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d8-ouster",
+          "name": "Ouster",
+          "sl_slug": "ouster",
+          "sl_theme": "sensing-photonics",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
           "sqlite_posting_count": 0,
@@ -2883,6 +3001,20 @@
             "rc-d9-02"
           ],
           "hiring_signal_status": "direct_ats_match"
+        },
+        {
+          "entity_id": "d9-camus-energy",
+          "name": "Camus Energy",
+          "sl_slug": "camus-energy",
+          "sl_theme": "grid-power-systems",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d9-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -3150,6 +3282,20 @@
             "rc-d10-01"
           ],
           "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d10-soniox",
+          "name": "Soniox",
+          "sl_slug": "soniox",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d10-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -3406,6 +3552,20 @@
             "rc-d11-01"
           ],
           "hiring_signal_status": "adjacent_cluster_proxy"
+        },
+        {
+          "entity_id": "d11-varda",
+          "name": "Varda Space Industries",
+          "sl_slug": "varda",
+          "sl_theme": "advanced-manufacturing-space",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d11-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -3672,6 +3832,20 @@
             "rc-d12-03"
           ],
           "hiring_signal_status": "direct_ats_match"
+        },
+        {
+          "entity_id": "d12-roseman-labs",
+          "name": "Roseman Labs",
+          "sl_slug": "roseman-labs",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d12-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -3936,6 +4110,20 @@
             "rc-d13-02"
           ],
           "hiring_signal_status": "thin_ats_coverage"
+        },
+        {
+          "entity_id": "d13-mithril-security",
+          "name": "Mithril Security",
+          "sl_slug": "mithril-security",
+          "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d13-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -4192,6 +4380,20 @@
             "rc-d14-03"
           ],
           "hiring_signal_status": "direct_ats_match"
+        },
+        {
+          "entity_id": "d14-murf-ai",
+          "name": "Murf AI",
+          "sl_slug": "murf-ai",
+          "sl_theme": "speech-voice",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d14-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -4450,6 +4652,20 @@
             "rc-d15-03"
           ],
           "hiring_signal_status": "direct_ats_match"
+        },
+        {
+          "entity_id": "d15-biome-makers",
+          "name": "Biome Makers",
+          "sl_slug": "biome-makers",
+          "sl_theme": "water-agtech-foodtech",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d15-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -4704,6 +4920,20 @@
           "entity_id": "d16-sourcegraph",
           "name": "Sourcegraph",
           "sl_slug": "sourcegraph",
+          "sl_theme": "ai-agents-developer-infrastructure",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d16-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d16-tabnine",
+          "name": "Tabnine",
+          "sl_slug": "tabnine",
           "sl_theme": "ai-agents-developer-infrastructure",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
@@ -4975,6 +5205,22 @@
             "rc-d17-01"
           ],
           "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d17-neko-health",
+          "name": "Neko Health",
+          "sl_slug": "neko-health",
+          "sl_theme": "biotech-medical",
+          "in_expansion_sqlite": true,
+          "sqlite_company_name": "Neko Health",
+          "sqlite_posting_count": 2,
+          "sqlite_themes": [
+            "T10"
+          ],
+          "hired_role_clusters": [
+            "rc-d17-03"
+          ],
+          "hiring_signal_status": "thin_ats_coverage"
         }
       ]
     },
@@ -5245,6 +5491,20 @@
             "rc-d18-01"
           ],
           "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d18-quantinuum",
+          "name": "Quantinuum",
+          "sl_slug": "quantinuum",
+          "sl_theme": "quantum",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d18-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
         }
       ]
     },
@@ -5498,6 +5758,20 @@
           "name": "Positron",
           "sl_slug": "positron",
           "sl_theme": "ai-hardware",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d19-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d19-rambus",
+          "name": "Rambus",
+          "sl_slug": "rambus",
+          "sl_theme": "semiconductors-packaging",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
           "sqlite_posting_count": 0,
@@ -5773,6 +6047,20 @@
           "name": "Opaque Systems",
           "sl_slug": "opaque-systems",
           "sl_theme": "privacy-preserving-computation",
+          "in_expansion_sqlite": false,
+          "sqlite_company_name": null,
+          "sqlite_posting_count": 0,
+          "sqlite_themes": [],
+          "hired_role_clusters": [
+            "rc-d20-01"
+          ],
+          "hiring_signal_status": "unmatched_in_sqlite"
+        },
+        {
+          "entity_id": "d20-lindy",
+          "name": "Lindy",
+          "sl_slug": "lindy",
+          "sl_theme": "ai-agents-developer-infrastructure",
           "in_expansion_sqlite": false,
           "sqlite_company_name": null,
           "sqlite_posting_count": 0,

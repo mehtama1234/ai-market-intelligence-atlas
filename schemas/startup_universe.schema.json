@@ -38,7 +38,7 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "const": "wave-4" },
+    "wave": { "type": "string", "enum": ["wave-4", "wave-5"] },
     "counts": {
       "type": "object",
       "additionalProperties": false,
@@ -51,8 +51,8 @@
       ],
       "properties": {
         "total_startups": { "type": "integer", "const": 670 },
-        "tier_a_count": { "type": "integer", "const": 120 },
-        "tier_b_count": { "type": "integer", "const": 550 },
+        "tier_a_count": { "type": "integer", "const": 140 },
+        "tier_b_count": { "type": "integer", "const": 530 },
         "themes_count": { "type": "integer", "const": 24 },
         "problem_types_count": { "type": "integer", "const": 18 }
       }

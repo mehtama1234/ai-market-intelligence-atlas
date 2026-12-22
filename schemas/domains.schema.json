@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-market-intelligence-atlas.local/schemas/domains.schema.json",
-  "title": "Wave 4 Canonical 20-Domain Disjoint Partition Index",
+  "title": "Wave 5 Canonical 20-Domain Disjoint Partition Index",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -63,7 +63,7 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "const": "wave-4" },
+    "wave": { "type": "string", "enum": ["wave-4", "wave-5"] },
     "total_domains": { "type": "integer", "const": 20 },
     "total_postings": { "type": "integer", "const": 3341 },
     "total_companies": { "type": "integer", "const": 389 },

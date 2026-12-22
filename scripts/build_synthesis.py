@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -1220,10 +1224,36 @@ def compute_literature_score(papers: list[dict[str, Any]]) -> float:
     return round((0.70 * status_share + 0.30 * bottleneck_density) * 100.0, 2)
 
 
+def repo_receipt_ok(rec: dict[str, Any] | None) -> float:
+    if not rec:
+        return 0.0
+    sha_ok = bool(HEX64_RE.match(str(rec.get("artifact_sha256") or "")))
+    ci_or_caps = (int(rec.get("ci_workflow_count") or 0) >= 1) or bool(rec.get("verified_capabilities"))
+    head_sha = rec.get("git_head_sha")
+    kind = rec.get("receipt_kind")
+    git_or_workspace = bool(head_sha and HEX40_RE.match(str(head_sha))) or kind in {
+        "workspace_artifact_receipt",
+        "portfolio_package",
+    }
+    return 1.0 if (sha_ok and ci_or_caps and git_or_workspace) else 0.0
+
+
+def make_flagship_receipt(rec: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "repo_slug": rec["repo_slug"],
+        "git_head_sha": rec.get("git_head_sha"),
+        "artifact_path": rec["artifact_path"],
+        "artifact_sha256": rec["artifact_sha256"],
+        "ci_workflow_count": int(rec["ci_workflow_count"]),
+    }
+
+
 def compute_flagship_score(
     dossier_rows: list[dict[str, Any]],
     package_count: int,
     pkg_denom: float,
+    repo_slugs: list[str],
+    telemetry_by_slug: dict[str, dict[str, Any]],
 ) -> float:
     if not dossier_rows:
         return 0.0
@@ -1236,7 +1266,12 @@ def compute_flagship_score(
     )
     hook_cov = hook_ok / len(dossier_rows)
     pkg_norm = min(1.0, package_count / pkg_denom)
-    return round((0.60 * hook_cov + 0.40 * pkg_norm) * 100.0, 2)
+    q7_pkg_score = 0.60 * hook_cov + 0.40 * pkg_norm
+    if repo_slugs:
+        receipt_mean = sum(repo_receipt_ok(telemetry_by_slug.get(slug)) for slug in repo_slugs) / len(repo_slugs)
+    else:
+        receipt_mean = 0.0
+    return round((0.40 * q7_pkg_score + 0.60 * receipt_mean) * 100.0, 2)
 
 
 def compute_composite(sub_scores: dict[str, float]) -> float:
@@ -1250,6 +1285,11 @@ def build_synthesis() -> dict[str, Any]:
     dossiers_doc = load_json(DATA_DIR / "dossiers.json")
     patents_doc = load_json(DATA_DIR / "patents.json")
     literature_doc = load_json(DATA_DIR / "literature.json")
+    telemetry_doc = load_json(DATA_DIR / "flagship_telemetry.json")
+
+    telemetry_by_slug: dict[str, dict[str, Any]] = {
+        r["repo_slug"]: r for r in telemetry_doc["flagship_repos"]
+    }
 
     domains = crosswalk["domains"]
     domains_by_id = {d["domain_id"]: d for d in domains}
@@ -1262,6 +1302,7 @@ def build_synthesis() -> dict[str, Any]:
         + manifest.get("wave2_entities", [])
         + manifest.get("wave3_entities", [])
         + manifest.get("wave4_entities", [])
+        + manifest.get("wave5_entities", [])
     )
     entities_by_id = {e["entity_id"]: e for e in all_entities}
 
@@ -1326,9 +1367,16 @@ def build_synthesis() -> dict[str, Any]:
             "patent_white_space_score": compute_patent_score(dom_patents),
             "literature_bottleneck_score": compute_literature_score(dom_papers),
             "flagship_readiness_score": compute_flagship_score(
-                dom_dossiers, len(dom_packages), pkg_denom=6.0
+                dom_dossiers,
+                len(dom_packages),
+                pkg_denom=6.0,
+                repo_slugs=flagship_repos,
+                telemetry_by_slug=telemetry_by_slug,
             ),
         }
+        flagship_receipts = [
+            make_flagship_receipt(telemetry_by_slug[slug]) for slug in flagship_repos
+        ]
         domain_scores.append(
             {
                 "domain_id": did,
@@ -1343,6 +1391,7 @@ def build_synthesis() -> dict[str, Any]:
                 "papers_count": len(dom_papers),
                 "open_bottlenecks_count": open_bots,
                 "flagship_repos": flagship_repos,
+                "flagship_receipts": flagship_receipts,
                 "sub_scores": sub_scores,
                 "composite_score": compute_composite(sub_scores),
                 "opportunity_count": opp_count_by_domain[did],
@@ -1390,7 +1439,11 @@ def build_synthesis() -> dict[str, Any]:
             "patent_white_space_score": compute_patent_score(opp_patents),
             "literature_bottleneck_score": compute_literature_score(opp_papers),
             "flagship_readiness_score": compute_flagship_score(
-                opp_dossiers, len(opp_packages), pkg_denom=3.0
+                opp_dossiers,
+                len(opp_packages),
+                pkg_denom=3.0,
+                repo_slugs=[spec.flagship_repo],
+                telemetry_by_slug=telemetry_by_slug,
             ),
         }
         raw_opps.append(
@@ -1409,6 +1462,7 @@ def build_synthesis() -> dict[str, Any]:
                 "patent_entry_ids": list(spec.patent_entry_ids),
                 "paper_ids": list(spec.paper_ids),
                 "flagship_repo": spec.flagship_repo,
+                "flagship_receipt": make_flagship_receipt(telemetry_by_slug[spec.flagship_repo]),
                 "concrete_hook": concrete_hook,
                 "gap_summary_plain": spec.gap_summary_plain,
                 "gap_summary_technical": spec.gap_summary_technical,
@@ -1423,19 +1477,19 @@ def build_synthesis() -> dict[str, Any]:
     return {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "wave": "wave-4",
+        "wave": "wave-5",
         "rubric": {
             "weights": WEIGHTS,
             "methodology_plain": (
-                "Each area and gap gets a zero-to-one-hundred score from four public signals. "
-                "Job demand counts thirty percent, open patent space thirty percent, unsolved research gaps twenty-five percent, "
-                "and ready software hooks fifteen percent."
+                "Each area and gap gets a score up to one hundred from four public signals. "
+                "Hiring demand counts thirty percent, open patent space thirty percent, and research gaps twenty-five percent. "
+                "Software readiness counts fifteen percent using local code checks, folder files, and linked tool hooks."
             ),
             "methodology_technical": (
                 "Composite White-Space Score = 0.30*hiring_demand_score (log-normalized postings and company density from crosswalk.json) "
                 "+ 0.30*patent_white_space_score (weighted negative_evidence=1.00, narrow=0.85, moderate=0.45, strong=0.15 across linked patents.json entries) "
                 "+ 0.25*literature_bottleneck_score (0.70 commercialization-status gap weight + 0.30 unsolved_bottlenecks density from literature.json) "
-                "+ 0.15*flagship_readiness_score (0.60 verified integration-mode hook coverage + 0.40 linked portfolio package coverage)."
+                "+ 0.15*flagship_readiness_score (0.40*(0.60*hook_cov + 0.40*pkg_norm) + 0.60*mean(repo_receipt_ok) backed by flagship_telemetry.json)."
             ),
         },
         "domain_scores": domain_scores,

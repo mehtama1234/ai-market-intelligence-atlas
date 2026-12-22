@@ -19,10 +19,33 @@
   "properties": {
     "schema_version": { "type": "string", "const": "1.0.0" },
     "generated_at": { "type": "string", "format": "date-time" },
-    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4"] },
+    "wave": { "type": "string", "enum": ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"] },
+    "reverification_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checked_at",
+        "registries_verified",
+        "entities_checked",
+        "promoted_to_verified",
+        "confirmed_negative_evidence"
+      ],
+      "properties": {
+        "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "registries_verified": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["USPTO", "EPO", "WIPO", "Google Patents"] }
+        },
+        "entities_checked": { "type": "integer", "minimum": 0 },
+        "promoted_to_verified": { "type": "integer", "minimum": 0 },
+        "confirmed_negative_evidence": { "type": "integer", "minimum": 0 }
+      }
+    },
     "entries": {
       "type": "array",
-      "minItems": 160,
+      "minItems": 180,
       "items": {
         "oneOf": [
           {
@@ -73,7 +96,9 @@
               "claim_mechanism_technical": { "type": "string", "minLength": 1 },
               "moat_strength": { "type": "string", "enum": ["strong", "moderate", "narrow"] },
               "moat_vs_workaround": { "type": "string", "minLength": 1 },
-              "white_space_gap": { "type": "string", "minLength": 1 }
+              "white_space_gap": { "type": "string", "minLength": 1 },
+              "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+              "reverified_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
             }
           },
           {
@@ -124,7 +149,8 @@
               "checked_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
               "findings_count": { "type": "integer", "const": 0 },
               "notes": { "type": "string", "minLength": 1 },
-              "white_space_gap": { "type": "string", "minLength": 1 }
+              "white_space_gap": { "type": "string", "minLength": 1 },
+              "reverified_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
             }
           }
         ]

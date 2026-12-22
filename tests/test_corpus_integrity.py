@@ -251,12 +251,14 @@ def test_expansion_sqlite_immutable_baseline_and_readonly_enforced() -> None:
         ("literature.schema.json", "data/literature.json"),
         ("role_matrix.schema.json", "data/role_matrix.json"),
         ("startup_universe.schema.json", "data/startup_universe.json"),
+        ("ats_deltas.schema.json", "data/ats_deltas.json"),
+        ("flagship_telemetry.schema.json", "data/flagship_telemetry.json"),
         ("synthesis.schema.json", "data/synthesis.json"),
         ("longitudinal.schema.json", "data/longitudinal.json"),
         ("state.schema.json", "STATE.json"),
     ],
 )
-def test_all_eleven_json_schemas_validate_offline(schema_filename: str, artifact_relpath: str) -> None:
+def test_all_thirteen_json_schemas_validate_offline(schema_filename: str, artifact_relpath: str) -> None:
     schema_path = SCHEMAS_DIR / schema_filename
     artifact_path = ROOT_DIR / artifact_relpath
     schema = load_json(schema_path)
@@ -331,13 +333,13 @@ def test_r1_crosswalk_accounting_invariants() -> None:
     overlap_count = sum(1 for c in cidx if c["matched_sl_company_id"] is not None)
     assert overlap_count == totals["company_exact_overlaps"] >= 65
 
-    # All 20 domains sum to 3341 primary postings and map all 120 entities + 60 role clusters
+    # All 20 domains sum to 3341 primary postings and map all 140 entities + 60 role clusters
     domains = crosswalk["domains"]
     assert tuple(d["domain_id"] for d in domains) == EXPECTED_DOMAINS
     assert sum(d["primary_postings_count"] for d in domains) == 3341
 
     domains_doc = load_json(DATA_DIR / "domains.json")
-    assert domains_doc["wave"] == "wave-4"
+    assert domains_doc["wave"] == "wave-5"
     assert domains_doc["total_domains"] == 20
     assert domains_doc["total_postings"] == 3341
     assert domains_doc["total_companies"] == 389
@@ -358,14 +360,17 @@ def test_r1_crosswalk_accounting_invariants() -> None:
     w2_entities = manifest["wave2_entities"]
     w3_entities = manifest["wave3_entities"]
     w4_entities = manifest["wave4_entities"]
+    w5_entities = manifest["wave5_entities"]
     assert len(w1_entities) == 36
     assert len(w2_entities) == 30
     assert len(w3_entities) == 24
     assert len(w4_entities) == 30
+    assert len(w5_entities) == 20
     w1_counts = Counter(e["domain_id"] for e in w1_entities)
     w2_counts = Counter(e["domain_id"] for e in w2_entities)
     w3_counts = Counter(e["domain_id"] for e in w3_entities)
     w4_counts = Counter(e["domain_id"] for e in w4_entities)
+    w5_counts = Counter(e["domain_id"] for e in w5_entities)
     for dom in WAVE1_DOMAINS:
         assert w1_counts[dom] == 6
     for dom in WAVE2_DOMAINS:
@@ -374,11 +379,13 @@ def test_r1_crosswalk_accounting_invariants() -> None:
         assert w3_counts[dom] == 6
     for dom in WAVE4_DOMAINS:
         assert w4_counts[dom] == 6
+    for dom in EXPECTED_DOMAINS:
+        assert w5_counts[dom] == 1
 
-    all_entities = w1_entities + w2_entities + w3_entities + w4_entities
+    all_entities = w1_entities + w2_entities + w3_entities + w4_entities + w5_entities
     manifest_entities = {e["entity_id"]: e for e in all_entities}
     manifest_rcs = {r["cluster_id"]: r for r in manifest["role_clusters"]}
-    assert len(manifest_entities) == 120
+    assert len(manifest_entities) == 140
     assert len(manifest_rcs) == 60
     rc_counts = Counter(r["domain_id"] for r in manifest["role_clusters"])
     for dom in EXPECTED_DOMAINS:
@@ -389,7 +396,7 @@ def test_r1_crosswalk_accounting_invariants() -> None:
     for dom in domains:
         assert len(dom["under_explored_role_clusters"]) >= 3
         assert len(dom["skill_demand_gaps"]) >= 3
-        assert len(dom["startup_hiring_mappings"]) == 6
+        assert len(dom["startup_hiring_mappings"]) == 7
         for rc in dom["under_explored_role_clusters"]:
             mapped_rcs.add(rc["cluster_id"])
             assert manifest_rcs[rc["cluster_id"]]["domain_id"] == dom["domain_id"]
@@ -414,17 +421,19 @@ def test_r2_dossiers_completeness_plain_language_and_flagship_fit() -> None:
             c["company"]: int(c["posting_count"]) for c in crosswalk["company_index"]
         }
 
+    assert dossiers_doc["wave"] == "wave-5"
     dossiers = dossiers_doc["dossiers"]
     dom_counts = Counter(d["domain_id"] for d in dossiers)
     for dom in EXPECTED_DOMAINS:
-        assert dom_counts[dom] == 6, f"Domain {dom} has {dom_counts[dom]} dossiers (expected 6)"
-    assert len(dossiers) == 120
+        assert dom_counts[dom] == 7, f"Domain {dom} has {dom_counts[dom]} dossiers (expected 7)"
+    assert len(dossiers) == 140
 
     all_entities = (
         manifest["wave1_entities"]
         + manifest["wave2_entities"]
         + manifest["wave3_entities"]
         + manifest["wave4_entities"]
+        + manifest["wave5_entities"]
     )
     manifest_entities = {e["entity_id"]: e for e in all_entities}
     assert {d["entity_id"] for d in dossiers} == set(manifest_entities.keys())
@@ -488,15 +497,16 @@ def test_r3_patents_coverage_provenance_and_negative_evidence() -> None:
     assert "fetch_error" not in patents_raw, "patents.json must not contain fetch_error"
 
     patents_doc = json.loads(patents_raw)
-    assert patents_doc["wave"] == "wave-4"
+    assert patents_doc["wave"] == "wave-5"
     entries = patents_doc["entries"]
-    assert len(entries) == 160
+    assert len(entries) == 180
 
     all_entities = (
         manifest["wave1_entities"]
         + manifest["wave2_entities"]
         + manifest["wave3_entities"]
         + manifest["wave4_entities"]
+        + manifest["wave5_entities"]
     )
     manifest_entity_ids = {e["entity_id"] for e in all_entities}
     incumbents_by_dom = Counter(i["domain_id"] for i in manifest["incumbents"])
@@ -574,8 +584,11 @@ import json
 import pathlib
 import runpy
 import sys
+import time
 import urllib.error
 import urllib.request
+
+time.sleep = lambda *_a, **_kw: None
 
 STATUS = {status_code}
 REAL_PATENTS = pathlib.Path({str(DATA_DIR / "patents.json")!r}).resolve()
@@ -736,11 +749,25 @@ def test_r4_literature_coverage_fks_and_cache_backing() -> None:
     patents_doc = load_json(DATA_DIR / "patents.json")
 
     papers = literature_doc["papers"]
-    assert literature_doc["wave"] == "wave-4"
+    assert literature_doc["wave"] == "wave-5"
     dom_counts = Counter(p["domain_id"] for p in papers)
     for dom in EXPECTED_DOMAINS:
         assert dom_counts[dom] == 6, f"Literature domain {dom} has {dom_counts[dom]} papers (expected 6)"
     assert len(papers) == 120
+
+    vel = literature_doc["velocity_summary"]
+    ref_year = vel["reference_year"]
+    assert ref_year == 2026
+    assert vel["total_citations"] == sum(p["cited_by_count"] for p in papers)
+    assert abs(vel["mean_citations_per_year"] - round(sum(p["citations_per_year"] for p in papers) / len(papers), 2)) <= 0.02
+    assert vel["status_transitions_count"] == sum(1 for p in papers if p["commercialization_transition"]["changed"])
+    assert [x["domain_id"] for x in vel["fastest_accelerating_by_domain"]] == list(EXPECTED_DOMAINS)
+    assert len(vel["top_accelerating_bottlenecks"]) == 10
+    expected_top_ids = [
+        p["paper_id"]
+        for p in sorted(papers, key=lambda item: (-item["citations_per_year"], item["paper_id"]))[:10]
+    ]
+    assert [x["paper_id"] for x in vel["top_accelerating_bottlenecks"]] == expected_top_ids
 
     valid_cluster_ids = {
         rc["cluster_id"] for dom in crosswalk["domains"] for rc in dom["under_explored_role_clusters"]
@@ -792,6 +819,23 @@ def test_r4_literature_coverage_fks_and_cache_backing() -> None:
             "startup_productized",
             "incumbent_deployed",
         }
+        assert abs(
+            paper["citations_per_year"]
+            - round(paper["cited_by_count"] / max(1, ref_year - paper["year"] + 1), 2)
+        ) <= 0.01
+        if paper["commercialization_status"] == "academic_only":
+            assert paper["commercialization_year"] is None
+            assert paper["translation_lag_years"] is None
+        else:
+            assert isinstance(paper["commercialization_year"], int)
+            assert paper["translation_lag_years"] == max(0, paper["commercialization_year"] - paper["year"])
+        trans = paper["commercialization_transition"]
+        assert trans["from_status"] == paper["commercialization_status_prev"]
+        assert trans["to_status"] == paper["commercialization_status"]
+        assert trans["changed"] is (trans["from_status"] != trans["to_status"])
+        assert_max_sentence_words(
+            trans["transition_note_plain"], 25, f"literature {pid} transition_note_plain"
+        )
         assert len(paper["unsolved_bottlenecks"]) >= 1
         assert len(paper["downstream_job_roles"]) >= 1
         for rc_id in paper["downstream_job_roles"]:
@@ -813,7 +857,9 @@ def test_r5_synthesis_rubric_fks_plain_copy_and_determinism() -> None:
     literature_doc = load_json(DATA_DIR / "literature.json")
     synthesis = load_json(DATA_DIR / "synthesis.json")
 
-    assert synthesis["wave"] == "wave-4"
+    assert synthesis["wave"] == "wave-5"
+    flagship_tel = load_json(DATA_DIR / "flagship_telemetry.json")
+    tel_by_slug = {r["repo_slug"]: r for r in flagship_tel["flagship_repos"]}
     assert synthesis["rubric"]["weights"] == EXPECTED_RUBRIC_WEIGHTS
     assert_max_sentence_words(
         synthesis["rubric"]["methodology_plain"], 25, "synthesis rubric.methodology_plain"
@@ -846,6 +892,13 @@ def test_r5_synthesis_rubric_fks_plain_copy_and_determinism() -> None:
         assert ds["opportunity_count"] == opp_dom_counts[did]
         for repo in ds["flagship_repos"]:
             assert repo in EXPECTED_FLAGSHIP_REPOS
+        assert len(ds["flagship_receipts"]) >= 1
+        for rec in ds["flagship_receipts"]:
+            t_repo = tel_by_slug[rec["repo_slug"]]
+            assert rec["git_head_sha"] == t_repo["git_head_sha"]
+            assert rec["artifact_sha256"] == t_repo["artifact_sha256"]
+            assert rec["artifact_path"] == t_repo["artifact_path"]
+            assert rec["ci_workflow_count"] == t_repo["ci_workflow_count"]
         assert_max_sentence_words(
             ds["domain_plain_name"], 25, f"synthesis domain_scores[{did}].domain_plain_name"
         )
@@ -867,6 +920,7 @@ def test_r5_synthesis_rubric_fks_plain_copy_and_determinism() -> None:
             + manifest["wave2_entities"]
             + manifest["wave3_entities"]
             + manifest["wave4_entities"]
+            + manifest["wave5_entities"]
         )
     }
     valid_patent_ids = {p["entry_id"] for p in patents_doc["entries"]}
@@ -893,6 +947,11 @@ def test_r5_synthesis_rubric_fks_plain_copy_and_determinism() -> None:
         assert len(opp["paper_ids"]) >= 1
         assert set(opp["paper_ids"]).issubset(valid_paper_ids)
         assert opp["flagship_repo"] in EXPECTED_FLAGSHIP_REPOS
+        opp_rec = opp["flagship_receipt"]
+        assert opp_rec["repo_slug"] == opp["flagship_repo"]
+        t_repo = tel_by_slug[opp_rec["repo_slug"]]
+        assert opp_rec["git_head_sha"] == t_repo["git_head_sha"]
+        assert opp_rec["artifact_sha256"] == t_repo["artifact_sha256"]
         assert opp["concrete_hook"].strip(), f"{oid}: empty concrete_hook"
         assert opp["what_this_does_not_show"].strip(), f"{oid}: empty what_this_does_not_show"
 
@@ -985,12 +1044,12 @@ def test_r4_startup_universe_partition_fks_and_plain_copy(tmp_path: Path) -> Non
     dossiers_doc = load_json(DATA_DIR / "dossiers.json")
     universe = load_json(DATA_DIR / "startup_universe.json")
 
-    assert universe["wave"] == "wave-4"
+    assert universe["wave"] == "wave-5"
     counts = universe["counts"]
     assert counts == {
         "total_startups": 670,
-        "tier_a_count": 120,
-        "tier_b_count": 550,
+        "tier_a_count": 140,
+        "tier_b_count": 530,
         "themes_count": 24,
         "problem_types_count": 18,
     }
@@ -1010,14 +1069,19 @@ def test_r4_startup_universe_partition_fks_and_plain_copy(tmp_path: Path) -> Non
     valid_dossier_ids = {d["entity_id"] for d in dossiers_doc["dossiers"]}
     tier_a = [s for s in startups if s["evidence_tier"] == "tier_a"]
     tier_b = [s for s in startups if s["evidence_tier"] == "tier_b"]
-    assert len(tier_a) == 120
-    assert len(tier_b) == 550
+    assert len(tier_a) == 140
+    assert len(tier_b) == 530
 
     non_null_tier_a_fks = [s["tier_a_dossier_id"] for s in tier_a if s["tier_a_dossier_id"] is not None]
     null_tier_a_names = {s["name"] for s in tier_a if s["tier_a_dossier_id"] is None}
-    assert len(non_null_tier_a_fks) == 117
+    assert len(non_null_tier_a_fks) == 137
     assert set(non_null_tier_a_fks).issubset(valid_dossier_ids)
     assert null_tier_a_names == {"Nuro", "Skydio", "Hadrian"}
+
+    lindy = next(s for s in startups if s["company_id"] == "co-wave4-lindy")
+    assert lindy["evidence_tier"] == "tier_a"
+    assert lindy["tier_a_dossier_id"] == "d20-lindy"
+    assert lindy["domain_id"] == "D20"
 
     for s in tier_a:
         assert isinstance(s["four_pillar_summary"], dict)
@@ -1076,16 +1140,17 @@ def test_persistent_state_files_and_wave4_hooks() -> None:
     role_matrix = load_json(DATA_DIR / "role_matrix.json")
     startup_universe = load_json(DATA_DIR / "startup_universe.json")
 
-    assert state["current_wave"] == "wave-4"
+    assert state["current_wave"] == "wave-5"
     assert state["wave_status"]["wave-1"] == "completed"
     assert state["wave_status"]["wave-2"] == "completed"
     assert state["wave_status"]["wave-3"] == "completed"
     assert state["wave_status"]["wave-4"] == "completed"
+    assert state["wave_status"]["wave-5"] == "completed"
     assert set(state["completed_domains"]) == set(EXPECTED_DOMAINS)
     assert state["metrics"]["postings_accounted"] == 3341
     assert state["metrics"]["companies_accounted"] == 389
-    assert state["metrics"]["dossiers_count"] == len(dossiers) == 120
-    assert state["metrics"]["patent_entries_count"] == len(patents) == 160
+    assert state["metrics"]["dossiers_count"] == len(dossiers) == 140
+    assert state["metrics"]["patent_entries_count"] == len(patents) == 180
     assert state["metrics"]["literature_papers_count"] == len(papers) == 120
     assert state["metrics"]["synthesis_opportunities_count"] == len(synthesis_opps) == 40
     assert state["metrics"]["role_matrix_postings_count"] == role_matrix["total_postings"] == 3341
@@ -1118,9 +1183,9 @@ def test_persistent_state_files_and_wave4_hooks() -> None:
         assert hook.get("status") == "completed"
 
     w5_hooks = state.get("wave_5_continuation_hooks", [])
-    assert len(w5_hooks) >= 5
+    assert len(w5_hooks) == 5
     for hook in w5_hooks:
-        assert hook.get("status") == "queued"
+        assert hook.get("status") == "completed"
 
     for name, path in (("GOAL.md", goal_path), ("HANDOFF.md", handoff_path), ("README.md", readme_path)):
         txt = path.read_text(encoding="utf-8").lower()
@@ -1128,6 +1193,7 @@ def test_persistent_state_files_and_wave4_hooks() -> None:
         assert "wave 2" in txt or "wave-2" in txt, f"{name} must record Wave 2 status"
         assert "wave 3" in txt or "wave-3" in txt, f"{name} must record Wave 3 status"
         assert "wave 4" in txt or "wave-4" in txt, f"{name} must record Wave 4 status"
+        assert "wave 5" in txt or "wave-5" in txt, f"{name} must record Wave 5 status"
         assert "role" in txt and "matrix" in txt, f"{name} must document the R3 Role-Function Matrix"
         assert "startup universe" in txt or "670" in txt, f"{name} must document the 670/670 Startup Universe"
 
@@ -1164,6 +1230,7 @@ PLAIN_TEXT_KEYS = frozenset(
         "north_star_plain",
         "problem_summary",
         "uvp_summary",
+        "transition_note_plain",
     }
 )
 FLAGSHIP_PROPER_NOUNS = (
@@ -1267,6 +1334,8 @@ def test_plain_fields_contain_zero_unexplained_acronyms() -> None:
     for filename in (
         "role_matrix.json",
         "startup_universe.json",
+        "ats_deltas.json",
+        "flagship_telemetry.json",
         "synthesis.json",
         "longitudinal.json",
     ):
@@ -1285,25 +1354,28 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
     literature_doc = load_json(DATA_DIR / "literature.json")
     synthesis = load_json(DATA_DIR / "synthesis.json")
     longitudinal = load_json(DATA_DIR / "longitudinal.json")
+    ats_deltas = load_json(DATA_DIR / "ats_deltas.json")
 
-    assert longitudinal["wave"] == "wave-4"
-    assert longitudinal["hook_id"] == "w4-compute-supply-chain-longitudinal-deltas"
+    assert longitudinal["wave"] == "wave-5"
+    assert longitudinal["hook_id"] == "w5-flagship-ci-benchmarks"
     assert longitudinal["sqlite_sha256"] == EXPECTED_SQLITE_SHA256
     assert_max_sentence_words(
         longitudinal["what_this_does_not_show"], 25, "longitudinal what_this_does_not_show"
     )
 
-    # 1. Snapshot progression (Wave 1 -> Wave 2 -> Wave 3 -> Wave 4)
+    # 1. Snapshot progression (Wave 1 -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5)
     snaps = longitudinal["snapshot_summaries"]
-    assert [s["wave"] for s in snaps] == ["wave-1", "wave-2", "wave-3", "wave-4"]
+    assert [s["wave"] for s in snaps] == ["wave-1", "wave-2", "wave-3", "wave-4", "wave-5"]
     assert snaps[0]["domains_count"] == 6
     assert snaps[1]["domains_count"] == 11
     assert snaps[2]["domains_count"] == 15
     assert snaps[3]["domains_count"] == 20
+    assert snaps[4]["domains_count"] == 20
 
     w1_base = baseline["wave_1"]
     w2_base = baseline["wave_2"]
     w3_base = baseline["wave_3"]
+    w4_base = baseline["wave_4"]
     for key in (
         "domains_count",
         "total_postings",
@@ -1318,18 +1390,19 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
         assert snaps[0][key] == w1_base[key]
         assert snaps[1][key] == w2_base[key]
         assert snaps[2][key] == w3_base[key]
+        assert snaps[3][key] == w4_base[key]
 
     pat_entries = patents_doc["entries"]
-    w4_verified = sum(1 for p in pat_entries if p["status"] == "verified_filing")
-    w4_negative = sum(1 for p in pat_entries if p["status"] == "negative_evidence")
-    assert snaps[3]["total_postings"] == 3341
-    assert snaps[3]["total_companies"] == 389
-    assert snaps[3]["dossiers_count"] == len(dossiers_doc["dossiers"]) == 120
-    assert snaps[3]["patent_entries_count"] == len(pat_entries) == 160
-    assert snaps[3]["verified_patents_count"] == w4_verified
-    assert snaps[3]["negative_evidence_count"] == w4_negative
-    assert snaps[3]["literature_papers_count"] == len(literature_doc["papers"]) == 120
-    assert snaps[3]["opportunities_count"] == len(synthesis["opportunities"]) == 40
+    w5_verified = sum(1 for p in pat_entries if p["status"] == "verified_filing")
+    w5_negative = sum(1 for p in pat_entries if p["status"] == "negative_evidence")
+    assert snaps[4]["total_postings"] == 3341
+    assert snaps[4]["total_companies"] == 389
+    assert snaps[4]["dossiers_count"] == len(dossiers_doc["dossiers"]) == 140
+    assert snaps[4]["patent_entries_count"] == len(pat_entries) == 180
+    assert snaps[4]["verified_patents_count"] == w5_verified
+    assert snaps[4]["negative_evidence_count"] == w5_negative
+    assert snaps[4]["literature_papers_count"] == len(literature_doc["papers"]) == 120
+    assert snaps[4]["opportunities_count"] == len(synthesis["opportunities"]) == 40
 
     for snap in snaps:
         assert_max_sentence_words(
@@ -1343,26 +1416,37 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
     assert sum(d["postings_w2"] for d in dom_deltas) == 3341
     assert sum(d["postings_w3"] for d in dom_deltas) == 3341
     assert sum(d["postings_w4"] for d in dom_deltas) == 3341
+    assert sum(d["postings_w5"] for d in dom_deltas) == 3341
     assert sum(d["posting_delta_w1_w2"] for d in dom_deltas) == 0
     assert sum(d["posting_delta_w2_w3"] for d in dom_deltas) == 0
     assert sum(d["posting_delta_w3_w4"] for d in dom_deltas) == 0
 
     cw_by_dom = {d["domain_id"]: d for d in crosswalk["domains"]}
     syn_by_dom = {d["domain_id"]: d for d in synthesis["domain_scores"]}
+    ats_by_dom = {d["domain_id"]: d for d in ats_deltas["domain_deltas"]}
     for dd in dom_deltas:
         did = dd["domain_id"]
         assert dd["postings_w1"] == w1_base["postings_by_domain"].get(did, 0)
         w2_dom = w2_base["domains"].get(did)
         w3_dom = w3_base["domains"].get(did)
+        w4_dom = w4_base["domains"][did]
         assert dd["postings_w2"] == (w2_dom["postings_w2"] if w2_dom else 0)
         assert dd["postings_w3"] == (w3_dom["postings_w3"] if w3_dom else 0)
-        assert dd["postings_w4"] == cw_by_dom[did]["primary_postings_count"]
+        assert dd["postings_w4"] == w4_dom["postings_w4"]
+        assert dd["postings_w5"] == cw_by_dom[did]["primary_postings_count"]
+        assert dd["live_ats_net_delta_w5"] == ats_by_dom[did]["net_delta"]
+        assert abs(dd["live_ats_churn_pct_w5"] - ats_by_dom[did]["churn_rate_pct"]) <= 0.01
+        assert dd["dossiers_w5"] == 7
         assert dd["posting_delta_w1_w2"] == dd["postings_w2"] - dd["postings_w1"]
         assert dd["posting_delta_w2_w3"] == dd["postings_w3"] - dd["postings_w2"]
         assert dd["posting_delta_w3_w4"] == dd["postings_w4"] - dd["postings_w3"]
-        assert dd["verified_patents_w4"] == syn_by_dom[did]["verified_patents_count"]
+        assert dd["verified_patents_w4"] == w4_dom["verified_patents_w4"]
+        assert dd["verified_patents_w5"] == syn_by_dom[did]["verified_patents_count"]
+        assert dd["negative_evidence_w5"] == syn_by_dom[did]["negative_evidence_count"]
         assert dd["patent_delta_w3_w4"] == dd["verified_patents_w4"] - dd["verified_patents_w3"]
-        assert abs(dd["composite_score_w4"] - syn_by_dom[did]["composite_score"]) <= 0.01
+        assert abs(dd["composite_score_w4"] - w4_dom["composite_score_w4"]) <= 0.01
+        assert abs(dd["composite_score_w5"] - syn_by_dom[did]["composite_score"]) <= 0.01
+        assert abs(dd["score_delta_w4_w5"] - (dd["composite_score_w5"] - dd["composite_score_w4"])) <= 0.02
         if dd["wave"] == "wave-4":
             assert dd["composite_score_w2"] is None
             assert dd["composite_score_w3"] is None
@@ -1384,11 +1468,16 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
     syn_by_opp = {o["opportunity_id"]: o for o in synthesis["opportunities"]}
     w2_by_opp = {o["opportunity_id"]: o for o in w2_base["opportunities"]}
     w3_by_opp = {o["opportunity_id"]: o for o in w3_base["opportunities"]}
+    w4_by_opp = {o["opportunity_id"]: o for o in w4_base["opportunities"]}
     assert {od["opportunity_id"] for od in opp_deltas} == set(syn_by_opp.keys())
     for od in opp_deltas:
         oid = od["opportunity_id"]
-        assert od["rank_w4"] == syn_by_opp[oid]["rank"]
-        assert abs(od["score_w4"] - syn_by_opp[oid]["composite_score"]) <= 0.01
+        assert od["rank_w4"] == w4_by_opp[oid]["rank_w4"]
+        assert od["rank_w5"] == syn_by_opp[oid]["rank"]
+        assert od["rank_delta_w4_w5"] == od["rank_w4"] - od["rank_w5"]
+        assert abs(od["score_w4"] - w4_by_opp[oid]["score_w4"]) <= 0.01
+        assert abs(od["score_w5"] - syn_by_opp[oid]["composite_score"]) <= 0.01
+        assert abs(od["score_delta_w4_w5"] - (od["score_w5"] - od["score_w4"])) <= 0.02
         assert_max_sentence_words(od["title_plain"], 25, f"longitudinal opp[{oid}].title_plain")
         if oid in w2_by_opp:
             assert od["rank_w2"] == w2_by_opp[oid]["rank_w2"]
@@ -1433,7 +1522,7 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
     assert_max_sentence_words(
         sc["supply_chain_summary_plain"], 25, "longitudinal supply_chain_summary_plain"
     )
-    assert sum(sc["patent_jurisdiction_mix"].values()) == w4_verified
+    assert sum(sc["patent_jurisdiction_mix"].values()) == w5_verified
 
     # 5. Deterministic rebuild & read-only SQLite URI verification when SQLite is available
     if not _should_skip_external(SQLITE_PATH):
@@ -1458,8 +1547,8 @@ def test_r6_longitudinal_deltas_supply_chain_and_determinism(monkeypatch: Any) -
         rebuilt_cmp.pop("generated_at", None)
         committed_snaps = [dict(s) for s in committed_cmp["snapshot_summaries"]]
         rebuilt_snaps = [dict(s) for s in rebuilt_cmp["snapshot_summaries"]]
-        committed_snaps[3].pop("snapshot_date", None)
-        rebuilt_snaps[3].pop("snapshot_date", None)
+        committed_snaps[4].pop("snapshot_date", None)
+        rebuilt_snaps[4].pop("snapshot_date", None)
         committed_cmp["snapshot_summaries"] = committed_snaps
         rebuilt_cmp["snapshot_summaries"] = rebuilt_snaps
         assert rebuilt_cmp == committed_cmp, "Committed data/longitudinal.json differs from build_longitudinal()"

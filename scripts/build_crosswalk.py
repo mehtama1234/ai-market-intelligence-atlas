@@ -1537,6 +1537,7 @@ def build_crosswalk(
         + manifest.get("wave2_entities", [])
         + manifest.get("wave3_entities", [])
         + manifest.get("wave4_entities", [])
+        + manifest.get("wave5_entities", [])
     ):
         entities_by_domain[ent["domain_id"]].append(ent)
 
@@ -1644,7 +1645,7 @@ def build_crosswalk(
             if unknown_pkgs:
                 raise RuntimeError(f"Unknown linked_packages in {sg['gap_id']}: {sorted(unknown_pkgs)}")
 
-        # Build startup_hiring_mappings (exact 6 entities per domain matching cohort_manifest)
+        # Build startup_hiring_mappings (exact 7 entities per domain matching cohort_manifest)
         startup_mappings_out: list[dict[str, Any]] = []
         dom_cluster_ids = [rc["cluster_id"] for rc in clusters_by_domain[dom_id]]
         for ent in entities_by_domain[dom_id]:
@@ -1770,7 +1771,7 @@ def build_crosswalk(
     domains_payload = {
         "schema_version": "1.0.0",
         "generated_at": manifest["generated_at"],
-        "wave": "wave-4",
+        "wave": "wave-5",
         "total_domains": len(domains_index_out),
         "total_postings": len(all_postings),
         "total_companies": len(company_index),

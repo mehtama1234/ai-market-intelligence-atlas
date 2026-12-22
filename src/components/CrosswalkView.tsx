@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
-import { crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, formatHiringStatus, toStatusTagKind } from '../data';
+import { atsDeltas, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, formatHiringStatus, toStatusTagKind } from '../data';
 import type { DomainId } from '../types';
 
 interface CrosswalkViewProps {
@@ -46,6 +46,11 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
     }))
   );
 
+  const activeAtsDeltas =
+    selectedDomain === 'ALL'
+      ? atsDeltas.domain_deltas
+      : atsDeltas.domain_deltas.filter((d) => d.domain_id === selectedDomain);
+
   const targetDomainForCta: DomainId = selectedDomain === 'ALL' ? 'D1' : selectedDomain;
 
   return (
@@ -54,8 +59,8 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? 'R1 CROSSWALK · EXPANSION.SQLITE (3,341 / 389) × STARTUPS-LANDSCAPE (670)'
-              : 'JOBS, SKILLS, AND STARTUP HIRING'}
+              ? 'R1 CROSSWALK & W5 ATS DELTA · EXPANSION.SQLITE (3,341 / 389) × LIVE BOARDS (343/346)'
+              : 'JOBS, LIVE HIRING SHIFTS, AND STARTUP HIRING'}
           </p>
           <h1 id="crosswalk-heading" className="hero-title">
             {techMode ? (
@@ -180,6 +185,66 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
         />
       </div>
 
+      {/* Wave 5 Live ATS Snapshot Delta & Churn Attribution */}
+      <div className="plate wipe-section" data-testid="crosswalk-ats-delta-section">
+        <div className="plate__head">
+          <div>
+            <h2 className="plate__title">
+              {techMode
+                ? `Wave 5 Live ATS Snapshot Delta & Churn Attribution (${activeAtsDeltas.length} Domains)`
+                : `Live Job Board Changes Across AI Areas (${activeAtsDeltas.length})`}
+            </h2>
+            <p className="plate__sub">
+              {techMode ? atsDeltas.summary_technical : atsDeltas.summary_plain}
+            </p>
+          </div>
+          <StatusTag kind="public">
+            {techMode
+              ? `${atsDeltas.poll_summary.boards_succeeded}/${atsDeltas.poll_summary.boards_attempted} BOARDS OK · ${atsDeltas.poll_summary.custom_portals_skipped} CUSTOM SKIPPED`
+              : `${atsDeltas.poll_summary.boards_succeeded} boards checked · ${atsDeltas.poll_summary.custom_portals_skipped} custom sites excluded`}
+          </StatusTag>
+        </div>
+
+        <div className="atlas-table-wrap">
+          <table className="atlas-table" data-testid="crosswalk-ats-delta-table">
+            <thead>
+              <tr>
+                <th>{techMode ? 'Domain' : 'Area'}</th>
+                <th>{techMode ? 'Polled / Custom / Failed Baseline' : 'Checked vs. Custom Sites'}</th>
+                <th>{techMode ? 'Live Observed' : 'Live Openings'}</th>
+                <th>{techMode ? '+Added / -Removed / Retained' : 'Added / Removed'}</th>
+                <th>{techMode ? 'Net Δ & Churn %' : 'Net Change & Churn'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {activeAtsDeltas.map((d) => (
+                <tr key={d.domain_id}>
+                  <td>
+                    <strong>{techMode ? `${d.domain_id} · ${d.domain_name}` : d.domain_plain_name}</strong>
+                  </td>
+                  <td>
+                    {techMode
+                      ? `${d.polled_ok_baseline_postings} polled · ${d.custom_portal_postings} custom · ${d.failed_board_postings} err`
+                      : `${d.polled_ok_baseline_postings} checked (${d.custom_portal_postings} custom excluded)`}
+                  </td>
+                  <td>
+                    <strong>{d.live_postings_observed.toLocaleString()}</strong>
+                  </td>
+                  <td>
+                    +{d.added_postings.toLocaleString()} / -{d.removed_postings.toLocaleString()} ({d.retained_postings} kept)
+                  </td>
+                  <td>
+                    <span className="code-pill">
+                      {d.net_delta >= 0 ? `+${d.net_delta.toLocaleString()}` : d.net_delta.toLocaleString()} · {d.churn_rate_pct.toFixed(1)}%
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       {/* Under-explored Role Clusters Table */}
       <div className="plate wipe-section">
         <div className="plate__head">
@@ -292,7 +357,9 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
           <div className="plate__head">
             <div>
               <h2 className="plate__title">
-                {techMode ? 'Wave 1–4 Startup Hiring Mappings' : 'How Tracked Startups Show Up in Job Ads'}
+                {techMode
+                  ? `Wave 1–5 Startup Hiring Mappings (${hiringMappings.length})`
+                  : `How Tracked Startups Show Up in Job Ads (${hiringMappings.length})`}
               </h2>
               <p className="plate__sub">
                 {techMode
@@ -336,8 +403,8 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
         <h3 className="boundary-box__title">What this does not show</h3>
         <p>
           {techMode
-            ? 'Unmatched startups in expansion.sqlite (e.g., acquired entities or non-Greenhouse/Ashby/Lever boards) reflect ATS snapshot scope, not lack of hiring.'
-            : 'If a startup shows zero job ads here, it may use a private hiring system or have been acquired before this snapshot.'}
+            ? `${atsDeltas.what_this_does_not_show} Unmatched startups in expansion.sqlite reflect ATS snapshot scope, not lack of hiring.`
+            : `${atsDeltas.what_this_does_not_show} If a startup shows zero job ads here, it may use a private hiring system or have been acquired.`}
         </p>
       </div>
     </section>

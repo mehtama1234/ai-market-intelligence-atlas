@@ -7,17 +7,25 @@ import roleMatrixRaw from '../data/role_matrix.json';
 import startupUniverseRaw from '../data/startup_universe.json';
 import synthesisRaw from '../data/synthesis.json';
 import longitudinalRaw from '../data/longitudinal.json';
+import atsDeltasRaw from '../data/ats_deltas.json';
+import flagshipTelemetryRaw from '../data/flagship_telemetry.json';
+import cohortManifestRaw from '../data/cohort_manifest.json';
+import patentSnapshotsRaw from '../data/cache/patent_search_snapshots.json';
 import stateRaw from '../STATE.json';
 import type {
+  AtsDeltasData,
+  CohortManifestData,
   CrosswalkData,
   DomainId,
   DomainsCatalogData,
   DomainSpecMeta,
   DossiersData,
   EvidenceTag,
+  FlagshipTelemetryData,
   LiteratureData,
   LongitudinalData,
   PatentsData,
+  PatentSearchSnapshotsData,
   RoleMatrixData,
   SignalDeskStatusKind,
   StartupUniverseData,
@@ -34,7 +42,20 @@ export const roleMatrix = roleMatrixRaw as unknown as RoleMatrixData;
 export const startupUniverse = startupUniverseRaw as unknown as StartupUniverseData;
 export const synthesis = synthesisRaw as unknown as SynthesisData;
 export const longitudinal = longitudinalRaw as unknown as LongitudinalData;
+export const atsDeltas = atsDeltasRaw as unknown as AtsDeltasData;
+export const flagshipTelemetry = flagshipTelemetryRaw as unknown as FlagshipTelemetryData;
+export const cohortManifest = cohortManifestRaw as unknown as CohortManifestData;
+export const patentSnapshots = patentSnapshotsRaw as unknown as PatentSearchSnapshotsData;
 export const atlasState = stateRaw as unknown as StateData;
+
+export const WAVE5_ENTITY_IDS = new Set<string>(
+  (cohortManifest.wave5_entities ?? []).map((e) => e.entity_id)
+);
+
+export function shortHash(value: string | null | undefined, length = 8): string {
+  if (!value) return 'workspace-only';
+  return value.slice(0, length);
+}
 
 export const DOMAIN_ORDER: DomainId[] = [
   'D1',

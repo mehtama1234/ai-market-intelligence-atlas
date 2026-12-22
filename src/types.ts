@@ -20,7 +20,7 @@ export type DomainId =
   | 'D19'
   | 'D20';
 
-export type WaveId = 'wave-1' | 'wave-2' | 'wave-3' | 'wave-4';
+export type WaveId = 'wave-1' | 'wave-2' | 'wave-3' | 'wave-4' | 'wave-5';
 
 export type EvidenceTag =
   | 'Public evidence'
@@ -388,6 +388,8 @@ export interface VerifiedPatentEntry {
   moat_strength: 'strong' | 'moderate' | 'narrow';
   moat_vs_workaround: string;
   white_space_gap: string;
+  checked_at?: string;
+  reverified_at?: string;
 }
 
 export interface NegativeEvidencePatentEntry {
@@ -405,15 +407,92 @@ export interface NegativeEvidencePatentEntry {
   findings_count: 0;
   notes: string;
   white_space_gap: string;
+  reverified_at?: string;
 }
 
 export type PatentEntry = VerifiedPatentEntry | NegativeEvidencePatentEntry;
+
+export interface PatentReverificationSummary {
+  checked_at: string;
+  verified_at_utc?: string;
+  registries_verified: PatentJurisdiction[];
+  entities_checked: number;
+  promoted_to_verified: number;
+  promoted_entity_ids?: string[];
+  confirmed_negative_evidence: number;
+}
+
+export interface PatentLiveVerificationLogEntry {
+  entity_id: string;
+  entity_name: string;
+  registry: PatentJurisdiction;
+  endpoint_url: string;
+  query: string;
+  http_status: number | null;
+  content_type: string | null;
+  checked_at_utc: string;
+  raw_result_count: number | null;
+  matched_result_count: number | null;
+  result_count: number | null;
+  verified_ok: boolean;
+  error_reason: string | null;
+}
+
+export interface PatentSearchSnapshotsData {
+  schema_version: string;
+  captured_at: string;
+  generated_at_utc?: string;
+  capture_method?: string;
+  reverification_summary?: PatentReverificationSummary;
+  live_verification_log?: PatentLiveVerificationLogEntry[];
+}
 
 export interface PatentsData {
   schema_version: string;
   generated_at: string;
   wave: string;
+  reverification_summary?: PatentReverificationSummary;
   entries: PatentEntry[];
+}
+
+export interface CommercializationTransition {
+  changed: boolean;
+  from_status:
+    | 'academic_only'
+    | 'open_source_library'
+    | 'startup_productized'
+    | 'incumbent_deployed';
+  to_status:
+    | 'academic_only'
+    | 'open_source_library'
+    | 'startup_productized'
+    | 'incumbent_deployed';
+  transition_note_plain: string;
+  transition_note_technical: string;
+}
+
+export interface VelocityPaperHighlight {
+  domain_id: DomainId;
+  paper_id: string;
+  title: string;
+  citations_per_year: number;
+  cited_by_count: number;
+  translation_lag_years: number | null;
+  commercialization_status:
+    | 'academic_only'
+    | 'open_source_library'
+    | 'startup_productized'
+    | 'incumbent_deployed';
+  top_bottleneck: string;
+}
+
+export interface LiteratureVelocitySummary {
+  reference_year: number;
+  total_citations: number;
+  mean_citations_per_year: number;
+  status_transitions_count: number;
+  fastest_accelerating_by_domain: VelocityPaperHighlight[];
+  top_accelerating_bottlenecks: VelocityPaperHighlight[];
 }
 
 export interface LiteraturePaper {
@@ -444,6 +523,16 @@ export interface LiteraturePaper {
     | 'open_source_library'
     | 'startup_productized'
     | 'incumbent_deployed';
+  commercialization_status_prev:
+    | 'academic_only'
+    | 'open_source_library'
+    | 'startup_productized'
+    | 'incumbent_deployed';
+  commercialization_year: number | null;
+  translation_lag_years: number | null;
+  cited_by_count: number;
+  citations_per_year: number;
+  commercialization_transition: CommercializationTransition;
   unsolved_bottlenecks: string[];
   downstream_job_roles: string[];
   downstream_patent_opportunities: Array<{
@@ -456,6 +545,7 @@ export interface LiteratureData {
   schema_version: string;
   generated_at: string;
   wave: string;
+  velocity_summary: LiteratureVelocitySummary;
   papers: LiteraturePaper[];
 }
 
@@ -478,6 +568,7 @@ export interface StateData {
     'wave-2': 'queued' | 'in_progress' | 'completed';
     'wave-3': 'queued' | 'in_progress' | 'completed';
     'wave-4': 'queued' | 'in_progress' | 'completed';
+    'wave-5'?: 'queued' | 'in_progress' | 'completed';
   };
   completed_domains: DomainId[];
   metrics: {
@@ -507,6 +598,14 @@ export interface SynthesisSubScores {
   flagship_readiness_score: number;
 }
 
+export interface FlagshipReceipt {
+  repo_slug: FlagshipRepo;
+  git_head_sha: string | null;
+  artifact_path: string;
+  artifact_sha256: string;
+  ci_workflow_count: number;
+}
+
 export interface SynthesisDomainScore {
   domain_id: DomainId;
   wave: WaveId;
@@ -520,6 +619,7 @@ export interface SynthesisDomainScore {
   papers_count: number;
   open_bottlenecks_count: number;
   flagship_repos: FlagshipRepo[];
+  flagship_receipts: FlagshipReceipt[];
   sub_scores: SynthesisSubScores;
   composite_score: number;
   opportunity_count: number;
@@ -540,6 +640,7 @@ export interface SynthesisOpportunity {
   patent_entry_ids: string[];
   paper_ids: string[];
   flagship_repo: FlagshipRepo;
+  flagship_receipt: FlagshipReceipt;
   concrete_hook: string;
   gap_summary_plain: string;
   gap_summary_technical: string;
@@ -600,22 +701,30 @@ export interface DomainDelta {
   postings_w2: number;
   postings_w3: number;
   postings_w4: number;
+  postings_w5: number;
+  live_ats_net_delta_w5: number;
+  live_ats_churn_pct_w5: number;
   posting_delta_w1_w2: number;
   posting_delta_w2_w3: number;
   posting_delta_w3_w4: number;
+  dossiers_w5: number;
   verified_patents_w2: number;
   verified_patents_w3: number;
   verified_patents_w4: number;
+  verified_patents_w5: number;
   patent_delta_w2_w3: number;
   patent_delta_w3_w4: number;
   negative_evidence_w2: number;
   negative_evidence_w3: number;
   negative_evidence_w4: number;
+  negative_evidence_w5: number;
   composite_score_w2: number | null;
   composite_score_w3: number | null;
   composite_score_w4: number;
+  composite_score_w5: number;
   score_delta_w2_w3: number | null;
   score_delta_w3_w4: number | null;
+  score_delta_w4_w5: number;
   delta_note_plain: string;
   delta_note_technical: string;
 }
@@ -629,13 +738,17 @@ export interface OpportunityDelta {
   rank_w2: number | null;
   rank_w3: number | null;
   rank_w4: number;
+  rank_w5: number;
   rank_delta_w2_w3: number | null;
   rank_delta_w3_w4: number | null;
+  rank_delta_w4_w5: number;
   score_w2: number | null;
   score_w3: number | null;
   score_w4: number;
+  score_w5: number;
   score_delta_w2_w3: number | null;
   score_delta_w3_w4: number | null;
+  score_delta_w4_w5: number;
 }
 
 export interface ChokepointCount {
@@ -682,7 +795,7 @@ export interface SupplyChainSignals {
 export interface LongitudinalData {
   schema_version: string;
   generated_at: string;
-  wave: 'wave-4';
+  wave: 'wave-5';
   hook_id: string;
   sqlite_sha256: string;
   snapshot_summaries: SnapshotSummary[];
@@ -690,4 +803,175 @@ export interface LongitudinalData {
   opportunity_deltas: OpportunityDelta[];
   supply_chain_signals: SupplyChainSignals;
   what_this_does_not_show: string;
+}
+
+export interface AtsDomainDelta {
+  domain_id: DomainId;
+  domain_name: string;
+  domain_plain_name: string;
+  baseline_postings: number;
+  polled_ok_baseline_postings: number;
+  custom_portal_postings: number;
+  failed_board_postings: number;
+  live_postings_observed: number;
+  added_postings: number;
+  removed_postings: number;
+  retained_postings: number;
+  net_delta: number;
+  churn_rate_pct: number;
+  velocity_pct: number;
+}
+
+export interface AtsJobFamilyDelta {
+  family_id: string;
+  family_name: string;
+  family_plain_name: string;
+  baseline_postings: number;
+  polled_ok_baseline_postings: number;
+  custom_portal_postings: number;
+  failed_board_postings: number;
+  live_postings_observed: number;
+  added_postings: number;
+  removed_postings: number;
+  retained_postings: number;
+  net_delta: number;
+  churn_rate_pct: number;
+  velocity_pct: number;
+}
+
+export interface AtsBoardReceipt {
+  provider: 'ashby' | 'greenhouse' | 'lever' | 'custom';
+  board: string;
+  company: string;
+  board_status: 'ok' | 'http_error' | 'network_error' | 'custom_portal_skipped';
+  http_status: number | null;
+  baseline_count: number;
+  live_count: number | null;
+  added_count: number | null;
+  removed_count: number | null;
+  retained_count: number | null;
+  net_delta: number | null;
+  fetched_at_utc: string | null;
+}
+
+export interface AtsDeltasData {
+  schema_version: string;
+  generated_at: string;
+  wave: 'wave-5';
+  hook_id: string;
+  sqlite_sha256: string;
+  baseline_totals: {
+    postings: number;
+    companies: number;
+    public_ats_boards: number;
+    public_ats_companies: number;
+    public_ats_baseline_postings: number;
+    custom_portal_companies: number;
+    custom_portal_postings: number;
+  };
+  poll_summary: {
+    boards_attempted: number;
+    boards_succeeded: number;
+    boards_failed: number;
+    custom_portals_skipped: number;
+    live_postings_observed: number;
+    polled_ok_baseline_postings: number;
+    added_postings: number;
+    removed_postings: number;
+    retained_postings: number;
+    net_delta: number;
+    churn_rate_pct: number;
+  };
+  domain_deltas: AtsDomainDelta[];
+  job_family_deltas: AtsJobFamilyDelta[];
+  board_receipts: AtsBoardReceipt[];
+  summary_plain: string;
+  summary_technical: string;
+  what_this_does_not_show: string;
+}
+
+export interface RepoTelemetryArtifact {
+  path: string;
+  sha256: string;
+  kind: string;
+}
+
+export interface RepoTelemetryEntry {
+  repo_slug: string;
+  repo_name: string;
+  repo_role: 'flagship' | 'ecosystem';
+  repo_path: string;
+  receipt_kind:
+    | 'standalone_git'
+    | 'portfolio_package'
+    | 'workspace_artifact_receipt'
+    | 'ecosystem_git';
+  git_head_sha: string | null;
+  git_head_source: string | null;
+  artifact_path: string;
+  artifact_kind:
+    | 'benchmark_receipt'
+    | 'ci_receipt'
+    | 'passport_bundle'
+    | 'ci_workflow'
+    | 'package_manifest'
+    | 'workspace_manifest';
+  artifact_sha256: string;
+  additional_artifacts: RepoTelemetryArtifact[];
+  ci_workflows: string[];
+  ci_workflow_count: number;
+  verified_capabilities: string[];
+  live_url: string | null;
+  mapped_domains: DomainId[];
+  collected_at_utc: string;
+}
+
+export interface FlagshipTelemetryData {
+  schema_version: string;
+  generated_at: string;
+  wave: 'wave-5';
+  hook_id: string;
+  totals: {
+    flagship_repos_count: number;
+    ecosystem_repos_count: number;
+    total_repos_count: number;
+    standalone_git_count: number;
+    portfolio_package_count: number;
+    workspace_receipt_count: number;
+    repos_with_git_head_sha: number;
+    repos_with_verified_artifact: number;
+    total_ci_workflows: number;
+    repos_with_live_url: number;
+  };
+  flagship_repos: RepoTelemetryEntry[];
+  ecosystem_repos: RepoTelemetryEntry[];
+  summary_plain: string;
+  summary_technical: string;
+  what_this_does_not_show: string;
+}
+
+export interface CohortManifestEntity {
+  entity_id: string;
+  name: string;
+  domain_id: DomainId;
+  entity_kind: 'startup' | 'cluster' | 'acquired_startup' | 'external_startup';
+  sl_company_id: string | null;
+  sl_slug: string | null;
+  sl_theme: string;
+  sl_subtheme: string;
+  problem_type_id: string;
+  sqlite_company_name: string | null;
+  flagship_repo: FlagshipRepo;
+  cluster_members: string[];
+}
+
+export interface CohortManifestData {
+  schema_version: string;
+  generated_at: string;
+  wave: WaveId;
+  wave1_entities: CohortManifestEntity[];
+  wave2_entities?: CohortManifestEntity[];
+  wave3_entities?: CohortManifestEntity[];
+  wave4_entities?: CohortManifestEntity[];
+  wave5_entities?: CohortManifestEntity[];
 }

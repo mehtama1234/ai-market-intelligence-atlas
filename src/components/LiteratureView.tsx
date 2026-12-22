@@ -65,6 +65,14 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
     filteredPapers[0] ??
     literature.papers[0];
 
+  const velocitySummary = literature.velocity_summary;
+  const domainAcceleratingHighlights =
+    selectedDomain === 'ALL'
+      ? velocitySummary.fastest_accelerating_by_domain
+      : velocitySummary.fastest_accelerating_by_domain.filter(
+          (item) => item.domain_id === selectedDomain
+        );
+
   if (!activePaper) {
     return (
       <section className="plate">
@@ -79,8 +87,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
         <div>
           <p className="hero-kicker">
             {techMode
-              ? `R4 LITERATURE LAYER · ${literature.papers.length} ANCHOR PAPERS · OPENALEX / ARXIV / EPMC`
-              : 'RESEARCH PAPERS TRANSLATED TO JOBS AND PATENTS'}
+              ? `R4 LITERATURE LAYER · ${literature.papers.length} ANCHOR PAPERS · OPENALEX CITATION VELOCITY (${velocitySummary.reference_year})`
+              : 'RESEARCH PAPERS, CITATION SPEED, AND TRANSLATION TIME'}
           </p>
           <h1 id="literature-heading" className="hero-title">
             {techMode ? (
@@ -102,6 +110,54 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
         >
           {techMode ? 'Return to Atlas Overview →' : 'Back to Overview →'}
         </button>
+      </div>
+
+      {/* Wave 5 Citation Velocity & Translation Lag KPI Strip */}
+      <div className="kpi-strip" data-testid="literature-velocity-kpis">
+        <div className="kpi-card">
+          <span className="kpi-card__label">
+            {techMode ? 'TOTAL OPENALEX CITATIONS' : 'Total Paper Citations'}
+          </span>
+          <span className="kpi-card__val">{velocitySummary.total_citations.toLocaleString()}</span>
+          <span className="kpi-card__sub">
+            {techMode
+              ? `Across ${literature.papers.length} papers (ref ${velocitySummary.reference_year})`
+              : `Across ${literature.papers.length} key papers`}
+          </span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-card__label">
+            {techMode ? 'MEAN CITATIONS / YEAR' : 'Average Citations Per Year'}
+          </span>
+          <span className="kpi-card__val">{velocitySummary.mean_citations_per_year.toFixed(1)}</span>
+          <span className="kpi-card__sub">
+            {techMode ? 'Annualized velocity since pub year' : 'Yearly citation pace'}
+          </span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-card__label">
+            {techMode ? 'W4->W5 STATUS TRANSITIONS' : 'New Product Shifts'}
+          </span>
+          <span className="kpi-card__val">{velocitySummary.status_transitions_count}</span>
+          <span className="kpi-card__sub">
+            {techMode ? 'commercialization_status upgrades' : 'Papers newly turned into products'}
+          </span>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-card__label">
+            {techMode ? 'ACTIVE PAPER VELOCITY' : 'Selected Paper Speed'}
+          </span>
+          <span className="kpi-card__val">{activePaper.citations_per_year.toFixed(1)}/yr</span>
+          <span className="kpi-card__sub">
+            {activePaper.translation_lag_years !== null
+              ? techMode
+                ? `${activePaper.cited_by_count.toLocaleString()} cites · ${activePaper.translation_lag_years}y lag`
+                : `${activePaper.cited_by_count.toLocaleString()} citations · ${activePaper.translation_lag_years} yr to market`
+              : techMode
+              ? `${activePaper.cited_by_count.toLocaleString()} cites · academic_only`
+              : `${activePaper.cited_by_count.toLocaleString()} citations · research only`}
+          </span>
+        </div>
       </div>
 
       {/* Domain & Venue Filter Controls */}
@@ -169,8 +225,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
                   <span className="entity-btn__name">{paper.title}</span>
                   <span className="entity-btn__meta">
                     {techMode
-                      ? `${paper.paper_id} · ${paper.venue} (${paper.year})`
-                      : `${DOMAIN_SPECS[paper.domain_id].plainTitle} · ${paper.venue} (${paper.year})`}
+                      ? `${paper.paper_id} · ${paper.venue} (${paper.year}) · ${paper.citations_per_year.toFixed(0)}/yr`
+                      : `${DOMAIN_SPECS[paper.domain_id].plainTitle} · ${paper.year} · ${paper.citations_per_year.toFixed(0)} cites/yr`}
                   </span>
                 </button>
               );
@@ -194,6 +250,46 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
               <StatusTag kind="public">
                 {formatCommercializationStatus(activePaper.commercialization_status, techMode)}
               </StatusTag>
+            </div>
+
+            <div className="meta-row wipe-section" data-testid="literature-velocity-meta">
+              <span className="code-pill">
+                {techMode
+                  ? `cited_by_count: ${activePaper.cited_by_count.toLocaleString()}`
+                  : `${activePaper.cited_by_count.toLocaleString()} total citations`}
+              </span>
+              <span className="code-pill">
+                {techMode
+                  ? `citations_per_year: ${activePaper.citations_per_year.toFixed(2)}`
+                  : `${activePaper.citations_per_year.toFixed(1)} citations per year`}
+              </span>
+              <span className="code-pill">
+                {activePaper.translation_lag_years !== null
+                  ? techMode
+                    ? `translation_lag_years: ${activePaper.translation_lag_years} (comm ${activePaper.commercialization_year})`
+                    : `Years to product: ${activePaper.translation_lag_years} (${activePaper.commercialization_year})`
+                  : techMode
+                  ? 'translation_lag_years: null (academic_only)'
+                  : 'Not yet commercialized'}
+              </span>
+              {activePaper.commercialization_transition.changed && (
+                <span className="status-chip state-verified">
+                  {techMode
+                    ? `${activePaper.commercialization_transition.from_status} -> ${activePaper.commercialization_transition.to_status}`
+                    : 'Upgraded in Wave 5'}
+                </span>
+              )}
+            </div>
+
+            <div className="drawer-section wipe-section" data-testid="literature-transition-note">
+              <h4>
+                {techMode ? 'Wave 5 Commercialization Transition' : 'How This Research Moved to Practice'}
+              </h4>
+              <p>
+                {techMode
+                  ? activePaper.commercialization_transition.transition_note_technical
+                  : activePaper.commercialization_transition.transition_note_plain}
+              </p>
             </div>
 
             <div className="meta-row wipe-section" data-testid="literature-identifiers">
@@ -298,6 +394,66 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="plate wipe-section" data-testid="literature-velocity-highlights">
+            <div className="plate__head">
+              <div>
+                <h3 className="plate__title">
+                  {techMode
+                    ? `Fastest-Accelerating Bottlenecks Across D1–D20 (${domainAcceleratingHighlights.length})`
+                    : `Fastest-Moving Research Bottlenecks (${domainAcceleratingHighlights.length})`}
+                </h3>
+                <p className="plate__sub">
+                  {techMode
+                    ? 'Top citations_per_year paper per domain from velocity_summary.fastest_accelerating_by_domain.'
+                    : 'Highest yearly citation papers in each area and the main problem still left unsolved.'}
+                </p>
+              </div>
+              <StatusTag kind="public">
+                {techMode ? `TOP ${velocitySummary.top_accelerating_bottlenecks.length} GLOBAL TRACKED` : 'Ranked by yearly speed'}
+              </StatusTag>
+            </div>
+
+            <div className="atlas-table-wrap">
+              <table className="atlas-table" data-testid="literature-velocity-table">
+                <thead>
+                  <tr>
+                    <th>{techMode ? 'Domain' : 'Area'}</th>
+                    <th>{techMode ? 'Fastest Paper' : 'Paper'}</th>
+                    <th>{techMode ? 'Velocity / Total' : 'Speed & Citations'}</th>
+                    <th>{techMode ? 'Lag & Status' : 'Time to Market'}</th>
+                    <th>{techMode ? 'Top Bottleneck' : 'Remaining Bottleneck'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {domainAcceleratingHighlights.map((item) => (
+                    <tr key={item.paper_id}>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn-ink"
+                          onClick={() => setSelectedPaperId(item.paper_id)}
+                        >
+                          {techMode ? item.domain_id : DOMAIN_SPECS[item.domain_id].plainTitle}
+                        </button>
+                      </td>
+                      <td>
+                        <strong>{item.title}</strong>
+                      </td>
+                      <td>
+                        <strong>{item.citations_per_year.toFixed(1)}/yr</strong> ({item.cited_by_count.toLocaleString()})
+                      </td>
+                      <td>
+                        {item.translation_lag_years !== null ? `${item.translation_lag_years}y` : '—'} ·{' '}
+                        {formatCommercializationStatus(item.commercialization_status, techMode)}
+                      </td>
+                      <td>{item.top_bottleneck}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
 

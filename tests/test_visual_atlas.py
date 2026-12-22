@@ -604,6 +604,9 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
             assert len(boundary_text) > len("What this does not show") + 10
             assert page.get_by_test_id("synthesis-barchart").locator("svg").is_visible()
 
+            # Wave 5 synthesis receipt blocks on all 40 pockets
+            assert page.locator('[data-testid^="synthesis-receipt-"]').count() == 40
+
             # Wave filters
             def _card_ids_and_scores() -> tuple[list[str], list[float]]:
                 rows = page.evaluate(
@@ -699,20 +702,20 @@ def test_playwright_whitespace_radar_filters_sort_morph_and_drilldown(dist_base_
 
 def test_playwright_domains_all_twenty_cutaway_pins(dist_base_url: str) -> None:
     expected_domains = (
-        ("D7", "Physical Robots & Safety Limits", "390 primary postings", "39 companies"),
-        ("D8", "Custom Chips & Light Links", "260 primary postings", "27 companies"),
-        ("D9", "Power Grids & Factory Control", "129 primary postings", "41 companies"),
-        ("D10", "Live Voice & Turn Timing", "67 primary postings", "31 companies"),
-        ("D11", "Defense Autonomy & Flight Checks", "32 primary postings", "10 companies"),
-        ("D12", "Finance Risk & Fraud Audits", "93 primary postings", "18 companies"),
-        ("D13", "Legal Contracts & Rule Proof", "44 primary postings", "14 companies"),
-        ("D14", "Learning Tools & Media Proof", "47 primary postings", "16 companies"),
-        ("D15", "Farms, Water & Earth Sensors", "23 primary postings", "6 companies"),
-        ("D16", "Coding Agents & Proof Checks", "63 primary postings", "16 companies"),
-        ("D17", "Biotech & Automated Lab AI", "107 primary postings", "21 companies"),
-        ("D18", "Frontier Models & Glass-Box Checks", "73 primary postings", "23 companies"),
-        ("D19", "Chip Kernels & Cluster Training", "136 primary postings", "32 companies"),
-        ("D20", "Field Engineers, Product & Policy Ops", "371 primary postings", "120 companies"),
+        ("D7", "Physical Robots & Safety Limits", "390 baseline", "39 companies"),
+        ("D8", "Custom Chips & Light Links", "260 baseline", "27 companies"),
+        ("D9", "Power Grids & Factory Control", "129 baseline", "41 companies"),
+        ("D10", "Live Voice & Turn Timing", "67 baseline", "31 companies"),
+        ("D11", "Defense Autonomy & Flight Checks", "32 baseline", "10 companies"),
+        ("D12", "Finance Risk & Fraud Audits", "93 baseline", "18 companies"),
+        ("D13", "Legal Contracts & Rule Proof", "44 baseline", "14 companies"),
+        ("D14", "Learning Tools & Media Proof", "47 baseline", "16 companies"),
+        ("D15", "Farms, Water & Earth Sensors", "23 baseline", "6 companies"),
+        ("D16", "Coding Agents & Proof Checks", "63 baseline", "16 companies"),
+        ("D17", "Biotech & Automated Lab AI", "107 baseline", "21 companies"),
+        ("D18", "Frontier Models & Glass-Box Checks", "73 baseline", "23 companies"),
+        ("D19", "Chip Kernels & Cluster Training", "136 baseline", "32 companies"),
+        ("D20", "Field Engineers, Product & Policy Ops", "371 baseline", "120 companies"),
     )
 
     with sync_playwright() as pw:
@@ -734,6 +737,7 @@ def test_playwright_domains_all_twenty_cutaway_pins(dist_base_url: str) -> None:
 
             for i in range(1, 21):
                 assert page.get_by_test_id(f"domain-pin-D{i}").is_visible()
+            assert page.get_by_test_id("domain-flagship-receipts").is_visible()
 
             for dom_id, plain_title, postings_str, companies_str in expected_domains:
                 pin = page.get_by_test_id(f"domain-pin-{dom_id}")
@@ -853,13 +857,13 @@ def test_playwright_startup_universe_670_filters_and_dossier_gating(dist_base_ur
 
             page.get_by_test_id("universe-tier-select").select_option("tier_a")
             page.wait_for_timeout(40)
-            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "120"
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "140"
             assert page.get_by_test_id("universe-four-pillar-preview").is_visible()
             assert page.get_by_test_id("universe-open-dossier-btn").is_visible()
 
             page.get_by_test_id("universe-tier-select").select_option("tier_b")
             page.wait_for_timeout(40)
-            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "550"
+            assert page.get_by_test_id("universe-filtered-count").inner_text().strip() == "530"
             assert page.get_by_test_id("universe-tier-b-preview").is_visible()
             assert page.get_by_test_id("universe-open-dossier-btn").count() == 0
 
@@ -897,7 +901,7 @@ def test_playwright_startup_universe_670_filters_and_dossier_gating(dist_base_ur
     assert not external_requests, "External network requests detected:\n" + "\n".join(external_requests)
 
 
-def test_playwright_dossiers_patents_literature_wave4_counts(dist_base_url: str) -> None:
+def test_playwright_dossiers_patents_literature_wave5_counts(dist_base_url: str) -> None:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
@@ -906,10 +910,30 @@ def test_playwright_dossiers_patents_literature_wave4_counts(dist_base_url: str)
             page.goto(dist_base_url, wait_until="networkidle")
             page.evaluate("() => document.fonts.ready")
 
-            # Dossiers: 120 including d18-goodfire (external_startup)
+            # Overview: Wave 5 telemetry card & dynamic 7-startup tiles
+            assert page.get_by_test_id("overview-wave5-telemetry").is_visible()
+            assert "7 startups" in page.get_by_test_id("overview-tile-D1").inner_text().lower()
+
+            # Crosswalk & Role Matrix: Wave 5 ATS delta & velocity tables
+            _click_visible(page, '[data-testid="nav-crosswalk"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("crosswalk-ats-delta-section").is_visible()
+            assert page.locator('[data-testid="crosswalk-ats-delta-table"] tbody tr').count() == 20
+
+            _click_visible(page, '[data-testid="nav-matrix"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("matrix-family-ats-delta").is_visible()
+            assert page.locator('[data-testid="matrix-ats-velocity-table"] tbody tr').count() == 12
+
+            # Dossiers: 140 including Wave 5 promoted d1-bishop-fox and d18-goodfire (external_startup)
             _click_visible(page, '[data-testid="nav-dossiers"]')
             page.wait_for_timeout(50)
-            assert page.locator('[data-testid^="dossier-pick-"]').count() == 120
+            assert page.locator('[data-testid^="dossier-pick-"]').count() == 140
+            _click_visible(page, '[data-testid="dossiers-filter-D1"]')
+            page.wait_for_timeout(40)
+            _click_visible(page, '[data-testid="dossier-pick-d1-bishop-fox"]')
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("dossier-wave5-badge").is_visible()
             _click_visible(page, '[data-testid="dossiers-filter-D18"]')
             page.wait_for_timeout(40)
             _click_visible(page, '[data-testid="dossier-pick-d18-goodfire"]')
@@ -917,15 +941,25 @@ def test_playwright_dossiers_patents_literature_wave4_counts(dist_base_url: str)
             assert "external startup" in page.locator("main").inner_text().lower()
             _click_visible(page, '[data-testid="dossiers-filter-ALL"]')
 
-            # Patents: 160 entries
+            # Patents: 180 entries + Wave 5 live receipts in provenance drawer
             _click_visible(page, '[data-testid="nav-patents"]')
             page.wait_for_timeout(50)
-            assert page.locator('[data-testid^="patent-card-"]').count() == 160
+            assert page.locator('[data-testid^="patent-card-"]').count() == 180
+            _click_visible(page, '[data-testid="patents-status-negative"]')
+            page.wait_for_timeout(40)
+            page.locator('[data-testid^="inspect-provenance-"]').first.click()
+            page.wait_for_timeout(40)
+            assert page.get_by_test_id("provenance-live-receipts").is_visible()
+            _click_visible(page, '[data-testid="close-provenance-drawer"]')
 
-            # Literature: 120 papers
+            # Literature: 120 papers + citation velocity & translation lag table
             _click_visible(page, '[data-testid="nav-literature"]')
             page.wait_for_timeout(50)
             assert "120" in page.get_by_test_id("literature-filter-ALL").inner_text()
+            assert page.get_by_test_id("literature-velocity-kpis").is_visible()
+            assert page.get_by_test_id("literature-velocity-meta").is_visible()
+            assert page.get_by_test_id("literature-transition-note").is_visible()
+            assert page.locator('[data-testid="literature-velocity-table"] tbody tr').count() == 20
 
             context.close()
         finally:
@@ -973,9 +1007,10 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
             page.wait_for_timeout(60)
             assert headline.inner_text().strip() == plain_headline
 
-            # Snapshots (W1->W4), BarChart, Supply-Chain panel & explicit boundary visible
+            # Snapshots (W1->W5), Wave 5 telemetry, BarChart, Supply-Chain panel & explicit boundary visible
             assert page.get_by_test_id("longitudinal-snapshots").is_visible()
-            assert page.locator('[data-testid="longitudinal-snapshots"] article').count() == 4
+            assert page.locator('[data-testid="longitudinal-snapshots"] article').count() == 5
+            assert page.get_by_test_id("longitudinal-wave5-telemetry").is_visible()
             assert page.get_by_test_id("longitudinal-barchart").locator("svg").is_visible()
             assert page.get_by_test_id("longitudinal-supply-chain").is_visible()
             boundary = page.get_by_test_id("longitudinal-what-this-does-not-show")
@@ -1010,6 +1045,9 @@ def test_playwright_longitudinal_supply_chain_view(dist_base_url: str) -> None:
 
             # Chart modes toggle cleanly, including longitudinal-chart-score-w2 with hovered .btn-ink.is-selected contrast & D12-D15 labels
             for mode_tid in (
+                "longitudinal-chart-postings-w5",
+                "longitudinal-chart-score-w5",
+                "longitudinal-chart-ats-delta-w5",
                 "longitudinal-chart-postings-w2",
                 "longitudinal-chart-score-w4",
                 "longitudinal-chart-score-w3",
