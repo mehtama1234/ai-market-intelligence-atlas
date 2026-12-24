@@ -154,7 +154,6 @@ FLAGSHIP_PROPER_NOUNS: tuple[str, ...] = (
     "AI Platform Mesh",
     "Sim2Real Envelope",
     "Gauntlet Sim2Real",
-    "AI Hardware Analysis",
     "Accel Roofline Calc",
     "Edge Thermal Budget",
     "Grid Forecast Dispatch",

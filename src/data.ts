@@ -212,15 +212,15 @@ export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
     plainTitle: 'Custom Chips & Light Links',
     techTitle: 'AI Hardware, Custom Silicon & Optical Fabrics',
     meshHopLabelPlain: 'Station 8 · Chip Speed & Heat Check',
-    meshHopLabelTech: 'W2-D8 · ai-hardware-analysis + accel-roofline-calc',
+    meshHopLabelTech: 'W2-D8 · flagship project + accel-roofline-calc',
     flagshipSummaryPlain:
-      'AI Hardware Analysis models chip memory ceilings, heat limits, and multi-chiplet links so teams compare custom accelerators before buying racks.',
+      'The flagship project models chip memory ceilings, heat limits, and multi-chiplet links so teams compare custom accelerators before buying racks.',
     flagshipSummaryTech:
-      'AI Hardware Analysis (s2s_api POST /v1/profiler/analyze, /v1/spice-pvt 27-corner check, /v1/platform/readiness-gate with eligible_for_measured=false pre-tapeout boundary) + accel-roofline-calc + edge-thermal-budget RCThermalNetwork.',
+      'Flagship project (core_api POST /v1/profiler/analyze, /v1/spice-pvt 27-corner check, /v1/platform/readiness-gate with eligible_for_measured=false pre-tapeout boundary) + accel-roofline-calc + edge-thermal-budget RCThermalNetwork.',
     verifiedMetricPlain: '27 analog operating corners checked · Pre-tapeout estimates marked clearly',
     verifiedMetricTech:
       '27-corner SPICE PVT + HBM/SRAM roofline + 4-to-256 chiplet scale-out · pre-tapeout eligible_for_measured=false',
-    integrationHook: 's2s_api /v1/profiler/analyze, /v1/spice-pvt & accel-roofline-calc',
+    integrationHook: 'core_api /v1/profiler/analyze, /v1/spice-pvt & accel-roofline-calc',
     humanBoundaryNote:
       'Roofline and thermal models estimate capacity and heat budgets; they do not replace foundry silicon tapeout or physical lab qualification.',
   },

@@ -3724,15 +3724,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer tests whether adding Corsair cards alongside graphics chips actually improves useful work within rack power limits before buying hardware.",
-          "technical": "Pre-deployment qualification complement via `ai-hardware-analysis` (`s2s_api/routes/compiler.py` `/v1/serve-sim`, `/v1/profiler/analyze`, `accel-roofline-calc`), checking memory-hierarchy ceilings and thermal/SLO trade-offs while marking runs `checked_in_simulation: true`.",
+          "technical": "Pre-deployment qualification complement via the flagship project (`core_api/routes/compiler.py` `/v1/serve-sim`, `/v1/profiler/analyze`, `accel-roofline-calc`), checking memory-hierarchy ceilings and thermal/SLO trade-offs while marking runs `checked_in_simulation: true`.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/compiler.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_api/src/core_api/routes/compiler.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "upstream_gate",
-          "concrete_hook": "s2s_api POST /v1/profiler/analyze & GET /v1/serve-sim + accel-roofline-calc HBM/L2/SRAM hierarchy evaluation before mixed-rack procurement"
+          "concrete_hook": "core_api POST /v1/profiler/analyze & GET /v1/serve-sim + accel-roofline-calc HBM/L2/SRAM hierarchy evaluation before mixed-rack procurement"
         }
       },
       "what_this_does_not_show": "Public materials and the bounded Gimlet test omit independent multi-workload throughput benchmarks, sustained rack power logs, shipment volumes, and realized TCO."
@@ -3811,15 +3811,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer tests whether wafer-scale on-chip memory speed actually improves completed tasks under real prompt sizes, memory limits, and fallback rules.",
-          "technical": "Complements Cerebras Inference evaluation via `ai-hardware-analysis` (`s2s_api/routes/compiler.py` `/v1/serve-sim`, `s2s_api/routes/profiler.py` `/v1/profiler/analyze`), benchmarking SRAM vs. HBM roofline points and deadline completion.",
+          "technical": "Complements Cerebras Inference evaluation via the flagship project (`core_api/routes/compiler.py` `/v1/serve-sim`, `core_api/routes/profiler.py` `/v1/profiler/analyze`), benchmarking SRAM vs. HBM roofline points and deadline completion.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/profiler.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_api/src/core_api/routes/profiler.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "complement",
-          "concrete_hook": "s2s_api POST /v1/profiler/analyze + accel-roofline-calc SRAM vs. HBM ceiling check + /v1/serve-sim task-deadline routing"
+          "concrete_hook": "core_api POST /v1/profiler/analyze + accel-roofline-calc SRAM vs. HBM ceiling check + /v1/serve-sim task-deadline routing"
         }
       },
       "what_this_does_not_show": "Public materials and the Quora spotlight omit independent multi-model benchmark conditions, sustained fleet utilization, exact API pricing tiers, and debt-service margins."
@@ -3898,15 +3898,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer forces pre-silicon architecture claims into locked workload contracts and keeps every estimate flagged as simulated until real chips exist.",
-          "technical": "Directly addresses MatX's pre-tapeout boundary via `ai-hardware-analysis` (`s2s_api/routes/v100_telemetry_gate.py`, `s2s_core/compiler.py`), enforcing `checked_in_simulation: true, measured_on_silicon: false` until physical bring-up captures exist.",
+          "technical": "Directly addresses MatX's pre-tapeout boundary via the flagship project (`core_api/routes/v100_telemetry_gate.py`, `core_service/compiler.py`), enforcing `checked_in_simulation: true, measured_on_silicon: false` until physical bring-up captures exist.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/v100_telemetry_gate.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_api/src/core_api/routes/v100_telemetry_gate.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "upstream_gate",
-          "concrete_hook": "ai-hardware-analysis s2s compile-e2e + POST /v1/platform/readiness-gate enforcing eligible_for_measured=false pre-tapeout boundary"
+          "concrete_hook": "Flagship project core compile-e2e + POST /v1/platform/readiness-gate enforcing eligible_for_measured=false pre-tapeout boundary"
         }
       },
       "what_this_does_not_show": "MatX One remains pre-tapeout; first silicon, manufacturing yield, independent benchmark throughput, and signed customer purchase orders are not established in public records."
@@ -3985,15 +3985,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer explicitly models mixed-signal analog precision splits, temperature drift across corners, and edge heat budgets before committing to factory masks.",
-          "technical": "Direct architectural alignment with `ai-hardware-analysis` (`s2s_core/compiler.py` Stage 1.5 analog precision splitter, `/v1/spice-pvt` 27-corner check, and `edge-thermal-budget` Cauer RC throttling).",
+          "technical": "Direct architectural alignment with the flagship project (`core_service/compiler.py` Stage 1.5 analog precision splitter, `/v1/spice-pvt` 27-corner check, and `edge-thermal-budget` Cauer RC throttling).",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/compiler.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_api/src/core_api/routes/compiler.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "complement",
-          "concrete_hook": "s2s_api POST /v1/spice-pvt (27-corner analog PVT check) + edge-thermal-budget RCThermalNetwork & DVFS throttling envelope"
+          "concrete_hook": "core_api POST /v1/spice-pvt (27-corner analog PVT check) + edge-thermal-budget RCThermalNetwork & DVFS throttling envelope"
         }
       },
       "what_this_does_not_show": "Videantis's inherited production-vehicle footprint belongs to digital processor IP and does not verify Mythic analog M1 chip deployment, thermal drift stability, or independent perf/watt."
@@ -4071,15 +4071,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer tests customer models across power caps, thermal rules, and batch serving limits so buyers can compare cards fairly against graphics chips.",
-          "technical": "Complements RNGD qualification via `ai-hardware-analysis` (`s2s_api/routes/batch.py` `/v1/batch-evaluate`, `s2s_api/routes/compiler.py` `/v1/reliability`) and `edge-thermal-budget` 180W air-cooled thermal envelopes.",
+          "technical": "Complements RNGD qualification via the flagship project (`core_api/routes/batch.py` `/v1/batch-evaluate`, `core_api/routes/compiler.py` `/v1/reliability`) and `edge-thermal-budget` 180W air-cooled thermal envelopes.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/batch.py",
+            "flagship-project/packages/core_api/src/core_api/routes/batch.py",
             "ai-engineering-portfolio/packages/edge-thermal-budget/README.md"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "downstream_audit",
-          "concrete_hook": "s2s_api /v1/batch-evaluate + /v1/reliability thermal/PDN check + accel-roofline-calc HBM3 180W PCIe qualification"
+          "concrete_hook": "core_api /v1/batch-evaluate + /v1/reliability thermal/PDN check + accel-roofline-calc HBM3 180W PCIe qualification"
         }
       },
       "what_this_does_not_show": "Named LG, Samsung SDS, and Equinix contexts are company- or partner-authored; shipped unit volume, fleet utilization, and independent GPU-matched TCO are unverified."
@@ -4156,15 +4156,15 @@
         },
         "q7_flagship_fit": {
           "plain": "Our hardware analyzer compares standard multi-chip packages against advanced optical links across bandwidth, rack heat limits, and collective AI workload speed.",
-          "technical": "Pairs with CPO/chiplet architecture trade studies via `ai-hardware-analysis` (`s2s_core/studio_chiplet_packaging.py`, `/v1/profiler/analyze`, `accel-roofline-calc`), evaluating interconnect bandwidth vs. rack power ceilings.",
+          "technical": "Pairs with CPO/chiplet architecture trade studies via the flagship project (`core_service/studio_chiplet_packaging.py`, `/v1/profiler/analyze`, `accel-roofline-calc`), evaluating interconnect bandwidth vs. rack power ceilings.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_core/src/s2s_core/studio_chiplet_packaging.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_service/src/core_service/studio_chiplet_packaging.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "complement",
-          "concrete_hook": "ai-hardware-analysis studio_chiplet_packaging.py (4-to-256 chiplet scale-out) + accel-roofline-calc collective bandwidth vs. wall-plug power"
+          "concrete_hook": "Flagship project studio_chiplet_packaging.py (4-to-256 chiplet scale-out) + accel-roofline-calc collective bandwidth vs. wall-plug power"
         }
       },
       "what_this_does_not_show": "Live demos with Wiwynn and GUC do not establish high-volume packaging yield, long-term thermal cycling reliability, workload-level bit-error rates, or commercial customer deployment."
@@ -11010,16 +11010,16 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis benchmarks how well edge vision chips handle Ouster's color-and-depth streams within strict heat and power budgets before deployment.",
-          "technical": "Upstream `ai-hardware-analysis` (`POST /v1/profiler/analyze`, `edge-thermal-budget`) models edge inference latency and thermal headroom for roadside/robotic perception.",
+          "plain": "The flagship project benchmarks how well edge vision chips handle Ouster's color-and-depth streams within strict heat and power budgets before deployment.",
+          "technical": "Upstream flagship project (`POST /v1/profiler/analyze`, `edge-thermal-budget`) models edge inference latency and thermal headroom for roadside/robotic perception.",
           "evidence_tag": "Our proposal",
           "sources": [
-            "ai-hardware-analysis/README.md",
-            "ai-hardware-analysis/packages/s2s_api/src/s2s_api/routes/profiler.py"
+            "flagship-project/README.md",
+            "flagship-project/packages/core_api/src/core_api/routes/profiler.py"
           ],
           "flagship_repo": "ai-hardware-analysis",
           "integration_mode": "upstream_gate",
-          "concrete_hook": "s2s_api POST /v1/profiler/analyze & edge-thermal-budget sizing edge perception compute for Ouster streams"
+          "concrete_hook": "core_api POST /v1/profiler/analyze & edge-thermal-budget sizing edge perception compute for Ouster streams"
         }
       },
       "what_this_does_not_show": "Public filings and announcements omit weather-stratified false-alarm rates, site-level uptime denominators, and software-only gross margins."

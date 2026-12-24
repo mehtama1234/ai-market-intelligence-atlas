@@ -4883,8 +4883,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis compares optical fabric bandwidth and rack power budgets across candidate chip scales before hardware purchase.",
-          "technical": "ai-hardware-analysis studio_chiplet_packaging.py + accel-roofline-calc model collective fabric bandwidth vs. wall-plug power from 4 to 256+ chiplets.",
+          "plain": "The flagship project compares optical fabric bandwidth and rack power budgets across candidate chip scales before hardware purchase.",
+          "technical": "Flagship project studio_chiplet_packaging.py + accel-roofline-calc model collective fabric bandwidth vs. wall-plug power from 4 to 256+ chiplets.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://doi.org/10.1145/3579371.3589350",
@@ -4993,8 +4993,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis models on-chip memory reuse, thermal limits, and power draw before teams commit to chip manufacturing.",
-          "technical": "ai-hardware-analysis + edge-thermal-budget + accel-roofline-calc quantify SRAM reuse vs. DRAM energy and RC thermal throttling envelopes.",
+          "plain": "The flagship project models on-chip memory reuse, thermal limits, and power draw before teams commit to chip manufacturing.",
+          "technical": "Flagship project + edge-thermal-budget + accel-roofline-calc quantify SRAM reuse vs. DRAM energy and RC thermal throttling envelopes.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://doi.org/10.1109/ISSCC.2016.7418007",
@@ -5118,8 +5118,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis checks whether in-memory chips clear voltage, temperature, and workload speed limits before tape-out.",
-          "technical": "ai-hardware-analysis POST /v1/spice-pvt (27-corner PVT check) + POST /v1/platform/readiness-gate enforce pre-tapeout and thermal envelopes.",
+          "plain": "The flagship project checks whether in-memory chips clear voltage, temperature, and workload speed limits before tape-out.",
+          "technical": "Flagship project POST /v1/spice-pvt (27-corner PVT check) + POST /v1/platform/readiness-gate enforce pre-tapeout and thermal envelopes.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://doi.org/10.1109/ISSCC49657.2024.10454556",
@@ -5231,8 +5231,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis compares optical chiplet links against standard electrical packages for multi-chip speed and rack heat.",
-          "technical": "ai-hardware-analysis studio_chiplet_packaging.py evaluates 4-to-256 chiplet optical scale-out vs. electrical shoreline and thermal limits.",
+          "plain": "The flagship project compares optical chiplet links against standard electrical packages for multi-chip speed and rack heat.",
+          "technical": "Flagship project studio_chiplet_packaging.py evaluates 4-to-256 chiplet optical scale-out vs. electrical shoreline and thermal limits.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://doi.org/10.1109/HCS59251.2023.10254699",
@@ -5344,8 +5344,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis simulates split prompt and reply workloads across mixed accelerators to verify speed and power budgets.",
-          "technical": "ai-hardware-analysis GET /v1/serve-sim + accel-roofline-calc model heterogeneous prefill-vs-decode task-deadline routing and SRAM/HBM ceilings.",
+          "plain": "The flagship project simulates split prompt and reply workloads across mixed accelerators to verify speed and power budgets.",
+          "technical": "Flagship project GET /v1/serve-sim + accel-roofline-calc model heterogeneous prefill-vs-decode task-deadline routing and SRAM/HBM ceilings.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://doi.org/10.1109/ISCA59077.2024.00019",
@@ -5464,8 +5464,8 @@
           ]
         },
         "q7_flagship_fit": {
-          "plain": "AI Hardware Analysis enforces locked workload contracts and roofline checks so simulated chip claims stay honest before silicon arrives.",
-          "technical": "accel-roofline-calc + ai-hardware-analysis POST /v1/profiler/analyze & /v1/platform/readiness-gate enforce eligible_for_measured=false pre-tapeout.",
+          "plain": "The flagship project enforces locked workload contracts and roofline checks so simulated chip claims stay honest before silicon arrives.",
+          "technical": "accel-roofline-calc + flagship project POST /v1/profiler/analyze & /v1/platform/readiness-gate enforce eligible_for_measured=false pre-tapeout.",
           "evidence_tag": "Public evidence",
           "sources": [
             "https://arxiv.org/abs/2402.16363",
