@@ -137,7 +137,7 @@
     },
     {
       "repo_slug": "ai-hardware-analysis",
-      "repo_name": "Sense-to-Silicon (ai-hardware-analysis): Prove Whether Custom AI Chips Beat Software Before Spending Millions",
+      "repo_name": "Flagship project (ai-hardware-analysis): Prove Whether Custom AI Chips Beat Software Before Spending Millions",
       "repo_role": "flagship",
       "repo_path": "ai-hardware-analysis",
       "receipt_kind": "standalone_git",
@@ -194,8 +194,8 @@
       ],
       "ci_workflow_count": 22,
       "verified_capabilities": [
-        "Sense-to-Silicon Modular Monorepo Workspace (s2s-core + s2s-api): Product-to-Tapeout Compiler, Analog Physics, Schemas, Epistemic Guardrails & Hardware Bring-Up",
-        "CLI entrypoints: s2s, s2s-api",
+        "Modular Monorepo Workspace (core service + API service): Product-to-Tapeout Compiler, Analog Physics, Schemas, Epistemic Guardrails & Hardware Bring-Up",
+        "CLI entrypoints: core CLI, API service",
         "CI workflows: agentic-evolution, aimc-end-to-end, backend-industrial-gate, compiler-physics-ci, docker-smoke"
       ],
       "live_url": null,
@@ -1437,7 +1437,7 @@
   "ecosystem_repos": [
     {
       "repo_slug": "ai-engineering-portfolio",
-      "repo_name": "AI Engineering Portfolio \u00b7 Sense to Silicon",
+      "repo_name": "AI Engineering Portfolio",
       "repo_role": "ecosystem",
       "repo_path": "ai-engineering-portfolio",
       "receipt_kind": "ecosystem_git",
