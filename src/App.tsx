@@ -128,7 +128,15 @@ const VIEWS: ViewMeta[] = [
 
 export const App: React.FC = () => {
   const [view, setView] = useState<ViewId>('overview');
-  const [theme, setTheme] = useState<'research-light' | 'research-dark'>('research-light');
+  // Dark mode follows the reader's system setting until they press the theme button.
+  const systemDark = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const [theme, setTheme] = useState<'research-light' | 'research-dark'>(() =>
+    systemDark() ? 'research-dark' : 'research-light'
+  );
+  const [themePinned, setThemePinned] = useState<boolean>(false);
   const [techMode, setTechMode] = useState<boolean>(false);
   const [selectedDomain, setSelectedDomain] = useState<DomainId>('D1');
   const [domainFilter, setDomainFilter] = useState<DomainId | 'ALL'>('ALL');
@@ -140,6 +148,14 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (themePinned || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setTheme(e.matches ? 'research-dark' : 'research-light');
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [themePinned]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -242,9 +258,10 @@ export const App: React.FC = () => {
             className="topbar__btn"
             data-testid="theme-toggle-btn"
             aria-pressed={theme === 'research-dark'}
-            onClick={() =>
-              setTheme((t) => (t === 'research-light' ? 'research-dark' : 'research-light'))
-            }
+            onClick={() => {
+              setThemePinned(true);
+              setTheme((t) => (t === 'research-light' ? 'research-dark' : 'research-light'));
+            }}
           >
             {theme === 'research-light' ? 'Dark' : 'Light'}
           </button>

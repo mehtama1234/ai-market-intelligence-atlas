@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
+import { ScoreCompositionChart } from './figures/ScoreCompositionChart';
 import {
   DOMAIN_ORDER,
   DOMAIN_SPECS,
@@ -230,6 +231,8 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
           </StatusTag>
         </div>
       </div>
+
+      <ScoreCompositionChart techMode={techMode} />
 
       {/* Interactive Wave, Sort Dimension, and Domain Filters */}
       <div className="filter-bar wipe-section" role="group" aria-label="Filter synthesis by wave and sort metric">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { DomainPostingsChart } from './figures/DomainPostingsChart';
 import {
   atsDeltas,
   crosswalk,
@@ -411,6 +412,8 @@ export const DomainsView: React.FC<DomainsViewProps> = ({
           })}
         </div>
       </div>
+
+      <DomainPostingsChart techMode={techMode} selectedDomain={selectedDomain} />
 
       {/* Selected Domain Detail & Flagship Product Fit Panel */}
       <div className="split-grid wipe-section" data-testid="domain-detail-panel">
