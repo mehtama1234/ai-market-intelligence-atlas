@@ -2438,7 +2438,7 @@
         "artifact_sha256": "34A7D186AFB1CEFD4FB3C75994E001DB7E715505321E825F0DD024D45755F5FD",
         "ci_workflow_count": 22
       },
-      "concrete_hook": "s2s_api POST /v1/profiler/analyze & GET /v1/serve-sim + accel-roofline-calc HBM/L2/SRAM hierarchy evaluation before mixed-rack procurement",
+      "concrete_hook": "core_api POST /v1/profiler/analyze & GET /v1/serve-sim + accel-roofline-calc HBM/L2/SRAM hierarchy evaluation before mixed-rack procurement",
       "gap_summary_plain": "Custom chip makers protect physical silicon designs while hiring compiler and test leads. Neutral software that compares memory ceilings and cost across chips remains open.",
       "gap_summary_technical": "87 cluster postings seek compiler and bring-up validators while d-Matrix, Cerebras, MatX, FuriosaAI, and Intel patents cover hardware circuits rather than vendor-neutral roofline and pre-tapeout readiness gates.",
       "what_this_does_not_show": "Does not reflect confidential foundry yield curves or unreleased customer silicon samples."
@@ -2810,7 +2810,7 @@
         "artifact_sha256": "34A7D186AFB1CEFD4FB3C75994E001DB7E715505321E825F0DD024D45755F5FD",
         "ci_workflow_count": 22
       },
-      "concrete_hook": "s2s_api POST /v1/spice-pvt (27-corner analog PVT check) + edge-thermal-budget RCThermalNetwork & DVFS throttling envelope",
+      "concrete_hook": "core_api POST /v1/spice-pvt (27-corner analog PVT check) + edge-thermal-budget RCThermalNetwork & DVFS throttling envelope",
       "gap_summary_plain": "Optical links and dense AI racks push heat and power limits hard. Physical link patents miss cluster-level thermal budgets and quantization error modeling.",
       "gap_summary_technical": "102 cluster postings across 37 firms target power and link reliability, while Ayar Labs, Mythic, and Broadcom patents leave software-level 4-to-256 chiplet collective modeling and DVFS thermal budgets open.",
       "what_this_does_not_show": "Does not replace physical thermal chamber qualification or optical transceiver yield testing."

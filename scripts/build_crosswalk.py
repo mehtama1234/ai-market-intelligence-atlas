@@ -405,7 +405,7 @@ DOMAIN_CONFIG: list[dict[str, Any]] = [
         "wave": "wave-2",
         "name": "AI Hardware, Custom Silicon & Optical Fabrics",
         "plain_name": "Custom Chips & Light Links",
-        "flagship_products": ["AI Hardware Analysis", "Accel Roofline Calc", "Edge Thermal Budget"],
+        "flagship_products": ["Flagship project", "Accel Roofline Calc", "Edge Thermal Budget"],
         "flagship_repos": ["ai-hardware-analysis"],
         "disjoint_split_rule_plain": "Includes custom chip design, optics, and silicon test jobs after moving kernel and compiler work to its own area.",
         "disjoint_split_rule_technical": "Primary theme T08 excluding D19 kernel, compiler, and collective-comms matches.",

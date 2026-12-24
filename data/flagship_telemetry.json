@@ -137,7 +137,7 @@
     },
     {
       "repo_slug": "ai-hardware-analysis",
-      "repo_name": "Flagship project (ai-hardware-analysis): Prove Whether Custom AI Chips Beat Software Before Spending Millions",
+      "repo_name": "Flagship project: Prove Whether Custom AI Chips Beat Software Before Spending Millions",
       "repo_role": "flagship",
       "repo_path": "ai-hardware-analysis",
       "receipt_kind": "standalone_git",
