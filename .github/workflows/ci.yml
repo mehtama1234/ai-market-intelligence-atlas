@@ -38,6 +38,9 @@ jobs:
       - name: Validate full corpus (offline CI mode)
         run: python scripts/validate_corpus.py --stage full --offline-ci
 
+      - name: Check house-style figures are current
+        run: python scripts/build_figures.py --check
+
       - name: Run pytest suite (corpus & unit tests)
         env:
           CI: "true"

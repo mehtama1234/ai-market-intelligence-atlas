@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { StatusTag } from '@mehtama1234/signal-desk-ui';
 import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
+import { SystemDrawing } from './figures/SystemDrawing';
 import {
   atlasState,
   atsDeltas,
@@ -126,6 +127,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 : 'Public evidence · Live checks verified'}
             </StatusTag>
           </div>
+
+          <SystemDrawing techMode={techMode} />
         </div>
 
         <div className="plate" aria-label="Twenty Wave 1 to Wave 5 domain readiness">

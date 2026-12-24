@@ -5,6 +5,7 @@ import '@mehtama1234/signal-desk-ui/tokens.css';
 import '@mehtama1234/signal-desk-ui/css/core.css';
 import '@mehtama1234/signal-desk-ui/css/story.css';
 import '@mehtama1234/signal-desk-ui/css/charts.css';
+import '../house-kit/drawkit/drawkit.css';
 import './styles.css';
 import { App } from './App';
 

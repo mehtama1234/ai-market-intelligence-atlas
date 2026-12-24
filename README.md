@@ -122,3 +122,20 @@ python scripts/verify_atlas_ui.py
   - **Node 20 & GitHub Pages job**: Checks whether `../signal-desk-ui` exists on the runner. When absent, CI configures `.npmrc` with `@mehtama1234:registry=https://npm.pkg.github.com` (using `NODE_AUTH_TOKEN` from `secrets.SIGNAL_DESK_TOKEN` or `secrets.GITHUB_TOKEN` with `read:packages`), updates the CI copy to `@mehtama1234/signal-desk-ui@^0.5.0` via `npm pkg set`, runs `npm install && npm run typecheck && npm run build`, installs Playwright Chromium, runs `python scripts/verify_atlas_ui.py` and `pytest -q tests/test_visual_atlas.py`, and uploads `dist/` via `actions/upload-pages-artifact@v3`.
   - **Unauthenticated Fork Handling**: If an external fork PR lacks `read:packages` access to GitHub Packages, the frontend build, Playwright audit, and Pages upload steps skip with a warning rather than failing the Python corpus gate.
 - **Relative Base Path & `.nojekyll`**: `vite.config.ts` reads `process.env.VITE_BASE_PATH || './'` (default `./`), and `public/.nojekyll` emits `dist/.nojekyll` so static GitHub Pages deployments work identically at root `/` or under `/<repo>/`.
+
+---
+
+## House-Style Figures
+
+Each of the three most-read views carries one drawn figure, with a FIG number, one evidence label and a plain caption:
+
+- **View 1 `Overview`** — FIG 1, `Illustrative`: an isometric drawing of the pipeline (sources → data files → ten views). It carries no numbers. Generated at build time by `scripts/build_figures.py` from the vendored house kit (`house-kit/drawkit`, MIT) into `src/figures/system-iso.svg` and `src/figures/system-iso.css`.
+- **View 2 `Domains`** — FIG 2, `Measured`: primary postings per domain, read from `data/crosswalk.json`.
+- **View 9 `Radar`** — FIG 3, `Planning estimate`: the top ten composite scores split into their four weighted parts, read from `data/synthesis.json`.
+
+Figure labels come only from: `Measured`, `Simulated`, `Planning estimate`, `Assumed`, `Not known`, `Illustrative`. Figures add no rust, so each view keeps its single rust mark. Dark mode follows the reader's system setting until the theme button is pressed.
+
+```bash
+python scripts/build_figures.py          # regenerate the Overview drawing
+python scripts/build_figures.py --check  # CI: fail if the committed drawing is stale
+```

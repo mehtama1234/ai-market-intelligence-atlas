@@ -1568,3 +1568,332 @@ svg tspan,
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   House-style figures (FIG plates, the Overview drawing, hand-made charts).
+   Drawing tokens for the vendored house-kit drawkit, mapped onto this app's palette.
+   No rust in any figure: each view keeps its single rust mark. No green.
+   --------------------------------------------------------------------------- */
+:root,
+[data-theme="research-light"] {
+  --face-top: #fbf7f0;
+  --face-left: #ece4d5;
+  --face-right: #ddd2c0;
+  --card: var(--paper);
+  --quiet: var(--muted);
+  --mute: var(--muted);
+  --hair-2: rgba(43, 38, 34, 0.28);
+  --hatch-ground: #efe7da;
+  --dk-hatch: #877663;
+  --dk-hatch-bg: #efe7da;
+  --fig-bar: #5a5047;
+  --fig-bar-sel: #2b2622;
+  --fig-bar-4: #c4b59e;
+}
+
+[data-theme="research-dark"] {
+  --face-top: #41362c;
+  --face-left: #2e251e;
+  --face-right: #1f1814;
+  --card: var(--paper);
+  --quiet: var(--muted);
+  --mute: var(--muted);
+  --hair-2: rgba(243, 237, 226, 0.28);
+  --hatch-ground: #1f1813;
+  --dk-hatch: #9a8d7e;
+  --dk-hatch-bg: #1f1813;
+  --fig-bar: #b3a594;
+  --fig-bar-sel: #f3ede2;
+  --fig-bar-4: #5a4c40;
+}
+
+.dk .dk-pat-line {
+  stroke: var(--dk-hatch);
+  stroke-width: 1.25;
+}
+
+.dk .dk-pat-ground {
+  fill: var(--dk-hatch-bg);
+}
+
+.fig-plate {
+  margin: 0 0 20px;
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.fig-plate__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.fig-plate__no {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.fig-plate__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fig-plate__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.fig-plate__body {
+  min-width: 0;
+}
+
+.fig-plate__caption {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* Overview: system drawing with numbered markers (positions in src/figures/system-iso.css) */
+.sysfig {
+  margin-top: 20px;
+}
+
+.sysfig__stage {
+  position: relative;
+  width: 100%;
+}
+
+.sysfig__svg,
+.sysfig__svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sysfig__m {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--page);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.sysfig__legend {
+  margin: 12px 0 0;
+  padding: 0 0 0 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px 20px;
+  font-family: var(--font-label);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.sysfig__legend li::marker {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+/* Domains: horizontal bars, one row per area */
+.hbar-fig {
+  margin-top: 20px;
+}
+
+.hbar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.hbar__row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.hbar__label {
+  font-family: var(--font-label);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.hbar__track {
+  display: block;
+  width: 100%;
+  height: 14px;
+  background: var(--sand);
+}
+
+.hbar__bar {
+  fill: var(--fig-bar);
+}
+
+.hbar__row.is-selected .hbar__label {
+  font-weight: 700;
+}
+
+.hbar__row.is-selected .hbar__bar {
+  fill: var(--fig-bar-sel);
+}
+
+.hbar__value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: right;
+  color: var(--ink);
+}
+
+/* Radar: stacked score bars */
+.stack-fig {
+  margin-top: 4px;
+}
+
+.stack__legend {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: var(--font-label);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.stack__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack__swatch {
+  width: 16px;
+  height: 16px;
+  outline: 1px solid var(--line-strong);
+}
+
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.stack__row {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 12px;
+}
+
+.stack__label {
+  font-family: var(--font-label);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.stack__rank {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stack__track {
+  display: block;
+  width: 100%;
+  height: 18px;
+  background: var(--sand);
+}
+
+.stack__seg {
+  stroke: var(--paper);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.stack__seg.seg-1 {
+  fill: var(--fig-bar-sel);
+}
+
+.stack__seg.seg-2 {
+  fill: var(--fig-bar);
+}
+
+.stack__seg.seg-3 {
+  fill: var(--line-strong);
+}
+
+.stack__seg.seg-4 {
+  fill: var(--fig-bar-4);
+}
+
+.stack__value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: right;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .hbar__row {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+    gap: 2px 10px;
+  }
+
+  .hbar__label {
+    grid-column: 1 / -1;
+  }
+
+  .stack__row {
+    grid-template-columns: minmax(0, 1fr) 3.75rem;
+    gap: 4px 10px;
+  }
+
+  .stack__label {
+    grid-column: 1 / -1;
+  }
+
+  .fig-plate {
+    padding: 14px;
+  }
+}
