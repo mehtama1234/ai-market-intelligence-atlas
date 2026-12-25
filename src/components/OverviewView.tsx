@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { RevealPair } from '@mehtama1234/signal-desk-ui/story';
+import { StatusTag } from 'house-ui';
+import { RevealPair } from 'house-ui/story';
 import { SystemDrawing } from './figures/SystemDrawing';
 import {
   atlasState,

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,8 +45,11 @@ WORKSPACE_RECEIPT_REPOS: dict[str, str | None] = {
 ECOSYSTEM_REPOS: tuple[str, ...] = (
     "ai-engineering-portfolio",
     "startups-landscape",
-    "signal-desk-ui",
+    "house-ui",
 )
+
+# Folder names on disk, where they differ from the slug. Set HOUSE_UI_DIR to the UI package's folder name.
+ECOSYSTEM_DIRS: dict[str, str] = {"house-ui": os.environ.get("HOUSE_UI_DIR", "house-ui")}
 
 PREFERRED_RECEIPTS: tuple[tuple[str, str], ...] = (
     ("PROOF_PASSPORT.json", "passport_bundle"),
@@ -394,7 +398,7 @@ def inspect_repo(
             git_head_sha = None
             git_head_source = None
     else:
-        repo_dir = scratch_root / slug
+        repo_dir = scratch_root / ECOSYSTEM_DIRS.get(slug, slug)
         rel_repo_path = slug
         receipt_kind = "ecosystem_git" if role == "ecosystem" else "standalone_git"
         git_head_sha = run_git_head(repo_dir)

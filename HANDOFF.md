@@ -107,9 +107,9 @@ Asserts zero external CDNs, bundled `.woff2` fonts, `#f3ede2` paper background i
 
 ## CI & GitHub Pages Build Readiness
 
-- **Local vs. CI `@mehtama1234/signal-desk-ui` Resolution**:
-  - Committed `package.json` keeps `"@mehtama1234/signal-desk-ui": "file:../signal-desk-ui"` intact so local offline builds work directly against the sibling checkout.
-  - On GitHub Actions runners (`.github/workflows/ci.yml`), when `../signal-desk-ui` is absent, CI configures `.npmrc` with `@mehtama1234:registry=https://npm.pkg.github.com` authenticated via `NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || github.token }}` (requires `read:packages` scope) and runs `npm pkg set dependencies.@mehtama1234/signal-desk-ui="^0.5.0"` on the runner copy only before `npm install`.
+- **Local vs. CI `house-ui` Resolution**:
+  - Committed `package.json` keeps `"house-ui": "file:../house-ui"` intact so local offline builds work directly against the sibling checkout.
+  - On GitHub Actions runners (`.github/workflows/ci.yml`), when `../house-ui` is absent, CI configures `.npmrc` with `@mehtama1234:registry=https://npm.pkg.github.com` authenticated via `NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || github.token }}` (requires `read:packages` scope) and runs `npm pkg set dependencies.house-ui="^0.5.0"` on the runner copy only before `npm install`.
   - Unauthenticated forks lacking `read:packages` access skip the GitHub Packages install, build, and `actions/upload-pages-artifact@v3` gracefully while still executing all Python schema, rubric, lint, and corpus integrity checks.
 - **Static GitHub Pages Readiness**:
   - `vite.config.ts` uses `process.env.VITE_BASE_PATH || './'` (default `./`), and `public/.nojekyll` copies into `dist/.nojekyll` during `npm run build`, preventing Jekyll from ignoring `_` paths or assets on GitHub Pages.

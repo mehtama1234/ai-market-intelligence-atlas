@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatusTag } from 'house-ui';
 import { DOMAIN_ORDER, DOMAIN_SPECS, dossiers, toStatusTagKind, WAVE5_ENTITY_IDS } from '../data';
 import type { DomainId } from '../types';
 

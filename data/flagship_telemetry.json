@@ -1543,10 +1543,10 @@
       "collected_at_utc": "2026-12-22T08:14:16Z"
     },
     {
-      "repo_slug": "signal-desk-ui",
-      "repo_name": "signal-desk-ui (@mehtama1234/signal-desk-ui)",
+      "repo_slug": "house-ui",
+      "repo_name": "house-ui (shared UI package)",
       "repo_role": "ecosystem",
-      "repo_path": "signal-desk-ui",
+      "repo_path": "house-ui",
       "receipt_kind": "ecosystem_git",
       "git_head_sha": "8f76066adc3cdbf8e417349fb0bec78659b11dd4",
       "git_head_source": "self",

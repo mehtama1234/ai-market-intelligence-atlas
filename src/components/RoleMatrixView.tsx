@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatusTag } from 'house-ui';
 import { atsDeltas, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, roleMatrix } from '../data';
 import type { AtsJobFamilyDelta, DomainId, RoleMatrixCell } from '../types';
 

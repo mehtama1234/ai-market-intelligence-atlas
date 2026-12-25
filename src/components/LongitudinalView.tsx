@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
+import { StatusTag } from 'house-ui';
+import { BarChart } from 'house-ui/charts';
 import { atsDeltas, DOMAIN_SPECS, flagshipTelemetry, longitudinal } from '../data';
 import type { DomainId } from '../types';
 

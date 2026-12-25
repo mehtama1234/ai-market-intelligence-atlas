@@ -61,7 +61,7 @@ EXPECTED_FLAGSHIP_REPOS: frozenset[str] = frozenset(
     }
 )
 EXPECTED_ECOSYSTEM_REPOS: frozenset[str] = frozenset(
-    {"ai-engineering-portfolio", "startups-landscape", "signal-desk-ui"}
+    {"ai-engineering-portfolio", "startups-landscape", "house-ui"}
 )
 
 

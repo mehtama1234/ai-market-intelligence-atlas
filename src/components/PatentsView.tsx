@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatusTag } from 'house-ui';
 import { DOMAIN_ORDER, DOMAIN_SPECS, patents, patentSnapshots } from '../data';
 import type { DomainId, PatentEntry } from '../types';
 
