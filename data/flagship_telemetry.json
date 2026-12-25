@@ -5,14 +5,14 @@
   "hook_id": "w5-flagship-ci-benchmarks",
   "totals": {
     "flagship_repos_count": 31,
-    "ecosystem_repos_count": 3,
-    "total_repos_count": 34,
+    "ecosystem_repos_count": 2,
+    "total_repos_count": 33,
     "standalone_git_count": 26,
     "portfolio_package_count": 3,
     "workspace_receipt_count": 2,
-    "repos_with_git_head_sha": 33,
-    "repos_with_verified_artifact": 34,
-    "total_ci_workflows": 88,
+    "repos_with_git_head_sha": 32,
+    "repos_with_verified_artifact": 33,
+    "total_ci_workflows": 82,
     "repos_with_live_url": 4
   },
   "flagship_repos": [
@@ -1541,58 +1541,9 @@
       "live_url": null,
       "mapped_domains": [],
       "collected_at_utc": "2026-12-22T08:14:16Z"
-    },
-    {
-      "repo_slug": "signal-desk-ui",
-      "repo_name": "signal-desk-ui (@mehtama1234/signal-desk-ui)",
-      "repo_role": "ecosystem",
-      "repo_path": "signal-desk-ui",
-      "receipt_kind": "ecosystem_git",
-      "git_head_sha": "8f76066adc3cdbf8e417349fb0bec78659b11dd4",
-      "git_head_source": "self",
-      "artifact_path": "package.json",
-      "artifact_kind": "package_manifest",
-      "artifact_sha256": "E7E0EBDCBCEDEA404D4008760862A7B2152C2D6104CC26B0D342089BA55DF740",
-      "additional_artifacts": [
-        {
-          "path": "README.md",
-          "sha256": "1E9F0EBF8270DB01FC3F0FF5D3D8AB4F117099833EF3D482C556BA8953D936E8",
-          "kind": "documentation"
-        },
-        {
-          "path": ".github/workflows/atlas-platform-ci.yml",
-          "sha256": "5EB1035A371AD1A7FE629CA97EBFA4968EF22A588D0BD900FDBD47A177B45D88",
-          "kind": "ci_workflow"
-        },
-        {
-          "path": ".github/workflows/ci.yml",
-          "sha256": "EBFD1C13DAA2CFD49D11FF5EC6E76AA4E99C92796E97D0255563E35D6CCC7354",
-          "kind": "ci_workflow"
-        }
-      ],
-      "ci_workflows": [
-        ".github/workflows/atlas-platform-ci.yml",
-        ".github/workflows/ci.yml",
-        ".github/workflows/docs.yml",
-        ".github/workflows/rebuild-studio.yml",
-        ".github/workflows/release.yml",
-        ".github/workflows/visual-references.yml"
-      ],
-      "ci_workflow_count": 6,
-      "verified_capabilities": [
-        "React + TypeScript components for Signal Desk research pages, ported from the Claude Design canvas \"Signal Desk Components\".",
-        "Package scripts: gen, gen:check, prepare, changelog, build",
-        "What moved",
-        "What stays at the root",
-        "`/all`",
-        "CI workflows: atlas-platform-ci, ci, docs, rebuild-studio, release"
-      ],
-      "live_url": null,
-      "mapped_domains": [],
-      "collected_at_utc": "2026-12-22T08:14:16Z"
     }
   ],
-  "summary_plain": "All 31 flagship software projects and 3 ecosystem hubs carry local file fingerprints. Of these, 33 projects also link tracked code version stamps across 88 test workflows.",
-  "summary_technical": "Collected 31 flagship and 3 ecosystem receipts: 26 standalone git HEADs, 3 portfolio package receipts, 2 workspace artifact receipts, 33/34 git HEAD SHAs, 88 GitHub Actions workflows, and 4 declared live URLs.",
+  "summary_plain": "All 31 flagship software projects and 2 ecosystem hubs carry local file fingerprints. Of these, 32 projects also link tracked code version stamps across 82 test workflows.",
+  "summary_technical": "Collected 31 flagship and 2 ecosystem receipts: 26 standalone git HEADs, 3 portfolio package receipts, 2 workspace artifact receipts, 32/33 git HEAD SHAs, 82 GitHub Actions workflows, and 4 declared live URLs.",
   "what_this_does_not_show": "Shows local repository snapshots, test workflow files, and saved result files on disk. Does not prove live hosted uptime or run external test suites remotely."
 }

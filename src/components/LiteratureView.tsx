@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatusTag } from 'house-ui';
 import {
   crosswalk,
   DOMAIN_ORDER,

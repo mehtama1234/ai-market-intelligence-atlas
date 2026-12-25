@@ -18,7 +18,7 @@ CACHE_DIR = DATA_DIR / "cache"
 SCHEMAS_DIR = ROOT_DIR / "schemas"
 
 DEFAULT_DB_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
 BASELINE_PATH = CACHE_DIR / "wave_snapshots_baseline.json"
 OUTPUT_PATH = DATA_DIR / "longitudinal.json"

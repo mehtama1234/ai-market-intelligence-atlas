@@ -66,8 +66,7 @@
       "type": "string",
       "enum": [
         "ai-engineering-portfolio",
-        "startups-landscape",
-        "signal-desk-ui"
+        "startups-landscape"
       ]
     },
     "additionalArtifact": {
@@ -186,13 +185,13 @@
       ],
       "properties": {
         "flagship_repos_count": { "type": "integer", "const": 31 },
-        "ecosystem_repos_count": { "type": "integer", "const": 3 },
-        "total_repos_count": { "type": "integer", "const": 34 },
+        "ecosystem_repos_count": { "type": "integer", "const": 2 },
+        "total_repos_count": { "type": "integer", "const": 33 },
         "standalone_git_count": { "type": "integer", "minimum": 0 },
         "portfolio_package_count": { "type": "integer", "minimum": 0 },
         "workspace_receipt_count": { "type": "integer", "minimum": 0 },
         "repos_with_git_head_sha": { "type": "integer", "minimum": 0 },
-        "repos_with_verified_artifact": { "type": "integer", "const": 34 },
+        "repos_with_verified_artifact": { "type": "integer", "const": 33 },
         "total_ci_workflows": { "type": "integer", "minimum": 0 },
         "repos_with_live_url": { "type": "integer", "minimum": 0 }
       }
@@ -216,8 +215,8 @@
     },
     "ecosystem_repos": {
       "type": "array",
-      "minItems": 3,
-      "maxItems": 3,
+      "minItems": 2,
+      "maxItems": 2,
       "items": {
         "allOf": [
           { "$ref": "#/$defs/repoTelemetry" },

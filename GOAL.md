@@ -2,7 +2,7 @@
 
 ## Mission
 
-Build and maintain a source-backed, deterministic AI market intelligence corpus and Playbook Ink-and-Paper Signal Desk v0.5.0 Visual Atlas joining:
+Build and maintain a source-backed, deterministic AI market intelligence corpus and Playbook Ink-and-Paper House Desk v0.5.0 Visual Atlas joining:
 
 1. **Hiring Demand (`expansion.sqlite`, strictly read-only)**: 3,341 deduplicated AI job postings across 389 companies, 15 controlled themes (`T01`–`T15`), 10 portfolio tracks (`TR01`–`TR10`), and 50 zero-dependency packages.
 2. **Startup Supply (`startups-landscape`, read-only)**: 670 startup `spec.json` profiles, 670 `VISION.md` files, 670 `CANVAS.md`/`canvas.json` canvases, 18 problem-type briefs, and 145 subtheme briefs across 24 themes.
@@ -52,17 +52,17 @@ Wave 1 (`D1`–`D6`), Wave 2 (`D7`–`D11`), Wave 3 (`D12`–`D15`), and Wave 4 
 - **Wave 5 Live Telemetry (`data/ats_deltas.json`, `data/flagship_telemetry.json`)**: Live ATS delta attribution (`346` public boards, `343` succeeded, `39` custom portals skipped, `21,328` live postings, `+18,572` net delta over `2,756` polled baseline postings) and verified local sibling repository receipts across all `31` flagship repos and `3` ecosystem hubs (`88` CI workflows).
 - **Synthesis (`data/synthesis.json`)**: 20 `domain_scores` and 40 ranked white-space opportunities (`ws-d1-01`..`ws-d20-02`) scored via the deterministic 0–100 rubric (`0.30` hiring demand + `0.30` patent white space + `0.25` literature bottleneck + `0.15` receipt-backed flagship readiness).
 - **Longitudinal & Supply Chain (`data/longitudinal.json`)**: Multi-snapshot Wave 1 -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5 progression, 20 domain deltas (preserving `3,341` `postings_w5` alongside live ATS deltas), 40 opportunity rank deltas, and `T08`/`T04` compute supply-chain telemetry (`673` postings, `222` multi-cycle postings, 5 chokepoints, 3 regional footprints, patent jurisdiction mix summing to `135` verified filings).
-- **R5 (`src/`, `dist/`)**: Zero-CDN Vite + React 18 + TypeScript SPA built on `@mehtama1234/signal-desk-ui` v0.5.0 with `#f3ede2` paper background, `#9a4a22` single rust accent per view, zero green hues, `>= 14px` text (including SVG), `>= 44px` tap targets, `<= 52px` single-line desktop topbar across all 10 views (`Overview`, `Domains`, `Jobs`, `Matrix`, `Startups`, `Dossiers`, `Patents`, `Papers`, `Radar`, `Deltas`), live `Plain words <-> Technical codes` morphing, and GitHub Pages static build readiness (`public/.nojekyll` -> `dist/.nojekyll`).
+- **R5 (`src/`, `dist/`)**: Zero-CDN Vite + React 18 + TypeScript SPA built on `house-ui` v0.5.0 with `#f3ede2` paper background, `#9a4a22` single rust accent per view, zero green hues, `>= 14px` text (including SVG), `>= 44px` tap targets, `<= 52px` single-line desktop topbar across all 10 views (`Overview`, `Domains`, `Jobs`, `Matrix`, `Startups`, `Dossiers`, `Patents`, `Papers`, `Radar`, `Deltas`), live `Plain words <-> Technical codes` morphing, and GitHub Pages static build readiness (`public/.nojekyll` -> `dist/.nojekyll`).
 - **Persistent State & CI (`STATE.json`, `GOAL.md`, `HANDOFF.md`, `README.md`, `.github/workflows/ci.yml`)**: Validated multi-wave state recording Wave 1–5 completion (`wave_5_continuation_hooks` completed) and automated Python + Playwright + GitHub Pages CI.
 
 ---
 
 ## Non-Negotiable Invariants
 
-1. **Read-Only Reference Database**: `C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite` MUST only be opened via `sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)`. Pre- and post-run SHA-256 MUST equal `8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B`.
+1. **Read-Only Reference Database**: `<repo-root>\..\ai-engineering-portfolio\data\canonical\expansion.sqlite` MUST only be opened via `sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)`. Pre- and post-run SHA-256 MUST equal `8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B`.
 2. **100% Accounting Reconciliation**: Every theme (`T01`–`T15`), posting (`3,341`), company (`389`), track (`10`), and package (`50`) remains accounted for across the disjoint `D1`–`D20` primary partition and `12 × 20` Role-Function Matrix with zero silent drops or double-counting.
 3. **Strict Provenance & Negative-Evidence Honesty**: Every quantitative figure traces to a verified local dataset, public registry, or repository receipt. HTTP `4xx`/`5xx` or network timeouts never become `negative_evidence`.
-4. **Signal Desk v0.5.0 Playbook Rules**: Warm archival paper (`#f3ede2` light / `#191614` dark), single rust accent (`#9a4a22` light / `#d9895b` dark), zero green anywhere, `>= 14px` text floor, `>= 44px` tap targets, zero inline `style=` in JSX, `<= 25` words per sentence and zero unexplained uppercase acronyms in plain prose, and zero banned marketing clichés.
+4. **House Desk v0.5.0 Playbook Rules**: Warm archival paper (`#f3ede2` light / `#191614` dark), single rust accent (`#9a4a22` light / `#d9895b` dark), zero green anywhere, `>= 14px` text floor, `>= 44px` tap targets, zero inline `style=` in JSX, `<= 25` words per sentence and zero unexplained uppercase acronyms in plain prose, and zero banned marketing clichés.
 
 ---
 

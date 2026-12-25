@@ -1,4 +1,4 @@
-"""Playbook & Signal Desk v0.5.0 Visual Atlas Verifier (served dist/ + Playwright)."""
+"""Playbook & House Desk v0.5.0 Visual Atlas Verifier (served dist/ + Playwright)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST_DIR = ROOT / "dist"
 SRC_DIR = ROOT / "src"
 SQLITE_PATH = pathlib.Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
 EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
 
@@ -111,7 +111,7 @@ def run_static_bundle_checks() -> None:
         if re.search(r"\bstyle\s*=\s*\{", text) or re.search(r'\bstyle\s*=\s*["\']', text):
             raise AssertionError(f"Inline style= attribute detected in {tsx}")
 
-    # 2. Bundled Signal Desk .woff2 font files exist in dist/assets/
+    # 2. Bundled House Desk .woff2 font files exist in dist/assets/
     woff2_files = list((DIST_DIR / "assets").glob("*.woff2")) if (DIST_DIR / "assets").exists() else []
     if not woff2_files:
         raise AssertionError("No bundled .woff2 font files found in dist/assets/")

@@ -17,11 +17,11 @@ DATA_DIR = ROOT_DIR / "data"
 CACHE_DIR = DATA_DIR / "cache"
 
 DEFAULT_DB_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
-DEFAULT_SL_ROOT = Path(r"C:\Users\mehta\.gemini\antigravity\scratch\startups-landscape")
+DEFAULT_SL_ROOT = Path(str(Path(__file__).resolve().parents[2] / "startups-landscape"))
 DEFAULT_PORTFOLIO_PKGS = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\packages"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/packages")
 )
 
 EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"

@@ -18,14 +18,14 @@
   - `240` matrix cells (`12` job families × `20` domains = `3,341` postings in `data/role_matrix.json`)
   - `670` indexed startups (`140` Tier-A + `530` Tier-B across `24` themes and `18` problem types in `data/startup_universe.json`; `137` non-null `tier_a_dossier_id` FKs + `3` null `tier_a`)
   - `346` public ATS boards (`343` succeeded, `3` failed, `39` custom portals skipped, `21,328` live postings, `+18,572` net delta in `data/ats_deltas.json`)
-  - `31` flagship + `3` ecosystem repository receipts (`88` CI workflows in `data/flagship_telemetry.json`)
+  - `31` flagship + `2` ecosystem repository receipts (`82` CI workflows in `data/flagship_telemetry.json`)
   - `40` ranked white-space opportunities across `D1`–`D20` with live `flagship_receipt` parity (`data/synthesis.json`)
   - `5` wave snapshots (`wave-1`..`wave-5`), `20` domain deltas, `40` opportunity deltas, and `673` `T08`/`T04` supply-chain postings (`data/longitudinal.json`)
 - **Milestone Artifact Status**:
   - **M1 (Wave 5 Telemetry & Registry Sync)**: `scripts/collect_ats_delta.py` + `schemas/ats_deltas.schema.json` + `data/ats_deltas.json`, `scripts/fetch_patents.py` + `data/cache/patent_search_snapshots.json`, `scripts/fetch_literature.py` + `schemas/literature.schema.json` + `data/literature.json`, `scripts/collect_flagship_telemetry.py` + `schemas/flagship_telemetry.schema.json` + `data/flagship_telemetry.json` (`13` Draft 2020-12 schemas total).
   - **M2 (Tier-B -> Tier-A Promotion & Patent Extension)**: `data/cohort_manifest.json` (`140` entities), `data/dossiers.json` (`140` dossiers), `data/startup_universe.json` (`140` Tier-A / `530` Tier-B = `670/670`), `data/patents.json` (`180` entries), `data/crosswalk.json`, `data/domains.json`.
   - **M3 (Cross-Wave Synthesis, Longitudinal Deltas, Validator & State)**: `data/cache/wave_snapshots_baseline.json` (with frozen `wave_4` baseline), `scripts/build_synthesis.py` + `data/synthesis.json` (receipt-backed `flagship_readiness_score` + `flagship_receipt` across all 40 pockets), `scripts/build_longitudinal.py` + `data/longitudinal.json` (Wave 1–5 deltas), `scripts/validate_corpus.py`, `schemas/state.schema.json`, `STATE.json`, `GOAL.md`, `HANDOFF.md`, `README.md`.
-  - **M4-UI (Visual Atlas R6 & GitHub Pages)**: 10-view Vite + React 18 + TS 5 SPA (`src/`) on Signal Desk v0.5.0, `public/.nojekyll`, `vite.config.ts`, built `dist/` (`dist/.nojekyll`).
+  - **M4-UI (Visual Atlas R6 & GitHub Pages)**: 10-view Vite + React 18 + TS 5 SPA (`src/`) on House Desk v0.5.0, `public/.nojekyll`, `vite.config.ts`, built `dist/` (`dist/.nojekyll`).
   - **M4-TEST (Full Verification Gate)**: `scripts/verify_atlas_ui.py` and `tests/test_corpus_integrity.py`, `tests/test_crosswalk_build.py`, `tests/test_visual_atlas.py`.
 
 ---
@@ -42,7 +42,7 @@
 
 ## Exact Rebuild, Validation & Verification Commands
 
-Run from `C:\Users\mehta\.gemini\antigravity\scratch\ai-market-intelligence-atlas`:
+Run from `<repo-root>`:
 
 ### 1. Rebuild Deterministic Corpus Artifacts (Offline-First)
 
@@ -82,7 +82,7 @@ python scripts/validate_corpus.py --stage full --offline-ci
 Verify SQLite immutability directly:
 
 ```powershell
-(Get-FileHash C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite -Algorithm SHA256).Hash
+(Get-FileHash <repo-root>\..\ai-engineering-portfolio\data\canonical\expansion.sqlite -Algorithm SHA256).Hash
 # Expected: 8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B
 ```
 
@@ -107,9 +107,9 @@ Asserts zero external CDNs, bundled `.woff2` fonts, `#f3ede2` paper background i
 
 ## CI & GitHub Pages Build Readiness
 
-- **Local vs. CI `@mehtama1234/signal-desk-ui` Resolution**:
-  - Committed `package.json` keeps `"@mehtama1234/signal-desk-ui": "file:../signal-desk-ui"` intact so local offline builds work directly against the sibling checkout.
-  - On GitHub Actions runners (`.github/workflows/ci.yml`), when `../signal-desk-ui` is absent, CI configures `.npmrc` with `@mehtama1234:registry=https://npm.pkg.github.com` authenticated via `NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || github.token }}` (requires `read:packages` scope) and runs `npm pkg set dependencies.@mehtama1234/signal-desk-ui="^0.5.0"` on the runner copy only before `npm install`.
+- **Local vs. CI `house-ui` Resolution**:
+  - Committed `package.json` keeps `"house-ui": "file:../house-ui"` intact so local offline builds work directly against the sibling checkout.
+  - On GitHub Actions runners (`.github/workflows/ci.yml`), when `../house-ui` is absent, CI configures `.npmrc` with `@mehtama1234:registry=https://npm.pkg.github.com` authenticated via `NODE_AUTH_TOKEN: ${{ secrets.HOUSE_DESK_TOKEN || github.token }}` (requires `read:packages` scope) and runs `npm pkg set dependencies.house-ui="^0.5.0"` on the runner copy only before `npm install`.
   - Unauthenticated forks lacking `read:packages` access skip the GitHub Packages install, build, and `actions/upload-pages-artifact@v3` gracefully while still executing all Python schema, rubric, lint, and corpus integrity checks.
 - **Static GitHub Pages Readiness**:
   - `vite.config.ts` uses `process.env.VITE_BASE_PATH || './'` (default `./`), and `public/.nojekyll` copies into `dist/.nojekyll` during `npm run build`, preventing Jekyll from ignoring `_` paths or assets on GitHub Pages.

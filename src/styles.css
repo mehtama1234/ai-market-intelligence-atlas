@@ -1,4 +1,4 @@
-/* AI Market Intelligence Atlas — Playbook Ink-and-Paper + Signal Desk v0.5.0
+/* AI Market Intelligence Atlas — Playbook Ink-and-Paper + House Desk v0.5.0
    Unlayered application overrides so >= 14px, >= 44px, single rust mark, and zero green cleanly win. */
 
 :root,
@@ -30,7 +30,7 @@
   --hatch-line: rgba(43, 38, 34, 0.13);
   --shadow-drawer: -8px 0 28px rgba(43, 38, 34, 0.2);
 
-  /* Type floor >= 14px across Signal Desk tokens */
+  /* Type floor >= 14px across House Desk tokens */
   --text-13: 14px;
   --text-floor: 14px;
   --type-eyebrow-size: 14px;
@@ -120,7 +120,7 @@ body {
   overflow-x: clip;
 }
 
-/* Enforce >= 14px text floor on HTML text and Signal Desk components */
+/* Enforce >= 14px text floor on HTML text and House Desk components */
 body,
 p,
 li,
@@ -170,7 +170,7 @@ svg tspan,
   font-size: 14px;
 }
 
-/* Keep Signal Desk subcomponents strictly inside One-Rust-Mark law */
+/* Keep House Desk subcomponents strictly inside One-Rust-Mark law */
 .sd-reveal__divider {
   background: var(--ink);
 }

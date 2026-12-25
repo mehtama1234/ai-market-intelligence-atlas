@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-22T07:30:00Z",
   "provenance": {
-    "expansion_sqlite_path": "C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ai-engineering-portfolio\\data\\canonical\\expansion.sqlite",
+    "expansion_sqlite_path": "<repo-root>/../ai-engineering-portfolio/data/canonical/expansion.sqlite",
     "expansion_sqlite_sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B",
     "startups_landscape_counts": {
       "visions": 670,

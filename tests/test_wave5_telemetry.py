@@ -20,7 +20,7 @@ DATA_DIR = ROOT_DIR / "data"
 CACHE_DIR = DATA_DIR / "cache"
 
 SQLITE_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
 EXPECTED_SQLITE_SHA256 = "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
 EXPECTED_DOMAINS: tuple[str, ...] = tuple(f"D{i}" for i in range(1, 21))
@@ -61,7 +61,7 @@ EXPECTED_FLAGSHIP_REPOS: frozenset[str] = frozenset(
     }
 )
 EXPECTED_ECOSYSTEM_REPOS: frozenset[str] = frozenset(
-    {"ai-engineering-portfolio", "startups-landscape", "signal-desk-ui"}
+    {"ai-engineering-portfolio", "startups-landscape"}
 )
 
 

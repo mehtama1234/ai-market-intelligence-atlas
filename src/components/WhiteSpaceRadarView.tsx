@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
+import { StatusTag } from 'house-ui';
+import { BarChart } from 'house-ui/charts';
 import { ScoreCompositionChart } from './figures/ScoreCompositionChart';
 import {
   DOMAIN_ORDER,
@@ -334,7 +334,7 @@ export const WhiteSpaceRadarView: React.FC<WhiteSpaceRadarViewProps> = ({
         ))}
       </div>
 
-      {/* Signal Desk BarChart across D1-D20 */}
+      {/* House Desk BarChart across D1-D20 */}
       <div className="plate" data-testid="synthesis-barchart">
         <BarChart
           title={

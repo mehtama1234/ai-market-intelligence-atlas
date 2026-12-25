@@ -29,7 +29,7 @@ export type EvidenceTag =
   | 'Our proposal'
   | 'Illustrative';
 
-export type SignalDeskStatusKind =
+export type HouseDeskStatusKind =
   | 'public'
   | 'company'
   | 'reading'

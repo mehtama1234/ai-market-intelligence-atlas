@@ -26,7 +26,7 @@ from validate_corpus import (  # noqa: E402
     validate_plain_copy,
 )
 
-DEFAULT_SCRATCH_ROOT = Path(r"C:\Users\mehta\.gemini\antigravity\scratch")
+DEFAULT_SCRATCH_ROOT = Path(str(Path(__file__).resolve().parents[2]))
 DEFAULT_DOMAINS_PATH = ROOT_DIR / "data" / "domains.json"
 DEFAULT_SCHEMA_PATH = ROOT_DIR / "schemas" / "flagship_telemetry.schema.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "flagship_telemetry.json"
@@ -44,7 +44,6 @@ WORKSPACE_RECEIPT_REPOS: dict[str, str | None] = {
 ECOSYSTEM_REPOS: tuple[str, ...] = (
     "ai-engineering-portfolio",
     "startups-landscape",
-    "signal-desk-ui",
 )
 
 PREFERRED_RECEIPTS: tuple[tuple[str, str], ...] = (
