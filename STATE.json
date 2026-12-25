@@ -52,7 +52,7 @@
       "dependencies": ["wave-1", "data/cohort_manifest.json", "data/crosswalk.json"],
       "parallel_safe": true,
       "owner_role": "teamwork_implementer",
-      "acceptance_gate": "Expand 393 T07 postings across 40 companies into standalone R1-R4 artifacts, verify expansion.sqlite SHA-256 unchanged, pass validate_corpus.py and Signal Desk v0.5.0 Playwright Playbook guards.",
+      "acceptance_gate": "Expand 393 T07 postings across 40 companies into standalone R1-R4 artifacts, verify expansion.sqlite SHA-256 unchanged, pass validate_corpus.py and House Desk v0.5.0 Playwright Playbook guards.",
       "status": "completed"
     },
     {

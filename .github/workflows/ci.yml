@@ -63,25 +63,27 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Resolve @mehtama1234/signal-desk-ui package source
+      - name: Resolve house-ui package source
         id: pkg_resolve
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.HOUSE_DESK_TOKEN || secrets.GITHUB_TOKEN }}
+          # The UI package's registry name, kept in a repository variable (Settings > Variables), e.g. @owner/name.
+          HOUSE_UI_PACKAGE: ${{ vars.HOUSE_UI_PACKAGE }}
         run: |
-          if [ -d "../signal-desk-ui" ]; then
-            echo "Using sibling ../signal-desk-ui checkout."
+          if [ -d "../house-ui" ]; then
+            echo "Using sibling ../house-ui checkout."
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             cat <<'EOF' > .npmrc
           @mehtama1234:registry=https://npm.pkg.github.com
           //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
           EOF
-            npm pkg set 'dependencies.@mehtama1234/signal-desk-ui=^0.5.0'
-            if npm view "@mehtama1234/signal-desk-ui@^0.5.0" version >/dev/null 2>&1; then
-              echo "Resolved @mehtama1234/signal-desk-ui@^0.5.0 from GitHub Packages."
+            if [ -n "${HOUSE_UI_PACKAGE}" ] && npm view "${HOUSE_UI_PACKAGE}@^0.5.0" version >/dev/null 2>&1; then
+              npm pkg set "dependencies.house-ui=npm:${HOUSE_UI_PACKAGE}@^0.5.0"
+              echo "Resolved house-ui from GitHub Packages."
               echo "available=true" >> "$GITHUB_OUTPUT"
             else
-              echo "::warning::@mehtama1234/signal-desk-ui is unavailable (unauthenticated fork or missing read:packages token). Skipping frontend build, Playwright visual audit, and Pages artifact upload."
+              echo "::warning::house-ui is unavailable (HOUSE_UI_PACKAGE variable not set, unauthenticated fork, or missing read:packages token). Skipping frontend build, Playwright visual audit, and Pages artifact upload."
               echo "available=false" >> "$GITHUB_OUTPUT"
             fi
           fi
@@ -89,7 +91,7 @@ jobs:
       - name: Install Node dependencies
         if: steps.pkg_resolve.outputs.available == 'true'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.SIGNAL_DESK_TOKEN || secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.HOUSE_DESK_TOKEN || secrets.GITHUB_TOKEN }}
         run: npm install
 
       - name: Typecheck frontend

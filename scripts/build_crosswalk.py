@@ -11,11 +11,11 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
-DEFAULT_SL_ROOT = Path(r"C:\Users\mehta\.gemini\antigravity\scratch\startups-landscape")
+DEFAULT_SL_ROOT = Path(str(Path(__file__).resolve().parents[2] / "startups-landscape"))
 DEFAULT_PORTFOLIO_PKGS = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\packages"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/packages")
 )
 DEFAULT_MANIFEST_PATH = ROOT_DIR / "data" / "cohort_manifest.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "crosswalk.json"

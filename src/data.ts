@@ -27,7 +27,7 @@ import type {
   PatentsData,
   PatentSearchSnapshotsData,
   RoleMatrixData,
-  SignalDeskStatusKind,
+  HouseDeskStatusKind,
   StartupUniverseData,
   StateData,
   SynthesisData,
@@ -442,7 +442,7 @@ export const DOMAIN_SPECS: Record<DomainId, DomainSpecMeta> = {
   },
 };
 
-export function toStatusTagKind(tag: EvidenceTag): SignalDeskStatusKind {
+export function toStatusTagKind(tag: EvidenceTag): HouseDeskStatusKind {
   switch (tag) {
     case 'Public evidence':
       return 'public';

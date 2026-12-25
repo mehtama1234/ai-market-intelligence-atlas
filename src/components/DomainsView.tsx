@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
+import { StatusTag } from 'house-ui';
 import { DomainPostingsChart } from './figures/DomainPostingsChart';
 import {
   atsDeltas,

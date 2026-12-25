@@ -1,6 +1,6 @@
 import React from 'react';
-import { StatusTag } from '@mehtama1234/signal-desk-ui';
-import { BarChart } from '@mehtama1234/signal-desk-ui/charts';
+import { StatusTag } from 'house-ui';
+import { BarChart } from 'house-ui/charts';
 import { atsDeltas, crosswalk, DOMAIN_ORDER, DOMAIN_SPECS, formatHiringStatus, toStatusTagKind } from '../data';
 import type { DomainId } from '../types';
 
@@ -155,7 +155,7 @@ export const CrosswalkView: React.FC<CrosswalkViewProps> = ({
         })}
       </div>
 
-      {/* Signal Desk BarChart */}
+      {/* House Desk BarChart */}
       <div className="plate">
         <BarChart
           title={

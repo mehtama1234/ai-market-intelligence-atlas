@@ -38,10 +38,10 @@ from validate_corpus import (  # noqa: E402
 )
 
 DEFAULT_DB_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\data\canonical\expansion.sqlite"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/data/canonical/expansion.sqlite")
 )
 DEFAULT_PANEL_PATH = Path(
-    r"C:\Users\mehta\.gemini\antigravity\scratch\ai-engineering-portfolio\config\matched-panel.json"
+    str(Path(__file__).resolve().parents[2] / "ai-engineering-portfolio/config/matched-panel.json")
 )
 DEFAULT_CACHE_PATH = ROOT_DIR / "data" / "cache" / "ats_delta_snapshot.json"
 DEFAULT_OUTPUT_PATH = ROOT_DIR / "data" / "ats_deltas.json"
