@@ -404,6 +404,45 @@ export const App: React.FC = () => {
             techMode={techMode}
           />
         )}
+
+        <footer
+          className="ecosystem-bar"
+          data-testid="ecosystem-bar"
+          aria-label="Connected 3-Way Live AI Job Market Ecosystem"
+        >
+          <span className="ecosystem-bar__label">
+            {techMode ? '3-Way AI Market Ecosystem · Live Hubs' : '3-Way Live AI Job Market Ecosystem'}
+          </span>
+          <nav className="ecosystem-bar__links" aria-label="Connected ecosystem hubs">
+            <span className="ecosystem-bar__current" aria-current="page">
+              Startup &amp; 20-Domain Atlas (Here)
+            </span>
+            <a
+              className="ecosystem-bar__link"
+              href="https://mehtama1234.github.io/fortune-1000-ai-jobs/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Fortune 1000 Live Audit ↗
+            </a>
+            <a
+              className="ecosystem-bar__link"
+              href="https://mehtama1234.github.io/all-market-ai-jobs/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              All-Market Census (17 Profiles) ↗
+            </a>
+            <a
+              className="ecosystem-bar__link"
+              href="https://github.com/mehtama1234/ai-engineering-portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              17-Track Career Portfolio ↗
+            </a>
+          </nav>
+        </footer>
       </main>
 
       {/* Sticky mobile bottom 10-view bar */}

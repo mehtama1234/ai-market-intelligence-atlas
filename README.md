@@ -4,6 +4,17 @@ Source-backed research corpus (R1–R4), Wave 5 live ATS delta & flagship teleme
 
 ---
 
+## Connected 3-Way Live AI Job Market & Career Intelligence Ecosystem
+
+| Hub | Live Surface / Repo | Scope & Live Feeds |
+| --- | --- | --- |
+| **Startup & 20-Domain Atlas (This Repo)** | [mehtama1234.github.io/ai-market-intelligence-atlas/](https://mehtama1234.github.io/ai-market-intelligence-atlas/) | `670` startups, `20` domains (`D1`–`D20`), `180` patents, `120` papers, `21,328` live ATS postings |
+| **Fortune 1000 Live AI Jobs Audit** | [mehtama1234.github.io/fortune-1000-ai-jobs/](https://mehtama1234.github.io/fortune-1000-ai-jobs/) | `1,000/1,000` companies audited, `129` live AI postings, 21-sector scorecard, Atom RSS + CSV/JSON feeds |
+| **All-Market Open Census & 17-Profile Master Atlas** | [mehtama1234.github.io/all-market-ai-jobs/](https://mehtama1234.github.io/all-market-ai-jobs/) | `4,254` live jobs scanned → `357` AI postings across `246` employers, Skill Matcher, Track Comparator, Atom RSS + CSV/JSON feeds |
+| **Flagship Engineering Portfolio & 17-Track Career Command Center** | [github.com/mehtama1234/ai-engineering-portfolio](https://github.com/mehtama1234/ai-engineering-portfolio) | `17/17` role playbooks, `51` timed drills, 6 flagship engineering repos |
+
+---
+
 ## Corpus Provenance & Scope
 
 Every metric, dossier, patent entry, anchor paper, role-matrix cell, startup profile, white-space score, and longitudinal delta traces directly to verified local datasets or cached public registry lookups:

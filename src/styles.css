@@ -1897,3 +1897,63 @@ svg tspan,
     padding: 14px;
   }
 }
+
+/* Connected 3-Way Live AI Job Market Ecosystem bar (Ink-and-Paper, >= 44px tap targets, zero rust) */
+.ecosystem-bar {
+  margin-top: 28px;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.ecosystem-bar__label {
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ecosystem-bar__links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecosystem-bar__current,
+.ecosystem-bar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ecosystem-bar__current {
+  background: var(--sand);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.ecosystem-bar__link {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.ecosystem-bar__link:hover {
+  background: var(--sand);
+  border-color: var(--ink);
+}
