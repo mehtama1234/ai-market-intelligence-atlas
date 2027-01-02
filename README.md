@@ -4,14 +4,36 @@ Source-backed research corpus (R1–R4), Wave 5 live ATS delta & flagship teleme
 
 ---
 
-## Connected 3-Way Live AI Job Market & Career Intelligence Ecosystem
+## Unified 3-Census & 9-Proof-Repo Ecosystem
 
-| Hub | Live Surface / Repo | Scope & Live Feeds |
+As of **2027-01-02**, this Startup ATS Universe (`21,328` live ATS openings across `343` polled-ok public boards, `670` startups, `140` Tier-A dossiers, `180` patents, `120` anchor papers) connects into a **23,893-posting verified 3-census** and **9 standalone public proof repos**:
+
+- **Total Verified Census (2027-01-02):** `23,893` live AI postings = `21,328` Startup ATS (this atlas) + `1,203` Fortune 1000 (`1,043` full JDs, `307` salaries) + `1,362` All-Market (`1,355` full JDs, `364` USD salaries).
+- **Explicit Boundary:** Cross-census totals sum three independently collected public snapshots and do not deduplicate overlapping employer boards or capture private/unlisted roles; live ATS deltas (`21,328` openings) never alter this atlas's fixed `3,341`-posting baseline partition.
+
+### Live Hubs
+
+| Hub | Live Surface | Scope & Receipts (2027-01-02) |
 | --- | --- | --- |
-| **Startup & 20-Domain Atlas (This Repo)** | [mehtama1234.github.io/ai-market-intelligence-atlas/](https://mehtama1234.github.io/ai-market-intelligence-atlas/) | `670` startups, `20` domains (`D1`–`D20`), `180` patents, `120` papers, `21,328` live ATS postings |
-| **Fortune 1000 Live AI Jobs Audit** | [mehtama1234.github.io/fortune-1000-ai-jobs/](https://mehtama1234.github.io/fortune-1000-ai-jobs/) | `1,000/1,000` companies audited, `129` live AI postings, 21-sector scorecard, Atom RSS + CSV/JSON feeds |
-| **All-Market Open Census & 17-Profile Master Atlas** | [mehtama1234.github.io/all-market-ai-jobs/](https://mehtama1234.github.io/all-market-ai-jobs/) | `4,254` live jobs scanned → `357` AI postings across `246` employers, Skill Matcher, Track Comparator, Atom RSS + CSV/JSON feeds |
-| **Flagship Engineering Portfolio & 17-Track Career Command Center** | [github.com/mehtama1234/ai-engineering-portfolio](https://github.com/mehtama1234/ai-engineering-portfolio) | `17/17` role playbooks, `51` timed drills, 6 flagship engineering repos |
+| **Startup ATS Universe & 20-Domain Atlas (This Repo)** | [mehtama1234.github.io/ai-market-intelligence-atlas/](https://mehtama1234.github.io/ai-market-intelligence-atlas/) | `21,328` live ATS postings, `670` startups (`140` dossiers + `530` Tier-B), `180` patents, `120` papers, `20` domains (`D1`–`D20`) |
+| **Fortune 1000 Live AI Jobs Census** | [mehtama1234.github.io/fortune-1000-ai-jobs/](https://mehtama1234.github.io/fortune-1000-ai-jobs/) | `1,203` live AI postings (`1,043` full JDs, `307` salaries), 21-sector scorecard, Atom RSS + CSV/JSON feeds |
+| **All-Market Open Census Atlas** | [mehtama1234.github.io/all-market-ai-jobs/](https://mehtama1234.github.io/all-market-ai-jobs/) | `1,362` live AI postings (`1,355` full JDs, `364` USD salaries), Skill Matcher, Track Comparator, Atom RSS + CSV/JSON feeds |
+| **Unified Portfolio Hub** | [mehtama1234.github.io/ai-engineering-portfolio/docs/index.html](https://mehtama1234.github.io/ai-engineering-portfolio/docs/index.html) | Central command center linking all 3 live censuses, role playbooks, and verification proofs |
+| **9-Repo Proofs Showcase** | [mehtama1234.github.io/ai-engineering-portfolio/docs/proofs.html](https://mehtama1234.github.io/ai-engineering-portfolio/docs/proofs.html) | Interactive track-mapped showcase of all 9 standalone public proof repos and receipts |
+
+### 9 Standalone Public Proof Repos
+
+| # | Repository | Domain Focus | Live Demo |
+| --- | --- | --- | --- |
+| 01 | [ai-platform-mesh](https://github.com/mehtama1234/ai-platform-mesh) | Multi-Tenant Control Plane & Agentic Runtime | [Live Demo](https://mehtama1234.github.io/ai-platform-mesh/) |
+| 02 | [trustplane-firewall](https://github.com/mehtama1234/trustplane-firewall) | Runtime Prompt-Injection & Policy Shield | [Live Demo](https://mehtama1234.github.io/trustplane-firewall/) |
+| 03 | [inferlens-bench](https://github.com/mehtama1234/inferlens-bench) | Inference Roofline, KV-Cache & Failover Economics | [Live Demo](https://mehtama1234.github.io/inferlens-bench/) |
+| 04 | [vericite-rag](https://github.com/mehtama1234/vericite-rag) | Citation-Verified Retrieval & Abstention | [Live Demo](https://mehtama1234.github.io/vericite-rag/) |
+| 05 | [clinical-audit-workbench](https://github.com/mehtama1234/clinical-audit-workbench) | HIPAA Safe Harbor & 21 CFR Part 11 | [Live Demo](https://mehtama1234.github.io/clinical-audit-workbench/) |
+| 06 | [dataforge-align](https://github.com/mehtama1234/dataforge-align) | Preference Data Curation & Controlled DPO Sweep | [Live Demo](https://mehtama1234.github.io/dataforge-align/) |
+| 07 | [triton-kernel-lab](https://github.com/mehtama1234/triton-kernel-lab) | Fused GPU Kernels & H100/B200 Roofline | [Live Demo](https://mehtama1234.github.io/triton-kernel-lab/) |
+| 08 | [silicon-roofline-rtl](https://github.com/mehtama1234/silicon-roofline-rtl) | Synthesizable SystemVerilog Systolic Array & 7nm Energy | [Live Demo](https://mehtama1234.github.io/silicon-roofline-rtl/) |
+| 09 | [physai-safety-sim](https://github.com/mehtama1234/physai-safety-sim) | Control Barrier Function Shield & ROS2 Telemetry | [Live Demo](https://mehtama1234.github.io/physai-safety-sim/) |
 
 ---
 
